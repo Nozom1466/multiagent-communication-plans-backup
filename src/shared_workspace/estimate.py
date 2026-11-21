@@ -29,11 +29,47 @@ def allocation_records(job_ids):
     return rows
 
 
+def resumed_case_seconds(run, ledger, accounts):
+    """Time at a loaded GPU worker during this case, excluding queue gaps and repeated model startup."""
+    opened = datetime.fromisoformat(run["created"]).timestamp()
+    closed = datetime.fromisoformat(run["exported"]).timestamp()
+    windows = []
+    for worker in ledger:
+        if "startup_seconds" not in worker:
+            continue
+        entered = datetime.fromisoformat(worker["start_utc"]).timestamp()
+        ready = entered + worker["startup_seconds"]
+        if ready > closed:
+            continue
+        if worker.get("end_utc"):
+            ended = datetime.fromisoformat(worker["end_utc"]).timestamp()
+        else:
+            matches = [r for r in accounts if r["job"] == worker["job"] and r["gpus"] and
+                       r["start"] not in {"None","Unknown"} and r["end"] not in {"None","Unknown"} and
+                       datetime.fromisoformat(r["start"]).timestamp() <= entered <= datetime.fromisoformat(r["end"]).timestamp()+1]
+            if not matches:
+                raise ValueError("Wait for Slurm to close the interrupted calibration allocation")
+            ended = max(datetime.fromisoformat(r["end"]).timestamp() for r in matches)
+        left, right = max(ready, opened), min(ended, closed)
+        if right > left:
+            windows.append((left, right))
+    seconds = 0
+    last = opened
+    for left, right in sorted(windows):
+        seconds += max(0, right-max(last,left))
+        last = max(last,right)
+    if not seconds:
+        raise ValueError("No loaded worker overlaps this calibration case")
+    return seconds
+
+
 def projection(root, accounts=None):
     if read(root / "registration.json")["mode"] != "calibration":
         raise ValueError("A dedicated engineering calibration run is required")
     expected = [c for w in PRIORITY for c in calibration_cases(w)]
     ledger = [read(p) for p in sorted((root / "jobs").glob("*.json"))]
+    job_ids = sorted({j["job"] for j in ledger})
+    accounts = allocation_records(job_ids) if accounts is None else accounts
     sample_rows = []
     for c in expected:
         folder = root / "cases" / c["case"]
@@ -41,25 +77,30 @@ def projection(root, accounts=None):
         if run["execution_status"] != "complete" or run["evidence_origin"] != "model":
             raise ValueError(f"Missing completed model calibration for {c['case']}")
         cost = read(folder / "cost.json")
-        if cost["failed_or_interrupted"] or cost["unknown_cost_attempts"]:
-            raise ValueError("A lost calibration attempt needs separate timing reconstruction")
         recorded = [(job, row) for job in ledger for row in job["cases"]
                     if row["case"] == c["case"] and row["status"] == "complete"]
-        if len(recorded) != 1:
+        if len(recorded) > 1:
             raise ValueError(f"Ambiguous recorded duration for {c['case']}")
-        job, duration = recorded[0]
+        spans_workers = any(j.get("current_case")==c["case"] for j in ledger)
+        if spans_workers or cost["failed_or_interrupted"] or not recorded:
+            seconds = resumed_case_seconds(run, ledger, accounts)
+            timing = "intersection_of_case_and_loaded_worker_intervals"
+        else:
+            seconds = recorded[0][1]["wall_seconds"]
+            timing = "uninterrupted_case_timer"
+        cfg = read(folder / "effective_config.json")
         m = lookup(c["world"])
         start = branch(m, c)[0]["slot"]
         sample_rows.append({"case": c["case"], "domain": m["domain"], "study": c["study"],
-                            "job": job["job"], "device": job["backend"]["device"], "slots_available": 64-start,
-                            "calls": cost["completed_calls"], "wall_seconds": duration["wall_seconds"],
+                            "job": run["last_job"], "device": cfg["backend"]["device"], "slots_available": 64-start,
+                            "calls": cost["completed_calls"], "wall_seconds": seconds,"timing_source":timing,
+                            "failed_or_interrupted":cost["failed_or_interrupted"],"unknown_cost_attempts":cost["unknown_cost_attempts"],
+                            "known_input_tokens":cost["measured_input_tokens"],"known_output_tokens":cost["measured_output_tokens"],
                             "request_seconds": cost["measured_request_seconds"], "input_tokens": cost["input_tokens"],
                             "output_tokens": cost["output_tokens"], "peak_allocated_bytes": cost["peak_allocated_bytes"]})
     if len({r["device"] for r in sample_rows}) != 1:
         raise ValueError("Both domains must share a GPU type")
     samples = {(r["domain"], r["study"]): r for r in sample_rows}
-    job_ids = sorted({j["job"] for j in ledger if "startup_seconds" in j})
-    accounts = allocation_records(job_ids) if accounts is None else accounts
     runtime_seconds = sum(r["seconds"] * r["gpus"] for r in accounts)
     launch = mean(j["startup_seconds"] for j in ledger if "startup_seconds" in j)
     # Include the allocation time outside Python, if accounting has closed.

@@ -33,8 +33,18 @@ def prepare(root,projection):
     if not est["accounting_final"] or len(est["samples"])!=6:
         raise ValueError("Finalize the two-domain calibration first")
     configs=[read(projection.resolve().parent/"cases"/row["case"]/"effective_config.json") for row in est["samples"]]
-    if any(c["message_surface"]!=PROFILE or c["protocol_hash"]!=file_hash(PROTOCOL) or c["code_hash"]!=source_id() for c in configs):
+    calibrated_hashes={c["code_hash"] for c in configs}
+    if len(calibrated_hashes)!=1 or any(c["message_surface"]!=PROFILE or c["protocol_hash"]!=file_hash(PROTOCOL) for c in configs):
         raise ValueError("The two-domain calibration must use the exact study runtime, protocol and message profile")
+    calibrated_hash=next(iter(calibrated_hashes))
+    if calibrated_hash!=source_id():
+        # The cost estimator runs after inference. Changes to any other module require new model calibration.
+        old=projection.resolve().parent/"source"/"src"/"shared_workspace"
+        old_files={p.name:file_hash(p) for p in old.glob("*.py")}
+        new_files={p.name:file_hash(p) for p in (ROOT/"src/shared_workspace").glob("*.py")}
+        if digest(old_files)!=calibrated_hash or set(old_files)!=set(new_files) or any(
+                value!=new_files[k] for k,value in old_files.items() if k!="estimate.py"):
+            raise ValueError("Calibration and study inference code differ")
     models=[c["backend"] for c in configs]
     if any(model!=models[0] for model in models):
         raise ValueError("Calibration records differ in their model or runtime")
@@ -61,7 +71,8 @@ def prepare(root,projection):
                   "wall_minutes":wall[key]}
             write(root/"shards"/(key+".json"),spec)
             groups[cohort].append(key)
-    plan={"git_commit":commit,"registry_hash":digest(rows),"created_utc":utc(),"cohorts":groups,
+    plan={"git_commit":commit,"calibration_code_hash":calibrated_hash,"study_code_hash":source_id(),
+          "registry_hash":digest(rows),"created_utc":utc(),"cohorts":groups,
           "model":"Qwen/Qwen3-4B-Instruct-2507","model_revision":"cdbee75f17c01a7cc42f958dc650907174af0554",
           "message_surface":PROFILE,"max_concurrent_gpus":resources["maximum_concurrent"],"same_gpu_type":resources["device"],
           "estimated_full_gpu_hours":est["standard"]["base_gpu_hours"],"caps":wall,

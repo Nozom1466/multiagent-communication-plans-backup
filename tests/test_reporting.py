@@ -14,6 +14,7 @@ from shared_workspace.common import ROOT, read, write
 from shared_workspace.backend import Oracle
 from shared_workspace.design import PRIORITY, action, conditions, lookup, registry
 from shared_workspace.runner import run_case
+from shared_workspace.estimate import resumed_case_seconds
 
 sys.path.insert(0,str(ROOT/"scripts"))
 from annotations import sample
@@ -81,6 +82,16 @@ class ReportingTest(unittest.TestCase):
             data=accounting("107")
         self.assertEqual(data["107_0"],{"state":"COMPLETED","physical_id":"108","ended_seconds":78})
         self.assertEqual(data["107_1"]["ended_seconds"],0)
+
+    def test_resumed_calibration_excludes_requeue_delay_and_reload(self):
+        def instant(seconds):
+            return f"2026-11-21T03:00:{seconds:02d}+00:00"
+        run={"created":instant(5),"exported":instant(38)}
+        workers=[{"job":"7","start_utc":instant(0),"startup_seconds":2},
+                 {"job":"7","start_utc":instant(30),"startup_seconds":3,"end_utc":instant(40)}]
+        allocations=[{"job":"7","start":instant(0),"end":instant(10),"gpus":1},
+                     {"job":"7","start":instant(30),"end":instant(40),"gpus":1}]
+        self.assertEqual(resumed_case_seconds(run,workers,allocations),10)
 
     def test_uncapped_requeues_preserve_attempts_and_actual_time(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
