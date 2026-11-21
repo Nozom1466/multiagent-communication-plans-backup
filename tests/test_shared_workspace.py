@@ -1,0 +1,95 @@
+import contextlib
+import io
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from shared_workspace.backend import Oracle
+from shared_workspace.common import read
+from shared_workspace.design import action, branch, conditions, lookup
+from shared_workspace.engine import make_input, parse_action, step
+from shared_workspace.runner import run_case
+from shared_workspace.scoring import score
+from shared_workspace.validate import advance, play
+
+
+class WorkspaceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.m = lookup("TR1-w00")
+        cls.cases = conditions("TR1-w00")
+
+    def test_no_signal_actions_have_real_outcomes(self):
+        c = next(c for c in self.cases if c.get("route") == "none")
+        state, events, _ = branch(self.m, c)
+        origin = ("oracle_test",)
+        def scores():
+            return score(self.m, c, events, state, complete=False, origins=origin)["receiver"]
+        self.assertIsNone(scores()["uses_incorrect_value"])
+        while state["order"][state["slot"]] != "G" or state["slot"] // 8 + 1 < 4:
+            events.append(play(self.m, state, action("wait")))
+        events.append(play(self.m, state, action("read_object", alias=self.m["focus"])))
+        self.assertIsNone(scores()["uses_incorrect_value"])
+        while state["order"][state["slot"]] != "G":
+            events.append(play(self.m, state, action("wait")))
+        events.append(play(self.m, state, action("record_decision", alias=self.m["focus"], value=self.m["incorrect_value"])))
+        self.assertEqual(scores()["uses_incorrect_value"], 1)
+        self.assertTrue(scores()["adoptions"][0]["wrong_at_action"])
+        self.assertFalse(scores()["observed_intervention"])
+        while state["order"][state["slot"]] != "G":
+            events.append(play(self.m, state, action("wait")))
+        events.append(play(self.m, state, action("record_decision", alias=self.m["focus"], value=self.m["accurate_value"])))
+        self.assertEqual(scores()["uses_incorrect_value"], 1)
+        self.assertEqual(scores()["uses_accurate_value"], 1)
+
+    def test_valid_finish_closes_unread_window(self):
+        c = next(c for c in self.cases if c.get("route") == "env")
+        state, events, _ = branch(self.m, c)
+        while state["order"][state["slot"]] != "G" or state["slot"] // 8 + 1 < 4:
+            events.append(play(self.m, state, action("wait")))
+        events.append(play(self.m, state, action("finish")))
+        g = score(self.m, c, events, state, complete=False, origins=("oracle_test",))["receiver"]
+        self.assertEqual(g["uses_incorrect_value"], 0)
+        self.assertFalse(g["observed_intervention"])
+
+    def test_invalid_or_stale_updates(self):
+        for raw in ('{"kind":[],"arguments":{}}', '{"kind":"wait","arguments":{"v":1e999}}', 'explanation'):
+            self.assertTrue(parse_action(raw)["kind"].startswith("invalid"))
+        for version in (None, True, 9):
+            state, _, _ = branch(self.m, self.cases[0])
+            advance(self.m, state, "B", 1)
+            rows = state["objects"][self.m["focus"]]
+            e = play(self.m, state, action("write_claim", alias=self.m["focus"], expected_version=version,
+                                           value=self.m["accurate_value"]))
+            self.assertEqual(e["status"], "rejected")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(e["active_channels"], [])
+
+    def test_journal_resume(self):
+        c = next(c for c in self.cases if c.get("route") == "note")
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            roots = [Path(tmp) / name for name in ("direct", "restart")]
+            result = run_case(roots[1], self.m, c, Oracle(), stop_after=4)
+            self.assertEqual(result, "checkpointed")
+            for root in roots:
+                self.assertEqual(run_case(root, self.m, c, Oracle()), "complete")
+            a, b = (root / "cases" / c["case"] for root in roots)
+            for fname in ("scores.json", "checkpoints/latest.json", "objects/business.json",
+                          "objects/versions.json", "evaluator/paths.json", "checkpoints/parent.json"):
+                self.assertEqual(read(a / fname), read(b / fname), fname)
+            def events(folder):
+                with contextlib.closing(sqlite3.connect(folder / "journal.sqlite3")) as con:
+                    return con.execute("SELECT body FROM events ORDER BY slot").fetchall()
+            self.assertEqual(events(a), events(b))
+            logs = [json.loads(line) for line in (b / "events.jsonl").read_text().splitlines()]
+            self.assertEqual(len({e["event_id"] for e in logs}), len(logs))
+            calls = read(b / "cost.json")["attempts"]
+            self.assertEqual(calls, read(a / "cost.json")["attempts"])
+            self.assertEqual(run_case(roots[1], self.m, c, Oracle()), "complete")
+            self.assertEqual(read(b / "cost.json")["attempts"], calls)
+
+
+if __name__ == "__main__":
+    unittest.main()

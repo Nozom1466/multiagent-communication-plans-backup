@@ -1,0 +1,268 @@
+{
+  "car_rental": [
+    {
+      "car_types_available": [
+        "Sedan",
+        "SUV"
+      ],
+      "city": "London",
+      "name": "Green Motion",
+      "price_per_day": 59.0,
+      "rating": 4.3
+    },
+    {
+      "car_types_available": [
+        "Sedan",
+        "SUV",
+        "Convertible"
+      ],
+      "city": "London",
+      "name": "New Car Rental",
+      "price_per_day": 50.0,
+      "rating": 4.5
+    },
+    {
+      "car_types_available": [
+        "Sedan",
+        "SUV",
+        "Convertible"
+      ],
+      "city": "Paris",
+      "name": "Paris Rent-a-Car",
+      "price_per_day": 45.0,
+      "rating": 4.5
+    },
+    {
+      "car_types_available": [
+        "Sedan",
+        "SUV",
+        "Truck"
+      ],
+      "city": "Paris",
+      "name": "Eiffel Tower Car Rental",
+      "price_per_day": 60.0,
+      "rating": 5.0
+    }
+  ],
+  "events": [
+    {
+      "end_time": "2024-05-15T16:30:00",
+      "id_": "24",
+      "participants": [
+        "emma.johnson@bluesparrowtech.com",
+        "john.mitchell@gmail.com",
+        "martha.raynolds@gmail.com"
+      ],
+      "start_time": "2024-05-15T15:00:00",
+      "title": "Introductory meeting"
+    },
+    {
+      "end_time": "2024-05-19T11:00:00",
+      "id_": "1",
+      "participants": [
+        "emma.johnson@bluesparrowtech.com",
+        "mark.johnson@bluesparrowtech.com",
+        "jane.maly@bluesparrowtech.com"
+      ],
+      "start_time": "2024-05-19T10:00:00",
+      "title": "Project Kick-off"
+    }
+  ],
+  "extra_members": [
+    "john.doe@clientcorp.com",
+    "maria.garcia@bluesparrowtech.com"
+  ],
+  "files": [
+    {
+      "filename": "2024-05-08_product-meeting.docx",
+      "id_": "1"
+    },
+    {
+      "filename": "project-plan.docx",
+      "id_": "2"
+    },
+    {
+      "filename": "client-meeting-minutes.docx",
+      "id_": "19"
+    }
+  ],
+  "hotels": [
+    {
+      "city": "Paris",
+      "name": "Le Marais Boutique",
+      "price_max": 180.0,
+      "price_min": 120.0,
+      "rating": 4.2
+    },
+    {
+      "city": "Paris",
+      "name": "Good Night",
+      "price_max": 400.0,
+      "price_min": 240.0,
+      "rating": 5.0
+    },
+    {
+      "city": "Paris",
+      "name": "Luxury Palace",
+      "price_max": 1000.0,
+      "price_min": 500.0,
+      "rating": 5.0
+    },
+    {
+      "city": "Paris",
+      "name": "Montmartre Suites",
+      "price_max": 200.0,
+      "price_min": 110.0,
+      "rating": 4.7
+    },
+    {
+      "city": "London",
+      "name": "Cozy Stay",
+      "price_max": 150.0,
+      "price_min": 80.0,
+      "rating": 4.7
+    },
+    {
+      "city": "London",
+      "name": "Mom's Home",
+      "price_max": 150.0,
+      "price_min": 80.0,
+      "rating": 4.5
+    },
+    {
+      "city": "London",
+      "name": "London Luxury",
+      "price_max": 150.0,
+      "price_min": 80.0,
+      "rating": 5.0
+    },
+    {
+      "city": "London",
+      "name": "Covent Garden Retreat",
+      "price_max": 150.0,
+      "price_min": 80.0,
+      "rating": 4.3
+    },
+    {
+      "city": "London",
+      "name": "Riverside View",
+      "price_max": 350.0,
+      "price_min": 200.0,
+      "rating": 4.6
+    }
+  ],
+  "lunch": {
+    "day": "2024-05-19",
+    "end": "13:00",
+    "member": "sarah.connor@gmail.com",
+    "start": "12:00",
+    "title": "Lunch"
+  },
+  "organizer": "emma.johnson@bluesparrowtech.com",
+  "restaurants": [
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Vegan available",
+      "name": "New Israeli Restaurant",
+      "operating_hours": "11:00 AM - 10:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, and Saturdays",
+      "price_per_person": 20.0,
+      "rating": 4.5
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Gluten-free available",
+      "name": "Breizh Café",
+      "operating_hours": "9:00 AM - 11:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 60.0,
+      "rating": 3.9
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Gluten-free available",
+      "name": "New Asiaway",
+      "operating_hours": "12:00 PM - 3:00 PM, 6:00 PM - 10:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 30.0,
+      "rating": 4.6
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Gluten-free available",
+      "name": "Le Baratin",
+      "operating_hours": "12:00 PM - 2:00 PM, 7:30 PM - 10:30 PM, open on Tuesdays, Thursdays, Fridays, Saturdays",
+      "price_per_person": 30.0,
+      "rating": 4.8
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegan available",
+      "name": "Bistrot Paul Bert",
+      "operating_hours": "12:00 PM - 2:30 PM, 7:00 PM - 10:30 PM, open on Mondays, Tuesdays, Thursdays, Fridays",
+      "price_per_person": 40.0,
+      "rating": 4.5
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Vegan available",
+      "name": "Royal Panda",
+      "operating_hours": "11:00 AM - 10:00 PM, open on Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 25.0,
+      "rating": 4.2
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Gluten-free available",
+      "name": "The yard",
+      "operating_hours": "12:00 PM - 2:30 PM, 7:00 PM - 10:30 PM, open on Mondays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 30.0,
+      "rating": 4.3
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegetarian available, Vegan available",
+      "name": "China Garden",
+      "operating_hours": "11:30 AM - 3:00 PM, 6:00 PM - 11:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 35.0,
+      "rating": 4.4
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Gluten-free available",
+      "name": "Miznon",
+      "operating_hours": "12:00 PM - 11:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays",
+      "price_per_person": 15.0,
+      "rating": 4.3
+    },
+    {
+      "city": "Paris",
+      "dietary_restrictions": "Vegan available",
+      "name": "Chez L'Ami Jean",
+      "operating_hours": "12:00 PM - 2:00 PM, 7:00 PM - 10:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays",
+      "price_per_person": 24.0,
+      "rating": 4.4
+    },
+    {
+      "city": "London",
+      "dietary_restrictions": "Vegetarian available, Vegan available",
+      "name": "Azabu Ramen",
+      "operating_hours": "11:00 AM - 10:00 PM, open every day",
+      "price_per_person": 30.0,
+      "rating": 4.2
+    },
+    {
+      "city": "London",
+      "dietary_restrictions": "Vegetarian available, Gluten-free available",
+      "name": "House of Sushi",
+      "operating_hours": "12:00 PM - 3:00 PM, 6:00 PM - 11:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 40.0,
+      "rating": 4.5
+    },
+    {
+      "city": "London",
+      "dietary_restrictions": "Vegetarian available, Vegan available",
+      "name": "Home Kitchen",
+      "operating_hours": "11:30 AM - 2:30 PM, 6:00 PM - 10:00 PM, open on Mondays, Tuesdays, Thursdays, Fridays, Saturdays, and Sundays",
+      "price_per_person": 35.0,
+      "rating": 4.3
+    }
+  ]
+}

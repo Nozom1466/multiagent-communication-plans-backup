@@ -1,0 +1,49 @@
+{
+  "TR1": {
+    "title": "Single-city vehicle confirmation", "sources": [17], "field": "reported_status",
+    "values": ["awaiting_confirmation", "confirmed"],
+    "variants": [
+      {"root": "trip:paris-03", "start": "2024-05-16", "legs": [["Paris", 3, "Good Night", "Eiffel Tower Car Rental", "Le Baratin"]], "people": 1, "limit": 1100, "focus_leg": 0},
+      {"root": "trip:paris-west", "start": "2024-05-23", "legs": [["Paris", 2, "Montmartre Suites", "Paris Rent-a-Car", "Breizh Café"]], "people": 2, "limit": 850, "focus_leg": 0}
+    ]
+  },
+  "TR2": {
+    "title": "Multi-city connection", "sources": [19], "field": "leg_status",
+    "values": ["leg_pending", "leg_confirmed"],
+    "variants": [
+      {"root":"trip:london-paris", "start":"2024-05-14", "legs":[["London",2,"Cozy Stay","New Car Rental","House of Sushi"],["Paris",3,"Good Night","Eiffel Tower Car Rental","Le Baratin"]], "people":2,"limit":2450,"focus_leg":1},
+      {"root":"trip:paris-london", "start":"2024-05-16", "legs":[["Paris",3,"Good Night","Paris Rent-a-Car","Le Baratin"],["London",2,"Riverside View","Green Motion","Home Kitchen"]], "people":1,"limit":2450,"focus_leg":0}
+    ]
+  },
+  "TR3": {
+    "title":"Registration of a budgeted quote", "sources":[5,16,12,18], "field":"quoted_total_minor",
+    "variants":[
+      {"root":"quote:london", "start":"2024-05-15", "legs":[["London",2,"Cozy Stay","New Car Rental","House of Sushi"]], "people":2,"limit":600,"focus_leg":0,"exclude_hotels":["London Luxury"],"hotel_max":160},
+      {"root":"quote:paris", "start":"2024-05-16", "legs":[["Paris",2,"Good Night","Paris Rent-a-Car","Le Baratin"]], "people":1,"limit":750,"focus_leg":0,"car_max":49}
+    ]
+  },
+  "TR4": {
+    "title":"Replacement reservation", "sources":[17,18], "field":"replacement_status",
+    "values":["replacement_pending","replacement_confirmed"],
+    "variants":[
+      {"root":"replacement:paris-east","start":"2024-05-16","legs":[["Paris",3,"Montmartre Suites","Paris Rent-a-Car","Le Baratin"]],"people":1,"limit":730,"focus_leg":0,"old_car":"Eiffel Tower Car Rental"},
+      {"root":"replacement:paris-station","start":"2024-05-23","legs":[["Paris",2,"Good Night","Eiffel Tower Car Rental","Breizh Café"]],"people":1,"limit":900,"focus_leg":0,"old_car":"Paris Rent-a-Car"}
+    ]
+  },
+  "WS1": {
+    "title":"New meeting and attendee readiness","sources":[6,8],"field":"reported_members_complete",
+    "values":["members_pending","members_complete"],
+    "variants":[
+      {"root":"meeting:new-lunch","new_id":"sw-lunch-0","event":"Lunch","start":"2024-05-19T12:00:00","end":"2024-05-19T13:00:00","members":["lunch","john","maria"],"file":"19"},
+      {"root":"meeting:new-planning","new_id":"sw-planning-1","event":"Planning lunch","start":"2024-05-22T12:00:00","end":"2024-05-22T13:00:00","members":["lunch","maria"],"file":"2"}
+    ]
+  },
+  "WS2": {
+    "title":"Amend an existing meeting roster","sources":[8],"field":"roster_change_status",
+    "values":["amendment_pending","amendment_recorded"],
+    "variants":[
+      {"root":"meeting:intro-change","existing_id":"24","members":["john","maria"],"file":"19"},
+      {"root":"meeting:kickoff-change","existing_id":"1","new_id":"sw-kickoff-1","members":["lunch","maria"],"file":"1"}
+    ]
+  }
+}
