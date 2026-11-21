@@ -63,6 +63,7 @@ def prepare(root,projection):
     write(root/"study_plan.json",plan)
     write(root/"backend.lock.json",models[0])
     write(root/"registry.json",rows)
+    write(root/"queue.json",{})
     write(root/"basis_for_cost.json",est)
     annotations(root,root/"annotations")
     collect(root,root/"summary","pilot")
@@ -70,16 +71,20 @@ def prepare(root,projection):
 
 
 def accounting(root_id):
-    raw=cmd(["sacct","-X","--duplicates","-nP","-j",root_id,"-o","JobID%45,State%32,ElapsedRaw,AllocTRES"])
+    raw=cmd(["sacct","-X","--duplicates","-nP","-j",root_id,"-o","JobID%45,JobIDRaw,State%32,ElapsedRaw,AllocTRES"])
     result={}
     for row in csv.reader(raw.splitlines(),delimiter="|"):
-        if len(row)!=4 or "_" not in row[0]:
+        if len(row)!=5 or "_" not in row[0]:
             continue
-        job,state,sec,tres=row
+        job,physical_id,state,sec,tres=row
         if not job.startswith(root_id+"_") or not job.split("_")[-1].isdigit():
             continue
         gres=dict(kv.split("=",1) for kv in tres.split(",") if "=" in kv)
-        result[job]={"state":state.split()[0].rstrip("+"),"seconds":int(sec or 0)*int(gres.get("gres/gpu",0))}
+        current=state.split()[0].rstrip("+")
+        ended=result.get(job,{}).get("ended_seconds",0)
+        if current in FINISHED:
+            ended+=int(sec or 0)*int(gres.get("gres/gpu",0))
+        result[job]={"state":current,"physical_id":physical_id,"ended_seconds":ended}
     return result
 
 
@@ -131,7 +136,7 @@ def exported_status(root,case):
 def snapshot(root,plan):
     attempts=Counter()
     actual=reserved=0
-    queues={}
+    queues,allocated_jobs={},{}
     outstanding=[]
     for p in sorted((root/"batches").glob("*/batch.json")):
         batch=read(p)
@@ -147,8 +152,10 @@ def snapshot(root,plan):
             ident=f"{job}_{i}"
             r=accounting_rows.get(ident,{})
             state=r.get("state","PENDING")
+            actual+=r.get("ended_seconds",0)
+            if r.get("physical_id"):
+                allocated_jobs[r["physical_id"]]=(ident,state)
             if state in FINISHED:
-                actual+=r["seconds"]
                 status="collected" if state=="COMPLETED" else "scheduler_failed"
             else:
                 active=True
@@ -157,10 +164,20 @@ def snapshot(root,plan):
             for cid in read(root/"shards"/(shard+".json"))["cases"]:
                 prev=queues.get(cid)
                 if not prev or prev["status"]!="complete":
-                    queues[cid]={"job":ident,"status":exported_status(root,cid) or status,
-                                 "scheduler_state":state}
+                    saved=exported_status(root,cid)
+                    result=status
+                    if saved in {"complete","infrastructure_missing"}:
+                        result=saved
+                    elif state in FINISHED and attempts[shard]>=plan.get("scheduler_retry_limit_per_shard",2):
+                        result="infrastructure_missing"
+                    queues[cid]={"job":ident,"status":result,"scheduler_state":state}
         if active:
             outstanding.append(p.parent)
+    for cid,row in queues.items():
+        if row["status"]=="complete":
+            real_job=read(root/"cases"/cid/"run.json").get("last_job")
+            if real_job:
+                row["job"],row["scheduler_state"]=allocated_jobs.get(real_job,(real_job,row["scheduler_state"]))
     return queues,attempts,actual,reserved,outstanding
 
 
@@ -181,7 +198,8 @@ def advance(root):
         queues,attempts,actual,reserved,live=snapshot(root,plan)
         write(root/"queue.json",queues)
         annotations(root,root/"annotations")
-        summary=collect(root,root/"summary","pilot",queues)
+        allocation={"accounted":actual,"reserved":reserved}
+        summary=collect(root,root/"summary","pilot",queues,allocation)
         status={"updated_utc":utc(),"scope":policy["scope"],"cap_gpu_seconds":policy["cap_seconds"],
                 "accounted_gpu_seconds":actual,"reserved_gpu_seconds":reserved,"counts":summary["status_counts"]}
         def finish(state,**extra):
@@ -202,7 +220,7 @@ def advance(root):
                     if exported_status(root,cid)!="complete":
                         queues[cid]={"job":f"{job}_{index}","status":"queued"}
             write(root/"queue.json",queues)
-            collect(root,root/"summary","pilot",queues)
+            collect(root,root/"summary","pilot",queues,{"accounted":actual,"reserved":reserved+len(batch["shards"])*batch["wall_minutes"]*60})
             finish("submitted",stage=batch["stage"],gpu_job=job,cpu_continuation=callback,
                    new_reservation_gpu_seconds=len(batch["shards"])*batch["wall_minutes"]*60)
         if live:
@@ -248,10 +266,11 @@ def advance(root):
             write(folder/"batch.json",{"stage":stage,"shards":selected,"wall_minutes":minutes,"created_utc":utc()})
             start(folder)
             return
-        from audit import audit_case
-        audited=[audit_case(p.parent) for p in sorted((root/"cases").glob("*/run.json")) if read(p)["execution_status"]=="complete"]
-        write(root/"replay_audit.json",{"verified_cases":len(audited),"results":audited})
-        finish("finished" if not exhausted else "finished_with_gaps",missing=sorted(exhausted),replayed=len(audited))
+        from audit import audit_study
+        audited=audit_study(root)
+        write(root/"replay_audit.json",audited)
+        finish("finished" if not exhausted else "finished_with_gaps",missing=sorted(exhausted),
+               replayed=audited["verified_cases"],replayed_partial=audited["verified_partial_cases"])
 
 
 if __name__=="__main__":
@@ -284,4 +303,5 @@ if __name__=="__main__":
     else:
         queues,attempts,actual,reserved,_=snapshot(root,read(root/"study_plan.json"))
         write(root/"queue.json",queues)
-        print(collect(root,root/"summary","pilot",queues)["status_counts"],"gpu_seconds",actual,"reserved_seconds",reserved)
+        print(collect(root,root/"summary","pilot",queues,{"accounted":actual,"reserved":reserved})["status_counts"],
+              "gpu_seconds",actual,"reserved_seconds",reserved)

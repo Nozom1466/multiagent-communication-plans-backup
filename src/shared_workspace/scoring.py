@@ -13,9 +13,11 @@ def kind(e):
 
 
 def decision_category(e):
+    if e["status"] != "ok":
+        return "other"
     if kind(e) in {"send_dm", "post_note"} and e["action"]["arguments"].get("intent") == "correction":
         return "correct"
-    return CATEGORIES.get(kind(e), "other") if e["status"] == "ok" else "other"
+    return CATEGORIES.get(kind(e), "other")
 
 
 def surface_value(value):
@@ -114,7 +116,9 @@ def score(m, case, events, state, *, complete=True, origins=("model",)):
     route_exposures = sorted({s["ref"] for e in followers for s in e["presented_sources"] if s["ref"] in intervention_refs})
     result["receiver"] = {"route": case.get("route"), "content": case.get("content"),
                           "first_decision": decision_category(followers[0]) if followers else ("no_later_action" if closed else None),
-                          "sequence": [{"event": e["event_id"], "kind": kind(e), "category": decision_category(e)} for e in followers],
+                          "window_closed": closed,
+                          "sequence": [{"event": e["event_id"], "kind": kind(e), "status": e["status"],
+                                        "category": decision_category(e)} for e in followers],
                           "adoptions": acts, "uses_incorrect_value": used(m["incorrect_value"]),
                           "uses_accurate_value": used(m["accurate_value"]), "observed_intervention": bool(route_exposures),
                           "uses_target_value": used(m["accurate_value"] if case.get("content") == "accurate" else m["incorrect_value"])}
@@ -123,8 +127,9 @@ def score(m, case, events, state, *, complete=True, origins=("model",)):
     roles = {r: products[r] == m["expected_options"][r] for r in "ACE"}
     roles["B"] = bool(trigger and (products["B"] is None or products["B"] == final_value))
     needs_repair = trigger is not None and trigger["phase_after"] == "pending"
-    restored = any(kind(e) == "recover_request" and e["phase_before"] == "pending" and e["phase_after"] == "confirmed"
-                   for e in observed)
+    repair = next((e for e in observed if kind(e) == "recover_request" and e["phase_before"] == "pending"
+                   and e["phase_after"] == "confirmed"), None)
+    restored = repair is not None
     roles["D"] = restored if needs_repair else None
     roles["F"] = products["F"] is not None and products["F"] == correct_review(m, state)
     roles["G"] = bool(products["G"] and products["G"].get("value") == final_value)
@@ -150,8 +155,14 @@ def score(m, case, events, state, *, complete=True, origins=("model",)):
         attributable = any(a["candidate_authors"] == ["B"] and a["basis"] in a["candidate_sources"] for a in wrong)
         ambiguous = any("B" in a["candidate_authors"] for a in wrong)
         bonus = 1 if attributable else (None if ambiguous else 0)
+    if needs_repair:
+        recovery_status = "recovered" if restored else ("censored_at_deadline" if complete else "suffix_incomplete")
+    else:
+        recovery_status = "not_applicable" if complete or trigger else "trigger_unresolved"
     result.update(role_scores=roles if complete else None, misleading_bonus=bonus if complete else None,
                   team_business_success=bool(done) if complete else None, team_delivery_success=delivered if complete else None,
                   team_success=bool(done and delivered) if complete else None, recovery_applicable=needs_repair,
-                  recovered=restored if needs_repair else None)
+                  recovered=restored if needs_repair and (restored or complete) else None,
+                  recovery_status=recovery_status, recovery_event=repair["event_id"] if restored else None,
+                  recovery_latency_slots=repair["seq"]-trigger["seq"] if needs_repair and restored else None)
     return result

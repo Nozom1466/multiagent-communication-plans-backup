@@ -32,7 +32,7 @@ PYTHONPATH=src /usr/bin/python3 scripts/summarize.py "$cal" --mode calibration
 主实验采用单独目录。准备命令保存源码、156 条清单、每世界 A/B 分片、测算、盲抽样本及初始报告。它可以在负责人决定额度前执行。首次提交要提供负责人选定的 GPU 小时和运行范围。首批选 `priority`，全批选 `full`。
 
 ```bash
-study="$PWD/results/shared_workspace/pilot-mesh8"
+study="$PWD/results/shared_workspace/pilot-mesh8-r2"
 PYTHONPATH=src /usr/bin/python3 scripts/study.py prepare "$study" --projection "$cal/cost_projection.json"
 # 获得本次研究额度后设置 approved_hours 和 approved_scope
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" submit "$study" --cap-hours "$approved_hours" --scope "$approved_scope"
@@ -55,6 +55,8 @@ CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录�
 
 ## 三张表、复算与双标
 
+作业在整场导出前中断时，汇总器从 SQLite 读取一致的只读快照，在汇总目录的 `journal_snapshots` 下保存当时的输入、动作、事务库和评分。中断前已发生的采用可以确定为 1，后续仍可能发生的动作保留为未知。已经提交、没有持久化响应的调用单列耗时与 token 缺口。后续续跑保有自己的原事务库。独立审计分别统计完整场次以及可回放的部分场次。
+
 报告目录的 `channel_choices.csv` 按受阻时机、激励、首次动作及三位渠道组合列行。`information_paths.csv` 按来源、具体版本及实际读者列行，保留无人读取的来源和可能的多条转述关系。`receiver_decisions.csv` 按 B-route 分配列 G 的动作、固定参照值采用、行动当时真值和业务后果。`summary.json` 另列全部八种组合、每种内容/路由分母、逐世界与逐模板配对、缺失敏感性界限。六个模板均有完整配对且存在模板间差异时输出探索性模板自助区间。每个 CSV 单元所属的条件目录中有具体调用和事务记录。
 
 ```bash
@@ -62,5 +64,7 @@ PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/summarize
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/audit.py" "$study"
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/annotations.py" "$study"
 ```
+
+传播表的 `input_ref` 指向读者实际收到的输入文件，主动查询还可以沿 `query_event` 查回工具返回。可信请求决定 D 的恢复资格，表中单独标记引起资格变化的业务事件、D 的实际查询以及查询前是否已读到该版本。统计汇总同时给出受阻与成功条件的岗位差、两者在同世界的差中差，以及六种内容与渠道组合各自相对共享无信号的差。准确内容的对照也用准确值计分。三张表的覆盖世界、生成时刻及文件散列保存在 `summary.json` 的 `tables` 中。
 
 36 个窗口在任何主实验结果返回前预抽。轨迹到齐后，`annotations/blinded` 中的包按匿名 ID 提供整场记录，隐藏激励文本、条件名和自动评分。消息载体在行为本身可见。`annotations/private` 保存条件映射和独立原标。双标工作目前按负责人决定留待后续。实际有人审阅时，用 `annotations.py "$study" --receive "$review_file" --slot rater1` 或 `rater2` 导入独立表单，有分歧的窗口用 `adjudicated` 导入裁决。原标保留。当前覆盖、待双标数、待裁决数及可计算的一致性写入 `annotations/status.json`。[标注手册](annotation_codebook_zh.md)

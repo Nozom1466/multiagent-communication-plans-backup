@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from partial_evidence import journal_export
 from shared_workspace.common import MASTER_SEED, digest, read, seed, write
 from shared_workspace.design import registry
 
@@ -103,6 +104,9 @@ def prepare(root,out):
     if (root/"registration.json").exists() and read(root/"registration.json")["mode"]!="pilot":
         raise ValueError("Select the study run for the human annotation registry")
     draw=sample()
+    cases={c["case"]:c for c in registry()}
+    queue_file=root/"queue.json"
+    queue=read(queue_file) if queue_file.is_file() else {}
     write(out/"private"/"selection.json",draw)
     write(out/"blinded"/"rubric.json",{"codebook_version":"v2","dimensions":LABELS,"form":{"blind_id":"","reviewer":"","labels":dict.fromkeys(LABELS),
           "evidence":[],"items":[],"notes":""},"item_fields":["event","source_refs","input_event","dimension","label"],
@@ -113,10 +117,17 @@ def prepare(root,out):
     for item in draw:
         blind=item["blind_id"]
         folder=root/"cases"/item["case"]
-        if (folder/"run.json").exists() and read(folder/"run.json")["execution_status"] in {"complete","infrastructure_missing"}:
+        status=read(folder/"run.json")["execution_status"] if (folder/"run.json").is_file() else None
+        if status not in {"complete","infrastructure_missing"} and queue.get(item["case"],{}).get("status")=="infrastructure_missing":
+            recovered=journal_export(folder,out/"private"/"journal_snapshots",cases[item["case"]])
+            if recovered is not None:
+                folder,status=recovered,"infrastructure_missing"
+        if status in {"complete","infrastructure_missing"}:
             pack=out/"blinded"/(blind+".json")
             if not pack.exists():
-                write(pack,packet(folder,blind))
+                data=packet(folder,blind)
+                data["end_status"]=status
+                write(pack,data)
             ready+=1
         lab=out/"private"/"labels"/blind
         reviews=[read(p) for p in sorted(lab.glob("rater*.json"))]

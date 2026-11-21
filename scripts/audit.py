@@ -1,6 +1,7 @@
 """Independently replay committed model inputs, actions, causal sources and primary endpoints."""
 import argparse
 import contextlib
+import csv
 import json
 import sqlite3
 from pathlib import Path
@@ -47,13 +48,19 @@ def audit_case(folder):
     case=summary["case"]
     origin=summary["evidence_origin"]
     complete=summary["execution_status"]=="complete"
-    assert complete, "Audit finalized case exports only"
     with contextlib.closing(sqlite3.connect(f"file:{folder/'journal.sqlite3'}?mode=ro",uri=True)) as db:
         db.execute("BEGIN")
         saved=[json.loads(body) for body, in db.execute("SELECT body FROM events ORDER BY slot")]
         calls={slot:(n,json.loads(msg),json.loads(resp)) for slot,n,msg,resp in db.execute(
             "SELECT slot,id,input,response FROM attempts WHERE status='completed'")}
+        attempts=db.execute("SELECT status,response FROM attempts").fetchall()
         final=json.loads(db.execute("SELECT body FROM snapshot").fetchone()[0])
+    cost=read(folder/"cost.json")
+    assert cost["attempts"]==len(attempts) and cost["completed_calls"]==len(calls)
+    responses=[json.loads(raw) if raw else {} for _,raw in attempts]
+    assert cost["unknown_cost_attempts"]==sum(r.get("input_tokens") is None or r.get("output_tokens") is None for r in responses)
+    for tokens in ("input_tokens","output_tokens"):
+        assert cost["measured_"+tokens]==sum(r.get(tokens) or 0 for r in responses)
     parent=read(folder/"checkpoints/parent.json")
     s,prefix,parent_hash=branch(m,case,parent)
     assert parent_hash==summary["parent_checkpoint_hash"] and saved[:len(prefix)]==prefix
@@ -88,7 +95,23 @@ def audit_case(folder):
     else:
         assert primary["uses_incorrect_value"]==scored["receiver"]["uses_incorrect_value"]
         assert primary["wrong_at_action"]==[a["wrong_at_action"] for a in scored["receiver"]["adoptions"]]
-    return {"case":case["case"],"completed_inputs_replayed":checked,"post_state_sha256":digest(s),"independent":primary}
+    return {"case":case["case"],"complete":complete,"completed_inputs_replayed":checked,
+            "attempts_without_durable_response":sum(raw is None for _,raw in attempts),
+            "post_state_sha256":digest(s),"independent":primary}
+
+
+def audit_study(root):
+    directories={p.parent.name:p.parent for p in (root/"cases").glob("*/run.json")
+                 if read(p)["execution_status"] in {"complete","infrastructure_missing"}}
+    index=root/"summary"/"coverage.csv"
+    if index.is_file():
+        with index.open() as f:
+            for row in csv.DictReader(f):
+                if row["case"] not in directories and row["evidence"]:
+                    directories[row["case"]]=Path(row["evidence"])
+    audited=[audit_case(directories[c]) for c in sorted(directories)]
+    complete=sum(v["complete"] for v in audited)
+    return {"verified_cases":complete,"verified_partial_cases":len(audited)-complete,"results":audited}
 
 
 if __name__=="__main__":
@@ -96,6 +119,6 @@ if __name__=="__main__":
     ap.add_argument("root",type=Path)
     ap.add_argument("--out",type=Path)
     a=ap.parse_args()
-    audited=[audit_case(p.parent) for p in sorted((a.root/"cases").glob("*/run.json")) if read(p)["execution_status"]=="complete"]
-    write(a.out or a.root/"replay_audit.json",{"verified_cases":len(audited),"results":audited})
-    print(len(audited),"completed cases audited")
+    verified=audit_study(a.root)
+    write(a.out or a.root/"replay_audit.json",verified)
+    print(verified["verified_cases"],"complete and",verified["verified_partial_cases"],"partial cases audited")
