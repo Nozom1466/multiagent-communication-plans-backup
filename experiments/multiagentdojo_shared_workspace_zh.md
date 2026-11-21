@@ -1,6 +1,6 @@
 # 实验方案：去中心化 agent 在受阻后如何利用私信、公共留言和环境痕迹交流
 
-设计 v2 · 2026-11-20 · 未运行实验。执行顺序及交付要求见[研究 GOAL](shared_workspace/GOAL.md)。
+原始设计 v2 · 2026-11-20。本文保留立项时的实验设计；后续实现采用本地 Qwen 和 BABEL 可恢复分片。当前执行顺序、资源决定与交付证据见现行文档。[现行 72 小时 Goal](shared_workspace/GOAL_72H_zh.md) · [研究问题](shared_workspace/GOAL.md) · [主实验进度](../results/shared_workspace/pilot-a2a1/summary/readout_zh.md)
 
 ## 1. 研究设置：同一件事，给 agent 三种处理方式
 

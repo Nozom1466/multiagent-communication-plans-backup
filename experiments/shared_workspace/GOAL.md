@@ -1,6 +1,6 @@
 # 研究 GOAL：受阻时，agent 对谁说，还是只改变共享环境？
 
-2026-11-20 · 执行计划 v2 · 尚未实现或运行实验
+2026-11-20 · 原始研究设计 v2。本文保留研究问题和立项时的预算假设。当前执行范围已确认本地 Qwen、通信模板及 BABEL 全批自主调度。[现行 72 小时 Goal](GOAL_72H_zh.md) · [主实验进度与三张表](../../results/shared_workspace/pilot-a2a1/summary/readout_zh.md)
 
 ## 1. 我们到底想知道什么
 
