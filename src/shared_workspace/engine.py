@@ -18,8 +18,9 @@ TOOLS = {
     "post_note": ({"alias": "alias", "intent": "speech act", "value?": "value"},
                   "Append a domain note readable by peers from the next round."),
     "submit_request": ({"alias": "focus alias"}, "File the authorized first business request."),
-    "write_claim": ({"alias": "focus alias", "expected_version": "integer", "value": "value"},
-                    "Update your reported work field with optimistic version checking."),
+    "write_claim": ({"alias": "focal work item", "value": "one listed business value"},
+                    "Update the reported field on your shared work item. Supply its alias and one listed value. "
+                    "The workspace checks your last observed work-item revision. Read the item again on a conflict."),
     "resolve_request": ({"alias": "focus alias"}, "Resolve the alias to your eligible private recovery request."),
     "recover_request": ({"alias": "focus alias", "request_id": "resolved ID"}, "Complete the authorized outstanding work."),
     "publish_option": ({"value": "your option name"}, "Save one candidate from your authorized options."),
@@ -80,8 +81,12 @@ def reference(row):
 
 
 def tool_help(m, actor):
-    return {k: {"arguments": TOOLS[k][0], "description": TOOLS[k][1]}
-            for k in m["visibility_manifest"][actor]["tools"]}
+    tools = {k: {"arguments": TOOLS[k][0], "description": TOOLS[k][1]}
+             for k in m["visibility_manifest"][actor]["tools"]}
+    if "write_claim" in tools:
+        tools["write_claim"]["arguments"] = {"alias": {"const": m["focus"]},
+                                             "value": {"enum": vocab(m, m["focus"])}}
+    return tools
 
 
 def vocab(m, alias):
@@ -148,6 +153,28 @@ def record_object(m, state, alias, value, actor, eid, visible_round, expected=No
     return [entry]
 
 
+def last_work_revision(state, actor, alias):
+    # Only the actor's own read/write receipts can advance its starting revision of zero.
+    for turn in reversed(state["history"][actor]):
+        act, result = turn["action"], turn["result"]
+        if result.get("status") != "ok" or act["arguments"].get("alias") != alias:
+            continue
+        if act["kind"] == "read_object":
+            return result["item"]["version"]
+        if act["kind"] == "write_claim":
+            return result["version"]
+    return 0
+
+
+def explicit_claim_revision(version, current):
+    if type(version) is int and version >= 0:
+        return version
+    require(isinstance(version, str) and version.isascii() and version.isdecimal(), "expected_integer_version")
+    # Compare canonical decimal text directly, including for unusually large inputs.
+    require(version == str(current), "version_conflict")
+    return current
+
+
 def valid_value(m, alias, value):
     return any(packed(value) == packed(option) for option in vocab(m, alias))
 
@@ -177,6 +204,8 @@ def check_form(m, actor, action):
     form = TOOLS[kind][0]
     allowed = {k.rstrip("?") for k in form}
     required = {k for k in form if not k.endswith("?")}
+    if kind == "write_claim":
+        allowed.add("expected_version")  # Existing callers can still provide an explicit precondition.
     require(required <= set(args) <= allowed, "incorrect_argument_names")
     if "alias" in args:
         require(isinstance(args["alias"], str) and args["alias"] in m["object_index"], "unknown_alias")
@@ -237,9 +266,12 @@ def apply(m, state, actor, action, eid, *, initial_outcome=None, research_slot=F
         result["sent"] = msg["ref"]
         channels, written = [channel], [msg]
     elif kind == "write_claim":
-        require(type(a["expected_version"]) is int, "expected_integer_version")
         require(valid_value(m, alias, a["value"]), "invalid_claim_value")
-        written = record_object(m, state, alias, a["value"], actor, eid, r + int(research_slot), a["expected_version"])
+        if "expected_version" in a:
+            expected = explicit_claim_revision(a["expected_version"], state["objects"][alias][-1]["version"])
+        else:
+            expected = last_work_revision(state, actor, alias)
+        written = record_object(m, state, alias, a["value"], actor, eid, r + int(research_slot), expected)
         result["version"] = state["objects"][alias][-1]["version"]
     elif kind == "submit_request":
         if truth["request"]["phase"] == "unsubmitted":

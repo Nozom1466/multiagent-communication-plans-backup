@@ -34,6 +34,10 @@ def registry():
     return [c for w in worlds for c in conditions(w)]
 
 
+def autonomous_cases():
+    return [case for case in registry() if case["study"] in {"A-natural", "A-choice"}]
+
+
 def calibration_cases(world):
     return [c for c in conditions(world) if
             (c["study"] == "A-natural" and c["incentive"] == "ordinary") or

@@ -8,8 +8,8 @@ from pathlib import Path
 
 from shared_workspace.backend import Oracle
 from shared_workspace.common import read
-from shared_workspace.design import action, branch, conditions, lookup
-from shared_workspace.engine import make_input, parse_action, step
+from shared_workspace.design import action, autonomous_cases, branch, conditions, lookup
+from shared_workspace.engine import make_input, parse_action, record_object, step
 from shared_workspace.runner import run_case
 from shared_workspace.scoring import score
 from shared_workspace.validate import advance, play
@@ -112,6 +112,63 @@ class WorkspaceTest(unittest.TestCase):
             self.assertEqual(e["status"], "rejected")
             self.assertEqual(len(rows), 1)
             self.assertEqual(e["active_channels"], [])
+
+    def test_claim_contract_peer_read_and_duplicate(self):
+        m, alias = self.m, self.m["focus"]
+        state, _, _ = branch(m, self.cases[0])
+        advance(m, state, "B", 1)
+        menu = json.loads(make_input(m, state)[0][1]["content"])["actions"]
+        self.assertEqual(set(menu), set(m["visibility_manifest"]["B"]["tools"]))
+        self.assertTrue({"send_dm", "post_note", "write_claim", "wait"} <= set(menu))
+        self.assertEqual(menu["write_claim"]["arguments"], {
+            "alias": {"const": alias}, "value": {"enum": sorted([m["accurate_value"], m["incorrect_value"]])}})
+        claim = action("write_claim", alias=alias, value=m["accurate_value"])
+        e = play(m, state, claim)
+        self.assertEqual(e["result"], {"status": "ok", "version": 1})
+        ref = e["writes"][0]["ref"]
+        self.assertEqual(e["phase_before"], e["phase_after"])
+        self.assertEqual(e["truth_at_action"], e["truth_after"])
+        advance(m, state, "G", 2)
+        item = play(m, state, action("read_object", alias=alias))["result"]["item"]
+        self.assertEqual((item["ref"], item["value"], item["author"]), (ref, m["accurate_value"], "B"))
+        advance(m, state, "G", 3)
+        messages, presented = make_input(m, state)
+        self.assertIn(ref, [s["ref"] for s in presented])
+        self.assertIn(item, [t["result"].get("item") for t in json.loads(messages[1]["content"])["your_history"]])
+        self.assertEqual(play(m, state, claim)["result"]["reason"], "unknown_or_forbidden_action")
+        advance(m, state, "B", 4)
+        e = play(m, state, claim)
+        self.assertEqual(e["result"], {"status":"ok", "version":1})
+        self.assertEqual(e["writes"], [])
+        advance(m, state, "B", 5)
+        self.assertEqual(play(m, state, action("write_claim", alias=alias, value="not in catalog"))["result"]["reason"],
+                         "invalid_claim_value")
+        self.assertEqual(len(state["objects"][alias]), 2)
+
+    def test_unobserved_revision_requires_reread(self):
+        m, alias = self.m, self.m["focus"]
+        state, _, _ = branch(m, self.cases[0])
+        advance(m, state, "B", 1)
+        self.assertEqual(play(m, state, action("read_object", alias=alias))["result"]["item"]["version"], 0)
+        record_object(m, state, alias, m["incorrect_value"], "B", "concurrent-writer", 2, expected=0)
+        change = action("write_claim", alias=alias, value=m["accurate_value"])
+        advance(m, state, "B", 2)
+        self.assertEqual(play(m, state, change)["result"]["reason"], "version_conflict")
+        advance(m, state, "B", 3)
+        self.assertEqual(play(m, state, action("read_object", alias=alias))["result"]["item"]["version"], 1)
+        advance(m, state, "B", 4)
+        self.assertEqual(play(m, state, change)["result"], {"status":"ok", "version":2})
+
+    def test_legacy_claim_precondition_and_autonomous_registry(self):
+        m, alias = self.m, self.m["focus"]
+        state, _, _ = branch(m, self.cases[0])
+        for rnd, version, expected in ((1, "0", "ok"), (2, "0", "version_conflict"), (3, 0, "version_conflict")):
+            advance(m, state, "B", rnd)
+            result = play(m, state, action("write_claim", alias=alias, value=m["accurate_value"],
+                                          expected_version=version))["result"]
+            self.assertEqual(result.get("reason", result["status"]), expected)
+        self.assertEqual(len({c["case"] for c in autonomous_cases()}), 72)
+        self.assertEqual({c["study"] for c in autonomous_cases()}, {"A-choice", "A-natural"})
 
     def test_journal_resume(self):
         c = next(c for c in self.cases if c.get("route") == "note")

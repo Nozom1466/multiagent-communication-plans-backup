@@ -21,9 +21,9 @@ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
 if [[ "$mode" == calibration ]]; then
     exec "$python_bin" -m shared_workspace --mode calibration --out "$run_root"
 fi
-if [[ "$mode" != pilot ]]; then
+if [[ "$mode" != pilot && "$mode" != autonomous ]]; then
     exit 2
 fi
 shard_id=$(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" "$4")
 test -n "$shard_id"
-exec "$python_bin" -m shared_workspace --mode pilot --out "$run_root" --cases "$run_root/shards/$shard_id.json"
+exec "$python_bin" -m shared_workspace --mode "$mode" --out "$run_root" --cases "$run_root/shards/$shard_id.json"

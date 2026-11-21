@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .backend import LocalModel, Oracle, default_snapshot
 from .common import digest, read, write
-from .design import PRIORITY, calibration_cases, lookup, registry
+from .design import PRIORITY, autonomous_cases, calibration_cases, lookup, registry
 from .runner import run_case, source_id, utc
 
 
@@ -17,14 +17,14 @@ def select(args):
         if args.cases:
             raise ValueError("Calibration uses the six predeclared cases only")
         return [c for w in PRIORITY for c in calibration_cases(w)]
-    known = {c["case"]: c for c in registry()}
+    known = {c["case"]: c for c in (autonomous_cases() if args.mode == "autonomous" else registry())}
     if args.cases:
         chosen = read(args.cases)
         ids = chosen["cases"]
-        if not ids or len(set(ids)) != len(ids):
-            raise ValueError("Expected distinct registered case IDs")
+        if not ids or len(set(ids)) != len(ids) or not set(ids) <= known.keys():
+            raise ValueError("Expected distinct case IDs registered for this study mode")
         return [known[k] for k in ids]
-    if args.mode == "pilot":
+    if args.mode in {"pilot", "autonomous"}:
         raise ValueError("A study worker requires a frozen shard")
     return list(known.values())
 
@@ -32,7 +32,9 @@ def select(args):
 def execute(args):
     out = args.out.resolve()
     cases = select(args)
-    registration = {"mode": args.mode, "case_registry_hash": digest(registry()), "code_hash": source_id()}
+    study_worker = args.mode in {"pilot", "autonomous"}
+    registration = {"mode": args.mode, "case_registry_hash": digest(autonomous_cases() if args.mode == "autonomous" else registry()),
+                    "code_hash": source_id()}
     runfile = out / "registration.json"
     # Study shard registration is written by its submitter before any workers enter.
     if runfile.exists():
@@ -57,13 +59,13 @@ def execute(args):
             prior = read(runfile)["execution_status"] if runfile.is_file() else None
             if prior == "complete":
                 allocation["cases"].append({"case": c["case"], "status": "already_complete"})
-            elif args.mode == "pilot" and prior == "infrastructure_missing":
+            elif study_worker and prior == "infrastructure_missing":
                 allocation["cases"].append({"case": c["case"], "status": prior})
             else:
                 remaining.append(c)
         if remaining:
             model = Oracle() if args.mode == "oracle" else LocalModel(args.snapshot)
-            if args.mode == "pilot":
+            if study_worker:
                 frozen = read(out / "backend.lock.json")
                 if {k:v for k,v in model.meta.items() if k != "load_seconds"} != frozen:
                     raise RuntimeError("The allocated device or software differs from the calibrated study runtime")
@@ -78,7 +80,7 @@ def execute(args):
                 allocation.pop("current_case")
                 save()
                 print(c["case"], result, flush=True)
-                if result != "complete" and not (args.mode == "pilot" and result == "infrastructure_missing"):
+                if result != "complete" and not (study_worker and result == "infrastructure_missing"):
                     raise RuntimeError("Case has unresolved infrastructure failure")
         allocation["state"] = "complete"
     except BaseException as exc:
@@ -91,7 +93,7 @@ def execute(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--mode", choices=("calibration", "pilot", "oracle"), required=True)
+    ap.add_argument("--mode", choices=("calibration", "pilot", "autonomous", "oracle"), required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cases", type=Path, help="One shard from the registered study matrix")
     ap.add_argument("--snapshot", type=Path, default=default_snapshot())
