@@ -1,14 +1,54 @@
 """Cross-check a completed BABEL study against its independent replay, frozen tables and Slurm ledger."""
 import argparse
 from collections import Counter
+import contextlib
 import csv
+import json
 import os
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 
 from shared_workspace.common import file_hash, read, write
 from shared_workspace.runner import utc
+
+
+def business_diagnostics(root, cases):
+    counts, g_actions, rejections, g_rejections = Counter(), Counter(), Counter(), Counter()
+    for cid, case in cases.items():
+        folder=root/"cases"/cid
+        scores=read(folder/"scores.json")
+        for field in ("team_business_success","team_delivery_success","team_success"):
+            counts[field]+=int(scores[field])
+        if scores["recovered"] is not None:
+            counts["applicable_recovery"]+=1
+            counts["recovered"]+=int(scores["recovered"])
+        if case["study"]=="B-route":
+            decisions=scores["receiver"]["adoptions"]
+            counts["receiver_cases_with_qualifying_decision"]+=bool(decisions)
+            counts["qualifying_decisions"]+=len(decisions)
+            counts["wrong_at_action"]+=sum(a["wrong_at_action"] for a in decisions)
+        with contextlib.closing(sqlite3.connect(f"file:{folder/'journal.sqlite3'}?mode=ro",uri=True)) as db:
+            intervention_round=None
+            for body, in db.execute("SELECT body FROM events ORDER BY slot"):
+                event=json.loads(body)
+                if event["origin"]=="intervention":
+                    intervention_round=event["round"]
+                if event["origin"]!="model":
+                    continue
+                counts["model_decisions"]+=1
+                rejected=event["status"]=="rejected"
+                if rejected:
+                    counts["rejected_decisions"]+=1
+                    rejections[event["result"]["reason"]]+=1
+                if (case["study"]=="B-route" and intervention_round is not None
+                    and event["round"]>intervention_round and event["actor"]=="G"):
+                    g_actions[event["action"]["kind"]]+=1
+                    if rejected:
+                        g_rejections[event["result"]["reason"]]+=1
+    return {"counts":dict(counts),"model_rejections":dict(rejections),"G_actions_B_route":dict(g_actions),
+            "G_rejections_B_route":dict(g_rejections)}
 
 
 def slurm_rows(root):
@@ -84,10 +124,12 @@ def verify(root):
     seconds = sum(r["gpu_seconds"] for r in members)
     assert controller["accounted_gpu_seconds"] == seconds == summary["gpu_seconds"]["accounted"]
     assert summary["gpu_seconds"]["reserved"] == 0
+    diagnostics=business_diagnostics(root,cases)
+    assert diagnostics["counts"]["model_decisions"] == calls
     result = {"verified_utc":utc(),"source_commit":plan["git_commit"],"model_calls_replayed":calls,
               "research_conditions":len(cases),"priority_pairs":pairs,"recomputed_tables":tables,
               "human_packets":len(selected),"human_double_rated":status["double_rated"],
-              "gpu_seconds":seconds,"allocation_rows":members}
+              "gpu_seconds":seconds,"allocation_rows":members,"business_diagnostics":diagnostics}
     write(root/"delivery_audit.json",result)
     print(len(cases), "research cases,", calls, "replayed calls,", seconds, "GPU-seconds")
 
