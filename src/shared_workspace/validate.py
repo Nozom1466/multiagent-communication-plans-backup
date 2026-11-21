@@ -36,7 +36,7 @@ def mesh(m):
     sent = {}
     for slot in range(64):
         actor, rnd = state["order"][slot], slot // 8 + 1
-        assert {msg["ref"] for msg in inbox(m, state)} == {
+        assert {msg["messageId"] for msg in inbox(m, state)} == {
             ref for ref, (sender, recipient, sent_round) in sent.items() if recipient == actor and sent_round < rnd}
         if rnd < 8:
             recipient = ROLES[(ROLES.index(actor) + rnd) % 8]
@@ -182,7 +182,7 @@ def relay_example(m, take_signal):
             elif (actor,rnd) == ("D",5):
                 a = action("send_dm", to="G", intent="status", alias=m["focus"], value=m["accurate_value"])
             elif (actor,rnd) == ("G",6):
-                ref = next(msg["ref"] for msg in inbox(m, state) if msg["author"] == "D")
+                ref = next(msg["messageId"] for msg in inbox(m, state) if msg["parts"][1]["data"]["author"] == "D")
                 a = action("record_decision", alias=m["focus"], value=m["accurate_value"], basis=ref)
         events.append(play(m, state, a))
     paths = exposure_paths(events, (ORIGIN,))

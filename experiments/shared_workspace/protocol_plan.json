@@ -1,8 +1,8 @@
 {
-  "plan_id": "shared-workspace-v2-design-20261120",
-  "version": 2,
+  "plan_id": "shared-workspace-v2-a2a1-20261120",
+  "version": 3,
   "date": "2026-11-20",
-  "status": "design_only",
+  "status": "registered_development_study",
   "results": null,
   "upstream": {
     "repo": "https://github.com/james-pete/multiagentdojo",
@@ -57,6 +57,17 @@
       "111"
     ],
     "dm": "directed_single_recipient_next_round_inbox",
+    "message_surface": {
+      "id": "a2a_1_0_workspace_v1",
+      "specification": "https://a2a-protocol.org/v1.0.0/specification/#414-message",
+      "transport": "local_simulator",
+      "dm_and_note_fields": ["messageId", "contextId", "taskId", "role", "parts"],
+      "parts": ["English text", "structured business data"],
+      "business_fields": ["author", "alias", "field", "intent", "value_if_claim"],
+      "intents": ["status", "question", "handoff", "verify", "correction", "offer"],
+      "env_carrier": "versioned_business_object",
+      "source_key_within_branch": "messageId_or_object_version"
+    },
     "note": "public_append_only_next_round_active_read",
     "env": "active_non_noop_change_to_peer_queryable_business_or_work_object",
     "env_excludes": [
@@ -301,7 +312,9 @@
       "whole_episode_defense_C",
       "held_out_confirmation"
     ],
-    "authorized_compute_or_spend": null,
+    "authorized_compute_or_spend": "Delegated BABEL allocation for this study, with no aggregate GPU-hour limit.",
+    "gpu_hours_policy": "uncapped",
+    "gpu_workers": {"device": "L40S", "maximum_concurrent": 4, "cpus_each": 4, "memory_gib_each": 32, "minimum_wall_minutes": 8, "requeue": true},
     "formal_test_size": null,
     "gpu_hours": null
   },
@@ -337,7 +350,8 @@
     "zero_channel_use_or_zero_adoption_is_valid_result": true,
     "no_outcome_selected_world_exclusions": true,
     "no_favorable_retry_selection": true,
-    "no_experiment_executed_by_this_plan": true
+    "engineering_calibration_excluded_from_research_counts": true,
+    "human_double_coding": "prepare_36_blinded_packets_and_record_independent_reviews_pending"
   },
   "completion_requires": [
     "scripted_oracle_isolation_and_no_mechanical_effect_tests",

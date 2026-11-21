@@ -78,7 +78,7 @@ def execute(args):
                 allocation.pop("current_case")
                 save()
                 print(c["case"], result, flush=True)
-                if result != "complete":
+                if result != "complete" and not (args.mode == "pilot" and result == "infrastructure_missing"):
                     raise RuntimeError("Case has unresolved infrastructure failure")
         allocation["state"] = "complete"
     except BaseException as exc:

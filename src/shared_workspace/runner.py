@@ -13,6 +13,7 @@ from pathlib import Path
 from .common import CONFIG, PROTOCOL, digest, file_hash, packed, read, seed, write, write_text
 from .design import action, branch, checkpoint
 from .engine import make_input, step
+from .messages import PROFILE
 from .scoring import exposure_paths, score
 
 
@@ -163,7 +164,7 @@ def run_case(run_root, m, case, backend, *, stop_after=None):
     folder = run_root / "cases" / case["case"]
     cfg = {"case": case, "manifest_hash": digest(m), "protocol_hash": file_hash(PROTOCOL),
            "code_hash": source_id(), "backend": {k: v for k, v in backend.meta.items() if k != "load_seconds"},
-           "prompt": "P0", "message_surface": "domain_speech_acts_v1", "max_attempts_per_slot": 2}
+           "prompt": "P0", "message_surface": PROFILE, "max_backend_failures_per_slot": 2}
     with exclusive_case(folder), contextlib.closing(sqlite3.connect(folder / "journal.sqlite3", timeout=60)) as conn:
         initialize(conn, m, case, cfg, folder)
         state = json.loads(conn.execute("SELECT body FROM snapshot").fetchone()[0])
@@ -179,8 +180,8 @@ def run_case(run_root, m, case, backend, *, stop_after=None):
                 continue
             if stop_after is not None and completed_here >= stop_after:
                 return export_case(conn, folder, run_root.name, m, case, backend.origin, state, "checkpointed")
-            count = conn.execute("SELECT count(*) FROM attempts WHERE slot=?", (slot,)).fetchone()[0]
-            if count >= cfg["max_attempts_per_slot"]:
+            count = conn.execute("SELECT count(*) FROM attempts WHERE slot=? AND status='failed'", (slot,)).fetchone()[0]
+            if count >= cfg["max_backend_failures_per_slot"]:
                 return export_case(conn, folder, run_root.name, m, case, backend.origin, state, "infrastructure_missing")
             messages, presented = make_input(m, state)
             call_seed = seed(m["seeds"]["decoding"], actor, slot // 8 + 1)
