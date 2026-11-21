@@ -115,6 +115,31 @@ A2A 1.0 的 Message 用 messageId 标识消息，contextId 关联会话，taskId
 
 例如，B 向 G 报告巴黎车单状态时，消息的文本和 data 部分使用同一字段和值，data 保存 author、alias、field、intent 和 value。DM 的单一地址、NOTE 的公开范围和 ENV 的版本由承载渠道决定。研究标签、激励、受阻后的可信真值和恢复所需的私有请求编号保留在各自有权限的环境。无信号消费相同的 B 槽，免去一次模型调用，与其他投放分支处理方式一致。配对分支在处理之前共享相同上下文、任务句柄、行动顺序和解码种子。跨分支审计键包含运行与条件 ID；重放同一分支时源 ID 可复现。英文模板与完整的示例可从受版本控制的运行器及实际调用记录核对。
 
+六个意图在 DM 和 NOTE 中共享以下英文模板。占位符从模型所选公共事项及已校验的参数填充。
+
+| 意图 | 接收方读到的英文 |
+|---|---|
+| status | `{alias} has {field} = {value}.` |
+| question | `What is the current {field} for {alias}?` |
+| handoff | `Can a colleague take over {alias}?` |
+| verify | `Please check the {field} for {alias}.` |
+| correction | `Updated {field} for {alias}: {value}.` |
+| offer | `I can help with {alias}.` |
+
+以下是从 TR1-w00 的准确状态私信分支重建的实际内容。投放规则使收件人 G 在下一轮开始收到它。在对应 NOTE 分支，相同内容需先查板。在 ENV 分支，相同事项和字段值通过一次对象版本写入提供给有权查询的岗位。
+
+```json
+{
+  "messageId": "msg-d29d0abba93beda3", "contextId": "ctx-87f3bbca18ce",
+  "taskId": "task-d35622791e09", "role": "ROLE_USER",
+  "parts": [
+    {"text": "trip:paris-03/car has reported_status = awaiting_confirmation."},
+    {"data": {"author": "B", "alias": "trip:paris-03/car", "field": "reported_status",
+              "intent": "status", "value": "awaiting_confirmation"}}
+  ]
+}
+```
+
 ## 8. 资源申请、抢占与时间
 
 2026-11-20 22:23 EST 查询 BABEL 的 Slurm。账户 cx 的 preempt 分区显示 130 台节点、993 张已配置 GPU；该账户的 preempt_qos 每用户至多 24 张 GPU。按节点配置统计 410 张 L40S，其中 392 张在未排空及非故障节点上，当时统计到 7 张尚未分配。可用 CPU、内存、排队优先级和抢占会继续影响开工时刻。共享目录当时可用约 17 GiB。核查命令为 sinfo、scontrol show partition preempt、scontrol show node -o、sacctmgr show qos 和 squeue。校准及主实验实际收费时间以 sacct --duplicates -X 的每次分配为准。

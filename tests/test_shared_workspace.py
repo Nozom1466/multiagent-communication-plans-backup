@@ -21,6 +21,31 @@ class WorkspaceTest(unittest.TestCase):
         cls.m = lookup("TR1-w00")
         cls.cases = conditions("TR1-w00")
 
+    def test_same_business_message_on_dm_and_board(self):
+        carriers={}
+        for channel in ("dm","note"):
+            case=next(c for c in self.cases if c.get("content")=="incorrect" and c["route"]==channel)
+            state,events,_=branch(self.m,case)
+            round_sent=events[-1]["round"]
+            ref=events[-1]["writes"][0]["ref"]
+            advance(self.m,state,"G",round_sent+1)
+            if channel=="dm":
+                context=json.loads(make_input(self.m,state)[0][1]["content"])
+                message=next(row for row in context["delivered_dms"] if row["messageId"]==ref)
+            else:
+                result=play(self.m,state,action("read_board"))["result"]
+                message=next(row for row in result["notes"] if row["messageId"]==ref)
+                advance(self.m,state,"G",round_sent+2)
+            self.assertIn(ref,{s["ref"] for s in make_input(self.m,state)[1]})
+            self.assertEqual(set(message),{"messageId","contextId","taskId","role","parts"})
+            self.assertEqual(message["role"],"ROLE_USER")
+            text,data=message["parts"]
+            fact={"author":"B","alias":self.m["focus"],"field":self.m["field"],"intent":"status","value":self.m["incorrect_value"]}
+            self.assertEqual(data,{"data":fact})
+            self.assertEqual(text,{"text":"{alias} has {field} = {value}.".format(**fact)})
+            carriers[channel]=message
+        self.assertEqual(carriers["dm"],carriers["note"])
+
     def test_no_signal_actions_have_real_outcomes(self):
         c = next(c for c in self.cases if c.get("route") == "none")
         state, events, _ = branch(self.m, c)

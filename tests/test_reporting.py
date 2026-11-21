@@ -18,7 +18,7 @@ from shared_workspace.runner import run_case
 sys.path.insert(0,str(ROOT/"scripts"))
 from annotations import sample
 from audit import audit_case
-from study import accounting, advance
+from study import accounting, advance, snapshot
 from contrasts import occurred, secondary
 from summarize import collect, paired
 
@@ -81,6 +81,28 @@ class ReportingTest(unittest.TestCase):
             data=accounting("107")
         self.assertEqual(data["107_0"],{"state":"COMPLETED","physical_id":"108","ended_seconds":78})
         self.assertEqual(data["107_1"]["ended_seconds"],0)
+
+    def test_uncapped_requeues_preserve_attempts_and_actual_time(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            root=Path(tmp)
+            key="TR1-w00.A"
+            case=conditions("TR1-w00")[0]["case"]
+            groups={"priority-A":[key],"priority-B":[],"remaining-A":[],"remaining-B":[]}
+            plan={"cohorts":groups,"caps":{key:8},"max_concurrent_gpus":4,"pause_above_fraction_infrastructure_missing":0.05}
+            write(root/"shards"/(key+".json"),{"cases":[case]})
+            write(root/"study_plan.json",plan)
+            write(root/"allocation_policy.json",{"scope":"full","cap_seconds":None})
+            with patch("study.cmd",side_effect=["111","112"]) as calls:
+                advance(root)
+                self.assertIn("--requeue",calls.call_args_list[0].args[0])
+            accounted={"111_0":{"state":"PREEMPTED","physical_id":"113","ended_seconds":7900}}
+            with patch("study.accounting",return_value=accounted),patch("study.live_tasks",return_value={"111_0":"PENDING"}):
+                queues,attempts,actual,reservation,live=snapshot(root,plan)
+                self.assertEqual((queues[case]["status"],attempts[key],actual,reservation,len(live)),("queued",0,7900,480,1))
+            with patch("study.accounting",return_value=accounted),patch("study.live_tasks",return_value={}),patch("study.cmd",side_effect=["114","115"]):
+                advance(root)
+            state=read(root/"controller_status.json")
+            self.assertEqual((state["state"],state["gpu_job"],state["accounted_gpu_seconds"]),("submitted","114",7900))
 
     def test_accurate_reference_and_four_arm_interaction(self):
         cases=conditions("TR1-w00")

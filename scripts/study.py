@@ -1,4 +1,4 @@
-"""Freeze the study and advance Slurm cohorts within an explicitly supplied GPU-hour cap."""
+"""Freeze the study and advance recoverable Slurm cohorts under the recorded allocation policy."""
 import argparse
 import csv
 import fcntl
@@ -10,12 +10,14 @@ from pathlib import Path
 
 from annotations import prepare as annotations
 from summarize import collect
-from shared_workspace.common import ROOT, digest, read, write, write_text
+from shared_workspace.common import PROTOCOL, ROOT, digest, file_hash, read, write, write_text
 from shared_workspace.design import PRIORITY, registry
-from shared_workspace.runner import utc
+from shared_workspace.messages import PROFILE
+from shared_workspace.runner import source_id, utc
 
 STAGES=("priority-A","priority-B","remaining-A","remaining-B")
 FINISHED={"COMPLETED","PREEMPTED","CANCELLED","FAILED","TIMEOUT","OUT_OF_MEMORY","NODE_FAIL","BOOT_FAIL","DEADLINE","REVOKED"}
+RECOVERABLE={"PREEMPTED","REVOKED","TIMEOUT","NODE_FAIL","BOOT_FAIL"}
 
 
 def cmd(args):
@@ -30,7 +32,10 @@ def prepare(root,projection):
     est=read(projection)
     if not est["accounting_final"] or len(est["samples"])!=6:
         raise ValueError("Finalize the two-domain calibration first")
-    models=[read(projection.resolve().parent/"cases"/row["case"]/"effective_config.json")["backend"] for row in est["samples"]]
+    configs=[read(projection.resolve().parent/"cases"/row["case"]/"effective_config.json") for row in est["samples"]]
+    if any(c["message_surface"]!=PROFILE or c["protocol_hash"]!=file_hash(PROTOCOL) or c["code_hash"]!=source_id() for c in configs):
+        raise ValueError("The two-domain calibration must use the exact study runtime, protocol and message profile")
+    models=[c["backend"] for c in configs]
     if any(model!=models[0] for model in models):
         raise ValueError("Calibration records differ in their model or runtime")
     source=root/"source"
@@ -38,10 +43,11 @@ def prepare(root,projection):
     archive=root/"source.tar"
     cmd(["git","-C",ROOT,"archive","--format=tar","--output",archive,commit])
     cmd(["tar","-xf",archive,"-C",source])
-    for path in ("src/shared_workspace/design.py","experiments/shared_workspace/protocol_plan.json"):
-        if (source/path).read_bytes()!=(ROOT/path).read_bytes():
-            raise ValueError("The registry generator and protocol must match the chosen source commit")
+    if any((source/p.relative_to(ROOT)).read_bytes()!=p.read_bytes() for p in [PROTOCOL,*(ROOT/"src/shared_workspace").glob("*.py")]):
+        raise ValueError("The experiment runtime and protocol must match the chosen source commit")
     rows=registry()
+    resources=read(PROTOCOL)["budgets"]["gpu_workers"]
+    wall={k:max(resources["minimum_wall_minutes"],n) for k,n in est["standard"]["shard_wall_minutes"].items()}
     groups={s:[] for s in STAGES}
     for w in dict.fromkeys(c["world"] for c in rows):
         for stage in ("A","B"):
@@ -52,13 +58,13 @@ def prepare(root,projection):
                 return c.get("outcome")=="pending" or c.get("route")=="none" or (c.get("content"),c.get("route"))==("incorrect","env")
             cases.sort(key=lambda c:not is_primary(c))
             spec={"shard":key,"world":w,"stage":stage,"cases":[c["case"] for c in cases],
-                  "wall_minutes":est["standard"]["shard_wall_minutes"][key]}
+                  "wall_minutes":wall[key]}
             write(root/"shards"/(key+".json"),spec)
             groups[cohort].append(key)
     plan={"git_commit":commit,"registry_hash":digest(rows),"created_utc":utc(),"cohorts":groups,
           "model":"Qwen/Qwen3-4B-Instruct-2507","model_revision":"cdbee75f17c01a7cc42f958dc650907174af0554",
-          "message_surface":"domain_speech_acts_v1","max_concurrent_gpus":4,"same_gpu_type":"L40S",
-          "estimated_full_gpu_hours":est["standard"]["base_gpu_hours"],"caps":est["standard"]["shard_wall_minutes"],
+          "message_surface":PROFILE,"max_concurrent_gpus":resources["maximum_concurrent"],"same_gpu_type":resources["device"],
+          "estimated_full_gpu_hours":est["standard"]["base_gpu_hours"],"caps":wall,
           "scheduler_retry_limit_per_shard":2,"pause_above_fraction_infrastructure_missing":0.05}
     write(root/"study_plan.json",plan)
     write(root/"backend.lock.json",models[0])
@@ -86,6 +92,21 @@ def accounting(root_id):
             ended+=int(sec or 0)*int(gres.get("gres/gpu",0))
         result[job]={"state":current,"physical_id":physical_id,"ended_seconds":ended}
     return result
+
+
+def live_tasks(job):
+    try:
+        lines=cmd(["squeue","--array","-h","-j",job,"-o","%F|%K|%T"])
+    except subprocess.CalledProcessError as exc:
+        if "invalid job id" in (exc.stderr or "").lower():
+            return {}
+        raise
+    states={}
+    for line in lines.splitlines():
+        root,index,state=line.strip().split("|")
+        if root==job and index.isdigit():
+            states[f"{root}_{index}"]=state
+    return states
 
 
 def find_named_job(name,created):
@@ -138,6 +159,7 @@ def snapshot(root,plan):
     actual=reserved=0
     queues,allocated_jobs={},{}
     outstanding=[]
+    uncapped=read(root/"allocation_policy.json")["cap_seconds"] is None
     for p in sorted((root/"batches").glob("*/batch.json")):
         batch=read(p)
         rec=p.parent/"gpu-receipt.json"
@@ -146,12 +168,16 @@ def snapshot(root,plan):
             outstanding.append(p.parent)
             continue
         accounting_rows=accounting(job)
+        needs_live=any(accounting_rows.get(f"{job}_{i}",{}).get("state") in ({None}|RECOVERABLE)
+                       for i in range(len(batch["shards"])))
+        live_states=live_tasks(job) if uncapped and needs_live else {}
         active=False
         for i,shard in enumerate(batch["shards"]):
-            attempts[shard]+=1
             ident=f"{job}_{i}"
             r=accounting_rows.get(ident,{})
-            state=r.get("state","PENDING")
+            state=live_states.get(ident,r.get("state","PENDING"))
+            if not uncapped or (state in FINISHED and state not in RECOVERABLE):
+                attempts[shard]+=1
             actual+=r.get("ended_seconds",0)
             if r.get("physical_id"):
                 allocated_jobs[r["physical_id"]]=(ident,state)
@@ -191,7 +217,8 @@ def advance(root):
     root=root.resolve()
     policy=read(root/"allocation_policy.json")
     plan=read(root/"study_plan.json")
-    if not 0 < policy["cap_seconds"] or policy["scope"] not in {"priority","full"}:
+    cap=policy["cap_seconds"]
+    if (cap is not None and cap<=0) or policy["scope"] not in {"priority","full"}:
         raise ValueError("Invalid authorization record")
     with (root/"controller.lock").open("a+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
@@ -211,7 +238,7 @@ def advance(root):
             write_text(spec,"".join(s+"\n" for s in batch["shards"]))
             arr=f"0-{len(batch['shards'])-1}%{min(plan['max_concurrent_gpus'],len(batch['shards']))}"
             job=submit_once(folder/"gpu-receipt.json",[
-                "--no-requeue","--array="+arr,"--time="+str(batch["wall_minutes"]),"--open-mode=append",
+                "--requeue" if cap is None else "--no-requeue","--array="+arr,"--time="+str(batch["wall_minutes"]),"--open-mode=append",
                 "--output="+str(root/"logs"/"%A_%a.out"),root/"source/scripts/slurm/gpu.sh",
                 root/"source",root,"pilot",spec])
             callback=next_controller(root,folder,job)
@@ -230,16 +257,17 @@ def advance(root):
             else:
                 job=read(folder/"gpu-receipt.json")["job"]
                 follow=next_controller(root,folder,job)
-                if os.getenv("SLURM_JOB_ID")==follow and not cmd(["squeue","-h","-j",job,"-o","%i"]):
+                if os.getenv("SLURM_JOB_ID")==follow and not live_tasks(job):
                     raise RuntimeError("Waiting for the completed array's accounting records")
                 finish("waiting",gpu_job=job,cpu_continuation=follow)
             return
         total=26 if policy["scope"]=="priority" else 156
         exhausted=set()
+        retry_limit=plan.get("scheduler_retry_limit_per_shard",2)
         for cohort,shards in plan["cohorts"].items():
             for k in shards:
                 for c in read(root/"shards"/(k+".json"))["cases"]:
-                    if exported_status(root,c)=="infrastructure_missing" or (attempts[k]>=2 and exported_status(root,c)!="complete"):
+                    if exported_status(root,c)=="infrastructure_missing" or (attempts[k]>=retry_limit and exported_status(root,c)!="complete"):
                         exhausted.add(c)
         if len(exhausted)/total > plan["pause_above_fraction_infrastructure_missing"]:
             finish("infrastructure_threshold",missing=sorted(exhausted))
@@ -250,18 +278,19 @@ def advance(root):
             todo=[]
             for k in plan["cohorts"][stage]:
                 ids=read(root/"shards"/(k+".json"))["cases"]
-                if attempts[k]<2 and any(exported_status(root,c)!="complete" and c not in exhausted for c in ids):
+                if attempts[k]<retry_limit and any(exported_status(root,c)!="complete" and c not in exhausted for c in ids):
                     todo.append(k)
             if not todo:
                 continue
             # Submit homogeneous wall limits. The reported hard reservation uses each array member's full time limit.
             minutes=plan["caps"][todo[0]]
             selected=[k for k in todo if plan["caps"][k]==minutes]
-            remaining=(policy["cap_seconds"]-actual-reserved)//(60*minutes)
-            if remaining<=0:
-                finish("budget_limit",next_stage=stage,remaining_seconds=policy["cap_seconds"]-actual-reserved)
-                return
-            selected=selected[:int(remaining)]
+            if cap is not None:
+                remaining=(cap-actual-reserved)//(60*minutes)
+                if remaining<=0:
+                    finish("budget_limit",next_stage=stage,remaining_seconds=cap-actual-reserved)
+                    return
+                selected=selected[:int(remaining)]
             folder=root/"batches"/f"{len(list((root/'batches').glob('*/batch.json'))):03d}-{stage}"
             write(folder/"batch.json",{"stage":stage,"shards":selected,"wall_minutes":minutes,"created_utc":utc()})
             start(folder)
@@ -278,7 +307,9 @@ if __name__=="__main__":
     ap.add_argument("operation",choices=["prepare","submit","advance","status"])
     ap.add_argument("root",type=Path)
     ap.add_argument("--projection",type=Path)
-    ap.add_argument("--cap-hours",type=float)
+    limits=ap.add_mutually_exclusive_group()
+    limits.add_argument("--cap-hours",type=float)
+    limits.add_argument("--unlimited",action="store_true")
     ap.add_argument("--scope",choices=["priority","full"])
     a=ap.parse_args()
     root=a.root.resolve()
@@ -287,15 +318,18 @@ if __name__=="__main__":
             ap.error("prepare requires --projection")
         print(prepare(root,a.projection)["git_commit"])
     elif a.operation=="submit":
-        if not (a.cap_hours and a.cap_hours>0 and a.scope):
-            ap.error("submit requires an explicitly authorized cap and scope")
+        if not a.unlimited and not (a.cap_hours and a.cap_hours>0 and a.scope):
+            ap.error("submit takes --unlimited or a positive --cap-hours and --scope")
+        scope=a.scope or "full"
+        cap=None if a.unlimited else int(a.cap_hours*3600)
         p=root/"allocation_policy.json"
         if p.exists():
             existing=read(p)
-            if existing["cap_seconds"]!=int(a.cap_hours*3600) or existing["scope"]!=a.scope:
+            if existing["cap_seconds"]!=cap or existing["scope"]!=scope:
                 raise ValueError("Existing authorization differs")
         else:
-            write(p,{"scope":a.scope,"cap_seconds":int(a.cap_hours*3600),"approved_utc":utc(),"message_surface":"domain_speech_acts_v1"})
+            write(p,{"scope":scope,"cap_seconds":cap,"mode":"uncapped" if a.unlimited else "capped",
+                     "approved_utc":utc(),"message_surface":PROFILE})
         (root/"logs").mkdir(exist_ok=True)
         advance(root)
     elif a.operation=="advance":

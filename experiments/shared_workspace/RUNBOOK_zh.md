@@ -20,29 +20,30 @@ repo="$PWD"
 
 ## 校准与主实验
 
-现有校准根目录是 `results/shared_workspace/calibration-be9e3a1`，其中 `source` 是提交作业时使用的不可变源码副本。运行器以 Transformers 本地离线模式读取修订为 `cdbee75f17c01a7cc42f958dc650907174af0554` 的 Qwen 权重，GPU Python 为 `$HOME/.venvs/reinforce_ada/bin/python`。结果目录中的 `effective_config.json` 含真实硬件、库版本、解码设置和代码哈希。在已有校准数据上可直接复算资源开销。
+现有校准根目录是 `results/shared_workspace/calibration-a2a1`，其中 `source` 是提交作业时使用的不可变源码副本。运行器以 Transformers 本地离线模式读取修订为 `cdbee75f17c01a7cc42f958dc650907174af0554` 的 Qwen 权重，GPU Python 为 `$HOME/.venvs/reinforce_ada/bin/python`。结果目录中的 `effective_config.json` 含真实硬件、库版本、解码设置和代码哈希。在已有校准数据上可直接复算资源开销。
 
 ```bash
-cal="$PWD/results/shared_workspace/calibration-be9e3a1"
+cal="$PWD/results/shared_workspace/calibration-a2a1"
 PYTHONPATH=src /usr/bin/python3 -m shared_workspace.estimate "$cal"
 PYTHONPATH="$cal/source/src" /usr/bin/python3 scripts/audit.py "$cal"
 PYTHONPATH=src /usr/bin/python3 scripts/summarize.py "$cal" --mode calibration
 ```
 
-主实验采用单独目录。准备命令保存源码、156 条清单、每世界 A/B 分片、测算、盲抽样本及初始报告。它可以在负责人决定额度前执行。首次提交要提供负责人选定的 GPU 小时和运行范围。首批选 `priority`，全批选 `full`。
+主实验使用独立目录。先在共享文件系统冻结代码和预登记的 156 条研究条件，再按两域校准记录配卡。负责人已将本研究的 BABEL 资源申请交由执行者决定，总 GPU 小时不限。抢占后自动接续。
 
 ```bash
-study="$PWD/results/shared_workspace/pilot-mesh8-r2"
+study="$PWD/results/shared_workspace/pilot-a2a1"
 PYTHONPATH=src /usr/bin/python3 scripts/study.py prepare "$study" --projection "$cal/cost_projection.json"
-# 获得本次研究额度后设置 approved_hours 和 approved_scope
-PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" submit "$study" --cap-hours "$approved_hours" --scope "$approved_scope"
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" submit "$study" --unlimited --scope full
 ```
 
-每个世界的 A 和 B 分片各装载一次模型，代表世界优先。A 分片优先收回受阻回执的岗位配对，B 分片优先收回错误 ENV 和共享无信号对照。先排两个代表世界的 A，然后 B，再排其余世界的 A 和 B。最多四张卡同时处理独立世界。每个作业数组完成后，其 `afterany` CPU 作业检查成本、评分、缺失和剩余额度，再提交下一组。实际已提交的 GPU 数组和 CPU 后继作业均保存在 `batches/*/*receipt.json`，尚待前序阶段提交的条件标记为 `not_submitted`。
+已存在的冻结目录直接运行后面的 status 或 advance。prepare 用于新建实验目录。每个分片各用一张 L40S、四核 CPU 和 32 GiB 内存，墙钟取测算值和 8 分钟中的较大者。
+
+每个世界的 A 和 B 分片各装载一次模型，代表世界优先。A 分片优先收回受阻回执的岗位配对，B 分片优先收回错误 ENV 和共享无信号对照。先排两个代表世界的 A，然后 B，再排其余世界的 A 和 B。最多四张卡同时处理独立世界。每个作业数组完成后，其 `afterany` CPU 作业检查成本、评分、缺失和下个待运行分片，再提交下一组。实际已提交的 GPU 数组和 CPU 后继作业均保存在 `batches/*/*receipt.json`，尚待前序阶段提交的条件标记为 `not_submitted`。
 
 ## 抢占、费用与恢复
 
-逐槽 SQLite 日志在完成一次推理后原子提交决策、状态和调用证据。重新运行同一条件时，程序从最后一次提交恢复，完整条件直接跳过。真实模型的原始输出、被拒绝的动作和失败尝试均保留。业务无效动作消耗一槽；基础设施中断的重复尝试有独立记录。每槽最多尝试两次。校准作业使用 Slurm 重排。限额主实验在 CPU 调度程序中统一核算已用 GPU 秒和新作业完整墙钟时限，再决定是否补交被抢占的分片。每分片最多两次分配，基础设施缺失超过所选矩阵 5% 时停止扩量。
+逐槽 SQLite 日志在完成一次推理后原子提交决策、状态和调用证据。重新运行同一条件时，程序从最后一次提交恢复，完整条件直接跳过。真实模型的原始输出、被拒绝的动作和失败尝试均保留。业务无效动作消耗一槽；基础设施中断的重复尝试有独立记录。同一槽连续出现两次实际模型后端错误时导出基础设施缺失；被抢占时未提交的调用单列为中断，可以按同一输入和种子重试。主实验使用 Slurm --requeue。CPU 调度器合并重排前后的占卡秒数。抢占、节点故障或超时后，优先恢复既有分片；实际作业级程序失败计入诊断次数。基础设施缺失超过矩阵 5% 时暂停扩量，由执行者诊断并恢复。
 
 ```bash
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" status "$study"
@@ -51,7 +52,7 @@ squeue -u "$USER"
 sacct --duplicates -X -j "$job_id" -o JobID,State,Start,End,ElapsedRaw,AllocTRES
 ```
 
-CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录。排除故障后，同一冻结目录下的 `study.py advance` 会复用已提交作业的回执和既有额度。若调度器已接收作业且本地进程在写回 ID 前停止，程序按固定作业名核对排队历史。每次占卡的实际费用以 Slurm accounting 为准。
+CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录。排除故障后，同一冻结目录下的 `study.py advance` 会复用已提交作业的回执和该批资源策略。若调度器已接收作业且本地进程在写回 ID 前停止，程序按固定作业名核对排队历史。每次占卡的实际费用以 Slurm accounting 为准。
 
 ## 三张表、复算与双标
 
