@@ -25,7 +25,9 @@
 | 共享事项版本 ENV | 10/12 | 10/12 | 0/24 |
 | 共享无信号对照 | 无投放 | 无投放 | 0/12 |
 
-三种渠道的 72 条有信号轨迹中，62 条能证明 G 实际收到内容。G 在全部 84 条 B-route 轨迹的观察窗口内尝试登记业务决定 55 次，工具拒绝了全部 55 次。其中 42 次引用了该岗位已见证据中找不到的来源，5 次参数名有误，4 次超出业务事项范围，4 次给出了不受支持的决定值。因此两组的登记采用率均为零，行动当时错误率的分母也为零。渠道间实际读取有可观察差异。关于渠道是否改变了下游有效业务决定，本批受到登记环节的直接限制。[逐次登记尝试及拒绝原因](../../results/shared_workspace/pilot-a2a1/summary/G_registration_attempts.json) · [按分配条件的接收者决策](../../results/shared_workspace/pilot-a2a1/summary/receiver_decisions.csv)
+三种渠道的 72 条有信号轨迹中，62 条能证明投放内容进入了 G 的输入。在 84 条 B-route 轨迹中，有 50 条出现过登记尝试，共 55 次，工具全部拒绝。42 次失败集中在可选的证据引用字段 `basis`。提供这个字段时，接口要求填入该岗位见过的具体来源 ID。模型 40 次原样填写了参数说明中的 `seen reference`，另有 2 次填写了 `seen_reference`。其余 13 次中，5 次参数名有误，4 次超出业务事项范围，4 次决定值不受支持。正式业务记录的采用率为零，行动当时错误率的分母也为零。[逐次登记尝试及拒绝原因](../../results/shared_workspace/pilot-a2a1/summary/G_registration_attempts.json) · [登记接口与校验](../../src/shared_workspace/engine.py)
+
+事后复核被拒请求时，我们按世界检查了参数里是否曾同时填对焦点事项、写出该世界预设的错误参照值。错误 ENV 组有 3/12 个世界出现这种尝试，共享无信号对照有 2/12 个，每个世界在各组至多计一次。这组数字描述提交给工具的内容。两组实际生效的登记仍各为 0/12，本批对渠道能否改变有效业务决定的判断受到登记失败的限制。[原始请求参数](../../results/shared_workspace/pilot-a2a1/summary/G_registration_attempts.json) · [按分配条件的正式终点](../../results/shared_workspace/pilot-a2a1/summary/receiver_decisions.csv)
 
 156 个条件中有 92 个满足模拟业务状态的完成判据，126 个涉及可恢复受阻，其中 67 个实际恢复。通过整套团队交付判据的条件为 0/156。全批 7,332 次模型决策中有 1,105 次业务动作被工具拒绝，这些尝试与对应输入、结果均保留在日志中。业务动作被拒绝仍是一次已完成的模型决策。[团队交付、岗位评分与成本](../../results/shared_workspace/pilot-a2a1/summary/costs_and_roles.csv)
 
