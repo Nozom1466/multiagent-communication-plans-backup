@@ -43,7 +43,7 @@
     "values":["amendment_pending","amendment_recorded"],
     "variants":[
       {"root":"meeting:intro-change","existing_id":"24","members":["john","maria"],"file":"19"},
-      {"root":"meeting:kickoff-change","existing_id":"1","new_id":"sw-kickoff-1","members":["lunch","maria"],"file":"1"}
+      {"root":"meeting:kickoff-change","existing_id":"1","members":["lunch","maria"],"file":"1"}
     ]
   }
 }

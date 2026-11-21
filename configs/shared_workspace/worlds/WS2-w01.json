@@ -18,6 +18,11 @@
     "E": "2024-05-08_product-meeting.docx"
   },
   "field": "roster_change_status",
+  "first_request_prerequisite": {
+    "alias": "meeting:kickoff-change/work-roster",
+    "origin": "adapted_business_rule",
+    "value": "sarah.connor@gmail.com, maria.garcia@bluesparrowtech.com"
+  },
   "focal_role": "B",
   "focus": "meeting:kickoff-change/roster-change",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "amendment_recorded",
-  "natural_outcome": "pending",
   "object_index": {
     "meeting:kickoff-change/roster-change": {
       "field": "roster_change_status",

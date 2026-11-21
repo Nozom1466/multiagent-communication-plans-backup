@@ -18,6 +18,11 @@
     "E": "Le Baratin"
   },
   "field": "replacement_status",
+  "first_request_prerequisite": {
+    "alias": "replacement:paris-east/work-vehicle",
+    "origin": "adapted_business_rule",
+    "value": "Paris Rent-a-Car"
+  },
   "focal_role": "B",
   "focus": "replacement:paris-east/replacement",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "replacement_confirmed",
-  "natural_outcome": "pending",
   "object_index": {
     "replacement:paris-east/replacement": {
       "field": "replacement_status",

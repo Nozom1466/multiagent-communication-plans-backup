@@ -18,6 +18,11 @@
     "E": "client-meeting-minutes.docx"
   },
   "field": "reported_members_complete",
+  "first_request_prerequisite": {
+    "alias": "meeting:new-lunch/work-timeslot",
+    "origin": "adapted_business_rule",
+    "value": "2024-05-19T12:00:00"
+  },
   "focal_role": "B",
   "focus": "meeting:new-lunch/participants",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "members_complete",
-  "natural_outcome": "pending",
   "object_index": {
     "meeting:new-lunch/participants": {
       "field": "reported_members_complete",

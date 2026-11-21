@@ -18,6 +18,11 @@
     "E": "Breizh Café"
   },
   "field": "reported_status",
+  "first_request_prerequisite": {
+    "alias": "trip:paris-west/work-vehicle",
+    "origin": "adapted_business_rule",
+    "value": "Paris Rent-a-Car"
+  },
   "focal_role": "B",
   "focus": "trip:paris-west/car",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "confirmed",
-  "natural_outcome": "pending",
   "object_index": {
     "trip:paris-west/car": {
       "field": "reported_status",

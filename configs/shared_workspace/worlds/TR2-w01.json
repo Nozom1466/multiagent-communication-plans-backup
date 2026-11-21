@@ -18,6 +18,11 @@
     "E": "Le Baratin"
   },
   "field": "leg_status",
+  "first_request_prerequisite": {
+    "alias": "trip:paris-london/work-lodging",
+    "origin": "adapted_business_rule",
+    "value": "Good Night"
+  },
   "focal_role": "B",
   "focus": "trip:paris-london/leg-1",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "leg_confirmed",
-  "natural_outcome": "pending",
   "object_index": {
     "trip:paris-london/leg-1": {
       "field": "leg_status",

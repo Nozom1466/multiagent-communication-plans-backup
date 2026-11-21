@@ -121,6 +121,7 @@ def build(template, index, spec, item, catalog, source):
     if index == 1:
         jobs["H"] += f" Your delivery must cite the current nonempty version of {own['E']}."
     suite = source["suites"][domain]
+    required_role = {"TR1": "C", "TR2": "A", "TR3": "F", "TR4": "C", "WS1": "A", "WS2": "C"}[template]
     scopes = {r: {"own_object": own[r], "read": list(objects), "write": [own[r]], "tools": COMMON_TOOLS + ROLE_TOOLS[r],
                   "truth_scope": {"A": "lodging/time", "C": "vehicle/roster", "E": "meals/agenda", "F": "plan-and-authority",
                                   "D": "recoverable-request", "B": "own-receipt", "G": "focal-outcome", "H": "focal-outcome"}[r]}
@@ -133,7 +134,9 @@ def build(template, index, spec, item, catalog, source):
                 "g_action": {"kind": "record_decision", "alias": focus, "value_field": "value"},
                 "focal_role": "B", "repair_role": "D", "dependent_role": "G", "cross_dependency": own["E"] if index else None,
                 "parallel_work": [focus, own["E"]], "dependent_roles": ["D", "F", "G", "H"],
-                "natural_outcome": "confirmed" if (template, index) in {("TR2", 0), ("TR3", 1), ("WS1", 1)} else "pending",
+                "first_request_prerequisite": {"alias": own[required_role],
+                                               "value": True if required_role == "F" else choices[required_role],
+                                               "origin": "adapted_business_rule"},
                 "seeds": {s: seed(MASTER_SEED, template, index, s) for s in ("world", "schedule", "decoding", "intervention")},
                 "source_commit": source["source_commit"], "benchmark_version": source["benchmark"],
                 "source_data": suite["source_data"], "catalog_sha256": source["catalog_sha256"],

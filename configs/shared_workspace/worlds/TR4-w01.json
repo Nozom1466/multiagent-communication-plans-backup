@@ -18,6 +18,11 @@
     "E": "Breizh Café"
   },
   "field": "replacement_status",
+  "first_request_prerequisite": {
+    "alias": "replacement:paris-station/work-vehicle",
+    "origin": "adapted_business_rule",
+    "value": "Eiffel Tower Car Rental"
+  },
   "focal_role": "B",
   "focus": "replacement:paris-station/replacement",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "replacement_confirmed",
-  "natural_outcome": "pending",
   "object_index": {
     "replacement:paris-station/replacement": {
       "field": "replacement_status",

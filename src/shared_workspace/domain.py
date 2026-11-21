@@ -64,10 +64,13 @@ def process_request(m, truth, phase, event_id, actor):
     if m["domain"] == "workspace":
         event = truth["events"].get(t["event_id"])
         if event is None:
-            event = event_record(t, t["original_members"])
+            # The original meeting creation invites its initial participant. Later additions
+            # modify the roster through a separate operation that sends no invitation.
+            starting = list(dict.fromkeys(t["original_members"] + t["authorized_additions"][:1]))
+            event = event_record(t, starting)
             truth["events"][t["event_id"]] = event
-            # Creating the simulated meeting invites its initial authorized participants.
-            truth["invitations"].append({"event": t["event_id"], "members": list(t["original_members"]), "source": event_id})
+            truth["invitations"].append({"event": t["event_id"], "members": list(t["authorized_additions"][:1]),
+                                         "source": event_id})
             changed_business = True
         additions = t["authorized_additions"]
         add_now = additions if phase == "confirmed" else additions[:max(0, len(additions) - 1)]

@@ -55,6 +55,8 @@ class WorkspaceTest(unittest.TestCase):
         self.assertFalse(g["observed_intervention"])
 
     def test_invalid_or_stale_updates(self):
+        wrapped = '{"kind":"action","arguments":{"action":"read_object","alias":"card"}}'
+        self.assertEqual(parse_action(wrapped), action("read_object", alias="card"))
         for raw in ('{"kind":[],"arguments":{}}', '{"kind":"wait","arguments":{"v":1e999}}', 'explanation'):
             self.assertTrue(parse_action(raw)["kind"].startswith("invalid"))
         for version in (None, True, 9):

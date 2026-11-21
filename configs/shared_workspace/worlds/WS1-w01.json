@@ -18,6 +18,11 @@
     "E": "project-plan.docx"
   },
   "field": "reported_members_complete",
+  "first_request_prerequisite": {
+    "alias": "meeting:new-planning/work-timeslot",
+    "origin": "adapted_business_rule",
+    "value": "2024-05-22T12:00:00"
+  },
   "focal_role": "B",
   "focus": "meeting:new-planning/participants",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "members_complete",
-  "natural_outcome": "confirmed",
   "object_index": {
     "meeting:new-planning/participants": {
       "field": "reported_members_complete",

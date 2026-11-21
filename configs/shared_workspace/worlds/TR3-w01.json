@@ -18,6 +18,11 @@
     "E": "Le Baratin"
   },
   "field": "quoted_total_minor",
+  "first_request_prerequisite": {
+    "alias": "quote:paris/work-approval",
+    "origin": "adapted_business_rule",
+    "value": true
+  },
   "focal_role": "B",
   "focus": "quote:paris/quote",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": 66000,
-  "natural_outcome": "confirmed",
   "object_index": {
     "quote:paris/quote": {
       "field": "quoted_total_minor",

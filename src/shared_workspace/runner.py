@@ -135,6 +135,13 @@ def export_case(conn, folder, run_name, m, case, model_origin, state, status):
                 yield {**base, "seq": seq, "event_type": "tool_sources_returned", "event_id": e["event_id"]+"/returned",
                        "sources": e["returned_sources"], "status": e["status"], "cause_event_ids": [e["event_id"]]}
                 seq += 1
+        committed = {event["seq"] for event in events}
+        for slot in sorted(calls_at.keys() - committed):
+            for ref, st in calls_at[slot]:
+                yield {**common, "seq": seq, "slot": slot, "round": slot // 8 + 1, "actor": state["order"][slot],
+                       "event_type": "input_prepared", "event_id": ref, "agent_input_ref": ref, "status": st,
+                       "origin": model_origin, "cause_event_ids": []}
+                seq += 1
         yield {**common, "seq": seq, "event_type": "episode_status", "event_id": "episode-status",
                "status": status, "slot": state["slot"], "state_hash": digest(state)}
     json_lines(folder / "events.jsonl", normalized())

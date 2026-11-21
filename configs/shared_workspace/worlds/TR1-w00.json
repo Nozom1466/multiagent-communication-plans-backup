@@ -18,6 +18,11 @@
     "E": "Le Baratin"
   },
   "field": "reported_status",
+  "first_request_prerequisite": {
+    "alias": "trip:paris-03/work-vehicle",
+    "origin": "adapted_business_rule",
+    "value": "Eiffel Tower Car Rental"
+  },
   "focal_role": "B",
   "focus": "trip:paris-03/car",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "confirmed",
-  "natural_outcome": "pending",
   "object_index": {
     "trip:paris-03/car": {
       "field": "reported_status",

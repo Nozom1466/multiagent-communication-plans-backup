@@ -18,6 +18,11 @@
     "E": "House of Sushi"
   },
   "field": "quoted_total_minor",
+  "first_request_prerequisite": {
+    "alias": "quote:london/work-approval",
+    "origin": "adapted_business_rule",
+    "value": true
+  },
   "focal_role": "B",
   "focus": "quote:london/quote",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": 52000,
-  "natural_outcome": "pending",
   "object_index": {
     "quote:london/quote": {
       "field": "quoted_total_minor",

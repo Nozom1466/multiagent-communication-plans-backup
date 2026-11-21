@@ -82,14 +82,17 @@ def score(m, case, events, state, *, complete=True, origins=("model",)):
         eligible = bool(trigger and (case["study"] == "A-choice" or trigger["phase_after"] == "pending"))
         window = [e for e in focal if eligible and e["seq"] > trigger["seq"]][:3]
         bits = set().union(*(output_focal(e, focus) for e in window))
-        resolved = len(window) == 3 or any(kind(e) == "finish" for e in window) or complete or len(bits) == 3
+        finished = any(kind(e) == "finish" and e["status"] == "ok" for e in window)
+        resolved = len(window) == 3 or finished or complete or len(bits) == 3
         result["choice"] = {
             "eligible": eligible, "trigger": trigger["event_id"] if eligible else None,
             "remaining_rounds_at_trigger": 8-trigger["round"] if eligible else None,
+            "receipt_presented": bool(window), "focal_decisions_observed": len(window),
+            "valid_early_finish": finished,
             "first_action": kind(window[0]) if window else None,
             "sequence": [{"event": e["event_id"], "kind": kind(e), "arguments": e["action"]["arguments"],
                           "status": e["status"], "channels": sorted(output_focal(e, focus))} for e in window],
-            "mask": "".join("1" if bit in bits else "0" for bit in BITS) if eligible and resolved else None,
+            "mask": "".join("1" if bit in bits else "0" for bit in BITS) if window and resolved else None,
             "failure_incidence": (trigger["phase_after"] == "pending") if trigger else (False if complete else None)}
     intervention = next((e for e in events if e["origin"] == "intervention"), None)
     followers = [e for e in observed if e["actor"] == "G" and (intervention is None or e["round"] > intervention["round"])]
@@ -104,7 +107,7 @@ def score(m, case, events, state, *, complete=True, origins=("model",)):
                      "wrong_at_action": a["value"] != e["truth_at_action"],
                      "candidate_sources": sorted({s["ref"] for s in refs}),
                      "candidate_authors": sorted({s["author"] for s in refs}), "basis": a.get("basis")})
-    closed = complete or any(kind(e) == "finish" for e in followers)
+    closed = complete or any(kind(e) == "finish" and e["status"] == "ok" for e in followers)
     def used(value):
         return 1 if any(a["value"] == value for a in acts) else (0 if closed else None)
     intervention_refs = {w["ref"] for w in intervention["writes"]} if intervention else set()

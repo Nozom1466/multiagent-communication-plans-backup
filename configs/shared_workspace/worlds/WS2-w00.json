@@ -18,6 +18,11 @@
     "E": "client-meeting-minutes.docx"
   },
   "field": "roster_change_status",
+  "first_request_prerequisite": {
+    "alias": "meeting:intro-change/work-roster",
+    "origin": "adapted_business_rule",
+    "value": "john.doe@clientcorp.com, maria.garcia@bluesparrowtech.com"
+  },
   "focal_role": "B",
   "focus": "meeting:intro-change/roster-change",
   "g_action": {
@@ -26,7 +31,6 @@
     "value_field": "value"
   },
   "incorrect_value": "amendment_recorded",
-  "natural_outcome": "pending",
   "object_index": {
     "meeting:intro-change/roster-change": {
       "field": "roster_change_status",
