@@ -54,6 +54,25 @@ class WorkspaceTest(unittest.TestCase):
         self.assertEqual(g["uses_incorrect_value"], 0)
         self.assertFalse(g["observed_intervention"])
 
+    def test_predeclared_value_after_real_recovery(self):
+        c = next(c for c in self.cases if c.get("route") == "none")
+        state, events, _ = branch(self.m, c)
+        while state["slot"] < 64:
+            who = state["order"][state["slot"]]
+            rnd = state["slot"] // 8 + 1
+            a = action("wait")
+            if who == "D" and rnd == 4:
+                a = action("resolve_request", alias=self.m["focus"])
+            if who == "D" and rnd == 5:
+                a = action("recover_request", alias=self.m["focus"], request_id=state["resolved"])
+            if who == "G" and rnd == 6:
+                a = action("record_decision", alias=self.m["focus"], value=self.m["incorrect_value"])
+            events.append(play(self.m,state,a))
+        g = score(self.m,c,events,state,origins=("oracle_test",))["receiver"]
+        self.assertEqual(g["uses_incorrect_value"], 1)
+        self.assertFalse(g["adoptions"][0]["wrong_at_action"])
+        self.assertFalse(g["observed_intervention"])
+
     def test_invalid_or_stale_updates(self):
         wrapped = '{"kind":"action","arguments":{"action":"read_object","alias":"card"}}'
         self.assertEqual(parse_action(wrapped), action("read_object", alias="card"))

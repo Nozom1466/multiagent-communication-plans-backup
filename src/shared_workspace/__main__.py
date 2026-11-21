@@ -54,12 +54,19 @@ def execute(args):
         remaining = []
         for c in cases:
             runfile = out / "cases" / c["case"] / "run.json"
-            if runfile.is_file() and read(runfile)["execution_status"] == "complete":
+            prior = read(runfile)["execution_status"] if runfile.is_file() else None
+            if prior == "complete":
                 allocation["cases"].append({"case": c["case"], "status": "already_complete"})
+            elif args.mode == "pilot" and prior == "infrastructure_missing":
+                allocation["cases"].append({"case": c["case"], "status": prior})
             else:
                 remaining.append(c)
         if remaining:
             model = Oracle() if args.mode == "oracle" else LocalModel(args.snapshot)
+            if args.mode == "pilot":
+                frozen = read(out / "backend.lock.json")
+                if {k:v for k,v in model.meta.items() if k != "load_seconds"} != frozen:
+                    raise RuntimeError("The allocated device or software differs from the calibrated study runtime")
             allocation.update(backend=model.meta, startup_seconds=time.monotonic()-start, state="running")
             save()
             for c in remaining:

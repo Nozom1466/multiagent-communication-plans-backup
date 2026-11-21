@@ -3,6 +3,7 @@ import argparse
 import math
 import subprocess
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 from statistics import mean
 
@@ -62,9 +63,16 @@ def projection(root, accounts=None):
     runtime_seconds = sum(r["seconds"] * r["gpus"] for r in accounts)
     launch = mean(j["startup_seconds"] for j in ledger if "startup_seconds" in j)
     # Include the allocation time outside Python, if accounting has closed.
-    by_job = {j["job"]: j for j in ledger if j.get("state") == "complete"}
-    residual = [max(0, r["seconds"] - by_job[r["job"]]["elapsed_seconds"]) for r in accounts
-                if r["state"] == "COMPLETED" and r["job"] in by_job]
+    residual = []
+    for j in ledger:
+        if j.get("state") != "complete" or "startup_seconds" not in j:
+            continue
+        begin = datetime.fromisoformat(j["start_utc"]).timestamp()
+        match = [r for r in accounts if r["job"] == j["job"] and r["start"] not in {"Unknown","None"}
+                 and r["end"] not in {"Unknown","None"} and datetime.fromisoformat(r["start"]).timestamp() <= begin
+                 <= datetime.fromisoformat(r["end"]).timestamp()+1]
+        if len(match) == 1:
+            residual.append(max(0, match[0]["seconds"]-j["elapsed_seconds"]))
     overhead = launch + (mean(residual) if residual else 0)
 
     def predict(cases):
@@ -98,7 +106,8 @@ def projection(root, accounts=None):
     extra = [next(c for c in matrix if c["world"] == w and c.get("route") == "none") for w in dict.fromkeys(c["world"] for c in matrix)]
     return {"label": "Engineering cost estimate, one observation per domain and run type",
             "samples": sample_rows, "allocation_rows": accounts, "measured_calibration_gpu_hours": runtime_seconds/3600,
-            "accounting_final": bool(accounts) and all(r["state"] == "COMPLETED" for r in accounts),
+            "accounting_final": bool(accounts) and all(r["state"].split()[0] in
+                {"COMPLETED","PREEMPTED","CANCELLED","FAILED","TIMEOUT","OUT_OF_MEMORY","NODE_FAIL"} for r in accounts),
             "mean_worker_start_seconds": overhead,
             "source": str(root), "queue_time_excluded": True, "planning_margin": MARGIN,
             "priority": predict([c for c in matrix if c["world"] in PRIORITY]),

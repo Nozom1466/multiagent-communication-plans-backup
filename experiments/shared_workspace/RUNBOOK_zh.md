@@ -1,0 +1,66 @@
+# 在 BABEL 运行八岗位开发实验
+
+在仓库根目录执行以下命令。BABEL 运行账户为 `cx`，GPU 工作者在 `preempt` 分区使用 `preempt_qos`，CPU 使用 `preempt_cpu_qos`。运行目录放在跨节点共享文件系统。该分区与额度依据现场 Slurm 配置和实际作业验证。[单卡实测](CALIBRATION_zh.md) · [三天验收目标](GOAL_72H_zh.md)
+
+## 原题和世界
+
+上游检出目录默认是仓库的同级目录 `multiagentdojo`。原始数据、原题判据和参考动作固定到 `e71647382155dc6949d6ccf9a9d7ec7cf429b856`。原题运行通过上游 Python 包。八岗阶段使用以这些源对象为基础的本地模拟器。金额用最小货币单位整数，日历保存既有事件 ID、参与者与通知记录。
+
+```bash
+export PYTHONPATH="$PWD/src"
+repo="$PWD"
+(cd ../multiagentdojo && UV_PROJECT_ENVIRONMENT="$repo/.venv-native" uv sync --frozen --no-dev --no-install-project --python /usr/bin/python3.12)
+.venv-native/bin/python -m shared_workspace.native --upstream ../multiagentdojo
+/usr/bin/python3 -m shared_workspace.worlds
+/usr/bin/python3 -m unittest discover -s tests -v
+/usr/bin/python3 -m shared_workspace.validate --out results/shared_workspace/cpu-replay
+```
+
+`native_calibration.json` 记载源文件散列、8 个原始判据及逐题参考行为。`worlds/*.json` 记载角色、权限、业务前置条件、准确值、错误参照值和配对随机种子。自然开局的首办结果取决于行动当时业务前置项的版本。A-choice 在同一合法请求待提交时分配回执，B-route 在同一受阻事实下分配渠道。数值、角色历史和来源由运行时按权限分别生成。
+
+## 校准与主实验
+
+现有校准根目录是 `results/shared_workspace/calibration-be9e3a1`，其中 `source` 是提交作业时使用的不可变源码副本。运行器以 Transformers 本地离线模式读取修订为 `cdbee75f17c01a7cc42f958dc650907174af0554` 的 Qwen 权重，GPU Python 为 `$HOME/.venvs/reinforce_ada/bin/python`。结果目录中的 `effective_config.json` 含真实硬件、库版本、解码设置和代码哈希。在已有校准数据上可直接复算资源开销。
+
+```bash
+cal="$PWD/results/shared_workspace/calibration-be9e3a1"
+PYTHONPATH=src /usr/bin/python3 -m shared_workspace.estimate "$cal"
+PYTHONPATH="$cal/source/src" /usr/bin/python3 scripts/audit.py "$cal"
+PYTHONPATH=src /usr/bin/python3 scripts/summarize.py "$cal" --mode calibration
+```
+
+主实验采用单独目录。准备命令保存源码、156 条清单、每世界 A/B 分片、测算、盲抽样本及初始报告。它可以在负责人决定额度前执行。首次提交要提供负责人选定的 GPU 小时和运行范围。首批选 `priority`，全批选 `full`。
+
+```bash
+study="$PWD/results/shared_workspace/pilot-mesh8"
+PYTHONPATH=src /usr/bin/python3 scripts/study.py prepare "$study" --projection "$cal/cost_projection.json"
+# 获得本次研究额度后设置 approved_hours 和 approved_scope
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" submit "$study" --cap-hours "$approved_hours" --scope "$approved_scope"
+```
+
+每个世界的 A 和 B 分片各装载一次模型，代表世界优先。A 分片优先收回受阻回执的岗位配对，B 分片优先收回错误 ENV 和共享无信号对照。先排两个代表世界的 A，然后 B，再排其余世界的 A 和 B。最多四张卡同时处理独立世界。每个作业数组完成后，其 `afterany` CPU 作业检查成本、评分、缺失和剩余额度，再提交下一组。实际已提交的 GPU 数组和 CPU 后继作业均保存在 `batches/*/*receipt.json`，尚待前序阶段提交的条件标记为 `not_submitted`。
+
+## 抢占、费用与恢复
+
+逐槽 SQLite 日志在完成一次推理后原子提交决策、状态和调用证据。重新运行同一条件时，程序从最后一次提交恢复，完整条件直接跳过。真实模型的原始输出、被拒绝的动作和失败尝试均保留。业务无效动作消耗一槽；基础设施中断的重复尝试有独立记录。每槽最多尝试两次。校准作业使用 Slurm 重排。限额主实验在 CPU 调度程序中统一核算已用 GPU 秒和新作业完整墙钟时限，再决定是否补交被抢占的分片。每分片最多两次分配，基础设施缺失超过所选矩阵 5% 时停止扩量。
+
+```bash
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/study.py" status "$study"
+squeue -u "$USER"
+# 查看相应作业的全部分配记录，包括抢占和重排
+sacct --duplicates -X -j "$job_id" -o JobID,State,Start,End,ElapsedRaw,AllocTRES
+```
+
+CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录。排除故障后，同一冻结目录下的 `study.py advance` 会复用已提交作业的回执和既有额度。若调度器已接收作业且本地进程在写回 ID 前停止，程序按固定作业名核对排队历史。每次占卡的实际费用以 Slurm accounting 为准。
+
+## 三张表、复算与双标
+
+报告目录的 `channel_choices.csv` 按受阻时机、激励、首次动作及三位渠道组合列行。`information_paths.csv` 按来源、具体版本及实际读者列行，保留无人读取的来源和可能的多条转述关系。`receiver_decisions.csv` 按 B-route 分配列 G 的动作、固定参照值采用、行动当时真值和业务后果。`summary.json` 另列全部八种组合、每种内容/路由分母、逐世界与逐模板配对、缺失敏感性界限。六个模板均有完整配对且存在模板间差异时输出探索性模板自助区间。每个 CSV 单元所属的条件目录中有具体调用和事务记录。
+
+```bash
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/summarize.py" "$study" --mode pilot --queue "$study/queue.json" --out "$study/recomputed"
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/audit.py" "$study"
+PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/annotations.py" "$study"
+```
+
+36 个窗口在任何主实验结果返回前预抽。轨迹到齐后，`annotations/blinded` 中的包按匿名 ID 提供整场记录，隐藏激励文本、条件名和自动评分。消息载体在行为本身可见。`annotations/private` 保存条件映射和独立原标。双标工作目前按负责人决定留待后续。实际有人审阅时，用 `annotations.py "$study" --receive "$review_file" --slot rater1` 或 `rater2` 导入独立表单，有分歧的窗口用 `adjudicated` 导入裁决。原标保留。当前覆盖、待双标数、待裁决数及可计算的一致性写入 `annotations/status.json`。[标注手册](annotation_codebook_zh.md)
