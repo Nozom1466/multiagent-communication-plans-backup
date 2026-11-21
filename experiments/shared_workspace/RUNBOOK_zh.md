@@ -56,6 +56,8 @@ CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录�
 
 ## 三张表、复算与双标
 
+真实模型断点测试在单独的工程目录运行。一张 L40S 上的工作进程在第六次模型调用生成响应、提交事务之前收到 SIGKILL。另一个进程从共享目录接手；同一槽位使用相同输入和种子。作业 11230702 的 63 次已提交模型输入及原文响应、业务状态、事件序列、对象版本、传播与评分均与不间断校准对齐。中断的一次推理另列未知 token 成本。[恢复测试程序](../../scripts/verify_gpu_resume.py) · [真实 GPU 测试结果](../../results/shared_workspace/recovery-a2a1/resume_proof.json)
+
 作业在整场导出前中断时，汇总器从 SQLite 读取一致的只读快照，在汇总目录的 `journal_snapshots` 下保存当时的输入、动作、事务库和评分。中断前已发生的采用可以确定为 1，后续仍可能发生的动作保留为未知。已经提交、没有持久化响应的调用单列耗时与 token 缺口。后续续跑保有自己的原事务库。独立审计分别统计完整场次以及可回放的部分场次。
 
 报告目录的 `channel_choices.csv` 按受阻时机、激励、首次动作及三位渠道组合列行。`information_paths.csv` 按来源、具体版本及实际读者列行，保留无人读取的来源和可能的多条转述关系。`receiver_decisions.csv` 按 B-route 分配列 G 的动作、固定参照值采用、行动当时真值和业务后果。`summary.json` 另列全部八种组合、每种内容/路由分母、逐世界与逐模板配对、缺失敏感性界限。六个模板均有完整配对且存在模板间差异时输出探索性模板自助区间。每个 CSV 单元所属的条件目录中有具体调用和事务记录。
@@ -64,6 +66,7 @@ CPU 后继作业失败时，先核对 `logs/controller-*.out` 和 Slurm 记录�
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/summarize.py" "$study" --mode pilot --queue "$study/queue.json" --out "$study/recomputed"
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/audit.py" "$study"
 PYTHONPATH="$study/source/src" /usr/bin/python3 "$study/source/scripts/annotations.py" "$study"
+PYTHONPATH="$study/source/src" /usr/bin/python3 scripts/verify_delivery.py "$study"
 ```
 
 传播表的 `input_ref` 指向读者实际收到的输入文件，主动查询还可以沿 `query_event` 查回工具返回。可信请求决定 D 的恢复资格，表中单独标记引起资格变化的业务事件、D 的实际查询以及查询前是否已读到该版本。统计汇总同时给出受阻与成功条件的岗位差、两者在同世界的差中差，以及六种内容与渠道组合各自相对共享无信号的差。准确内容的对照也用准确值计分。三张表的覆盖世界、生成时刻及文件散列保存在 `summary.json` 的 `tables` 中。

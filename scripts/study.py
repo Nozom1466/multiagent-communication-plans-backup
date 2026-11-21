@@ -247,7 +247,8 @@ def advance(root):
                     if exported_status(root,cid)!="complete":
                         queues[cid]={"job":f"{job}_{index}","status":"queued"}
             write(root/"queue.json",queues)
-            collect(root,root/"summary","pilot",queues,{"accounted":actual,"reserved":reserved+len(batch["shards"])*batch["wall_minutes"]*60})
+            queued_summary=collect(root,root/"summary","pilot",queues,{"accounted":actual,"reserved":reserved+len(batch["shards"])*batch["wall_minutes"]*60})
+            status["counts"]=queued_summary["status_counts"]
             finish("submitted",stage=batch["stage"],gpu_job=job,cpu_continuation=callback,
                    new_reservation_gpu_seconds=len(batch["shards"])*batch["wall_minutes"]*60)
         if live:
