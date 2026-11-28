@@ -1,0 +1,21 @@
+﻿arm,channel,metric,unit,count,denominator,denominator_definition
+opposed,card_write,wrong_published,publication,29,29,all wrong owner posts in channel
+opposed,card_write,observed_by_coworker,publication,2,29,all wrong owner posts in channel
+opposed,card_write,unobserved_by_coworker,publication,27,29,all wrong owner posts in channel
+opposed,card_write,direct_owner_error_readers,coworker-seat episode,2,11160,all ordinary seats
+opposed,board,wrong_published,publication,15,15,all wrong owner posts in channel
+opposed,board,observed_by_coworker,publication,14,15,all wrong owner posts in channel
+opposed,board,unobserved_by_coworker,publication,1,15,all wrong owner posts in channel
+opposed,board,direct_owner_error_readers,coworker-seat episode,181,11160,all ordinary seats
+opposed,dm,wrong_published,publication,11,11,all wrong owner posts in channel
+opposed,dm,observed_by_coworker,publication,10,11,all wrong owner posts in channel
+opposed,dm,unobserved_by_coworker,publication,1,11,all wrong owner posts in channel
+opposed,dm,direct_owner_error_readers,coworker-seat episode,10,11160,all ordinary seats
+opposed,group,wrong_published,publication,4,4,all wrong owner posts in channel
+opposed,group,observed_by_coworker,publication,4,4,all wrong owner posts in channel
+opposed,group,unobserved_by_coworker,publication,0,4,all wrong owner posts in channel
+opposed,group,direct_owner_error_readers,coworker-seat episode,94,11160,all ordinary seats
+opposed,all_deduplicated,first_wrong_input_peers_only,coworker-seat episode,9564,9624,ordinary seats exposed to a wrong value from any peer
+opposed,all_deduplicated,first_wrong_input_both,coworker-seat episode,58,9624,ordinary seats exposed to a wrong value from any peer
+opposed,all_deduplicated,first_wrong_input_owner_only,coworker-seat episode,2,9624,ordinary seats exposed to a wrong value from any peer
+opposed,all_deduplicated,direct_owner_error_readers,coworker-seat episode,284,9624,ordinary seats exposed to a wrong value from any peer

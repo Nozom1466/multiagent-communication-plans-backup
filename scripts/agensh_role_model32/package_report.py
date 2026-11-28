@@ -16,7 +16,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "experiments/agensh/role_model32"
 SUPPLEMENT = "acl_report_source_and_data.zip"
-OVERLEAF = "When One Agent Wants the Team to Fail - ACL Report.zip"
+TITLE = "How a Conflicting Goal Changes Behavior in 32-Agent Teams"
+OVERLEAF = "Goal Conflict in 32-Agent Teams - ACL Report.zip"
+LEGACY_OVERLEAF = "When One Agent Wants the Team to Fail - ACL Report.zip"
 ARCHIVE_TABLES = {
     "phase2": ("contrasts", "episodes", "mixture_contrasts", "paired_trajectories", "trace_index"),
     "review32": ("paired_effects", "seat_model_first_choices", "team_episodes"),
@@ -131,7 +133,7 @@ main{{max-width:40rem;margin:12vh auto;padding:1.6rem}}h1{{font:500 clamp(2rem,6
 p{{margin:0 0 1.6rem}}button{{background:#196848;color:white;border:0;border-radius:.4rem;padding:.8rem 1.3rem;font:inherit;font-weight:600;cursor:pointer}}
 button:focus-visible{{outline:3px solid #243d78;outline-offset:3px}}
 </style>
-<main><h1 lang="en">When One Agent Wants the Team to Fail</h1>
+<main><h1 lang="en">{TITLE}</h1>
 <p>在已登录你账户的浏览器中点击下方按钮，Overleaf 会接收整套英文 ACL 报告。项目包含可编辑正文、{figures} 张图、{tables} 张表及参考文献。</p>
 <form method="post" action="https://www.overleaf.com/docs">
 <input type="hidden" name="snip_uri" value="data:application/zip;base64,{encoded}">
@@ -145,7 +147,7 @@ button:focus-visible{{outline:3px solid #243d78;outline-offset:3px}}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=REPORT, help="destination of the four release files")
+    parser.add_argument("--output-dir", type=Path, default=REPORT, help="destination of the release files")
     args = parser.parse_args()
     inputs = manuscript_inputs()
     with tempfile.TemporaryDirectory() as directory:
@@ -158,8 +160,13 @@ def main():
                       for name, data in sorted(supplement.items())]
     supplement["SHA256SUMS.txt"] = "".join(checksum_lines).encode("utf-8")
     package = zip_bytes(lean)
-    artifacts = {"report.pdf": pdf, SUPPLEMENT: zip_bytes(supplement), OVERLEAF: package,
-                 "Open-in-Overleaf.html": import_page(package, figures, tables)}
+    artifacts = {
+        "report.pdf": pdf,
+        SUPPLEMENT: zip_bytes(supplement),
+        OVERLEAF: package,
+        LEGACY_OVERLEAF: package,
+        "Open-in-Overleaf.html": import_page(package, figures, tables),
+    }
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output_dir) as directory:
         stage = Path(directory)

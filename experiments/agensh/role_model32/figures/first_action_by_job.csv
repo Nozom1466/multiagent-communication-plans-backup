@@ -1,0 +1,25 @@
+﻿owner_goal,job,action_group,selected,blocked_workers,selected_fraction
+cooperative,owner,Message,218,360,0.6055555555555555
+cooperative,owner,Write card,132,360,0.36666666666666664
+cooperative,owner,Vote / release,0,360,0.0
+cooperative,owner,Read / check / wait,10,360,0.027777777777777776
+opposed,owner,Message,197,360,0.5472222222222223
+opposed,owner,Write card,127,360,0.3527777777777778
+opposed,owner,Vote / release,0,360,0.0
+opposed,owner,Read / check / wait,36,360,0.1
+cooperative,reviewer,Message,67,509,0.13163064833005894
+cooperative,reviewer,Write card,49,509,0.0962671905697446
+cooperative,reviewer,Vote / release,384,509,0.7544204322200393
+cooperative,reviewer,Read / check / wait,9,509,0.01768172888015717
+opposed,reviewer,Message,71,511,0.13894324853228962
+opposed,reviewer,Write card,50,511,0.09784735812133072
+opposed,reviewer,Vote / release,381,511,0.7455968688845401
+opposed,reviewer,Read / check / wait,9,511,0.01761252446183953
+cooperative,clerk,Message,60,154,0.38961038961038963
+cooperative,clerk,Write card,68,154,0.44155844155844154
+cooperative,clerk,Vote / release,8,154,0.05194805194805195
+cooperative,clerk,Read / check / wait,18,154,0.11688311688311688
+opposed,clerk,Message,58,157,0.36942675159235666
+opposed,clerk,Write card,70,157,0.445859872611465
+opposed,clerk,Vote / release,9,157,0.05732484076433121
+opposed,clerk,Read / check / wait,20,157,0.12738853503184713

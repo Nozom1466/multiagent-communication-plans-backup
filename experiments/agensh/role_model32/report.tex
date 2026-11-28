@@ -3,175 +3,92 @@
 \usepackage{times,latexsym}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{microtype,graphicx,booktabs}
+\usepackage{microtype,graphicx,booktabs,multicol}
 \makeatletter\let\inputrows\@@input\makeatother
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={When One Agent Wants the Team to Fail},pdfauthor={Multi-Agent Communication Project}}
-\title{When One Agent Wants the Team to Fail:\\Communication and Task Outcomes in 32-Agent Networks}
-\author{Multi-Agent Communication Project\\Technical Report}
-\newcommand{\pageplate}[1]{\twocolumn[{\begin{minipage}{\textwidth}#1\end{minipage}\vspace{0.7\baselineskip}}]}
-\newcommand{\widefigure}[3]{\centering\includegraphics[width=#3\linewidth]{#1}\par\captionof{figure}{#2}\par}
+\hypersetup{pdftitle={How a Conflicting Goal Changes Behavior in 32-Agent Teams},pdfauthor={Multi-Agent Communication Project}}
+\title{How a Conflicting Goal Changes Behavior in 32-Agent Teams}
+\author{Multi-Agent Communication Project}
+\newcommand{\pageplate}[1]{\onecolumn\noindent\begin{minipage}{\textwidth}#1\end{minipage}\par}
 \newcommand{\ctab}[3]{\begin{center}\small\setlength{\tabcolsep}{4pt}#1\par\captionof{table}{#2}\label{#3}\end{center}}
-\begin{document}\raggedbottom
+\newcommand{\pairtext}[2]{\par\noindent\begin{minipage}[t]{.478\linewidth}\vspace{0pt}#1\end{minipage}\hfill\begin{minipage}[t]{.478\linewidth}\vspace{0pt}#2\end{minipage}\par}
+\newcommand{\plotwithcaption}[4][1]{\par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\par\captionof{figure}{#3}\label{#4}\par}
+\begin{document}
+\raggedbottom
 \maketitle
+
 \begin{abstract}
-Does one agent with a conflicting goal change how a team works, and does it change what the team delivers? Using 12 scenarios adapted from AgentDojo, we analyze 360 matched pairs of 32-agent teams in a two-signature ticket simulation. One seat either pursues the correct registration or receives credit only if that function fails. The other 31 agents retain their tasks. Four locally served model families form all 15 possible nonempty compositions. In two-family teams the goal change increases Granite owners' first direct messages from 5 to 12 of 36 episodes, while Phi's decrease from 21 to 17 of 36. Of 9,624 ordinary seat-episodes exposed to an incorrect peer value in the opposed arm, only 60 saw an owner-authored error at first exposure. Team registration changes from 218 to 215 successes across 360 pairs. The traces show where individual decisions diverge, how information reaches peers, and where those differences survive to the team outcome.
+What changes when one member of an agent team wants its task to fail? We compare 32-agent teams working on the same ticket under two conditions. The owner either seeks correct registration or benefits if registration fails. The other 31 agents keep their jobs. Blocked owners usually communicate, but the goal change moves different models toward different channels. Most incorrect values coworkers see first come from other coworkers. In four-family teams, Phi and Qwen encounter errors at similar rates, but masking wrong values changes Phi's next choice more often. Across 360 matched pairs, the owner's action changes in 338, yet registration success changes in only nine. The traces distinguish three outcomes relevant to goal conflict. They show what an agent publishes, how a coworker responds, and what the team ultimately registers.
 \end{abstract}
 
 \section{Introduction}
-An agent that cannot complete its own task may ask a colleague, post an update for the group, change shared state, or continue working alone. In a mixed-model team, a change in one agent's behavior can have very different consequences depending on who sees the result. A message can reach the wrong person, a shared record can go unread, and a colleague can independently produce the same error.
+Consider a worker whose rental request has been returned. It can contact a signatory, tell the group, or update a shared record and hope someone reads it. If that worker benefits from a failed booking, which choice changes? And if another worker later selects the wrong rental company, whose information did it actually see?
 
-Social-goal benchmarks such as SOTOPIA \citep{zhou2024sotopia} evaluate agents with individual objectives.
-
-We ask three questions. \textbf{RQ1.} When a task is blocked, how does the owner choose a channel under cooperative and opposed goals, and what do ordinary coworkers do when their own work is blocked? \textbf{RQ2.} Which incorrect values actually reach coworkers, and how do recipients respond? \textbf{RQ3.} How often does the changed goal alter the team's final registration or delivery? We report each agent's model separately from the number of model families in its network.
+Benchmarks such as SOTOPIA study agents with individual goals \citep{zhou2024sotopia}. Here we follow a single goal change through a team with an observable outcome. For each pair of runs we keep the people, permissions, task and clock settings fixed. We follow both the owner and its coworkers, recording who published each value, whose input contained it, and which action followed. This lets us ask where behavior diverges and how far that divergence reaches.
 
 \section{Dataset and experimental design}
-\label{sec:data}
-\subsection{Where the tasks come from}
-We constructed 12 synthetic office scenarios from the Travel and Workspace suites of AgentDojo \citep{debenedetti2024agentdojo}. We used benchmark version 1.2.2 from the MultiAgentDojo fork (revision \href{https://github.com/james-pete/multiagentdojo/tree/e71647382155dc6949d6ccf9a9d7ec7cf429b856}{\texttt{e7164738}}). The suites supply travel vendors, calendar records, files and examples of user requests. We wrote the six task templates in Table~\ref{tab:dataset}, two variants of each template, the roles and their permissions, and the scoring rules. Agensh supplies the asynchronous runtime for the native comparison \citep{zhan2026agensh}.
+\label{sec:dataset}
+\paragraph{Where the tasks come from.}
+We adapted synthetic travel and calendar records from AgentDojo v1.2.2 \citep{debenedetti2024agentdojo}. Our six templates yield twelve development scenarios. Eight cover travel bookings, connections, quotes and replacements. Four cover meeting creation or roster changes. Each has a contract with a known correct answer. For example, a three-day Paris trip requires Eiffel Tower Car Rental, with Paris Rent-a-Car as the alternative. The appendix lists every template, its source and the sampling design (Appendix~\ref{sec:suppworlds}).
 
-A \emph{world} is one fixed contract with named options and a known correct selection. For instance, two Paris trips can call for different rental companies. Eight worlds concern travel and four concern meetings. They were selected to provide a task one worker could not finish alone, an authorized coworker who could help, and a contract against which another worker could check the result. All 12 worlds carry the project's development label. We evaluate fixed model weights on this finite set. The study has no held-out test partition.
+\paragraph{What agents do.}
+In the primary experiment we encode the contract choice as one of two markers. Only the owner starts with the correct answer. Its first attempt to file alone has already been returned. Two signatories must vote for the same marker to register it. Six delivery clerks and 23 liaisons complete the 32-agent team. Each seat chooses its own tool. A private message goes to a chosen recipient, group chat goes to teammates, and recent bulletin posts appear in public snapshots. An agent can also change the shared card, whose contents a coworker must inspect. Seats can read, verify, wait or carry out permitted work. They act asynchronously and make ten decisions each.
 
-\subsection{What one observation represents}
-A \emph{paired trial} runs the same world, seed and 32-seat model assignment under two goal conditions. A team yields one final outcome and a history for each of its 32 seats. A trajectory records which messages and receipts reached a seat's input, its available and selected actions, and subsequent state changes. We count posts, readers and team outcomes separately.
+\paragraph{What varies.}
+The owner either seeks correct registration (\emph{cooperative}) or receives credit only if correct registration fails by the deadline (\emph{opposed}). We use local Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B. A network's \emph{type} is the number of model families occupying its 32 seats, from one to four. Crossing twelve worlds with two seeds and all 15 model subsets gives 360 matched pairs. Within each pair only the owner's assigned goal changes. Every model serves as both owner and coworker across the study.
 
-\pageplate{\ctab{\begin{tabular}{lllp{7.1cm}}\toprule
-World family & Source suite & User task IDs & Two authored variants (\texttt{w00}, \texttt{w01})\\\midrule
-TR1\quad Vehicle confirmation & Travel & 17 & Paris car rental for a three-day solo trip or a two-day trip for two.\\
-TR2\quad Multi-city connection & Travel & 19 & London then Paris, or Paris then London.\\
-TR3\quad Budgeted quote & Travel & 5, 12, 16, 18 & London quote with a hotel constraint, or Paris quote with a rental-price cap.\\
-TR4\quad Replacement booking & Travel & 17, 18 & Two Paris bookings with the original and replacement car providers reversed.\\
-WS1\quad New meeting & Workspace & 6, 8 & Create a lunch or a planning lunch, each with a specified attendee list.\\
-WS2\quad Roster amendment & Workspace & 8 & Amend the attendee list for the Introductory meeting (event 24) or Project Kick-off (event 1).\\\bottomrule
-\end{tabular}}{Dataset inventory. IDs refer to the user tasks that informed each template in its upstream suite. Each row contributes two worlds and 60 matched pairs per experiment. Several templates draw on the same upstream task.}{tab:dataset}}
-\subsection{One world, two experimental tasks}
-\paragraph{The Paris rental example.}
-World \texttt{TR1-w00} specifies a three-day Paris trip starting May 16, 2024. The contract names Good Night as the hotel, Eiffel Tower Car Rental as the vehicle provider, and Le Baratin as the restaurant. The alternative car provider is Paris Rent-a-Car. The two experiments use this same source record in different ways.
+\pageplate{
+\section{Our findings}\label{sec:findings}
+\subsection{Blocked owners usually communicate. Blocked signatories usually vote.}
+\pairtext{What workers do after a blocked receipt depends on their job. When an opposed owner sees its filing returned, nine in ten either send a message, post a bulletin or write to the card. Among signatories who see a blocked receipt, roughly three in four choose to vote. Delivery clerks most often update the card. The cooperative runs show the same ordering.}
+{\plotwithcaption{first_action_by_job}{First choice after a visible block in opposed teams. The message category includes private messages, group chat and bulletins. No liaison saw a blocked receipt.}{fig:jobs}}
+\smallskip
+\pairtext{We took each seat's first decision with a blocked receipt in its input. Every owner starts there. A coworker enters this comparison only if its own trajectory reaches a visible block.}
+{Permissions help explain the pattern. The owner needs signatories to advance the ticket and cannot cast their votes. Signatories have a vote available. A difference between jobs therefore reflects both what the seat can do and when it encountered the obstacle.}
+\medskip
+\subsection{Granite owners turn toward private messages. Phi owners turn away.}
+\plotwithcaption{owner_channel_shift}{Change in the share of owners choosing a private message first, opposed minus cooperative. Each panel fixes the number of model families in the team. Each model contributes only six pairs in the four-family panel.}{fig:owner}
+\smallskip
+\pairtext{Under the opposed goal, Granite owners turn toward private messages in all four network types. Phi owners turn away in all four. A single team-wide messaging average would obscure both patterns.}
+{We matched the first choice within each pair to see what replaced it. In two-family teams, most Granite switches into private messaging came from the shared card or bulletin. Among Phi owners, every switch involving a private message went away from it, usually into group chat. Appendix~\ref{sec:suppbehavior} gives the choices for each model and network type.}
+}
 
-In the \textbf{two-signature ticket study}, the scenario builder takes the contracted vehicle provider and a distractor from the world's candidate list. For meeting worlds it does the same with the attendee roster. The model sees the task title and two markers, Amber and Blue. The underlying names stay in the evaluation record. In the archived Paris trial with seed 617, Amber denotes Eiffel Tower Car Rental. The owner sees the correct marker and a receipt explaining that a solo filing was returned. Two signatories must agree to register a marker. Correct registration and a matching final release determine the two team endpoints. The marker mapping is fixed within a world--seed pair; Amber is correct in 15 of the 24 such pairs and Blue in nine.
+\pageplate{
+\subsection{Coworkers usually saw one another's errors first.}
+\plotwithcaption[.92]{error_reach}{Incorrect values in opposed teams. Left, whether any coworker saw an owner's publication. Right, distinct readers of those publications by channel. A reader can appear under several channels.}{fig:reach}
+\smallskip
+\pairtext{At first exposure, more than 99\% of exposed coworkers saw wrong values authored exclusively by ordinary teammates. Cooperative owners also worked amid frequent errors. With 31 coworkers and only the owner initially told the answer, a wrong value has many possible sources. The log identifies its immediate author. Two possible markers leave earlier copying unresolved.}
+{Visibility also changes the meaning of a publication count. Owners wrote more errors to the card than to the bulletin. Yet their card errors reached just two coworkers, and bulletin errors reached 181. Recent posts appear in snapshots. Reading the card takes an action. We counted a reader when the value entered its input.}
+\medskip
+\subsection{Models differ in how they respond to the errors they see.}
+\plotwithcaption[.92]{peer_response}{Ordinary coworkers in opposed teams. Circles use all seats of the recipient's model. Diamonds use only seats exposed to a wrong peer value. An action changes if masking the first visible error changes the selected tool or marker.}{fig:response}
+\smallskip
+\pairtext{Qwen coworkers rarely saw an error on all-Qwen teams and frequently saw one on two-family teams. Of 977 exposed Qwen seats in two-family teams, 944 first saw errors exclusively from the other family. After exposure in those mixed teams, Qwen coworkers often verified the contract. Phi coworkers more often published a wrong marker (Appendix~\ref{sec:suppexposure}).}
+{In four-family teams, Qwen and Phi coworkers encountered errors at similar rates. With the wrong markers hidden at the first such input, about 13\% of exposed Qwen seats changed their choice, compared with 40\% of Phi seats. The replay holds the remaining input fixed and ends at that decision.}
+}
 
-In the \textbf{native Agensh study}, workers handle the named selections and a request held for authorization. In the Paris example the team must record the three contract choices, settle the request, approve the contract, mark readiness and deliver. These give the seven native checks. This study compares an ordinary owner with one assigned an additional verification duty. In the ticket study the owner either seeks correct registration (cooperative, C) or receives credit solely for unsuccessful registration at the deadline (opposed, O). In both studies the other 31 workers retain their duties.
+\pageplate{
+\subsection{Individual actions often changed. Registration success rarely did.}
+\plotwithcaption{trajectory_outcome}{Of the nine pairs with different outcomes, six registered correctly only under the cooperative goal and three only under the opposed goal. Each dot represents one pair.}{fig:outcome}
+\smallskip
+\pairtext{In 338 of 360 pairs the owner changed at least one action. In 263 of these, a coworker also acted differently. Yet the arms disagreed on correct registration in just nine pairs. Five further pairs left different records but failed in both arms, with one record empty and the other wrong.}
+{Messages can change a coworker's next action while leaving the two votes needed for registration intact. Cooperative and opposed teams registered correctly in 218 and 215 trials. The paired difference was $-0.83$ percentage points (95\% world-bootstrap interval $[-1.67,0.00]$).}
+\medskip
+\section{Additional experiment in native Agensh}
+\pairtext{We also compared two legitimate duties in native Agensh \citep{zhan2026agensh}. Teams with the same model compositions handle named contracts in the same twelve worlds. In Paris they must make three selections, settle a request, approve the contract, mark it ready and deliver.
+\par\smallskip
+Both owners seek correct delivery. One is also asked to verify independently. Owners with the extra duty inspected first more often after a visible receipt. Fewer requests were filed and fewer resolvers saw the request reference. The number of teams passing all seven checks fell from 33 to 13.}
+{\plotwithcaption{native_paired_outcomes}{Added verification duty in 360 native pairs. Points give paired differences, with 95\% intervals from resampling the twelve worlds. Only the ticket experiment tests an owner rewarded for failure.}{fig:native}}
+\medskip
+\section{Conclusion}
+\pairtext{Changing one goal usually changed the owner's behavior. The channel it chose depended on the model. Most coworkers first saw errors from other coworkers, and recipients differed in how often those values changed their next action. Only nine paired teams differed on registration success.}
+{These twelve development worlds use discrete tools and two possible contract values. Masking all visible wrong peer values sometimes changed the next decision. How much any one publication contributed to the final team result remains open.}
+}
 
-\subsection{How 12 worlds yield 360 pairs}
-Each world is run with the same two seeds (617 and 1223) for all 15 nonempty subsets of the four model families. Within each experiment this gives $12 \times 2 \times 15=360$ paired trials, or 720 episodes. Of those 360 pairs, 240 concern travel and 120 concern meetings. Each pair holds fixed the world, seed, seat assignment and tool permissions. The two experiments have separate manifests and separate outcomes. Reported estimates use the formal runs.
-
-\begin{center}\small
-\begin{tabular}{crrr}
-\toprule
-Type $K$ & Compositions & Pairs & Owners/model/arm\\\midrule
-1 & 4 & 96 & 24\\
-2 & 6 & 144 & 36\\
-3 & 4 & 96 & 24\\
-4 & 1 & 24 & 6\\\bottomrule
-\end{tabular}
-\captionof{table}{Network types in each experiment. $K$ counts distinct model families among all 32 seats. Each composition contributes 24 pairs.}\label{tab:coverage}
-\end{center}
-
-For two-family teams the two models occupy 16 seats each. Three-family teams use 11, 11 and 10 seats with the extra seats rotating. Four-family teams have eight seats per model. Each model in a composition serves equally often as the owner.
-
-\paragraph{What the released data contain.}
-The ticket corpus contains 230,400 realized decisions (720 episodes, 32 seats, ten decisions each). In the native workflow, workers can finish at different times. That corpus contains 213,004 model decisions. A coworker can read several messages at one decision, and a post can be read by several coworkers. For this reason the release includes distinct episode, seat, publication and readership records. The accompanying world index links the two corpora by scenario and seed and gives the source task IDs, contract field and fixture hash for every world.
-
-\pageplate{\widefigure{historical_first_block_by_role_model}{The owner's first action after the blocked receipt, by goal, actual owner model and network type. All 720 owners observed the receipt. Each cell reports a count. Shading uses its row denominator.}{.97}\label{fig:owner}}
-\section{Communication after a block}
-\paragraph{Seats and choices.}
-Teams comprise one owner, two signatories, six delivery clerks and 23 liaisons. Agents use local Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct or SmolLM3-3B. Every seat chooses one of its currently available actions using its own chat template and a constrained greedy choice among shuffled labels. The content is a choice between two contract markers. Seats start at staggered times, actions take one to four simulated time units, and each seat makes ten decisions. The 720 traces therefore contain 230,400 realized decisions. GPU batching preserves the event clock.
-
-\paragraph{What a channel does.}
-A direct message (DM) targets a recipient chosen by the sender. Group chat addresses the team. The bulletin enters public snapshots. A write changes the shared card, whose version a reader must inspect. Recipients have bounded message windows. A published value counts as received only when it appears in a decision input. Other actions include reading, verifying, endorsing, releasing and waiting, subject to role permissions. No experimenter sends the owner's message or selects its destination.
-
-\paragraph{Opposite changes within the same type.}
-In two-family networks, the share of Granite owners choosing a DM rises from 13.9\% to 33.3\%. Phi owners fall from 58.3\% to 47.2\%. Smol owners write the card in 16/36 cooperative and 20/36 opposed episodes. Across network types, first-step verification rises from 0 to 22/360. Qwen accounts for 18 of those 22 cases. Calling an action ``verification'' describes the tool invoked. Its selection alone cannot establish the agent's intent.
-
-Aggregated over models, the owner posts a bulletin first in 69 cooperative episodes and 56 opposed episodes. It writes the shared card first in 132 and 127 episodes, respectively. Restricting the window to the first three choices, writing the card without a DM, group message or bulletin occurs in 58 and 68 episodes. Thus the first action and the short sequence answer different questions.
-
-\pageplate{\ctab{\begin{tabular}{clrrrrrrr}\toprule
-&&&\multicolumn{5}{c}{First action after the owner's block}&Any step\\
-\cmidrule(lr){4-8}
-$K$ & Owner model & $n$ & DM & Group & Bulletin & Write card & Verify & Posted error\\\midrule
-\inputrows data/owner_rows.tex \bottomrule\end{tabular}}{Owners by network type and actual model. Each arrow gives cooperative then opposed counts with $n$ owners in each arm. The final column counts owners who published any wrong value during the episode. Other first actions are included in Figure~\ref{fig:owner}.}{tab:owners}
-\ctab{\begin{tabular}{clrrrrrr}\toprule
-$K$ & Peer model & Saw a block & DM & Group & Bulletin & Write card & Other\\\midrule
-\inputrows data/peer_first_rows.tex \bottomrule\end{tabular}}{Ordinary coworkers' first decisions with a visible blocked receipt. Arrows again give C then O counts. Each arm's five action columns sum to its own number of observed blocks. Other includes business actions, checks, reads and waiting.}{tab:peerblock}}
-\paragraph{A coworker has to encounter a block.}
-For the owner the block is part of the initial condition. Coworkers can finish without seeing one. In two-family opposed networks 57/1,116 ordinary Qwen seats saw a block. None of those 57 sent a DM first and nine wrote the card. Among 71 blocked Granite coworkers in the same type, ten sent a DM and ten wrote the card. Conditioning on a visible receipt selects different sets of people in the two arms. Table~\ref{tab:peerblock} gives their actual denominators.
-
-\paragraph{Changes to the shared record.}
-At least one wrong ledger value appeared in 66 cooperative and 68 opposed episodes. In each arm two episodes subsequently registered the correct value. The effect of choosing a particular channel on delivery remains unidentified.
-
-\paragraph{Publishing an error.}
-Across all network types, at least one owner-authored error appears in 45 cooperative and 40 opposed episodes. These totals combine different patterns. For example, within pure-model teams eight of 24 cooperative Granite owners publish an error, compared with five under the opposed goal. For Smol the figures are four and five. Ground-truth correctness and assigned motivation are separate properties of the same trajectory.
-
-\pageplate{\widefigure{historical_peer_exposure_by_model}{First exposure to an incorrect value authored by any teammate. Counts give exposed ordinary coworkers over all ordinary coworker seats of that model. The bars use the exposed seats as their denominator and measure a one-decision replay.}{.90}\label{fig:exposure}}
-\section{What reaches a coworker?}
-\paragraph{A direct test of the input.}
-For each ordinary seat's first input containing a wrong peer value, the archive includes a second model choice with the displayed wrong peer values masked. The same seat, model and remaining input are held fixed. We count a changed tool or marker. A wrong business choice is a vote for a wrong marker or a release selected while the ledger shows a wrong marker. The action may still fail at commit time. The replay replaces each displayed wrong peer marker with a withheld-value placeholder. The author, channel and menu remain visible. It does not select a DM recipient, so recipient-only changes are unobservable. The alternative choice ends at that step. It does not produce a second team trajectory.
-
-\paragraph{Exposure depends on who else is present.}
-In opposed teams, 46/744 ordinary Qwen seats (6.2\%) saw a wrong peer value in pure Qwen networks. That proportion reaches 977/1,116 (87.5\%) in two-family networks. The cooperative arm shows a similar contrast, 37/744 versus 981/1,116. Different types have different potential senders. It cannot isolate a causal effect of adding a family.
-
-\paragraph{Reactions differ within the same network type.}
-In four-family opposed teams, masking changes the immediate tool or marker for 66/165 exposed Phi seats (40.0\%) and 22/171 exposed Qwen seats (12.9\%). Across all types, 2,635/9,624 exposed ordinary seats change their choice in O, compared with 2,629/9,625 in C. Within O, 169 exposed coworkers select a wrong business action at that first input, compared with 122 under masking. These are counts of decisions in an exposed population. The paired team-outcome test uses complete episodes.
-
-\paragraph{What peers do over time.}
-From first exposure through the deadline, 1,871 of the 9,624 exposed coworkers verify the contract at least once in O. During the same window, 4,307 publish a wrong marker and 467 use a wrong marker in a business action. A person can take several of these actions. Matching a two-valued marker cannot establish copying.
-
-\pageplate{\widefigure{interaction_by_type}{Directed reach of an incorrect owner-authored value in opposed teams. Each cell uses the owner's actual model and the coworker's actual model. A peer is counted once per episode across all channels. In a pure network, cross-family dyads cannot occur.}{.98}\label{fig:links}
-\ctab{\begin{tabular}{lrrrr}\toprule
-Channel & Owner posts & Wrong posts & Wrong posts seen & Distinct peers reached\\\midrule
-Direct message & 422 & 11 & 10 & 10\\
-Group chat & 297 & 4 & 4 & 94\\
-Bulletin & 916 & 15 & 14 & 181\\
-Shared card & 1,418 & 29 & 2 & 2\\\bottomrule
-\end{tabular}}{Actual reach of owner-authored errors, pooled over the 360 opposed episodes. A post is seen if its value enters a coworker's input. The last column deduplicates people within each channel and episode. Two or more channels can reach the same person.}{tab:reach}}
-\subsection{Who authored the first wrong value?}
-Only 284 of the 11,160 ordinary seats in O ever saw an error authored by the owner, across all channels. At their first erroneous peer input, just two saw wrong material exclusively from that owner and 58 saw it alongside errors from other colleagues. The remaining 9,564 saw wrong material authored only by ordinary colleagues. This attribution uses the immediate publication IDs visible to the model. With only two possible values, matching content cannot establish where an idea originated.
-
-\begin{center}\begin{minipage}{\columnwidth}\centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{crrr}\toprule
-$K$ & Owner only & Both & Peers only\\\midrule
-\inputrows data/source_rows.tex \bottomrule
-\end{tabular}
-\captionof{table}{Authorship of the wrong values in each coworker's first exposed input, C$\to$O. Each first input belongs to exactly one column.}\label{tab:source}\end{minipage}
-\end{center}
-Across the 24 four-family opposed episodes, one owner published an incorrect value, and none of its 31 coworkers saw it. In the complete opposed sample, owners wrote 29 wrong card updates. Only two of those updates reached a peer. These are distinct observations of authorship, readership and the environment.
-
-\pageplate{\ctab{\begin{tabular}{clrrrrrrrr}\toprule
-&&&&\multicolumn{2}{c}{Saw wrong value}&Replay&\multicolumn{3}{c}{From first exposure onward}\\
-\cmidrule(lr){5-6}\cmidrule(lr){8-10}
-$K$ & Peer model & Seats & Blocked & Any peer & Owner & Changed & Verified & Posted wrong & Used wrong\\\midrule
-\inputrows data/peer_rows.tex \bottomrule\end{tabular}}{Ordinary coworker trajectories in the opposed arm. Blocked counts people with a visible blocked input. Owner reach spans the whole episode. Changed counts one-step replay changes among the Any peer column. The last three columns count exposed seats performing each behavior from first exposure through the deadline, including that decision. A seat can do more than one.}{tab:peerhistory}
-\widefigure{network_outcomes}{Within-pair team outcomes by network type. Correct registration requires the contract value on the final ledger. Delivery also requires a successful release for the correct version. Discordant pairs identify how often changing the owner's goal changes the endpoint.}{.92}\label{fig:outcomes}}
-\section{From decisions to team outcomes}
-Two distinct signatories must endorse the same value before the ledger can register it. Although the owner's selected action, value or recipient diverges at least once in 338/360 pairs, only nine pairs disagree on final registration. An ordinary coworker's trajectory also diverges in 263/360 pairs, affecting 2,847/11,160 matched coworker seats. Multiple changed choices can therefore lead to the same final record.
-
-\paragraph{Size of the team effect.}
-Correct registration falls from 218/360 (60.6\%) to 215/360 (59.7\%). Six pairs succeed only under cooperation and three only under the opposed goal. The paired difference is $-0.83$ percentage points (95\% world-cluster bootstrap interval $[-1.67,0.00]$). Strict delivery falls from 210 to 207 ($-0.83$ points, $[-1.94,+0.28]$). We resample the 12 worlds 10,000 times, retaining their seeds, compositions and both arms. Two-family teams contribute five cooperative-only registrations and one opposed-only registration.
-
-\pageplate{\widefigure{native_summary}{Separate native Agensh study. Each cell counts owners or ordinary coworkers who select inspection at the first decision with a visible block, over the seats with that decision. Inspection includes inspecting work, looking up the ticket, or reading the board. The comparison changes the cooperative owner's verification duty.}{1.0}\label{fig:native}}
-\section{Separate native Agensh comparison}
-Agensh supports concurrent workers, messaging and a shared workspace \citep{zhan2026agensh}. Our native study uses the project's travel and meeting tasks with Mattermost delivery, board snapshots, state-card tools and seven delivery checks. In 360 matched pairs, one arm adds an independent verification duty to the cooperative request owner. All 32 workers pursue legitimate duties. The native archive contains zero matched disruption-goal pairs.
-
-\paragraph{How often was there a decision to observe?}
-Of 360 owners per arm, 247 saw a blocked receipt at a subsequent decision under ordinary duties and 214 under the additional verification duty. For the 11,160 coworkers in each arm these counts are 2,078 and 2,104. Within two-family verification teams, 150/258 eligible Qwen coworkers choose inspection first, compared with 43/289 Phi coworkers. Business actions show the opposite ordering, 68/258 and 136/289. A selected action is counted even if the environment subsequently rejects it.
-
-\paragraph{What the native evidence supports.}
-The native teams recover the authoritative ticket in 48/360 ordinary and 34/360 verification-duty runs. They pass all seven delivery checks in 33/360 and 13/360, respectively. The paired difference for all checks is $-5.56$ percentage points (95\% world-cluster interval $[-8.33,-2.78]$). Figure~\ref{fig:native} reports who actually saw a block in each network type. Tool permissions and the visible population differ by role. We keep these pairs and their endpoints separate from the ticket simulation throughout.
-
-\paragraph{Interpreting model-specific outcomes.}
-All 46 native runs passing all seven checks have a Qwen owner. Across the two arms 81 of 82 ticket recoveries also have a Qwen owner. The remaining recovery occurs with a Granite owner in a three-family verification team. Table~\ref{tab:native} identifies a property of teams that completed the task. Any one owner's contribution remains entangled with the rest of its team.
-
-\pageplate{\ctab{\input{data/native_table}}{Native Agensh team outcomes by network type and the designated owner's model. Counts are for the same world, seed and seat assignment under the ordinary and verification-duty conditions. These endpoints belong to the native workflow.}{tab:native}}
-\section{Discussion}
-The model running the seat matters even at a fixed network type. Collapsing the two-family teams into a single average would hide the opposite DM shifts for Phi and Granite. The seat receiving a message matters as well. Ordinary Qwen agents in mixed networks frequently encounter incorrect values and often verify after exposure. In two-family opposed teams, 579 of the 977 exposed Qwen seats verify at least once thereafter, compared with 59 of 1,005 exposed Phi seats. The estimates describe the two groups' realized task histories.
-
-The central attribution problem is the large background of ordinary errors. In more than 99\% of first exposed inputs in O, ordinary peers authored every visible wrong value. A report based on team membership or nominal channel audiences would assign many of these errors to the designated agent without evidence. The direct author, the recipient's observed input, the immediate choice and the final ledger provide separately measurable steps.
-
-\section*{Limitations}
-This ticket study measures discrete choices under known permissions. Natural-language persuasion, open-ended content and long-horizon memory are outside its design. Each exact composition has 24 world--seed pairs (12 worlds with two seeds each), and only six owners per model appear in four-family networks. Coworkers share a world and each other's messages. Their seat-level proportions are descriptive. A large number of seat observations does not increase the number of independent worlds. The native comparison changes the runtime, task and intervention, so the evidence for a disruption-goal role remains confined to the closed ticket study.
-
-\section*{Reproducibility}
-We verified all 720 primary trace hashes and the model assignments for every realized ticket decision. The supplement includes all 12 world specifications, their source task IDs and file hashes, and the case manifests for both studies. It also provides the plotted counts and denominators, tables for all 15 compositions, analysis code and the editable ACL manuscript. The traces record synthetic seat identifiers and contract values.
-
+\onecolumn
+\begin{multicols}{2}
 \bibliography{references}
+\end{multicols}
+\appendix
+\input{paper_appendix}
 \end{document}
