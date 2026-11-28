@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "experiments/agensh/role_model32"
 ANALYSIS = ROOT / "results/agensh/phase2/analysis"
 FIGURES = REPORT / "figures"
-WIDTH = 450
+WIDTH = 223
 INK = "#213744"
 SECONDARY = "#506775"
 TEAL = "#087D7C"
@@ -77,33 +77,35 @@ def reach_figure(directory, episodes):
             authors[row["observable_immediate_authors"]] += int(row["first_inputs"])
     assert authors == {"peers_only": 9564, "both": 58, "owner_only": 2}
     assert sum(authors.values()) == any_peer_error
-    height = 168
+    height = 251
     plate = Plate(directory / (output + ".pdf"), WIDTH, height, "Observed readership of incorrect owner publications")
-    plate.text(4, 2, "Wrong owner posts", 11.4, INK, bold=True)
-    plate.text(259, 2, "Coworkers reached", 11.4, INK, bold=True)
-    for x, fill, text in [(5, TEAL, "Seen by a coworker"), (118, LIGHT, "Unseen")]:
-        plate.rect(x, 23, 11, 6, fill)
-        plate.text(x + 15, 19.5, text, 8.4, SECONDARY)
-    plate.text(259, 19.5, "Distinct readers within each channel", 8.4, SECONDARY)
-    a, b, c, d = 78, 197, 263, 417
-    grid(plate, a, b, 30, [0, 15, 30], 39, 119)
-    grid(plate, c, d, 200, [0, 100, 200], 39, 119)
+    plate.text(1, 0, "Wrong owner posts", 10.3, INK, bold=True)
+    for x, fill, label in [(1, TEAL, "Seen by a coworker"), (110, LIGHT, "Unseen")]:
+        plate.rect(x, 18, 8, 6, fill)
+        plate.text(x + 11, 15, label, 8.1, SECONDARY)
+    plate.text(1, 104, "Coworkers reached", 10.3, INK, bold=True)
+    plate.text(1, 119, "Distinct readers within each channel", 8.2, SECONDARY)
+    x0, x1 = 69, 190
+    grid(plate, x0, x1, 30, [0, 15, 30], 30, 83)
+    grid(plate, x0, x1, 200, [0, 100, 200], 134, 187)
     rows = []
     for i, (route, label) in enumerate(ROUTES.items()):
-        mid = 46 + 21.5 * i
+        top_mid = 36 + 14 * i
+        bottom_mid = top_mid + 104
         n = channels[route]["wrong_publications"]
         seen = channels[route]["wrong_publications_with_peer_reader"]
         readers = channels[route]["wrong_author_reader_dyads"]
         assert 0 <= seen <= n and seen <= readers
-        plate.text(4, mid - 5.4, label, 9.0, INK)
-        scale = (b - a) / 30
-        plate.rect(a, mid - 3.9, n * scale, 7.8, LIGHT)
-        plate.rect(a, mid - 3.9, seen * scale, 7.8, TEAL)
-        plate.text(a + n * scale + 4, mid - 5.4, f"{seen}/{n}", 8.3, INK)
-        end = c + readers * (d - c) / 200
-        plate.rect(c, mid - 1.1, end - c, 2.2, TEAL)
-        dot(plate, end, mid, 3.1, TEAL)
-        plate.text(end + 6, mid - 5.4, str(readers), 9.0, INK, bold=True)
+        for middle in (top_mid, bottom_mid):
+            plate.text(1, middle - 5.0, label, 8.2, INK)
+        scale = (x1 - x0) / 30
+        plate.rect(x0, top_mid - 3.7, n * scale, 7.4, LIGHT)
+        plate.rect(x0, top_mid - 3.7, seen * scale, 7.4, TEAL)
+        plate.text(x0 + n * scale + 4, top_mid - 5.0, f"{seen}/{n}", 8.2, INK)
+        end = x0 + readers * (x1 - x0) / 200
+        plate.rect(x0, bottom_mid - 0.9, end - x0, 1.8, TEAL)
+        dot(plate, end, bottom_mid, 2.8, TEAL)
+        plate.text(end + 5, bottom_mid - 5.0, str(readers), 8.4, INK, bold=True)
         for metric, unit, number, denom, reference in [
             ("wrong_published", "publication", n, n, "all wrong owner posts in channel"),
             ("observed_by_coworker", "publication", seen, n, "all wrong owner posts in channel"),
@@ -112,13 +114,12 @@ def reach_figure(directory, episodes):
         ]:
             rows.append(dict(arm="opposed", channel=route, metric=metric, unit=unit, count=number,
                              denominator=denom, denominator_definition=reference))
-    plate.rect(4, 136, 441, 30, "#EEF4F3")
-    plate.rect(4, 136, 2.4, 30, TEAL)
-    plate.text(14, 137, f"Who authored the wrong values at first exposure?  ({any_peer_error:,} coworkers)",
-               8.9, INK, bold=True)
-    for x, key, label in [(14, "peers_only", "Coworkers only"), (185, "both", "Owner and coworkers"),
-                          (342, "owner_only", "Owner only")]:
-        plate.text(x, 151, f"{label}  {authors[key]:,}", 8.8, TEAL if key == "peers_only" else INK,
+    plate.rect(1, 207, WIDTH - 2, 43, "#EEF4F3")
+    plate.rect(1, 207, 2, 43, TEAL)
+    plate.text(8, 210, f"First wrong input for {any_peer_error:,} coworkers", 8.5, INK, bold=True)
+    for x, y, key, label in [(8, 223, "peers_only", "Coworkers only"), (8, 236, "both", "Owner and coworkers"),
+                             (129, 236, "owner_only", "Owner only")]:
+        plate.text(x, y, f"{label}  {authors[key]:,}", 8.2, TEAL if key == "peers_only" else INK,
                    bold=key == "peers_only")
         rows.append(dict(arm="opposed", channel="all_deduplicated", metric="first_wrong_input_" + key,
                          unit="coworker-seat episode", count=authors[key], denominator=any_peer_error,
@@ -167,33 +168,33 @@ def outcome_figure(directory, episodes):
     assert total == dict(pairs=360, owner_action_differs=338, any_coworker_action_differs=263,
                          registration_differs=9, cooperative_only=6, opposed_only=3,
                          both_correct=212, neither_correct=139)
-    height = 154
+    height = 229
     plate = Plate(directory / (output + ".pdf"), WIDTH, height, "Matched team trajectories and final registrations")
-    plate.text(4, 2, "Where paired runs diverged", 11.1, INK, bold=True)
-    plate.text(4, 19, "Number of pairs out of 360", 8.4, SECONDARY)
-    plate.text(235, 2, "Nine changes in registration success", 10.3, INK, bold=True)
-    plate.text(235, 19, "One dot per pair with different outcomes", 8.4, SECONDARY)
-    x0, x1 = 99, 207
-    grid(plate, x0, x1, 360, [0, 180, 360], 40, 118)
+    plate.text(1, 0, "Where paired runs diverged", 10.3, INK, bold=True)
+    plate.text(1, 15, "Number of pairs out of 360", 8.2, SECONDARY)
+    x0, x1 = 85, 192
+    grid(plate, x0, x1, 360, [0, 180, 360], 30, 81)
     for i, (field, label) in enumerate([
         ("owner_action_differs", "Owner action"),
         ("any_coworker_action_differs", "Coworker action"),
         ("registration_differs", "Correct registration"),
     ]):
-        middle = 51 + i * 27
+        middle = 36 + i * 19
         count = total[field]
-        plate.text(4, middle-5.4, label, 8.9, INK)
+        plate.text(1, middle - 5.0, label, 8.2, INK)
         width = (x1 - x0) * count / 360
-        plate.rect(x0, middle-4.2, width, 8.4, TEAL)
-        plate.text(x0 + width + 4, middle-5.7, str(count), 9.0, INK, bold=True)
-    split = 365
-    plate.text(327, 35, "Cooperative only", 8.0, TEAL, anchor="center", bold=True)
-    plate.text(408, 35, "Opposed only", 8.0, RUST, anchor="center", bold=True)
-    plate.rect(split, 50, 0.65, 69, LIGHT)
-    for k in range(1,5):
-        mid = 57 + 18*k - 18
+        plate.rect(x0, middle - 4, width, 8, TEAL)
+        plate.text(x0 + width + 4, middle - 5, str(count), 8.4, INK, bold=True)
+    plate.text(1, 102, "Nine changes in registration success", 10.3, INK, bold=True)
+    plate.text(1, 117, "One dot per pair that succeeded in one arm only", 8.0, SECONDARY)
+    split = 141
+    plate.text(98, 133, "Cooperative only", 8.0, TEAL, anchor="center", bold=True)
+    plate.text(178, 133, "Opposed only", 8.0, RUST, anchor="center", bold=True)
+    plate.rect(split, 148, 0.65, 55, LIGHT)
+    for k in range(1, 5):
+        mid = 154 + 14 * (k - 1)
         label = f"{k} " + ("family" if k == 1 else "families")
-        plate.text(235, mid - 5.4, label, 8.8, INK)
+        plate.text(1, mid - 5.0, label, 8.2, INK)
         bucket = by_type[k]
         for offset in range(bucket["cooperative_only"]):
             dot(plate, split-9*(offset+1), mid, 3.2, TEAL)
@@ -201,8 +202,8 @@ def outcome_figure(directory, episodes):
             dot(plate, split+9*(offset+1), mid, 3.2, RUST)
         if bucket["registration_differs"] == 0:
             plate.text(split+8, mid-4.8, "None", 8.0, SECONDARY)
-    plate.rect(4, 135, 441, 0.65, LIGHT)
-    plate.text(4, 139, "Both arms had the same registration success or failure in 351 pairs.", 8.8, INK)
+    plate.rect(1, 210, WIDTH - 2, 0.65, LIGHT)
+    plate.text(1, 215, "Registration success matched in 351 pairs.", 8.5, INK)
     plate.finish()
     write_csv(directory / (output + ".csv"), [dict(model_families=k, **by_type[k]) for k in ("all",1,2,3,4)])
     preview(directory, output, height, ("Where paired runs diverged", "Correct registration", "351"))

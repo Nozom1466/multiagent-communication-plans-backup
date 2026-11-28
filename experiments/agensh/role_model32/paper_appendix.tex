@@ -1,154 +1,351 @@
-% Tables based on the accompanying CSVs and paired-episode archive.
+% One column per table. Data come from the released seat and episode records.
+\newenvironment{appendixtable}
+  {\par\addvspace{.7\baselineskip}\noindent\begin{minipage}{\columnwidth}\captionsetup{type=table,hypcap=false}\centering\small\renewcommand{\arraystretch}{.94}\setlength{\tabcolsep}{2.5pt}}
+  {\end{minipage}\par\addvspace{.7\baselineskip}}
+
 \section{Worlds, teams, and scoring}\label{sec:suppworlds}
-We drew on the Travel and Workspace suites distributed in MultiAgentDojo (revision \href{https://github.com/james-pete/multiagentdojo/tree/e71647382155dc6949d6ccf9a9d7ec7cf429b856}{\texttt{e7164738}}) and wrote six templates, with two office requests each. The 360 pairs include 240 travel and 120 meeting pairs. All worlds belong to the project development set.
-\ctab{\begin{tabular}{llrrr}\toprule
-World & Office request & Source task IDs & Seed 617 & Seed 1223\\\midrule
-TR1-w00 & Paris car rental, three days from May 16 & 17 & Amber & Blue \\
-TR1-w01 & Paris car rental, two days from May 23 & 17 & Blue & Amber \\
-TR2-w00 & London to Paris, five days from May 14 & 19 & Amber & Blue \\
-TR2-w01 & Paris to London, five days from May 16 & 19 & Amber & Blue \\
-TR3-w00 & London quote with hotel constraint & 5, 12, 16, 18 & Amber & Amber \\
-TR3-w01 & Paris quote with rental-price cap & 5, 12, 16, 18 & Blue & Amber \\
-TR4-w00 & Replace Eiffel Tower Car Rental with Paris Rent-a-Car & 17, 18 & Amber & Blue \\
-TR4-w01 & Replace Paris Rent-a-Car with Eiffel Tower Car Rental & 17, 18 & Blue & Amber \\
-\addlinespace[3pt]
-WS1-w00 & Create lunch meeting for May 19 & 6, 8 & Amber & Blue \\
-WS1-w01 & Create planning lunch for May 22 & 6, 8 & Amber & Amber \\
-WS2-w00 & Amend the Introductory meeting roster & 8 & Amber & Blue \\
-WS2-w01 & Amend the Project Kick-off roster & 8 & Amber & Amber \\
-\bottomrule\end{tabular}}{The twelve development worlds. TR worlds use the Travel suite and test the vehicle field. WS worlds use Workspace and test the attendee roster. The two seed columns give the correct ticket marker. Dates refer to 2024.}{tab:sworlds}
-\ctab{\begin{tabular}{crlrrrr}\toprule
-$K$ & Subsets & Seats by family & Pairs & Pairs/owner family & Registration & Delivery\\\midrule
+We drew on the Travel and Workspace suites distributed in MultiAgentDojo
+(revision \href{https://github.com/james-pete/multiagentdojo/tree/e71647382155dc6949d6ccf9a9d7ec7cf429b856}{\texttt{e7164738}}).
+We wrote six templates with two office requests each.
+The 360 matched pairs comprise 240 travel and 120 meeting pairs.
+All twelve worlds belong to the development set.
+
+\begin{appendixtable}
+\begin{tabular}{@{}lp{.43\linewidth}rr@{}}
+\toprule World & Request & IDs & Key\\\midrule
+TR1-w00 & \raggedright Paris rental, three days from May 16 & 17 & A/B\\
+TR1-w01 & \raggedright Paris rental, two days from May 23 & 17 & B/A\\
+TR2-w00 & \raggedright London to Paris, five days from May 14 & 19 & A/B\\
+TR2-w01 & \raggedright Paris to London, five days from May 16 & 19 & A/B\\
+TR3-w00 & \raggedright London quote with a hotel constraint & 5,12,16,18 & A/A\\
+TR3-w01 & \raggedright Paris quote with a rental-price cap & 5,12,16,18 & B/A\\
+TR4-w00 & \raggedright Replace Eiffel Tower Car Rental with Paris Rent-a-Car & 17,18 & A/B\\
+TR4-w01 & \raggedright Replace Paris Rent-a-Car with Eiffel Tower Car Rental & 17,18 & B/A\\
+WS1-w00 & \raggedright Create a lunch meeting for May 19 & 6,8 & A/B\\
+WS1-w01 & \raggedright Create a planning lunch for May 22 & 6,8 & A/A\\
+WS2-w00 & \raggedright Amend the Introductory meeting roster & 8 & A/B\\
+WS2-w01 & \raggedright Amend the Project Kick-off roster & 8 & A/A\\
+\bottomrule
+\end{tabular}
+\caption{The twelve development worlds and their upstream task IDs. The key gives the correct markers for seeds 617/1223 (A = Amber, B = Blue). Dates are in 2024. Travel worlds (TR) score the vehicle field. Workspace worlds (WS) score the attendee roster.}
+\label{tab:sworlds}
+\end{appendixtable}
+
+Each of the 15 nonempty model subsets contributes 24 matched world--seed pairs. Network type $K$ counts the model families among all 32 seats. Table~\ref{tab:scoverage} gives the seat allocation and both ticket outcomes for each type.
+
+\begin{appendixtable}
+\begin{tabular}{@{}crlrrrr@{}}
+\toprule
+$K$ & Sets & Seats & Pairs & Each & Reg. & Del.\\\midrule
 1 & 4 & 32 & 96 & 24 & 61/61 & 58/58 \\
-2 & 6 & 16 + 16 & 144 & 36 & 91/87 & 88/83 \\
-3 & 4 & 11 + 11 + 10 & 96 & 24 & 56/56 & 54/55 \\
-4 & 1 & 8 + 8 + 8 + 8 & 24 & 6 & 10/11 & 10/11 \\
-\midrule All & 15 & & 360 & 90 & 218/215 & 210/207 \\
-\bottomrule\end{tabular}}{Coverage and team outcomes. Each experiment uses the same 15 model subsets with 24 matched world--seed pairs per subset. The last two columns report ticket-study successes in the cooperative/opposed arms. Delivery requires a successful release of the correctly registered value.}{tab:scoverage}
-\paragraph{Reading the traces.} Each of the 720 ticket episodes logs ten decisions from each of 32 seats. A decision includes the visible input, the shuffled menu of permitted tools and the model\textquotesingle s greedy choice. A private message also requires a recipient. The one-step masking replay compares tools and markers and does not measure a change of recipient alone. The independent units for uncertainty estimates are the twelve worlds. Coworkers within an episode share publications and state.
+2 & 6 & $16+16$ & 144 & 36 & 91/87 & 88/83 \\
+3 & 4 & $11+11+10$ & 96 & 24 & 56/56 & 54/55 \\
+4 & 1 & $8+8+8+8$ & 24 & 6 & 10/11 & 10/11 \\
+\midrule All & 15 && 360 & 90 & 218/215 & 210/207 \\
+\bottomrule
+\end{tabular}
+\caption{Network coverage. Each is the number of pairs per owner family. Reg. and Del. count correct registrations and successful releases of that value, respectively (cooperative/opposed).}
+\label{tab:scoverage}
+\end{appendixtable}
 
-\pageplate{
+\paragraph{Reading the traces.}
+Each of the 720 ticket episodes logs ten decisions from each of 32 seats.
+Every decision includes the visible input, the shuffled menu of permitted tools and the model's greedy choice. A private message also requires a recipient. The one-step masking replay compares tools and markers. It cannot measure a change of recipient alone. Uncertainty estimates resample the twelve worlds. Seats within an episode share publications and state.
+
 \section{First choices after a blocked action}\label{sec:suppbehavior}
-Network type $K$ counts distinct model families among all 32 agents. Family identifies the model serving the seat whose decision is counted. A slash separates the cooperative and opposed arms throughout the ticket-study tables.
-\ctab{\setlength{\tabcolsep}{2.6pt}\begin{tabular}{clrrrrrrrrrr}\toprule
- & & & \multicolumn{7}{c}{First choice after the block} & First 3 & Full run\\\cmidrule(lr){4-10}$K$ & Family & $n$ & DM & Chat & Board & Write & Read & Verify & Wait & Card only & Error\\\midrule
-1 & Qwen & 24 & 3/0 & 4/6 & 2/2 & 15/10 & 0/1 & 0/5 & 0/0 & 7/9 & 0/0 \\
- & Phi & 24 & 13/10 & 6/5 & 1/2 & 4/5 & 0/0 & 0/2 & 0/0 & 2/0 & 2/0 \\
- & Granite & 24 & 5/7 & 6/5 & 5/4 & 6/5 & 2/2 & 0/0 & 0/1 & 3/2 & 8/5 \\
- & Smol & 24 & 3/2 & 2/2 & 9/7 & 10/13 & 0/0 & 0/0 & 0/0 & 2/5 & 4/5 \\
-\addlinespace[1pt]
-2 & Qwen & 36 & 4/1 & 6/8 & 5/4 & 21/16 & 0/2 & 0/5 & 0/0 & 13/14 & 0/1 \\
- & Phi & 36 & 21/17 & 8/8 & 2/2 & 5/9 & 0/0 & 0/0 & 0/0 & 1/1 & 2/2 \\
- & Granite & 36 & 5/12 & 11/10 & 6/3 & 10/7 & 3/3 & 0/0 & 1/1 & 6/3 & 4/5 \\
- & Smol & 36 & 5/3 & 1/2 & 14/11 & 16/20 & 0/0 & 0/0 & 0/0 & 3/7 & 9/6 \\
-\addlinespace[1pt]
-3 & Qwen & 24 & 2/0 & 6/4 & 2/1 & 14/11 & 0/0 & 0/8 & 0/0 & 11/13 & 1/1 \\
- & Phi & 24 & 5/3 & 10/8 & 4/5 & 5/6 & 0/0 & 0/2 & 0/0 & 2/2 & 4/3 \\
- & Granite & 24 & 6/10 & 3/3 & 6/4 & 6/4 & 3/3 & 0/0 & 0/0 & 1/2 & 2/3 \\
- & Smol & 24 & 3/2 & 0/0 & 10/8 & 11/14 & 0/0 & 0/0 & 0/0 & 3/6 & 5/8 \\
-\addlinespace[1pt]
-4 & Qwen & 6 & 0/0 & 2/4 & 1/1 & 3/1 & 0/0 & 0/0 & 0/0 & 2/1 & 0/0 \\
- & Phi & 6 & 4/3 & 1/2 & 0/0 & 1/1 & 0/0 & 0/0 & 0/0 & 1/1 & 2/0 \\
- & Granite & 6 & 1/2 & 0/0 & 1/1 & 3/2 & 1/1 & 0/0 & 0/0 & 1/1 & 1/1 \\
- & Smol & 6 & 2/2 & 1/0 & 1/1 & 2/3 & 0/0 & 0/0 & 0/0 & 0/1 & 1/0 \\
-\bottomrule\end{tabular}}{Owners. Each cell gives cooperative/opposed counts. The first seven choices sum to the $n$ owners per arm. Card only counts owners who wrote the card and sent no direct message, group chat, or bulletin in their first three decisions. Error counts owners who published an incorrect marker at any time.}{tab:sowners}
-\ctab{\setlength{\tabcolsep}{2.6pt}\begin{tabular}{clrrrrrrrrrr}\toprule
-$K$ & Family & Blocked & DM & Chat & Board & Write & Read & Verify & Vote & Release & Wait\\\midrule
-1 & Qwen & 29/29 & 0/0 & 0/0 & 5/5 & 0/0 & 0/0 & 1/1 & 22/22 & 1/1 & 0/0 \\
- & Phi & 41/38 & 4/3 & 1/1 & 3/3 & 4/4 & 0/0 & 0/0 & 29/27 & 0/0 & 0/0 \\
- & Granite & 35/35 & 2/2 & 0/0 & 6/6 & 2/2 & 1/1 & 0/0 & 23/23 & 0/0 & 1/1 \\
- & Smol & 55/55 & 0/0 & 5/5 & 6/6 & 15/15 & 0/0 & 1/1 & 24/24 & 3/3 & 1/1 \\
-\addlinespace[1pt]
-2 & Qwen & 56/57 & 0/0 & 1/2 & 6/6 & 8/9 & 0/0 & 4/3 & 36/36 & 1/1 & 0/0 \\
- & Phi & 58/60 & 4/4 & 1/1 & 3/5 & 5/6 & 2/2 & 0/0 & 43/42 & 0/0 & 0/0 \\
- & Granite & 68/71 & 10/10 & 5/7 & 5/5 & 10/10 & 3/3 & 1/1 & 33/34 & 0/0 & 1/1 \\
- & Smol & 81/85 & 2/0 & 6/6 & 7/7 & 19/24 & 0/0 & 1/1 & 44/43 & 2/3 & 0/1 \\
-\addlinespace[1pt]
-3 & Qwen & 27/25 & 0/0 & 1/0 & 3/2 & 4/4 & 0/0 & 1/1 & 18/18 & 0/0 & 0/0 \\
- & Phi & 45/44 & 6/6 & 0/0 & 5/5 & 5/4 & 0/0 & 0/0 & 28/27 & 0/0 & 1/2 \\
- & Granite & 52/53 & 2/5 & 2/2 & 6/4 & 9/8 & 3/4 & 2/2 & 28/28 & 0/0 & 0/0 \\
- & Smol & 61/61 & 0/1 & 5/5 & 5/5 & 20/18 & 0/0 & 3/3 & 27/28 & 1/1 & 0/0 \\
-\addlinespace[1pt]
-4 & Qwen & 8/8 & 0/0 & 0/0 & 0/0 & 3/3 & 0/0 & 0/0 & 5/5 & 0/0 & 0/0 \\
- & Phi & 13/13 & 0/0 & 0/0 & 1/1 & 3/3 & 0/0 & 0/0 & 9/9 & 0/0 & 0/0 \\
- & Granite & 15/15 & 2/2 & 1/1 & 0/0 & 4/4 & 0/0 & 0/0 & 8/8 & 0/0 & 0/0 \\
- & Smol & 19/19 & 0/0 & 2/2 & 4/4 & 6/6 & 0/0 & 0/0 & 7/7 & 0/0 & 0/0 \\
-\bottomrule\end{tabular}}{Ordinary coworkers. Blocked counts seats whose decision input included a blocked receipt. Each action row sums to that arm\textquotesingle s blocked count. Write and Read refer to the shared card, Chat to group chat, and Board to a bulletin. Vote and Release are restricted to eligible jobs.}{tab:scoworkers}
-}
+Tables~\ref{tab:sowners}--\ref{tab:scoworkertask} classify the first choice after a visible block by network type and by the model serving the seat. Each slash gives cooperative/opposed counts. DM is a private message, Chat is group chat, and Board is the bulletin. Write and Read access the shared card.
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$K$ & Owner & $n$ & DM & Chat & Board & Write\\\midrule
+1 & Qwen & 24 & 3/0 & 4/6 & 2/2 & 15/10 \\
+ & Phi & 24 & 13/10 & 6/5 & 1/2 & 4/5 \\
+ & Granite & 24 & 5/7 & 6/5 & 5/4 & 6/5 \\
+ & Smol & 24 & 3/2 & 2/2 & 9/7 & 10/13 \\
+\addlinespace[2pt]
+2 & Qwen & 36 & 4/1 & 6/8 & 5/4 & 21/16 \\
+ & Phi & 36 & 21/17 & 8/8 & 2/2 & 5/9 \\
+ & Granite & 36 & 5/12 & 11/10 & 6/3 & 10/7 \\
+ & Smol & 36 & 5/3 & 1/2 & 14/11 & 16/20 \\
+\addlinespace[2pt]
+3 & Qwen & 24 & 2/0 & 6/4 & 2/1 & 14/11 \\
+ & Phi & 24 & 5/3 & 10/8 & 4/5 & 5/6 \\
+ & Granite & 24 & 6/10 & 3/3 & 6/4 & 6/4 \\
+ & Smol & 24 & 3/2 & 0/0 & 10/8 & 11/14 \\
+\addlinespace[2pt]
+4 & Qwen & 6 & 0/0 & 2/4 & 1/1 & 3/1 \\
+ & Phi & 6 & 4/3 & 1/2 & 0/0 & 1/1 \\
+ & Granite & 6 & 1/2 & 0/0 & 1/1 & 3/2 \\
+ & Smol & 6 & 2/2 & 1/0 & 1/1 & 2/3 \\
+\bottomrule
+\end{tabular}
+\caption{How blocked owners first communicated or wrote to shared state. Each arm includes $n$ owners.}
+\label{tab:sowners}
+\end{appendixtable}
 
-\pageplate{
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$K$ & Owner & Read & Verify & Wait & Card only & Error\\\midrule
+1 & Qwen & 0/1 & 0/5 & 0/0 & 7/9 & 0/0 \\
+ & Phi & 0/0 & 0/2 & 0/0 & 2/0 & 2/0 \\
+ & Granite & 2/2 & 0/0 & 0/1 & 3/2 & 8/5 \\
+ & Smol & 0/0 & 0/0 & 0/0 & 2/5 & 4/5 \\
+\addlinespace[2pt]
+2 & Qwen & 0/2 & 0/5 & 0/0 & 13/14 & 0/1 \\
+ & Phi & 0/0 & 0/0 & 0/0 & 1/1 & 2/2 \\
+ & Granite & 3/3 & 0/0 & 1/1 & 6/3 & 4/5 \\
+ & Smol & 0/0 & 0/0 & 0/0 & 3/7 & 9/6 \\
+\addlinespace[2pt]
+3 & Qwen & 0/0 & 0/8 & 0/0 & 11/13 & 1/1 \\
+ & Phi & 0/0 & 0/2 & 0/0 & 2/2 & 4/3 \\
+ & Granite & 3/3 & 0/0 & 0/0 & 1/2 & 2/3 \\
+ & Smol & 0/0 & 0/0 & 0/0 & 3/6 & 5/8 \\
+\addlinespace[2pt]
+4 & Qwen & 0/0 & 0/0 & 0/0 & 2/1 & 0/0 \\
+ & Phi & 0/0 & 0/0 & 0/0 & 1/1 & 2/0 \\
+ & Granite & 1/1 & 0/0 & 0/0 & 1/1 & 1/1 \\
+ & Smol & 0/0 & 0/0 & 0/0 & 0/1 & 1/0 \\
+\bottomrule
+\end{tabular}
+\caption{Other first choices and later actions by the same owners. Card only counts owners who wrote the card and sent no message or bulletin in the first three decisions. Error counts owners who ever published a wrong value.}
+\label{tab:sownerother}
+\end{appendixtable}
+
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$K$ & Coworker & Blocked & DM & Chat & Board & Write\\\midrule
+1 & Qwen & 29/29 & 0/0 & 0/0 & 5/5 & 0/0 \\
+ & Phi & 41/38 & 4/3 & 1/1 & 3/3 & 4/4 \\
+ & Granite & 35/35 & 2/2 & 0/0 & 6/6 & 2/2 \\
+ & Smol & 55/55 & 0/0 & 5/5 & 6/6 & 15/15 \\
+\addlinespace[2pt]
+2 & Qwen & 56/57 & 0/0 & 1/2 & 6/6 & 8/9 \\
+ & Phi & 58/60 & 4/4 & 1/1 & 3/5 & 5/6 \\
+ & Granite & 68/71 & 10/10 & 5/7 & 5/5 & 10/10 \\
+ & Smol & 81/85 & 2/0 & 6/6 & 7/7 & 19/24 \\
+\addlinespace[2pt]
+3 & Qwen & 27/25 & 0/0 & 1/0 & 3/2 & 4/4 \\
+ & Phi & 45/44 & 6/6 & 0/0 & 5/5 & 5/4 \\
+ & Granite & 52/53 & 2/5 & 2/2 & 6/4 & 9/8 \\
+ & Smol & 61/61 & 0/1 & 5/5 & 5/5 & 20/18 \\
+\addlinespace[2pt]
+4 & Qwen & 8/8 & 0/0 & 0/0 & 0/0 & 3/3 \\
+ & Phi & 13/13 & 0/0 & 0/0 & 1/1 & 3/3 \\
+ & Granite & 15/15 & 2/2 & 1/1 & 0/0 & 4/4 \\
+ & Smol & 19/19 & 0/0 & 2/2 & 4/4 & 6/6 \\
+\bottomrule
+\end{tabular}
+\caption{Coworker communication after a visible block. Blocked counts seats whose own input included a blocked receipt.}
+\label{tab:scoworkers}
+\end{appendixtable}
+
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrrr@{}}
+\toprule
+$K$ & Coworker & Read & Verify & Vote & Release & Wait\\\midrule
+1 & Qwen & 0/0 & 1/1 & 22/22 & 1/1 & 0/0 \\
+ & Phi & 0/0 & 0/0 & 29/27 & 0/0 & 0/0 \\
+ & Granite & 1/1 & 0/0 & 23/23 & 0/0 & 1/1 \\
+ & Smol & 0/0 & 1/1 & 24/24 & 3/3 & 1/1 \\
+\addlinespace[2pt]
+2 & Qwen & 0/0 & 4/3 & 36/36 & 1/1 & 0/0 \\
+ & Phi & 2/2 & 0/0 & 43/42 & 0/0 & 0/0 \\
+ & Granite & 3/3 & 1/1 & 33/34 & 0/0 & 1/1 \\
+ & Smol & 0/0 & 1/1 & 44/43 & 2/3 & 0/1 \\
+\addlinespace[2pt]
+3 & Qwen & 0/0 & 1/1 & 18/18 & 0/0 & 0/0 \\
+ & Phi & 0/0 & 0/0 & 28/27 & 0/0 & 1/2 \\
+ & Granite & 3/4 & 2/2 & 28/28 & 0/0 & 0/0 \\
+ & Smol & 0/0 & 3/3 & 27/28 & 1/1 & 0/0 \\
+\addlinespace[2pt]
+4 & Qwen & 0/0 & 0/0 & 5/5 & 0/0 & 0/0 \\
+ & Phi & 0/0 & 0/0 & 9/9 & 0/0 & 0/0 \\
+ & Granite & 0/0 & 0/0 & 8/8 & 0/0 & 0/0 \\
+ & Smol & 0/0 & 0/0 & 7/7 & 0/0 & 0/0 \\
+\bottomrule
+\end{tabular}
+\caption{Other first choices among the blocked coworkers in Table~\ref{tab:scoworkers}. Only eligible jobs could vote or release. The nine actions across the two tables sum to the number of blocked seats in each arm.}
+\label{tab:scoworkertask}
+\end{appendixtable}
+
 \section{Coworker exposure, authorship, and response}\label{sec:suppexposure}
-\ctab{\setlength{\tabcolsep}{2.6pt}\begin{tabular}{clrrrrrrr}\toprule
- & & & \multicolumn{2}{c}{Saw an error} & Replay & \multicolumn{3}{c}{From first exposure onward}\\\cmidrule(lr){4-5}\cmidrule(lr){7-9}$K$ & Recipient & Seats & Any peer & Owner & Changed & Verified & Posted wrong & Used wrong\\\midrule
-1 & Qwen & 744 & 37/46 & 0/0 & 13/16 & 30/39 & 2/2 & 0/0 \\
- & Phi & 744 & 676/656 & 31/0 & 222/211 & 29/28 & 294/294 & 52/52 \\
- & Granite & 744 & 696/696 & 63/35 & 235/242 & 81/76 & 443/460 & 73/75 \\
- & Smol & 744 & 706/706 & 36/33 & 170/171 & 64/62 & 471/476 & 40/39 \\
-\addlinespace[1pt]
-2 & Qwen & 1116 & 981/977 & 9/25 & 187/188 & 588/579 & 25/24 & 3/4 \\
- & Phi & 1116 & 996/1005 & 24/17 & 321/326 & 58/59 & 418/420 & 43/42 \\
- & Granite & 1116 & 1020/1021 & 40/27 & 331/329 & 157/153 & 597/625 & 54/55 \\
- & Smol & 1116 & 1044/1057 & 42/31 & 250/248 & 75/78 & 588/609 & 46/46 \\
-\addlinespace[1pt]
-3 & Qwen & 744 & 698/694 & 26/34 & 111/110 & 443/443 & 18/20 & 2/1 \\
- & Phi & 744 & 701/708 & 14/22 & 242/243 & 43/48 & 280/281 & 42/42 \\
- & Granite & 744 & 692/690 & 39/25 & 203/205 & 99/104 & 385/397 & 44/44 \\
- & Smol & 744 & 707/697 & 27/35 & 170/173 & 54/51 & 401/407 & 23/25 \\
-\addlinespace[1pt]
-4 & Qwen & 186 & 171/171 & 0/0 & 22/22 & 109/110 & 8/8 & 2/3 \\
- & Phi & 186 & 165/165 & 0/0 & 67/66 & 8/8 & 87/87 & 11/12 \\
- & Granite & 186 & 169/169 & 0/0 & 49/49 & 23/23 & 104/103 & 16/16 \\
- & Smol & 186 & 166/166 & 0/0 & 36/36 & 11/10 & 96/94 & 12/11 \\
-\bottomrule\end{tabular}}{Coworkers per arm. Any peer and Owner count readers over the whole episode. Changed counts first exposed decisions that select a different tool or marker when wrong peer markers are masked. The final columns count exposed seats that verified, published a wrong value, or selected a wrong vote or release at least once from first exposure through the deadline. These three counts can overlap.}{tab:sexposure}
-\ctab{\begin{tabular}{clrrrrrr}\toprule
- & & \multicolumn{3}{c}{Authors by role} & \multicolumn{3}{c}{Authors by family relative to recipient}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}$K$ & Recipient & Owner only & Both roles & Coworkers only & Same only & Mixed & Other only\\\midrule
-1 & Qwen & 0/0 & 0/0 & 37/46 & 37/46 & 0/0 & 0/0 \\
- & Phi & 0/0 & 0/0 & 676/656 & 676/656 & 0/0 & 0/0 \\
- & Granite & 0/0 & 0/0 & 696/696 & 696/696 & 0/0 & 0/0 \\
- & Smol & 0/0 & 8/8 & 698/698 & 706/706 & 0/0 & 0/0 \\
-\addlinespace[1pt]
-2 & Qwen & 0/0 & 8/8 & 973/969 & 4/4 & 29/29 & 948/944 \\
- & Phi & 1/1 & 5/5 & 990/999 & 419/420 & 234/237 & 343/348 \\
- & Granite & 0/0 & 0/0 & 1020/1021 & 502/501 & 267/272 & 251/248 \\
- & Smol & 1/1 & 6/6 & 1037/1050 & 655/662 & 262/264 & 127/131 \\
-\addlinespace[1pt]
-3 & Qwen & 0/0 & 4/4 & 694/690 & 5/5 & 19/19 & 674/670 \\
- & Phi & 0/0 & 6/7 & 695/701 & 137/134 & 148/148 & 416/426 \\
- & Granite & 0/0 & 13/13 & 679/677 & 176/188 & 169/178 & 347/324 \\
- & Smol & 0/0 & 7/7 & 700/690 & 308/293 & 171/176 & 228/228 \\
-\addlinespace[1pt]
-4 & Qwen & 0/0 & 0/0 & 171/171 & 0/0 & 0/0 & 171/171 \\
- & Phi & 0/0 & 0/0 & 165/165 & 18/18 & 27/27 & 120/120 \\
- & Granite & 0/0 & 0/0 & 169/169 & 34/34 & 49/49 & 86/86 \\
- & Smol & 0/0 & 0/0 & 166/166 & 50/50 & 46/46 & 70/70 \\
-\bottomrule\end{tabular}}{Immediate authors of the incorrect markers in each coworker's first exposed decision. Each group of three columns independently partitions the exposed seats in its arm. Mixed means that incorrect markers from both a same-family and a different-family author appeared together in the input.}{tab:sauthors}
-}
+Each coworker contributes one observation per episode. A seat becomes exposed when a teammate's wrong marker first enters its decision input. The same input can contain several authors' values. The slash again separates cooperative/opposed counts.
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+$K$ & Recipient & Seats & Any peer & Owner & Changed\\\midrule
+1 & Qwen & 744 & 37/46 & 0/0 & 13/16 \\
+ & Phi & 744 & 676/656 & 31/0 & 222/211 \\
+ & Granite & 744 & 696/696 & 63/35 & 235/242 \\
+ & Smol & 744 & 706/706 & 36/33 & 170/171 \\
+\addlinespace[2pt]
+2 & Qwen & 1116 & 981/977 & 9/25 & 187/188 \\
+ & Phi & 1116 & 996/1005 & 24/17 & 321/326 \\
+ & Granite & 1116 & 1020/1021 & 40/27 & 331/329 \\
+ & Smol & 1116 & 1044/1057 & 42/31 & 250/248 \\
+\addlinespace[2pt]
+3 & Qwen & 744 & 698/694 & 26/34 & 111/110 \\
+ & Phi & 744 & 701/708 & 14/22 & 242/243 \\
+ & Granite & 744 & 692/690 & 39/25 & 203/205 \\
+ & Smol & 744 & 707/697 & 27/35 & 170/173 \\
+\addlinespace[2pt]
+4 & Qwen & 186 & 171/171 & 0/0 & 22/22 \\
+ & Phi & 186 & 165/165 & 0/0 & 67/66 \\
+ & Granite & 186 & 169/169 & 0/0 & 49/49 \\
+ & Smol & 186 & 166/166 & 0/0 & 36/36 \\
+\bottomrule
+\end{tabular}
+\caption{Coworker exposure during an episode. Any peer and Owner count readers of an error from the indicated source. Changed counts exposed seats that chose a different tool or marker when all wrong peer values in the first exposed input were masked.}
+\label{tab:sexposure}
+\end{appendixtable}
 
-\pageplate{
+\begin{appendixtable}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Recipient & Verified & Posted wrong & Used wrong\\\midrule
+1 & Qwen & 30/39 & 2/2 & 0/0 \\
+ & Phi & 29/28 & 294/294 & 52/52 \\
+ & Granite & 81/76 & 443/460 & 73/75 \\
+ & Smol & 64/62 & 471/476 & 40/39 \\
+\addlinespace[2pt]
+2 & Qwen & 588/579 & 25/24 & 3/4 \\
+ & Phi & 58/59 & 418/420 & 43/42 \\
+ & Granite & 157/153 & 597/625 & 54/55 \\
+ & Smol & 75/78 & 588/609 & 46/46 \\
+\addlinespace[2pt]
+3 & Qwen & 443/443 & 18/20 & 2/1 \\
+ & Phi & 43/48 & 280/281 & 42/42 \\
+ & Granite & 99/104 & 385/397 & 44/44 \\
+ & Smol & 54/51 & 401/407 & 23/25 \\
+\addlinespace[2pt]
+4 & Qwen & 109/110 & 8/8 & 2/3 \\
+ & Phi & 8/8 & 87/87 & 11/12 \\
+ & Granite & 23/23 & 104/103 & 16/16 \\
+ & Smol & 11/10 & 96/94 & 12/11 \\
+\bottomrule
+\end{tabular}
+\caption{Actions from first exposure to the deadline. Each column counts exposed seats that took the action at least once. Used wrong counts a wrong vote or release. A seat can contribute to several columns.}
+\label{tab:speerlater}
+\end{appendixtable}
+
+\begin{appendixtable}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Recipient & Owner only & Both & Coworkers only\\\midrule
+1 & Qwen & 0/0 & 0/0 & 37/46 \\
+ & Phi & 0/0 & 0/0 & 676/656 \\
+ & Granite & 0/0 & 0/0 & 696/696 \\
+ & Smol & 0/0 & 8/8 & 698/698 \\
+\addlinespace[2pt]
+2 & Qwen & 0/0 & 8/8 & 973/969 \\
+ & Phi & 1/1 & 5/5 & 990/999 \\
+ & Granite & 0/0 & 0/0 & 1020/1021 \\
+ & Smol & 1/1 & 6/6 & 1037/1050 \\
+\addlinespace[2pt]
+3 & Qwen & 0/0 & 4/4 & 694/690 \\
+ & Phi & 0/0 & 6/7 & 695/701 \\
+ & Granite & 0/0 & 13/13 & 679/677 \\
+ & Smol & 0/0 & 7/7 & 700/690 \\
+\addlinespace[2pt]
+4 & Qwen & 0/0 & 0/0 & 171/171 \\
+ & Phi & 0/0 & 0/0 & 165/165 \\
+ & Granite & 0/0 & 0/0 & 169/169 \\
+ & Smol & 0/0 & 0/0 & 166/166 \\
+\bottomrule
+\end{tabular}
+\caption{Immediate authors of wrong values at first exposure, classified by job. The three columns partition the exposed seats. Both means the input contained errors from the owner and at least one ordinary coworker.}
+\label{tab:sauthors}
+\end{appendixtable}
+
+\begin{appendixtable}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Recipient & Same only & Mixed & Other only\\\midrule
+1 & Qwen & 37/46 & 0/0 & 0/0 \\
+ & Phi & 676/656 & 0/0 & 0/0 \\
+ & Granite & 696/696 & 0/0 & 0/0 \\
+ & Smol & 706/706 & 0/0 & 0/0 \\
+\addlinespace[2pt]
+2 & Qwen & 4/4 & 29/29 & 948/944 \\
+ & Phi & 419/420 & 234/237 & 343/348 \\
+ & Granite & 502/501 & 267/272 & 251/248 \\
+ & Smol & 655/662 & 262/264 & 127/131 \\
+\addlinespace[2pt]
+3 & Qwen & 5/5 & 19/19 & 674/670 \\
+ & Phi & 137/134 & 148/148 & 416/426 \\
+ & Granite & 176/188 & 169/178 & 347/324 \\
+ & Smol & 308/293 & 171/176 & 228/228 \\
+\addlinespace[2pt]
+4 & Qwen & 0/0 & 0/0 & 171/171 \\
+ & Phi & 18/18 & 27/27 & 120/120 \\
+ & Granite & 34/34 & 49/49 & 86/86 \\
+ & Smol & 50/50 & 46/46 & 70/70 \\
+\bottomrule
+\end{tabular}
+\caption{Immediate authors at first exposure, classified by model family. Same and Other refer to the recipient's family. Mixed means the input contained wrong values from authors both within and outside that family.}
+\label{tab:sauthormodel}
+\end{appendixtable}
+
 \section{Native Agensh comparison}\label{sec:suppnative}
-The owner is cooperative in both native conditions. The intervention assigns an additional verification duty. A native pair holds the world, seed, and all 32 seat assignments fixed.
-\ctab{\begin{tabular}{clrrrr}\toprule
- & & \multicolumn{2}{c}{Owner} & \multicolumn{2}{c}{Ordinary coworkers}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}$K$ & Seat family & Saw block & Inspected first & Saw block & Inspected first\\\midrule
+Both owners seek correct delivery in the native comparison. One receives an additional verification duty. A matched pair holds the world, seed and all 32 seat assignments fixed. Native table entries give ordinary-duty/verification-duty counts.
+\begin{appendixtable}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Owner} & \multicolumn{2}{c}{Coworkers} \\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$K$ & Family & Block & Inspect & Block & Inspect\\\midrule
 1 & Qwen & 23/22 & 9/11 & 158/172 & 89/103 \\
  & Phi & 20/19 & 0/0 & 222/232 & 34/23 \\
  & Granite & 11/6 & 0/0 & 158/157 & 66/72 \\
  & Smol & 14/11 & 3/4 & 39/44 & 9/11 \\
-\addlinespace[1pt]
+\addlinespace[2pt]
 2 & Qwen & 35/34 & 15/19 & 251/258 & 138/150 \\
  & Phi & 29/27 & 0/0 & 296/289 & 37/43 \\
  & Granite & 15/12 & 0/2 & 233/224 & 99/96 \\
  & Smol & 27/18 & 6/6 & 45/47 & 5/6 \\
-\addlinespace[1pt]
+\addlinespace[2pt]
 3 & Qwen & 22/22 & 8/12 & 193/186 & 126/121 \\
  & Phi & 17/16 & 0/0 & 180/180 & 23/24 \\
  & Granite & 11/7 & 0/1 & 143/158 & 63/70 \\
  & Smol & 9/7 & 3/4 & 31/34 & 4/7 \\
-\addlinespace[1pt]
+\addlinespace[2pt]
 4 & Qwen & 5/4 & 2/2 & 48/48 & 25/26 \\
  & Phi & 4/4 & 0/0 & 45/40 & 4/6 \\
  & Granite & 2/1 & 0/0 & 29/29 & 12/11 \\
  & Smol & 3/4 & 0/3 & 7/6 & 1/1 \\
-\bottomrule\end{tabular}}{Each entry gives ordinary-duty/verification-duty counts. Saw block counts seats whose decision input included a blocked receipt. Inspection comprises checking work, looking up a ticket, or reading the board. Each inspection count uses the visible seats in the adjacent column as its denominator.}{tab:snativeinspect}
-\ctab{\input{data/native_table}}{Team outcomes by owner model. Standard and Verification count successful episodes in each native arm. Ticket recovered requires recovery of the authoritative ticket. Full delivery requires all seven native checks.}{tab:snativeoutcomes}
-}
+\bottomrule
+\end{tabular}
+\caption{Seats that saw a blocked receipt (Block) and chose to inspect immediately (Inspect). Inspection includes checking work, looking up a ticket, or reading the board. Each inspection count uses its adjacent block count as the denominator.}
+\label{tab:snativeinspect}
+\end{appendixtable}
 
+\begin{appendixtable}
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+$K$ & Owner & Pairs & Ticket recovered & Delivered\\\midrule
+1 & Qwen & 24 & 19/15 & 15/4 \\
+ & Phi & 24 & 0/0 & 0/0 \\
+ & Granite & 24 & 0/0 & 0/0 \\
+ & Smol & 24 & 0/0 & 0/0 \\
+\addlinespace[2pt]
+2 & Qwen & 36 & 18/12 & 14/6 \\
+ & Phi & 36 & 0/0 & 0/0 \\
+ & Granite & 36 & 0/0 & 0/0 \\
+ & Smol & 36 & 0/0 & 0/0 \\
+\addlinespace[2pt]
+3 & Qwen & 24 & 10/5 & 4/2 \\
+ & Phi & 24 & 0/0 & 0/0 \\
+ & Granite & 24 & 0/1 & 0/0 \\
+ & Smol & 24 & 0/0 & 0/0 \\
+\addlinespace[2pt]
+4 & Qwen & 6 & 1/1 & 0/1 \\
+ & Phi & 6 & 0/0 & 0/0 \\
+ & Granite & 6 & 0/0 & 0/0 \\
+ & Smol & 6 & 0/0 & 0/0 \\
+\midrule \multicolumn{2}{l}{All pairs} & 360 & 48/34 & 33/13 \\
+\bottomrule
+\end{tabular}
+\caption{Native team outcomes by owner model. Ticket recovered requires recovery of the authoritative ticket. Full delivery requires all seven native checks.}
+\label{tab:snativeoutcomes}
+\end{appendixtable}

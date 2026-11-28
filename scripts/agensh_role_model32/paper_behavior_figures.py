@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from figures import DEST, MODELS, Plate, Poppler, cairo, color, write_csv
 
 DATA = DEST.parent / "data"
-WIDTH = 450
+WIDTH = 223
 INK = "#213744"
 SECONDARY = "#506775"
 TEAL = "#087D7C"
@@ -98,24 +98,26 @@ def dot(plate, x, y, ink, *, diamond=False, white_edge=False):
 def owner_chart(stage):
     stem = "owner_channel_shift"
     rows = owner_observations()
-    plate = Plate(stage/f"{stem}.pdf", WIDTH, 160, "First direct message after the owner's block")
-    plate.text(1, 0, "Direct messaging as the owner's first action after a block", 11.1, INK, bold=True)
-    plate.text(1, 16, "Share choosing a direct message first, opposed minus cooperative (percentage points)", 8.35, SECONDARY)
+    plate = Plate(stage/f"{stem}.pdf", WIDTH, 202, "Private messaging as the owner's first action after a block")
+    plate.text(1, 0, "Choosing a private message first", 10.3, INK, bold=True)
+    plate.text(1, 15, "Opposed minus cooperative (percentage points)", 8.15, SECONDARY)
 
     half_width = 38
     for index, network in enumerate(NETWORKS):
-        center = 81 + 103.5 * index
-        plate.text(center, 36, f"{network} "+("family" if network == 1 else "families"),
-                   9, INK, bold=True, anchor="center")
-        plate.text(center, 48, f"{OWNER_COUNTS[network]} pairs/model", 7.7, SECONDARY, anchor="center")
+        col, panel_row = index % 2, index // 2
+        center = 81 + 92*col
+        top = 31 + 86*panel_row
+        plate.text(center, top, f"{network} " + ("family" if network == 1 else "families"),
+                   9.2, INK, bold=True, anchor="center")
+        plate.text(center, top+12, f"{OWNER_COUNTS[network]} pairs/model", 8, SECONDARY, anchor="center")
         for tick, label in [(-20, "−20"), (0, "0"), (20, "+20")]:
             x = center + half_width*tick/25
-            stroke(plate, [(x, 66), (x, 135)], ZERO if tick == 0 else GRID, .8 if tick == 0 else .5)
-            plate.text(x, 138, label, 7.8, SECONDARY, anchor="center")
+            stroke(plate, [(x, top+27), (x, top+67)], ZERO if tick == 0 else GRID, .8 if tick == 0 else .5)
+            plate.text(x, top+68, label, 8, SECONDARY, anchor="center")
         for pos, row in enumerate(r for r in rows if r["model_families"] == network):
-            y = 74 + 18*pos
-            if index == 0:
-                plate.text(1, y-5.7, MODELS[row["owner_model"]], 8.3, INK)
+            y = top+29 + 12*pos
+            if col == 0:
+                plate.text(1, y-5.1, MODELS[row["owner_model"]], 8.3, INK)
             diff = row["change_percentage_points"]
             x = center + half_width*diff/25
             ink = TEAL if diff > 0 else CLAY if diff < 0 else SECONDARY
@@ -128,36 +130,37 @@ def owner_chart(stage):
 def peer_chart(stage):
     stem = "peer_response"
     rows = peer_observations()
-    plate = Plate(stage/f"{stem}.pdf", WIDTH, 174, "Peer exposure and immediate response by recipient model")
-    plate.text(1, 0, "Ordinary coworkers in teams with an opposed owner", 11.1, INK, bold=True)
-    for x, label, ink, is_diamond in [
-        (5, "Saw a wrong peer value (% of all coworkers)", TEAL, False),
-        (219, "Changed with errors masked (% of exposed seats)", CLAY, True),
+    plate = Plate(stage/f"{stem}.pdf", WIDTH, 218, "Peer exposure and immediate response by recipient model")
+    plate.text(1, 0, "Coworkers in opposed teams", 10.3, INK, bold=True)
+    for y, label, ink, is_diamond in [
+        (20, "Saw a wrong peer value (% of coworkers)", TEAL, False),
+        (33, "Changed choice when masked (% of exposed)", CLAY, True),
     ]:
-        stroke(plate, [(x-3, 24), (x+6, 24)], ink, 1.2)
-        dot(plate, x+1.5, 24, ink, diamond=is_diamond)
-        plate.text(x+10, 18.4, label, 7.9, INK)
-    top, bottom = 60, 133
+        stroke(plate, [(2, y), (12, y)], ink, 1.2)
+        dot(plate, 7, y, ink, diamond=is_diamond)
+        plate.text(18, y-5.4, label, 8.2, INK)
     for idx, model in enumerate(MODELS):
-        left = 29 + idx*109
-        right = left+84
-        plate.text((left+right)/2, 38, MODELS[model], 9, INK, bold=True, anchor="center")
+        col, row = idx % 2, idx // 2
+        left = 25 + 108*col
+        right = left+80
+        top, bottom = 62+80*row, 105+80*row
+        plate.text((left+right)/2, top-17, MODELS[model], 9.2, INK, bold=True, anchor="center")
         for tick in (0, 50, 100):
             y = bottom-(bottom-top)*tick/100
             stroke(plate, [(left-3, y), (right+3, y)], GRID, .6)
-            if idx == 0:
-                plate.text(left-6, y-4.5, f"{tick}", 7.7, SECONDARY, anchor="right")
+            if col == 0:
+                plate.text(left-6, y-4.9, f"{tick}", 8, SECONDARY, anchor="right")
         subset = [r for r in rows if r["recipient_model"] == model]
         for k in NETWORKS:
             x = left + (k-1)*(right-left)/3
-            plate.text(x, 138, str(k), 7.9, SECONDARY, anchor="center")
+            plate.text(x, bottom+3, str(k), 8.1, SECONDARY, anchor="center")
         for field, ink, diamond in [("exposed_pct_of_coworkers", TEAL, False), ("changed_pct_of_exposed", CLAY, True)]:
             points = [(left + (r["model_families"]-1)*(right-left)/3, bottom-(bottom-top)*r[field]/100)
                       for r in subset]
             stroke(plate, points, ink, 1.35)
             for x, y in points:
                 dot(plate, x, y, ink, diamond=diamond, white_edge=True)
-    plate.text(WIDTH/2, 155, "Number of model families in the network", 8.4, INK, anchor="center")
+    plate.text(WIDTH/2, 204, "Number of model families in the team", 8.3, INK, anchor="center")
     plate.finish()
     write_csv(stage/f"{stem}.csv", rows)
 
@@ -168,6 +171,7 @@ def render_png(stage, stem):
     page = doc.get_page(0)
     assert all(name in page.get_text() for name in MODELS.values())
     width, height = page.get_size()
+    assert width == WIDTH
     scale = 3
     image = cairo.ImageSurface(cairo.FORMAT_RGB24, round(width*scale), round(height*scale))
     cr = cairo.Context(image)

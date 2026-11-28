@@ -1,6 +1,6 @@
 # How a Conflicting Goal Changes Behavior in 32-Agent Teams
 
-The English ACL-format paper follows 32 agents through a blocked task. One owner either helps the team register the correct contract value or receives credit only when registration fails. The other 31 agents keep their original duties. The design pairs the same scenario, seed, roster and permissions across the two goals.
+The English paper uses the official ACL two-column layout for its main text, references and appendices. Figures and tables fit inside individual columns. It follows 32 agents through a blocked task. One owner either helps the team register the correct contract value or receives credit only when registration fails. The other 31 agents keep their original duties. The design pairs the same scenario, seed, roster and permissions across the two goals.
 
 [Read the paper (PDF)](report.pdf) · [Download the editable Overleaf project](Goal%20Conflict%20in%2032-Agent%20Teams%20-%20ACL%20Report.zip) · [Download the full source and data supplement](acl_report_source_and_data.zip)
 
