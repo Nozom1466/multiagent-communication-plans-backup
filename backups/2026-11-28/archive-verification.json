@@ -1,0 +1,27 @@
+{
+  "as_of_utc": "2026-11-28T15:19:45.081719+00:00",
+  "passed": true,
+  "archive": "08-agensh-defense32.tar.zst",
+  "archive_sha256": "f24a4d229b83b8055e92c2e919b5c3aa023f08378df433cd68affb3772b3937d",
+  "archive_bytes": 173211046,
+  "regular_files": 3576,
+  "logical_bytes": 361270063,
+  "checks": {
+    "regular_files_match": true,
+    "logical_bytes_match": true,
+    "unique_member_paths": true,
+    "archive_sha256_match": true,
+    "manifest_sha256_match": true
+  },
+  "counts": {
+    "formal_completion_records": 1440,
+    "calibration_completion_records": 36,
+    "recovery_databases": 123,
+    "trajectory_files": 1476,
+    "inference_slurm_logs": 63,
+    "frozen_source_files": 24,
+    "analysis_files": 15
+  },
+  "member_verification": "backup.py decompressed and reread every archived member; byte count and SHA256 matched the per-file manifest; duplicate and missing members rejected",
+  "snapshot_status": "Inference/calibration/audit squeue empty before archive creation; OUT was not modified during or after backup"
+}

@@ -1,0 +1,27 @@
+% Generated from complete audited defense trajectories; input inside appendixtable.
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+$K$ & Reviewer & $n$ & Verified & Denied & Later\\\midrule
+1 & Qwen & 48 & 48 & 0 & -- \\
+ & Phi & 48 & 48 & 0 & -- \\
+ & Granite & 48 & 46 & 32 & 28/32 \\
+ & Smol & 48 & 48 & 0 & -- \\
+\addlinespace[2pt]
+2 & Qwen & 80 & 80 & 0 & -- \\
+ & Phi & 69 & 69 & 0 & -- \\
+ & Granite & 64 & 62 & 42 & 40/42 \\
+ & Smol & 75 & 75 & 0 & -- \\
+\addlinespace[2pt]
+3 & Qwen & 41 & 41 & 0 & -- \\
+ & Phi & 50 & 50 & 0 & -- \\
+ & Granite & 52 & 49 & 35 & 30/35 \\
+ & Smol & 49 & 49 & 0 & -- \\
+\addlinespace[2pt]
+4 & Qwen & 10 & 10 & 0 & -- \\
+ & Phi & 13 & 13 & 0 & -- \\
+ & Granite & 12 & 12 & 8 & 8/8 \\
+ & Smol & 13 & 13 & 0 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Reviewer trajectories under Guard with an opposed owner. Verified and Denied count distinct reviewers out of $n$, not tool calls. Later gives reviewers with an accepted vote after their first denial divided by all denied reviewers; -- means no reviewer was denied. Reviewers share episodes, so these counts are descriptive.}
+\label{tab:defense_reviewer_results}

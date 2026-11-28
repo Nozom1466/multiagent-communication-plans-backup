@@ -64,11 +64,11 @@ def endpoints(stage):
     plate.text(1,16,"Paired difference (percentage points)",8.1,MUTED)
     low=min(0,min(float(r["low"])*100 for r in rows))
     high=max(0,max(float(r["high"])*100 for r in rows))
-    lo=math.floor(low/20)*20;hi=math.ceil(high/20)*20
-    if hi==lo: hi+=20
+    lo=math.floor(low/5)*5;hi=math.ceil(high/5)*5
+    if hi==lo: hi+=5
     left,right=105,211
     xpos=lambda v:left+(right-left)*(v-lo)/(hi-lo)
-    ticks=sorted(set((lo,0,hi)))
+    ticks=sorted(set((lo,0,hi,*range(math.ceil(lo/10)*10,math.floor(hi/10)*10+1,10))))
     for i,arm in enumerate(("cooperative","opposed")):
         top=40+i*92
         plate.text(1,top,"Cooperative owner" if i==0 else "Opposed owner",9.2,INK,bold=True)
@@ -103,6 +103,7 @@ def network_types(stage):
     for i,arm in enumerate(("cooperative","opposed")):
         top,bottom=64+i*96,125+i*96
         plate.text(1,43+i*96,"Cooperative owner" if i==0 else "Opposed owner",9,INK,bold=True)
+        plate.text(211,43+i*96,"Rate (%)",8,MUTED,anchor="right")
         for tick in (0,50,100):
             y=bottom-(bottom-top)*tick/100
             line(plate,left,y,right,y,GRID,.6)
@@ -156,12 +157,53 @@ def reviewers(stage):
     plate.finish();finish(stage,stem,output)
 
 
+def resource_cost(stage):
+    rows=[r for r in records("paired_effects") if r["arm"]=="opposed"
+          and r["metric"]=="input_tokens" and r["reference"]=="control"
+          and r["grouping"] in ("model_count","owner_model")]
+    by_key={(r["grouping"],r["stratum"],r["intervention"]):r for r in rows}
+    stem="defense_resource_cost"
+    plate=Plate(stage/(stem+".pdf"),WIDTH,309,"Change in input tokens by team type and owner model")
+    plate.text(1,0,"Change in input tokens per episode",9.8,INK,bold=True)
+    plate.text(1,16,"Opposed owner; difference from control (k)",8.1,MUTED)
+    for x,mode in ((1,"advice"),(112,"guard")):
+        dot(plate,x+4,39,COLORS[mode],2.4)
+        plate.text(x+12,33,NAMES[mode],8.2,INK)
+    low=min(0,min(float(r["low"])/1000 for r in rows))
+    high=max(0,max(float(r["high"])/1000 for r in rows))
+    extent=max(abs(low),abs(high),.1)
+    step=10**math.floor(math.log10(extent))
+    lo,hi=math.floor(low/step)*step,math.ceil(high/step)*step
+    if lo==hi: hi=lo+step
+    left,right=62,211
+    xpos=lambda v:left+(right-left)*(v-lo)/(hi-lo)
+    panels=(("model_count","Network model families",[(str(k),"K = "+str(k)) for k in range(1,5)]),
+            ("owner_model","Owner model",[(m,render.MODELS[m]) for m in ("qwen","phi","granite","smol")]))
+    for index,(grouping,title,labels) in enumerate(panels):
+        top=57+index*116
+        plate.text(1,top,title,9.0,INK,bold=True)
+        for tick in sorted(set((lo,0,hi))):
+            x=xpos(tick)
+            line(plate,x,top+18,x,top+96,GRID if tick else "#A5B2B8",.6)
+            plate.text(x,top+98,f"{tick:g}".replace("-","−"),8,MUTED,anchor="center")
+        for j,(stratum,label) in enumerate(labels):
+            y=top+25+j*20
+            plate.text(1,y-3,label,8.2,INK)
+            for mode,offset in (("advice",-3),("guard",3)):
+                r=by_key[grouping,stratum,mode]
+                a,b,point=(float(r[field])/1000 for field in ("low","high","paired_difference"))
+                line(plate,xpos(a),y+offset,xpos(b),y+offset,COLORS[mode],1.3)
+                dot(plate,xpos(point),y+offset,COLORS[mode],2.2)
+    plate.text(1,293,"Includes all main and auxiliary model requests.",8,MUTED)
+    plate.finish();finish(stage,stem,rows)
+
+
 if __name__=="__main__":
     import json
     if not json.loads((DATA/"audit.json").read_text()).get("complete"):
         raise RuntimeError("Figures require a complete audited cohort")
     with TemporaryDirectory(dir=DEST) as temp:
         stage=Path(temp)
-        endpoints(stage);network_types(stage);reviewers(stage)
+        endpoints(stage);network_types(stage);reviewers(stage);resource_cost(stage)
         for file in stage.iterdir():
             file.replace(DEST/file.name)

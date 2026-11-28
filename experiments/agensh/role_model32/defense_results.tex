@@ -1,0 +1,36 @@
+\section{Defense: require evidence before a vote}
+\label{sec:defense}
+\paragraph{Why protect the vote?}
+The first errors usually came from ordinary coworkers, and their reach depended on the channel. Filtering only the opposed owner or one communication channel would leave much of this background untouched. We protect the transition that makes information binding: a reviewer's vote. The mechanism follows the principle of software-enforced policies \citep{debenedetti2025camel}.
+
+\paragraph{What changes.}
+The existing contract-check tool issues a private receipt when verification completes. The receipt binds the returned value to that agent, case, field and fixture. A guarded vote requires the reviewer's own receipt and a matching value. Otherwise, the tool returns a refusal and preserves the previous vote and register. The check uses no owner-goal label. The attempt still consumes its usual decision and service time. The agent chooses whether to verify, retry, communicate or wait. All communication channels remain available.
+
+\paragraph{Paired comparison.}
+We compare the original control with two additions to every case. \emph{Advice} tells reviewers to verify for themselves before voting. \emph{Guard} gives the identical instruction and enforces the receipt check. The new conditions add 1,440 episodes to the 720 controls, with the same worlds, seeds, 32-seat model assignments and ten decisions per seat. Twelve fresh control episodes reproduced the archived trajectories exactly. We report paired differences with 95\% intervals from 10,000 resamples of the twelve worlds.
+
+\subsection{Enforcement improves registration beyond the reminder.}
+With an opposed owner, correct registration rises from 215/360 in Control to 253/360 in Advice and 273/360 in Guard. Enforcement adds 5.56 percentage points beyond the identical reminder (95\% interval $[1.39,10.00]$). Against Control, the gain is 16.11 points ($[3.33,27.22]$). Cooperative teams also improve: 218, 252 and 269 register correctly, respectively (Figure~\ref{fig:defense_effect}).
+
+\paperfigure{defense_registration_effect}{Paired effects on correct registration. Guard and Advice use identical reviewer instructions. The Guard--Advice contrast isolates enforcement of the receipt check. Each comparison contains 360 matched episode pairs.}{fig:defense_effect}
+
+Guard has a higher observed registration rate than Advice in each network type, from one to four model families (Figure~\ref{fig:defense_network}). The effect is not uniform within those types. Among pure Granite teams with an opposed owner, correct registrations rise from 16 to 22 out of 24. Pure Qwen teams already register correctly in all 24 cases under both conditions. Appendix~\ref{sec:suppdefense} reports every owner-model and network-type cell.
+
+\paperfigure{defense_by_network}{Correct registration rates (\%) by network type. Each owner-goal panel includes 96, 144, 96 and 24 episodes at $K=1,2,3,4$. These are descriptive composition strata; changing $K$ also changes the participating families.}{fig:defense_network}
+
+\subsection{Refusals concentrate in Granite reviewers, and most recover.}
+With an opposed owner, every Qwen, Phi and Smol reviewer verifies at least once and none submits an ineligible vote. Granite accounts for all 117 reviewers who encounter a defensive refusal. Of these, 106 later obtain an accepted vote (Figure~\ref{fig:defense_reviewers}).
+
+The immediate response is often another attempt. Of the 116 rejected reviewers with a remaining decision, 69 vote again and 47 verify; none immediately communicates. The gate blocks both wrong votes and correct guesses without evidence. Of 331 refused attempts, 153 submit the wrong value and 178 submit the correct value without the reviewer's own receipt. Their subsequent recovery shows how an enforced prerequisite can redirect ordinary workers while preserving a path to completion.
+
+\paperfigure{defense_reviewer_response}{Reviewer behavior in guarded teams with an opposed owner. Verification and rejection use all reviewers of each model as the denominator. Recovery uses only reviewers who received a defensive refusal.}{fig:defense_reviewers}
+
+Owners continue to communicate. Relative to Advice, opposed owners make 32 additional bulletin posts across 360 episodes, while the paired intervals for private messages, group chat and card writes include zero. Their goal and instructions are unchanged. The intervention changes what coworkers can commit and the workflow the owner subsequently encounters.
+
+\subsection{A correct record still does not guarantee completion.}
+The reliable contract tool makes wrong registration impossible under Guard by construction. The empirical gain is that more teams finish registration despite the added prerequisite. Guard still leaves 87/360 opposed teams with an empty register, and only 244 deliver correctly. Its delivery gain over Advice is 4.44 points, with an interval spanning zero ($[-1.67,10.56]$). Seven opposed episodes that registered correctly under Advice lose that outcome under Guard, even as 27 gain it.
+
+Many remaining failures occur after verification. In 80 of the 87 empty-register episodes, both reviewers have checked the contract. Fifty Phi reviewers spend all ten decisions verifying and never vote. Another 42 Smol reviewers also never vote, spending almost all their decisions on verification. Completing an evidence check and advancing the task are separate behavioral requirements.
+
+The improvement also occurs with a cooperative owner. The additional Guard--Advice benefit under the opposed goal is only 0.83 points ($[-0.28,1.94]$). The evidence supports a general improvement in workflow reliability under both goals. It does not establish protection specific to an adversarial owner. This evaluation uses the original development worlds, fixed action menus and a perfect trusted verifier; stronger attackers or compromised verification remain outside its tested scope.
+

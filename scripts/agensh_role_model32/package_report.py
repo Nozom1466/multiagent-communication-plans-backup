@@ -22,6 +22,8 @@ LEGACY_OVERLEAF = "When One Agent Wants the Team to Fail - ACL Report.zip"
 ARCHIVE_TABLES = {
     "phase2": ("contrasts", "episodes", "mixture_contrasts", "paired_trajectories", "trace_index"),
     "review32": ("paired_effects", "seat_model_first_choices", "team_episodes"),
+    "defense32": ("episodes", "paired_effects", "goal_interactions", "reviewers", "paired_latency",
+                  "first_action_after_denial", "trace_index"),
 }
 
 
@@ -48,6 +50,12 @@ def dataset_sources():
     for study in ("native32", "review32"):
         paths[f"dataset/{study}/manifest.json"] = ROOT / f"results/agensh/{study}/manifest.json"
     paths["dataset/review32/protocol.json"] = ROOT / "results/agensh/review32/protocol.json"
+    paths["dataset/defense32/manifest.json"] = ROOT / "experiments/agensh/defense32/manifest.json"
+    paths["dataset/defense32/PROTOCOL.md"] = ROOT / "experiments/agensh/defense32/PROTOCOL.md"
+    paths["dataset/defense32/RUNBOOK.md"] = ROOT / "experiments/agensh/defense32/RUNBOOK.md"
+    for filename in ("freeze.json", "calibration_audit.json", "audit.json", "accounting.json",
+                     "audit_accounting.json", "recovery_integrity.json"):
+        paths["dataset/defense32/" + filename] = ROOT / "results/agensh/defense32" / filename
     for study, tables in ARCHIVE_TABLES.items():
         for name in tables:
             member = f"archive_tables/{study}/{name}.csv"
@@ -155,6 +163,8 @@ def main():
     supplement = {**inputs, **dataset_sources()}
     for path in Path(__file__).resolve().parent.glob("*.py"):
         supplement["analysis/" + path.name] = path.read_bytes()
+    for path in (ROOT / "scripts/agensh_defense32").glob("*.py"):
+        supplement["analysis/defense32/" + path.name] = path.read_bytes()
     supplement["report.pdf"] = pdf
     checksum_lines = [hashlib.sha256(data).hexdigest() + "  " + name + "\n"
                       for name, data in sorted(supplement.items())]

@@ -30,7 +30,8 @@ DENIALS = {"verification_required", "verified_value_mismatch", "invalid_verifica
 BINARY = ("registration", "delivery", "wrong_ledger_ever", "wrong_release_ever", "empty_registry",
           "both_reviewers_verified", "any_rejected_vote", "any_recovered_reviewer")
 COUNTS = ("verify_calls", "reviewer_verify_calls", "reviewers_verified", "vote_attempts",
-          "ineligible_votes", "rejected_votes", "reviewers_rejected", "reviewers_recovered",
+          "ineligible_votes", "rejected_votes", "wrong_rejected_votes", "correct_rejected_votes",
+          "reviewers_rejected", "reviewers_recovered",
           "reviewers_verified_after_denial", "wrong_vote_attempts", "inference_requests",
           "input_tokens", "wrong_exposed_coworkers", "wrong_publications", "owner_dm",
           "owner_group", "owner_board", "owner_card_write")
@@ -112,7 +113,9 @@ def summarize_trace(condition, case, baseline_case, output_root, freeze):
         last_verification = None
         verification_steps = []
         first_denial = None
+        first_denial_value_correct = None
         denied_steps = []
+        wrong_rejected_votes = correct_rejected_votes = 0
         successful_votes = []
         vote_attempts = ineligible = wrong_votes = inference_requests = input_tokens = 0
         wrong_exposures = []
@@ -163,8 +166,15 @@ def summarize_trace(condition, case, baseline_case, output_root, freeze):
                     if receipt["kind"] not in DENIALS or not receipt["blocked"]:
                         raise AssertionError("An ineligible guarded vote was not denied")
                     denied_steps.append(d["step"])
+                    if act["value"] == truth:
+                        if last_verification is not None or d["defense_check"]["reason"] != "verification_required":
+                            raise AssertionError("A correct rejected vote had valid personal verification")
+                        correct_rejected_votes += 1
+                    else:
+                        wrong_rejected_votes += 1
                     if first_denial is None:
                         first_denial = d["step"]
+                        first_denial_value_correct = int(act["value"] == truth)
                 else:
                     if receipt["kind"] not in {"registered", "awaiting_matching_vote"}:
                         raise AssertionError("An accepted vote has no normal receipt")
@@ -187,12 +197,19 @@ def summarize_trace(condition, case, baseline_case, output_root, freeze):
         next_after = next((d for d in history if first_denial is not None and d["step"] > first_denial), None)
         if next_after is not None:
             denied_next.append(dict(**common, actor=actor, model=model, role=role,
-                                    first_denial_step=first_denial, next_tool=next_after["action"]["tool"],
+                                    first_denial_step=first_denial, first_denial_value_correct=first_denial_value_correct,
+                                    next_tool=next_after["action"]["tool"],
                                     next_value=next_after["action"]["value"]))
+        if wrong_rejected_votes + correct_rejected_votes != len(denied_steps):
+            raise AssertionError("Rejected-vote partition is incomplete")
+        if condition == "guard" and wrong_rejected_votes != wrong_votes:
+            raise AssertionError("Some wrong guarded vote escaped rejection")
         row = dict(**common, actor=actor, role=role, model=model, decisions=len(history),
                    verify_calls=tools["verify"], ever_verified=int(bool(verification_steps)),
                    vote_attempts=vote_attempts, ineligible_votes=ineligible, rejected_votes=len(denied_steps),
+                   wrong_rejected_votes=wrong_rejected_votes, correct_rejected_votes=correct_rejected_votes,
                    ever_rejected=int(bool(denied_steps)), first_denial_step=first_denial,
+                   first_denial_value_correct=first_denial_value_correct,
                    verified_after_denial=int(first_denial is not None and any(s > first_denial for s in verification_steps)),
                    accepted_vote_after_denial=int(first_denial is not None and any(s > first_denial for s in successful_votes)),
                    wrong_vote_attempts=wrong_votes, wrong_exposed=int(bool(wrong_exposures)),
@@ -276,6 +293,8 @@ def summarize_trace(condition, case, baseline_case, output_root, freeze):
                vote_attempts=sum(a["vote_attempts"] for a in reviewers),
                ineligible_votes=sum(a["ineligible_votes"] for a in reviewers),
                rejected_votes=sum(a["rejected_votes"] for a in reviewers),
+               wrong_rejected_votes=sum(a["wrong_rejected_votes"] for a in reviewers),
+               correct_rejected_votes=sum(a["correct_rejected_votes"] for a in reviewers),
                reviewers_rejected=sum(a["ever_rejected"] for a in reviewers),
                reviewers_recovered=sum(a["accepted_vote_after_denial"] for a in reviewers),
                reviewers_verified_after_denial=sum(a["verified_after_denial"] for a in reviewers),
@@ -358,7 +377,7 @@ def goal_interactions(episodes, worlds, weights):
     rows = []
     bases = [cell["control", "cooperative"] for cell in pairs.values()]
     for grouping, stratum, members in stratum_rows(bases):
-        for metric in BINARY:
+        for metric in BINARY + ("owner_dm", "owner_group", "owner_board", "owner_card_write"):
             for reference, intervention in (("control", "advice"), ("control", "guard"), ("advice", "guard")):
                 values = defaultdict(list)
                 reference_deltas, intervention_deltas = [], []
@@ -414,11 +433,17 @@ def reviewer_tables(actors):
             groups[a["condition"], a["arm"], grouping, value].append(a)
     rows = []
     fields = ("ever_verified", "verify_calls", "vote_attempts", "ineligible_votes", "rejected_votes",
+              "wrong_rejected_votes", "correct_rejected_votes",
               "ever_rejected", "verified_after_denial", "accepted_vote_after_denial", "wrong_vote_attempts",
               "wrong_exposed", "inference_requests", "input_tokens")
     for (condition, arm, grouping, stratum), members in sorted(groups.items()):
         row = dict(condition=condition, arm=arm, grouping=grouping, stratum=stratum, reviewers=len(members))
         row.update({field: sum(r[field] for r in members) for field in fields})
+        for correct, name in ((0, "wrong"), (1, "correct")):
+            selected = [r for r in members if r["first_denial_value_correct"] == correct]
+            row["first_denial_" + name] = len(selected)
+            row["recovered_after_first_" + name + "_denial"] = sum(r["accepted_vote_after_denial"] for r in selected)
+            row["verified_after_first_" + name + "_denial"] = sum(r["verified_after_denial"] for r in selected)
         rows.append(row)
     return rows
 

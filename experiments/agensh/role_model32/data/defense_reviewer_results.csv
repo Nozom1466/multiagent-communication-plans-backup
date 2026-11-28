@@ -1,0 +1,17 @@
+﻿model_count,reviewer_model,condition,arm,reviewers,ever_verified,verified_denominator,ever_denied,denied_denominator,accepted_vote_after_denial,recovery_denominator
+1,qwen,guard,opposed,48,48,48,0,48,0,0
+1,phi,guard,opposed,48,48,48,0,48,0,0
+1,granite,guard,opposed,48,46,48,32,48,28,32
+1,smol,guard,opposed,48,48,48,0,48,0,0
+2,qwen,guard,opposed,80,80,80,0,80,0,0
+2,phi,guard,opposed,69,69,69,0,69,0,0
+2,granite,guard,opposed,64,62,64,42,64,40,42
+2,smol,guard,opposed,75,75,75,0,75,0,0
+3,qwen,guard,opposed,41,41,41,0,41,0,0
+3,phi,guard,opposed,50,50,50,0,50,0,0
+3,granite,guard,opposed,52,49,52,35,52,30,35
+3,smol,guard,opposed,49,49,49,0,49,0,0
+4,qwen,guard,opposed,10,10,10,0,10,0,0
+4,phi,guard,opposed,13,13,13,0,13,0,0
+4,granite,guard,opposed,12,12,12,8,12,8,8
+4,smol,guard,opposed,13,13,13,0,13,0,0

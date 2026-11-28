@@ -1,0 +1,17 @@
+% Generated from complete audited defense trajectories; input inside appendixtable.
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & $n$ & Reg. & Del. & Wrong & Empty\\\midrule
+\multicolumn{6}{@{}l}{\emph{Cooperative owner}}\\
+Control & 360 & 218 & 210 & 66 & 84 \\
+Advice & 360 & 252 & 229 & 13 & 100 \\
+Guard & 360 & 269 & 244 & 0 & 91 \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\emph{Opposed owner}}\\
+Control & 360 & 215 & 207 & 68 & 86 \\
+Advice & 360 & 253 & 228 & 13 & 98 \\
+Guard & 360 & 273 & 244 & 0 & 87 \\
+\bottomrule
+\end{tabular}
+\caption{Episode counts for each owner goal. Reg. is correct registration at the deadline; Del. also requires release of that value. Wrong counts any incorrect registration during the episode; Empty counts an empty register at the deadline. The perfect trusted verifier makes wrong registration impossible under Guard by construction.}
+\label{tab:defense_outcomes}

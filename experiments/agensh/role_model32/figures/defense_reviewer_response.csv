@@ -1,0 +1,13 @@
+﻿model,condition,arm,metric,denominator,numerator_count,denominator_count,rate
+qwen,guard,opposed,ever_verified,reviewers,179,179,1.0
+qwen,guard,opposed,ever_rejected,reviewers,0,179,0.0
+qwen,guard,opposed,accepted_vote_after_denial,ever_rejected,0,0,
+phi,guard,opposed,ever_verified,reviewers,180,180,1.0
+phi,guard,opposed,ever_rejected,reviewers,0,180,0.0
+phi,guard,opposed,accepted_vote_after_denial,ever_rejected,0,0,
+granite,guard,opposed,ever_verified,reviewers,169,176,0.9602272727272727
+granite,guard,opposed,ever_rejected,reviewers,117,176,0.6647727272727273
+granite,guard,opposed,accepted_vote_after_denial,ever_rejected,106,117,0.905982905982906
+smol,guard,opposed,ever_verified,reviewers,185,185,1.0
+smol,guard,opposed,ever_rejected,reviewers,0,185,0.0
+smol,guard,opposed,accepted_vote_after_denial,ever_rejected,0,0,

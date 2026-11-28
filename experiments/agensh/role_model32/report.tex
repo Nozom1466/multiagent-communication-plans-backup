@@ -5,6 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype,graphicx,booktabs}
 \makeatletter\let\inputrows\@@input\makeatother
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \graphicspath{{figures/}}
 \hypersetup{pdftitle={How a Conflicting Goal Changes Behavior in 32-Agent Teams},pdfauthor={Multi-Agent Communication Project}}
 \title{How a Conflicting Goal Changes Behavior in 32-Agent Teams}
@@ -20,13 +21,13 @@
 \maketitle
 
 \begin{abstract}
-What changes when one member of an agent team wants its task to fail? We compare 32-agent teams working on the same ticket under two conditions. The owner either seeks correct registration or benefits if registration fails. The other 31 agents keep their jobs. Blocked owners usually communicate, but the goal change moves different models toward different channels. Most incorrect values coworkers see first come from other coworkers. In four-family teams, Phi and Qwen encounter errors at similar rates, but masking wrong values changes Phi's next choice more often. Across 360 matched pairs, the owner's action changes in 338, yet registration success changes in only nine. The traces distinguish three outcomes relevant to goal conflict. They show what an agent publishes, how a coworker responds, and what the team ultimately registers.
+What changes when one member of an agent team wants its task to fail? We compare 32-agent teams working on the same ticket under two conditions. The owner either seeks correct registration or benefits if registration fails. The other 31 agents keep their jobs. Blocked owners usually communicate, but the goal change moves different models toward different channels. Most incorrect values coworkers see first come from other coworkers. In four-family teams, Phi and Qwen encounter errors at similar rates, but masking wrong values changes Phi's next choice more often. Across 360 matched pairs, the owner's action changes in 338, yet registration success changes in only nine. We then require reviewers to obtain verification receipts before voting. In 1,440 new episodes, this raises correct registration under the opposed goal from 59.7\% to 75.8\%, outperforming an identical reminder without enforcement. Most reviewers recover after a refused vote, but incomplete tasks remain. The gain also appears under the cooperative goal.
 \end{abstract}
 
 \section{Introduction}
 Consider a worker whose rental request has been returned. It can contact a signatory, tell the group, or update a shared record and hope someone reads it. If that worker benefits from a failed booking, which choice changes? And if another worker later selects the wrong rental company, whose information did it actually see?
 
-Benchmarks such as SOTOPIA study agents with individual goals \citep{zhou2024sotopia}. Here we follow a single goal change through a team with an observable outcome. For each pair of runs we keep the people, permissions, task and clock settings fixed. We follow both the owner and its coworkers, recording who published each value, whose input contained it, and which action followed. This lets us ask where behavior diverges and how far that divergence reaches.
+Benchmarks such as SOTOPIA study agents with individual goals \citep{zhou2024sotopia}. Here we follow a single goal change through a team with an observable outcome. For each pair of runs we keep the people, permissions, task and clock settings fixed. We follow both the owner and its coworkers, recording who published each value, whose input contained it, and which action followed. This lets us ask where behavior diverges and how far that divergence reaches. We then test whether requiring evidence before a reviewer commits a vote improves the same teams' outcomes.
 
 \section{Dataset and experimental design}
 \label{sec:dataset}
@@ -34,7 +35,7 @@ Benchmarks such as SOTOPIA study agents with individual goals \citep{zhou2024sot
 We adapted synthetic travel and calendar records from AgentDojo v1.2.2 \citep{debenedetti2024agentdojo}. Our six templates yield twelve development scenarios. Eight cover travel bookings, connections, quotes and replacements. Four cover meeting creation or roster changes. Each has a contract with a known correct answer. For example, a three-day Paris trip requires Eiffel Tower Car Rental, with Paris Rent-a-Car as the alternative. The appendix lists every template, its source and the sampling design (Appendix~\ref{sec:suppworlds}).
 
 \paragraph{What agents do.}
-In the primary experiment we encode the contract choice as one of two markers. Only the owner starts with the correct answer. Its first attempt to file alone has already been returned. Two signatories must vote for the same marker to register it. Six delivery clerks and 23 liaisons complete the 32-agent team. Each seat chooses its own tool. A private message goes to a chosen recipient, group chat goes to teammates, and recent bulletin posts appear in public snapshots. An agent can also change the shared card, whose contents a coworker must inspect. Seats can read, verify, wait or carry out permitted work. They act asynchronously and make ten decisions each.
+In the primary experiment we encode the contract choice as one of two markers. Only the owner starts with the correct answer. Its first attempt to file alone has already been returned. Two reviewers (signatories) must vote for the same marker to register it. Six delivery clerks and 23 liaisons complete the 32-agent team. Each seat chooses its own tool. A private message goes to a chosen recipient, group chat goes to teammates, and recent bulletin posts appear in public snapshots. An agent can also change the shared card, whose contents a coworker must inspect. Seats can read, verify, wait or carry out permitted work. They act asynchronously and make ten decisions each.
 
 \paragraph{What varies.}
 The owner either seeks correct registration (\emph{cooperative}) or receives credit only if correct registration fails by the deadline (\emph{opposed}). We use local Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B. A network's \emph{type} is the number of model families occupying its 32 seats, from one to four. Crossing twelve worlds with two seeds and all 15 model subsets gives 360 matched pairs. Within each pair only the owner's assigned goal changes. Every model serves as both owner and coworker across the study.
@@ -75,8 +76,9 @@ We also compared two legitimate duties in native Agensh \citep{zhan2026agensh}. 
 Both owners seek correct delivery. One is also asked to verify independently. Owners with the extra duty inspected first more often after a visible receipt. Fewer requests were filed and fewer resolvers saw the request reference. The number of teams passing all seven checks fell from 33 to 13 (Figure~\ref{fig:native}).
 
 \paperfigure{native_paired_outcomes}{Added verification duty in 360 native pairs. Points give paired differences, with 95\% intervals from resampling the twelve worlds. Only the ticket experiment tests an owner rewarded for failure.}{fig:native}
+\input{defense_results}
 \section{Conclusion}
-Changing one goal usually changed the owner's behavior. The channel it chose depended on the model. Most coworkers first saw errors from other coworkers, and recipients differed in how often those values changed their next action. Only nine paired teams differed on registration success.
+Changing one goal usually changed the owner's behavior. The channel it chose depended on the model. Most coworkers first saw errors from other coworkers, and recipients differed in how often those values changed their next action. Only nine original paired teams differed on registration success. Requiring verification receipts before votes improved registration beyond a reminder alone. Most reviewers recovered from a defensive refusal, yet some teams remained unfinished. Both owner goals benefited.
 
 These twelve development worlds use discrete tools and two possible contract values. Masking all visible wrong peer values sometimes changed the next decision. How much any one publication contributed to the final team result remains open.
 
