@@ -1,0 +1,255 @@
+{
+  "archive_format": "tar.zst, stable sorted paths and zero mtimes/ownership",
+  "hash_algorithm": "sha256",
+  "member_manifest_columns": [
+    "path",
+    "type",
+    "bytes",
+    "sha256",
+    "link_target",
+    "mode"
+  ],
+  "schema": 1,
+  "volumes": [
+    {
+      "archive": "01-shared-workspace.tar.zst",
+      "archive_bytes": 11509824,
+      "archive_sha256": "314573254feb6fd63c0f5acb69ad0f4c39337ee157961c396b70e41907bd6aed",
+      "directories": 6010,
+      "excluded": [
+        {
+          "path": "results/shared_workspace/calibration-a2a1/source/scripts/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/calibration-a2a1/source/src/shared_workspace/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/calibration-be9e3a1/source/src/shared_workspace/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/pilot-a2a1/source/scripts/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/pilot-a2a1/source/src/shared_workspace/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/pilot-mesh8/source/src/shared_workspace/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/shared_workspace/pilot-mesh8-r2/source/src/shared_workspace/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        }
+      ],
+      "logical_bytes": 433454586,
+      "manifest": "01-shared-workspace.manifest.tsv.gz",
+      "manifest_bytes": 1208020,
+      "manifest_sha256": "a1280d1afe563652512bd0fa36e3cbd581192658462b3a3e9b39440ad23cf56f",
+      "regular_files": 27514,
+      "scope": "results/shared_workspace",
+      "symlinks": 0
+    },
+    {
+      "archive": "02-agensh-workflows.tar.zst",
+      "archive_bytes": 12509240,
+      "archive_sha256": "5d61f4dd77df71eb7ae3b434f3aded158a34947a731b166c6d0e3c985c5f3fed",
+      "directories": 620,
+      "excluded": [
+        {
+          "path": "results/agensh/dependency/program/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        },
+        {
+          "path": "results/agensh/native32",
+          "reason": "included in a separate volume"
+        },
+        {
+          "path": "results/agensh/phase2",
+          "reason": "included in a separate volume"
+        },
+        {
+          "path": "results/agensh/review32",
+          "reason": "included in a separate volume"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/.gitignore",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/.lock",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/CACHEDIR.TAG",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/bin",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/lib",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/board-env/lib64",
+          "reason": "rebuildable Python runtime"
+        },
+        {
+          "path": "results/agensh/runtime/mattermost",
+          "reason": "downloaded service binary/runtime"
+        },
+        {
+          "path": "results/agensh/runtime/mysql",
+          "reason": "downloaded service binary/runtime"
+        },
+        {
+          "path": "results/agensh/runtime/pgsql",
+          "reason": "downloaded service binary/runtime"
+        },
+        {
+          "path": "results/agensh/runtime/postgres.jar",
+          "reason": "downloaded service binary/runtime"
+        },
+        {
+          "path": "results/agensh/scale32",
+          "reason": "included in a separate volume"
+        },
+        {
+          "path": "results/agensh/trajectory",
+          "reason": "included in a separate volume"
+        }
+      ],
+      "logical_bytes": 152395660,
+      "manifest": "02-agensh-workflows.manifest.tsv.gz",
+      "manifest_bytes": 84301,
+      "manifest_sha256": "6be472c41bf327483acd09666868a0a49ac62acf99ecf9e81ce33af7a89af291",
+      "regular_files": 2503,
+      "scope": "results/agensh",
+      "symlinks": 0
+    },
+    {
+      "archive": "03-agensh-scale32.tar.zst",
+      "archive_bytes": 64852660,
+      "archive_sha256": "fd0c814ccaa56c44cc13ca6257b2ca45a3679cca1bc4b204f91ec33d781d7faa",
+      "directories": 1100,
+      "excluded": [
+        {
+          "path": "results/agensh/scale32/program/__pycache__",
+          "reason": "rebuildable Python bytecode/cache"
+        }
+      ],
+      "logical_bytes": 890184359,
+      "manifest": "03-agensh-scale32.manifest.tsv.gz",
+      "manifest_bytes": 152878,
+      "manifest_sha256": "e69e145ad8c9f49f10d1c0b90c334572bb89e031f8eb6be02164f92103fd62cf",
+      "regular_files": 4485,
+      "scope": "results/agensh/scale32",
+      "symlinks": 0
+    },
+    {
+      "archive": "04-agensh-trajectory.tar.zst",
+      "archive_bytes": 404472988,
+      "archive_sha256": "50bed07268b0bb71c52cf6822aaeaa2e455c2000a67530a12716ea8932400ee2",
+      "directories": 3,
+      "excluded": [],
+      "logical_bytes": 752569370,
+      "manifest": "04-agensh-trajectory.manifest.tsv.gz",
+      "manifest_bytes": 1126,
+      "manifest_sha256": "65cc8bb47f8d72c68eecddc016f8ac6b7866f6bd3c22f4e2f2a53b17ab690eb8",
+      "regular_files": 18,
+      "scope": "results/agensh/trajectory",
+      "symlinks": 0
+    },
+    {
+      "archive": "05-agensh-native32.tar.zst",
+      "archive_bytes": 72918788,
+      "archive_sha256": "4bb19fc8723ce56c20f586219ce1b757836c2de324534a201243a0d94f5010f0",
+      "directories": 949,
+      "excluded": [
+        {
+          "path": "results/agensh/native32/delivery/cooperative_page.json",
+          "reason": "private account delivery receipt"
+        },
+        {
+          "path": "results/agensh/native32/delivery/cooperative_page_uploads.json",
+          "reason": "private account delivery receipt"
+        },
+        {
+          "path": "results/agensh/native32/delivery/private_page.json",
+          "reason": "private account delivery receipt"
+        }
+      ],
+      "logical_bytes": 885069280,
+      "manifest": "05-agensh-native32.manifest.tsv.gz",
+      "manifest_bytes": 157247,
+      "manifest_sha256": "49c5649d4a6831ab83941c742373c5382de343deb601cbca92a82aef6e14fc3b",
+      "regular_files": 3887,
+      "scope": "results/agensh/native32",
+      "symlinks": 0
+    },
+    {
+      "archive": "06-agensh-phase2.tar.zst",
+      "archive_bytes": 99153578,
+      "archive_sha256": "e6c584de1830c0709e1799312317dd1a0eb06dfd5b8511c9eb01ccc44212fca3",
+      "directories": 821,
+      "excluded": [
+        {
+          "path": "results/agensh/phase2/tex-build/install.tar.gz",
+          "reason": "TeX distribution or installer"
+        },
+        {
+          "path": "results/agensh/phase2/tex-build/installer",
+          "reason": "TeX distribution or installer"
+        },
+        {
+          "path": "results/agensh/phase2/tex-build/tex-local",
+          "reason": "TeX distribution or installer"
+        },
+        {
+          "path": "results/agensh/phase2/tex-build/texlive",
+          "reason": "TeX distribution or installer"
+        }
+      ],
+      "logical_bytes": 181883567,
+      "manifest": "06-agensh-phase2.manifest.tsv.gz",
+      "manifest_bytes": 91744,
+      "manifest_sha256": "6ddee44c97cd945bd7e8a0bb0997ed9b3ad3030af798cd46abf1c06574d0b7da",
+      "regular_files": 1892,
+      "scope": "results/agensh/phase2",
+      "symlinks": 0
+    },
+    {
+      "archive": "07-agensh-review32.tar.zst",
+      "archive_bytes": 82736472,
+      "archive_sha256": "0923840be2178803c67332897199372ff42e95826d02c50b329bf72c680cb8f2",
+      "directories": 905,
+      "excluded": [
+        {
+          "path": "results/agensh/review32/delivery/goal_page.json",
+          "reason": "private account delivery receipt"
+        },
+        {
+          "path": "results/agensh/review32/delivery/paired_page.json",
+          "reason": "private account delivery receipt"
+        },
+        {
+          "path": "results/agensh/review32/delivery/paired_page_uploads.json",
+          "reason": "private account delivery receipt"
+        }
+      ],
+      "logical_bytes": 919784511,
+      "manifest": "07-agensh-review32.manifest.tsv.gz",
+      "manifest_bytes": 165361,
+      "manifest_sha256": "798a5d23cb834f29bd2278920c59f7f2c805872e2f2b5f40055a7b4e0e795d86",
+      "regular_files": 4074,
+      "scope": "results/agensh/review32",
+      "symlinks": 0
+    }
+  ]
+}
