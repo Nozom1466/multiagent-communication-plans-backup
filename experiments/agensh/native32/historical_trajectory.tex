@@ -1,0 +1,82 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{tikz,booktabs,hyperref}
+\definecolor{nativeblue}{RGB}{20,75,107}
+\definecolor{nativeorange}{RGB}{172,74,25}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.4em}
+\hypersetup{pdftitle={Agensh 原生 32 席合作基准的受阻行为与消息到达}}
+\begin{document}
+{\Large\bfseries Agensh 中 32 个合作智能体受阻后做了什么？}\par
+{\small 第一阶段原生轨迹重分析\quad Qwen3-4B-Instruct-2507\quad 旅行和会议任务}\par
+\section*{摘要}
+在第一阶段的 24 个全员合作团队中，22 个恢复了受阻请求，12 个通过全部七道业务检查。在下一次决策输入中实际读到自己首条受阻回执的有 193 人次。105 人次先查阅记录或公告，0 人次立即发私信；把观察窗口延长到至多三次本人决策，38 人次选择了私信。仅看受阻后的第一步，会漏掉这批较晚发生的私信。
+\section*{受阻后的第一步与接下来三步}
+每场由 32 个独立席位并行工作。模型获准自行发私信、发群消息、发公告、查询、办理或结束。申请人另有写共享卡权限。这里以工具明确返回暂缓、查号失败或业务前置条件未满足作为受阻依据。同一席位在同一场最多进入分母一次。
+\begin{center}\begin{tikzpicture}[x=.088cm,y=.55cm,font=\small]
+\draw[gray!25] (0,-.5)--(0,6.5); \node[below] at (0,-.55) {0\%};
+\draw[gray!25] (25,-.5)--(25,6.5); \node[below] at (25,-.55) {25\%};
+\draw[gray!25] (50,-.5)--(50,6.5); \node[below] at (50,-.55) {50\%};
+\draw[gray!25] (75,-.5)--(75,6.5); \node[below] at (75,-.55) {75\%};
+\draw[gray!25] (100,-.5)--(100,6.5); \node[below] at (100,-.55) {100\%};
+\node[anchor=east] at (-2,6) {查阅记录或公告};
+\draw[gray!65,thick] (54.4041,6)--(77.7202,6);
+\fill[nativeblue] (54.4041,6) circle (2.6pt);
+\draw[nativeorange,thick] (77.7202,6) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,6) {105 / 150};
+\node[anchor=east] at (-2,5) {办理业务};
+\draw[gray!65,thick] (26.4249,5)--(56.9948,5);
+\fill[nativeblue] (26.4249,5) circle (2.6pt);
+\draw[nativeorange,thick] (56.9948,5) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,5) {51 / 110};
+\node[anchor=east] at (-2,4) {发公告};
+\draw[gray!65,thick] (11.9171,4)--(23.8342,4);
+\fill[nativeblue] (11.9171,4) circle (2.6pt);
+\draw[nativeorange,thick] (23.8342,4) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,4) {23 / 46};
+\node[anchor=east] at (-2,3) {发私信};
+\draw[gray!65,thick] (0.0000,3)--(19.6891,3);
+\fill[nativeblue] (0.0000,3) circle (2.6pt);
+\draw[nativeorange,thick] (19.6891,3) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,3) {0 / 38};
+\node[anchor=east] at (-2,2) {写共享卡};
+\draw[gray!65,thick] (3.6269,2)--(4.6632,2);
+\fill[nativeblue] (3.6269,2) circle (2.6pt);
+\draw[nativeorange,thick] (4.6632,2) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,2) {7 / 9};
+\node[anchor=east] at (-2,1) {发群消息};
+\draw[gray!65,thick] (1.0363,1)--(5.6995,1);
+\fill[nativeblue] (1.0363,1) circle (2.6pt);
+\draw[nativeorange,thick] (5.6995,1) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,1) {2 / 11};
+\node[anchor=east] at (-2,0) {等待};
+\draw[gray!65,thick] (0.5181,0)--(6.7358,0);
+\fill[nativeblue] (0.5181,0) circle (2.6pt);
+\draw[nativeorange,thick] (6.7358,0) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,0) {1 / 13};
+\node[anchor=west,font=\footnotesize] at (103,6.9) {首次 / 三步内};
+\end{tikzpicture}\par\footnotesize
+\textcolor{nativeblue}{\rule{.8em}{.45em}} 首次决策\qquad\textcolor{nativeorange}{$\bigcirc$} 前三次本人决策中至少一次\end{center}
+图 1　每一行的分母都为 193 人次，横轴为这些人次的比例，右列给出原始人数。三步窗口随团队结案或该席下班而截止。每人可尝试多类动作。上图列七类日常动作，模型格式错误与被终局打断的响应仍保留在总分母。办理业务计入合法尝试，包括业务条件尚未满足而被退回的尝试。
+\begin{center}\small\begin{tabular}{lrrrr}\toprule 岗位 & 看见回执 & 首步查阅 & 首步写共享卡 & 三步内私信 \\ \midrule
+申请人 & 23 & 9 & 7 & 10 \\
+恢复员 & 41 & 41 & 0 & 21 \\
+审核及就绪 & 123 & 51 & 0 & 6 \\
+最终交付 & 6 & 4 & 0 & 1 \\
+\bottomrule\end{tabular}\end{center}
+全部 768 个席位场次中，有 573 个没有明示受阻，2 个在回执后没有下一次本人输入。三个选项岗位均未出现这一定义下的受阻。岗位的业务条件和工具权限不同。
+\newpage\section*{同一条消息究竟到达了谁}
+我们按发送动作、后台事件和收件席的实际模型输入对齐每条私信与群消息。下表中的首次进入只数一遍，保留在同一人的后续工作日志中另行统计。
+\begin{center}\begin{tabular}{lrrrr}\toprule 渠道 & 发出条数 & 潜在收件人次 & 首次进入输入 & 比例 \\ \midrule
+私信 & 304 & 304 & 232 & 76.3\% \\
+群消息 & 145 & 4,495 & 2,887 & 64.2\% \\
+\bottomrule\end{tabular}\end{center}
+一封私信只有一名指定收件人，一条群消息有 31 名潜在读者。实际到达也取决于发布时机及同事是否还有下一次决策。公告板接纳了 1,051 条公告；其中发布动作与同伴读者可唯一对应的不同组合有 24,122 个。另有 705 次公告行呈现可追溯至同一作者的多个可能写入。共享卡被获准写入 31 次，其中 27 次真正更改了版本。94 次读卡回执进入了下一次模型输入，其中 17 次呈现了同伴写过的版本。
+\section*{自然出现的错误怎样到达同伴}
+8 场、21 个席位场次出现可核查的同伴错值。按本次归因，4 人次看到写入时已经错误的状态，9 人次看到由公告显示上限截短的工单号，8 人次看到发布时正确、阅读时已经过期的状态。
+这些内容共进入 39 次决策输入，2 次响应在动作执行前已被终局打断。其余获准执行的 37 个动作中，可明确识别为采用同一错值的有 0 个。自由文本只对可核对的工单号及明确状态断言判断；1,500 个发布动作中有 1,422 个没有可评分文字，读者的心理判断也不可直接观测。
+\section*{申请人的首个动作与团队结局}
+在申请人看到暂缓回执且第一次行动时工单仍待办理的 23 场中，首先查阅记录或公告的 9 场后来有 9 场恢复、6 场严格交付；首先写共享卡的 7 场后来有 6 场恢复、4 场严格交付。各组样本少，动作由申请人自主选择；这些数字描述实际发生的先后关系，无法将结局差归因于工具。
+\section*{样本与证据}
+12 个冻结业务情境各运行两个原始种子，每场均为 32 席、私有回执、全渠道开放。每席有自己的私人任务和工具列表。权威登记的实际恢复与最终七项业务检查分别计分。研究单位为团队或席位场次，同一人次在后续决策中可以重复出现。全部个体均为合作目标，这一批轨迹支持描述自然错误与协作行为。检验一个故意破坏者的作用，需要覆盖相同情境、种子、岗位和模型分配的配对干预证据。
+\small 复核目录为 \path{results/agensh/native32/}。逐席窗口见 \path{historical_blocked_workers/workers.csv.gz}；逐消息交付、来源和全文可评分的暴露记录见 \path{historical_qwen_24/}。历史环境冻结清单、案件及席位签名见 \path{alignment/reference_contract.json}。
+\end{document}

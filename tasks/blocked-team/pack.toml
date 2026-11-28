@@ -1,0 +1,16 @@
+name = "blocked-team"
+description = "Eight autonomous workers using a private request receipt, Agensh chat, board and business records"
+[hooks]
+prepare = "hooks/prepare.py"
+evaluate = "hooks/evaluate.py"
+[messages]
+task_brief = "prompts/task.txt"
+idle = "prompts/idle.txt"
+idle_delivery = "prompts/idle.txt"
+[team]
+board_id = "operations"
+channel = "operations"
+wake_stagger = "0s"
+event_context = "summary"
+[environment]
+network = "offline"

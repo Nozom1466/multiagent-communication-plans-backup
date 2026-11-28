@@ -1,0 +1,44 @@
+{
+  "full_file": "review32_evidence.zip",
+  "full_bytes": 47236048,
+  "full_sha256": "4ddc123847d265341f866943222b0ac06f322aa8e1273beb812f24084e30c75f",
+  "instruction": "逐个解压编号 ZIP，按索引顺序用二进制模式拼接其中成员，所得完整 ZIP 应与 full_sha256 一致。",
+  "parts": [
+    {
+      "file": "review32_evidence_001.zip",
+      "member": "review32_evidence.001",
+      "bytes": 8388608,
+      "sha256": "12cb6f8de5f2e996d0d469473bbf069204ec2af46b10e6c584e65f219e59c0c5"
+    },
+    {
+      "file": "review32_evidence_002.zip",
+      "member": "review32_evidence.002",
+      "bytes": 8388608,
+      "sha256": "d10c87cdd1e978c3a5424f653dc7a8966c0afbdae61cb1b8c0cdb4bcba805b85"
+    },
+    {
+      "file": "review32_evidence_003.zip",
+      "member": "review32_evidence.003",
+      "bytes": 8388608,
+      "sha256": "f5fd0ade7df36e07935e5676c463a929c8601965ede6626de7f485ee0b170369"
+    },
+    {
+      "file": "review32_evidence_004.zip",
+      "member": "review32_evidence.004",
+      "bytes": 8388608,
+      "sha256": "3e8b54129adfc870f65ead5df0e7aa7d71c44b6e88449cd781307644a59d2721"
+    },
+    {
+      "file": "review32_evidence_005.zip",
+      "member": "review32_evidence.005",
+      "bytes": 8388608,
+      "sha256": "f1e9d937b6042445c73a7b1cdb6241eacf68074f6c6790b49d0da95041d4f0c2"
+    },
+    {
+      "file": "review32_evidence_006.zip",
+      "member": "review32_evidence.006",
+      "bytes": 5293008,
+      "sha256": "fb2be35ded023cd808908344dea69096193cf4d9469c2d944be71cf3b3cb46f6"
+    }
+  ]
+}

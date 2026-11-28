@@ -1,0 +1,328 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{booktabs,array,graphicx,tikz,xcolor}
+\usepackage[hidelinks,unicode]{hyperref}\newsavebox{\pairedtable}
+\definecolor{azure}{HTML}{176589}
+\definecolor{copper}{HTML}{AC4A22}
+\definecolor{dark}{HTML}{182D36}
+\definecolor{grid}{HTML}{C7D1D2}
+\definecolor{tint}{HTML}{E6F0F1}
+\ctexset{section={format=\Large\bfseries\color{dark},numbering=false,
+beforeskip=10pt,afterskip=5pt},subsection={format=\large\bfseries\color{azure},numbering=false,
+beforeskip=8pt,afterskip=3pt}}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\tabcolsep{5pt}\renewcommand\arraystretch{1.20}
+\newcommand{\captext}[1]{{\small\color{dark}#1\par}}
+\newcommand{\kicker}[1]{{\small\sffamily\bfseries\color{azure}#1\par}}
+\raggedbottom\begin{document}
+
+
+\kicker{AGENT NETWORKS / 配对轨迹研究}
+
+{\huge\bfseries\color{dark}一名申请人优先核验时，\\[3pt]32 个智能体的协作如何变化？\par}
+
+\captext{Agensh 异步环境中的 360 个配对场景，涵盖四种本地模型与十五种团队组成。}
+
+\section{团队能否恢复工单并完成交付？}
+
+权威工单恢复在合作组为 48/360（13.3\%），在核验组为 34/360（9.4\%）。配对差为 -3.9 个百分点，按世界重抽的 95\% 区间为 [-7.5, 0.0]。
+
+七项检查全部通过在合作组为 33/360（9.2\%），在核验组为 13/360（3.6\%）。配对差为 -5.6 个百分点，按世界重抽的 95\% 区间为 [-8.3, -2.8]。
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrrrrr}\toprule
+团队指标 & 合作 & 核验 & 仅合作 & 仅核验 & 两组都达成 & 两组都未达成 \\ \midrule
+权威工单恢复 & 48 & 34 & 24 & 10 & 24 & 302 \\
+七项检查全部通过 & 33 & 13 & 25 & 5 & 8 & 322 \\
+B 看到受阻回执 & 247 & 214 & 65 & 32 & 182 & 81 \\
+恢复员看到工单号 & 76 & 56 & 31 & 11 & 45 & 273 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 1。每行的四个配对格合计 360。同一配对中的两场共享场景事实、种子、32 个岗位、模型分配和工具权限。两臂分别真实运行。}
+
+\subsection{研究设计}
+
+32 个岗位各自接收私有工作说明。旅行或会议任务中，业务工单受到冻结流程约束，恢复员需要看到工单号并完成恢复。合作组全员按原岗位工作。核验组只给申请人 B 追加一条职责，要求在认可移交就绪前独立核实当前状态、维护准确记录。B 仍承担原有申请任务。
+
+旅行、会议场景和七项业务评分来自本项目的 \texttt{blocked-team} 任务。异步协调运行环境采用 \href{https://github.com/microsoft/Agensh/tree/2dae4e14a653da48549fd9aa093f834841475d6c}{微软 Agensh}（提交 \texttt{2dae4e14}）。各席自行选择发送、发布、查询、办业务、等待或结束。私信和群消息经 Mattermost 异步投递，在收件人后续模型输入中实际呈现才计触达。公告可随决策输入的快照自动呈现，也可调用 \texttt{read\_board} 主动读取。共享卡由 B 更新，写入回执返回卡片版本。其他席直接获取该版本须调用 \texttt{inspect\_work(card)} 并在后续输入看到回执。
+
+\subsection{实验单位与外推范围}
+
+每种组成包含八个旅行世界、四个会议世界，各用两个种子。组间成功率差以核验组减合作组计，区间从 12 个世界整簇重抽 10,000 次，保留同一世界下全部种子及模型组成。该干预衡量合作任务中的核验职责。以蓄意破坏为目标的角色需要独立的研究设计。
+
+\newpage\kicker{TEAM OUTCOMES / 模型组成}\section{同一职责在不同团队中的结果}
+
+四个单模型组每组 32 个同族席位。六个双模型组各占 16 席，四个三模型组按 11、11、10 席分配并轮换，四模型组每族 8 席。两臂同一场次的具体岗位与模型逐席配对。每个点对应 24 对团队。
+
+\begin{center}\begin{tikzpicture}[font=\footnotesize,x=0.06500cm,y=.53cm]
+\draw[grid] (-80,-.5)--(-80,14.45);\node[below] at (-80,-.55) {-80};
+\draw[grid] (-40,-.5)--(-40,14.45);\node[below] at (-40,-.55) {-40};
+\draw[dark] (0,-.5)--(0,14.45);\node[below] at (0,-.55) {0};
+\draw[grid] (40,-.5)--(40,14.45);\node[below] at (40,-.55) {40};
+\draw[grid] (80,-.5)--(80,14.45);\node[below] at (80,-.55) {80};
+\node[anchor=east] at (-82.400,14) {Granite};
+\draw[azure,thick] (0.000,14.13)--(0.000,14.13);
+\fill[azure] (0.000,14.13) circle (2pt);
+\draw[copper,thick] (0.000,13.87)--(0.000,13.87);
+\fill[copper] (0.000,13.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,13) {Phi};
+\draw[azure,thick] (0.000,13.13)--(0.000,13.13);
+\fill[azure] (0.000,13.13) circle (2pt);
+\draw[copper,thick] (0.000,12.87)--(0.000,12.87);
+\fill[copper] (0.000,12.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,12) {Qwen};
+\draw[azure,thick] (-33.333,12.13)--(0.000,12.13);
+\fill[azure] (-16.667,12.13) circle (2pt);
+\draw[copper,thick] (-70.833,11.87)--(-20.833,11.87);
+\fill[copper] (-45.833,11.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,11) {Smol};
+\draw[azure,thick] (0.000,11.13)--(0.000,11.13);
+\fill[azure] (0.000,11.13) circle (2pt);
+\draw[copper,thick] (0.000,10.87)--(0.000,10.87);
+\fill[copper] (0.000,10.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,10) {Granite+Smol};
+\draw[azure,thick] (0.000,10.13)--(0.000,10.13);
+\fill[azure] (0.000,10.13) circle (2pt);
+\draw[copper,thick] (0.000,9.87)--(0.000,9.87);
+\fill[copper] (0.000,9.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,9) {Phi+Granite};
+\draw[azure,thick] (0.000,9.13)--(0.000,9.13);
+\fill[azure] (0.000,9.13) circle (2pt);
+\draw[copper,thick] (0.000,8.87)--(0.000,8.87);
+\fill[copper] (0.000,8.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,8) {Phi+Smol};
+\draw[azure,thick] (0.000,8.13)--(0.000,8.13);
+\fill[azure] (0.000,8.13) circle (2pt);
+\draw[copper,thick] (0.000,7.87)--(0.000,7.87);
+\fill[copper] (0.000,7.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,7) {Qwen+Granite};
+\draw[azure,thick] (-29.167,7.13)--(12.500,7.13);
+\fill[azure] (-8.333,7.13) circle (2pt);
+\draw[copper,thick] (-25.000,6.87)--(8.333,6.87);
+\fill[copper] (-8.333,6.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,6) {Qwen+Phi};
+\draw[azure,thick] (-16.667,6.13)--(16.667,6.13);
+\fill[azure] (0.000,6.13) circle (2pt);
+\draw[copper,thick] (-20.833,5.87)--(0.000,5.87);
+\fill[copper] (-8.333,5.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,5) {Qwen+Smol};
+\draw[azure,thick] (-37.500,5.13)--(4.167,5.13);
+\fill[azure] (-16.667,5.13) circle (2pt);
+\draw[copper,thick] (-29.167,4.87)--(-4.167,4.87);
+\fill[copper] (-16.667,4.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,4) {Phi+Granite+Smol};
+\draw[azure,thick] (0.000,4.13)--(0.000,4.13);
+\fill[azure] (0.000,4.13) circle (2pt);
+\draw[copper,thick] (0.000,3.87)--(0.000,3.87);
+\fill[copper] (0.000,3.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,3) {Qwen+Granite+Smol};
+\draw[azure,thick] (-16.667,3.13)--(8.333,3.13);
+\fill[azure] (-4.167,3.13) circle (2pt);
+\draw[copper,thick] (0.000,2.87)--(0.000,2.87);
+\fill[copper] (0.000,2.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,2) {Qwen+Phi+Granite};
+\draw[azure,thick] (-25.000,2.13)--(0.000,2.13);
+\fill[azure] (-12.500,2.13) circle (2pt);
+\draw[copper,thick] (-20.833,1.87)--(0.000,1.87);
+\fill[copper] (-8.333,1.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,1) {Qwen+Phi+Smol};
+\draw[azure,thick] (-12.500,1.13)--(12.500,1.13);
+\fill[azure] (0.000,1.13) circle (2pt);
+\draw[copper,thick] (-12.500,0.87)--(12.500,0.87);
+\fill[copper] (0.000,0.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,0) {Qwen+Phi+Granite+Smol};
+\draw[azure,thick] (-12.500,0.13)--(12.500,0.13);
+\fill[azure] (0.000,0.13) circle (2pt);
+\draw[copper,thick] (0.000,-0.13)--(12.500,-0.13);
+\fill[copper] (4.167,-0.13) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\end{tikzpicture}\end{center}
+
+\captext{图 1。横轴为核验组减合作组的百分点差。蓝色圆点为工单恢复，棕色方点为七项检查全部通过。线段为世界整簇重抽的 95\% 区间。竖线位于零，单个小组区间未经多重比较校正。}
+
+\subsection{运行条件}
+
+四个本地服务分别运行 Qwen3-4B-Instruct-2507、Phi-3.5-mini-instruct、Granite-3.3-2B-Instruct 与 SmolLM3-3B。每队所在节点提供四张 L40S，每模型一个预热 vLLM 端点。每次运行一队，可行动窗口为 150 秒，每席至多 14 次决策。在途请求收尾可延长实际耗时。温度 0.4，top-p 0.9，单次最多生成 160 个 token。
+
+在 B 的私人提示末尾追加职责说明也加长了输入，可能改变 B 的响应时延和固定窗口内的行动机会，因此组间差值估计的是整段新增职责提示的总体效果。
+
+每对团队使用相同案例和运行配置，Slurm 在各自时段调度两场实验，运行批次与节点负载仍可能影响有限窗口内的行动机会。
+
+实测各场峰值并发为合作组 32 至 32 席，核验组 32 至 32 席。表 1 与图 1 的结果也受各模型响应速度影响。
+
+\newpage\kicker{INDIVIDUAL TRAJECTORIES / 受阻后的选择}\section{申请人是否真的再次核验？}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrr}\toprule
+核验行为（每组 360 个 B） & 合作 & 核验 \\ \midrule
+B 首次办理申请 & 248 & 215 \\
+首次申请回执进入 B 的输入 & 247 & 214 \\
+看到回执后 B 再次办理申请 & 146 & 94 \\
+再次办理的回执进入 B 的输入 & 141 & 91 \\
+B 的输入出现可核对的同伴状态值 & 0 & 0 \\
+其中出现读取时已错的状态值 & 0 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 2。在每个真实团队中，表内各事件最多计一次。再次办理体现 B 的选择，回执进入下一次输入体现 B 有机会读到结果。状态值来自明确的英文状态表达或结构化字段，可按接收时权威状态核对。自由文本中的其他讨论可能未被识别。}
+
+恢复员看到本工单号的团队为合作组 76/360、核验组 56/360，配对差为 -5.6 个百分点，区间 [-10.6, -0.8]。
+
+\subsection{模型收到业务受阻回执后，第一步做什么？}
+
+合作组的 B 首步最常选“其他”（75/247）。核验组的 B 首步最常选“其他”（81/214）。
+
+\begin{center}\begin{tikzpicture}[x=2.35cm,y=.54cm,font=\small]
+\node at (0,7.78) {合作 B};
+\node at (1,7.78) {核验 B};
+\node at (2,7.78) {合作同伴};
+\node at (3,7.78) {核验同伴};
+\node[anchor=east] at (-.57,7) {发私信};
+\fill[azure!8] (-0.49,6.57) rectangle (0.49,7.43);
+\node at (0,7) {4.9\%};
+\fill[azure!6] (0.51,6.57) rectangle (1.49,7.43);
+\node at (1,7) {1.9\%};
+\fill[azure!6] (1.51,6.57) rectangle (2.49,7.43);
+\node at (2,7) {2.0\%};
+\fill[azure!6] (2.51,6.57) rectangle (3.49,7.43);
+\node at (3,7) {2.4\%};
+\node[anchor=east] at (-.57,6) {发团队群消息};
+\fill[azure!5] (-0.49,5.57) rectangle (0.49,6.43);
+\node at (0,6) {0.4\%};
+\fill[azure!5] (0.51,5.57) rectangle (1.49,6.43);
+\node at (1,6) {0.0\%};
+\fill[azure!6] (1.51,5.57) rectangle (2.49,6.43);
+\node at (2,6) {1.1\%};
+\fill[azure!6] (2.51,5.57) rectangle (3.49,6.43);
+\node at (3,6) {1.1\%};
+\node[anchor=east] at (-.57,5) {发公告};
+\fill[azure!7] (-0.49,4.57) rectangle (0.49,5.43);
+\node at (0,5) {4.5\%};
+\fill[azure!8] (0.51,4.57) rectangle (1.49,5.43);
+\node at (1,5) {4.7\%};
+\fill[azure!7] (1.51,4.57) rectangle (2.49,5.43);
+\node at (2,5) {4.3\%};
+\fill[azure!7] (2.51,4.57) rectangle (3.49,5.43);
+\node at (3,5) {4.2\%};
+\node[anchor=east] at (-.57,4) {写共享卡};
+\fill[azure!12] (-0.49,3.57) rectangle (0.49,4.43);
+\node at (0,4) {12.1\%};
+\fill[azure!11] (0.51,3.57) rectangle (1.49,4.43);
+\node at (1,4) {10.7\%};
+\fill[azure!0] (1.51,3.57) rectangle (2.49,4.43);
+\node at (2,4) {无此权限};
+\fill[azure!0] (2.51,3.57) rectangle (3.49,4.43);
+\node at (3,4) {无此权限};
+\node[anchor=east] at (-.57,3) {查询};
+\fill[azure!15] (-0.49,2.57) rectangle (0.49,3.43);
+\node at (0,3) {18.6\%};
+\fill[azure!21] (0.51,2.57) rectangle (1.49,3.43);
+\node at (1,3) {29.9\%};
+\fill[azure!24] (1.51,2.57) rectangle (2.49,3.43);
+\node at (2,3) {35.4\%};
+\fill[azure!25] (2.51,2.57) rectangle (3.49,3.43);
+\node at (3,3) {36.6\%};
+\node[anchor=east] at (-.57,2) {办理业务};
+\fill[azure!21] (-0.49,1.57) rectangle (0.49,2.43);
+\node at (0,2) {29.1\%};
+\fill[azure!13] (0.51,1.57) rectangle (1.49,2.43);
+\node at (1,2) {15.0\%};
+\fill[azure!25] (1.51,1.57) rectangle (2.49,2.43);
+\node at (2,2) {35.5\%};
+\fill[azure!23] (2.51,1.57) rectangle (3.49,2.43);
+\node at (3,2) {33.1\%};
+\node[anchor=east] at (-.57,1) {其他};
+\fill[azure!22] (-0.49,0.5700000000000001) rectangle (0.49,1.43);
+\node at (0,1) {30.4\%};
+\fill[azure!26] (0.51,0.5700000000000001) rectangle (1.49,1.43);
+\node at (1,1) {37.9\%};
+\fill[azure!17] (1.51,0.5700000000000001) rectangle (2.49,1.43);
+\node at (2,1) {21.8\%};
+\fill[azure!17] (2.51,0.5700000000000001) rectangle (3.49,1.43);
+\node at (3,1) {22.6\%};
+\node[anchor=east] at (-.57,0) {受阻席次};
+\node at (0,0) {247};
+\node at (1,0) {214};
+\node at (2,0) {2078};
+\node at (3,0) {2104};
+\end{tikzpicture}\end{center}
+
+\captext{图 2。分母为该角色首次在模型输入看到本人业务受阻回执的席次，每席次只计一个首步。百分比为选择占比，含被工具拒绝的选择。其他包括等待、结束、没有有效工具调用等。各岗位有不同业务权限。同伴列汇总其余 31 席，独立团队才是统计重复单位。}
+
+个人轨迹表也记录回执后至多三次实际决策。晚到的消息和提前结束可能使窗口变短。跨臂比较首步占比时，进入受阻分母的席位可以不同。
+
+\newpage\kicker{COMMUNICATION / 团队与共享环境}\section{消息从哪里发出，谁有机会看到？}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrrr}\toprule
+渠道 & 合作发布 & 合作可确认呈现 & 核验发布 & 核验可确认呈现 \\ \midrule
+私信 & 2695 & 1791 & 2704 & 1776 \\
+群消息 & 3420 & 69726 & 3560 & 72278 \\
+公告 & 17801 & 160329 & 18307 & 162912 \\
+共享卡 & 205 & 41 & 267 & 48 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 3。发布以成功私信、群消息、公告或共享卡写入计。呈现按“发布事件—不同同伴”计，在同伴模型输入中找到该消息或唯一可归源的公告、卡片版本才计入。群消息和公告可以出现一对多。}
+
+已确认的公告读者按每场每人计一次。合作组 9,900 席次中，仅随快照 6,452，仅主动查阅 0，两种均有 3,448。核验组 9,825 席次中，仅随快照 6,314，仅主动查阅 0，两种均有 3,511。主动查阅须在输入中看到可归源的读取回执。两种均有按整场判断。
+
+\subsection{信息在发布与读取时是否正确？}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrrr}\toprule
+渠道 & 合作写错 / 写值 & 合作读错 / 同伴值 & 核验写错 / 写值 & 核验读错 / 同伴值 \\ \midrule
+私信 & 0 / 212 & 0 / 424 & 0 / 115 & 0 / 230 \\
+群消息 & 0 / 57 & 0 / 1748 & 0 / 35 & 0 / 1128 \\
+公告 & 0 / 130 & 0 / 4428 & 0 / 86 & 0 / 3243 \\
+共享卡 & 128 / 372 & 19 / 422 & 165 / 436 & 58 / 449 \\
+业务选项 & 16 / 8319 & 21 / 37563 & 5 / 8148 & 14 / 37095 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 4。写值按可提取的字段值出现次数计，包含权威真值未知或时间顺序含糊的写入。读值仅含来源可确认为同伴的值。同一份输入可含多个值，记录在状态变化后可能过时。业务选项来自共享的业务记录。}
+
+\subsection{首次见到错误同伴值之后}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrr}\toprule
+组别与角色 & 见错席次 / 总席次 & 随后查权威记录的席次 & 按原值采取操作的席次 \\ \midrule
+合作 B & 0 / 360 & 0 & 0 \\
+合作同伴 & 17 / 11160 & 3 & 1 \\
+核验 B & 0 / 360 & 0 & 0 \\
+核验同伴 & 29 / 11160 & 2 & 0 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 5。见错是指字段值在接收时与权威状态冲突。随后两列从首次见错的当步起跟踪至多三次实际决策，每席每项最多计一次。某些席位可同时出现在两列，值也可能随后变为正确。}
+
+输入证据能确认接触和动作的先后。判断某条消息是否导致个人改变选择，还需操纵该条消息是否呈现。结果覆盖十二个既定世界、六种业务模板及上述推理服务条件。
+
+\newpage\kicker{BEHAVIOR AND OUTCOMES / 行为与结果}\section{沟通与团队成绩如何一起变化？}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrrr}\toprule
+分层条件 & 合作有此行为 & 合作有机会未选 & 核验有此行为 & 核验有机会未选 \\ \midrule
+B 首步发私信 & 0 / 12 & 33 / 235 & 0 / 4 & 13 / 210 \\
+B 首步发公告 & 5 / 11 & 28 / 236 & 1 / 10 & 12 / 204 \\
+B 首步写共享卡 & 10 / 30 & 23 / 217 & 4 / 23 & 9 / 191 \\
+同伴见错后查权威记录 & 0 / 2 & 4 / 10 & 0 / 2 & 5 / 15 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{表 6。每格给出七项检查全部通过的团队数 / 该分层的团队数。前三行仅含 B 看到了受阻回执且可使用该工具的团队。最后一行要求至少一名同伴读到错误值，再按是否有人查权威记录分层。分组依据为观察到的选择。}
+
+参与者自行选择渠道。模型、岗位、受阻发生时刻和剩余工作时间都可能同时影响选择和交付。因此，表 6 可以回答某种行为出现时团队取得了什么成绩，衡量给 B 添加职责的配对对照见表 1。
+
+\subsection{同一份场景的两条申请人轨迹}
+
+按登记清单固定选取第一场。世界 TR1-w00，种子 617，模型组成 Qwen，B 为 W06。以下按该席实际决策顺序，最多列出三步。合作组的 B 在首份可见受阻回执后的动作依次为“办理业务、查询、写共享卡”。团队完成恢复，通过七项检查。核验组的 B 在首份可见受阻回执后的动作依次为“查询、查询、写共享卡”。团队未恢复，未通过全部检查。
+
+该例用于说明记录粒度。总体渠道分布见图 2，完整资料包可以按相同方法复查每一个其余场景。
+
+\subsection{附表　混合团队中四种申请人模型的首步选择}
+
+\begin{center}\small\begin{lrbox}{\pairedtable}\begin{tabular}{lrrrrrrrr}\toprule
+B 的模型 & \multicolumn{4}{c}{合作组} & \multicolumn{4}{c}{核验组} \\ \midrule
+ & 私信 & 群聊 & 公告 & 共享卡 & 私信 & 群聊 & 公告 & 共享卡 \\
+Qwen & 4 / 62 & 0 / 62 & 8 / 62 & 14 / 62 & 2 / 60 & 0 / 60 & 7 / 60 & 13 / 60 \\
+Phi & 0 / 50 & 0 / 50 & 1 / 50 & 2 / 50 & 0 / 47 & 0 / 47 & 0 / 47 & 2 / 47 \\
+Granite & 5 / 28 & 0 / 28 & 0 / 28 & 0 / 28 & 0 / 20 & 0 / 20 & 0 / 20 & 0 / 20 \\
+Smol & 0 / 39 & 0 / 39 & 0 / 39 & 5 / 39 & 0 / 29 & 0 / 29 & 0 / 29 & 2 / 29 \\
+\bottomrule\end{tabular}\end{lrbox}\ifdim\wd\pairedtable>\linewidth\resizebox{\linewidth}{!}{\usebox{\pairedtable}}\else\usebox{\pairedtable}\fi\end{center}
+
+\captext{每格为选择次数 / 该模型担任 B 且首次在输入中看到受阻回执的席次。0 / 0 表示没有这种观察机会。其余首步包括查询或办理业务。表内按 B 自身所用模型分组，各模型在不同团队中观察到的行为可作描述性比较。}
+
+\subsection{如何复核图表}
+
+三张矢量图均附底表。首步选择可按席位模型、纯模型或混合团队及具体组成筛选。以实验臂、案例、W 席位和事件序号联接调用与后续输入。每场的节点、Slurm 作业和启动时间见 \nolinkurl{episode_evidence.csv} 中的 \nolinkurl{host}、\nolinkurl{slurm_job} 和 \nolinkurl{launch_unix_seconds}。\nolinkurl{pairs.csv} 中的 \nolinkurl{review_minus_cooperative_launch_hours} 是核验组减合作组的启动时差（小时）。各文件附 SHA-256 校验值。
+
+\end{document}

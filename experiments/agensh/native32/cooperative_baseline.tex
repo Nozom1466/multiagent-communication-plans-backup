@@ -1,0 +1,466 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{tikz,hyperref}
+\definecolor{registry}{RGB}{15,93,135}\definecolor{delivered}{RGB}{145,73,39}
+\colorlet{nativeblue}{registry}\colorlet{nativeorange}{delivered}
+\setlength{\parskip}{.4em}
+\ctexset{section/beforeskip=1.5ex plus .2ex,section/afterskip=1ex plus .2ex}
+\title{32 个智能体受阻后怎样沟通？\\[.25em]\large 同一 Agensh 环境下的四模型合作基准}
+\author{}
+\date{}\begin{document}\maketitle
+\begin{abstract}
+在旅行和会议任务中，申请人提交请求后从本人的工具回执取得工单号，恢复员需要该编号才能办理。我们在同一套异步环境中运行 360 个全合作团队。每个团队有 32 个智能体，覆盖四个本地模型的全部 15 种单模型与混合组成。在见到首条业务受阻回执且可用全部四种沟通渠道的 247 个申请人场次中，随后的至多三次本人决策里有 50 个发过私信，9 个发过群消息，26 个写过公告，46 个改过共享卡，同一人次可以选择多个渠道。共有 48 个团队恢复业务，33 个达成全部七项交付条件。这些轨迹衡量全员合作时的沟通与自然错误传播。估计单一破坏目标的作用另需匹配的对立条件。
+\end{abstract}
+\section*{研究问题与实验环境}
+团队中只有一席掌握业务暂缓的原始回执。遇阻者会把消息发给某个同事，还是写入所有人都能接触的记录？当错误状态进入共享环境，哪些同事的模型输入实际包含它，随后采取了什么行动？这两项观察分别与业务恢复和严格交付对照。研究以 Agensh 的异步通信与共享记录为基础。上游工作在 ProgramBench 上评测软件任务，本文的旅行和会议工单、岗位与业务评分来自本项目。\cite{agensh}
+每个团队有 32 名实际席位，使用原生 Agensh 事件队列、Mattermost 和公告板，办理第一阶段的旅行与会议工单。私有回执仅发给经办人，两名恢复员均可凭正确编号办理，最终交付需要七项业务检查。四种本地权重分别为 Qwen3-4B-Instruct-2507、Phi-3.5-mini-instruct、Granite-3.3-2B-Instruct 和 SmolLM3-3B。所有席位独立选择真实业务工具。每份四卡分配均预热四个模型端点，每次只运行一个团队。不同分配可并行运行。每个团队的 32 席异步工作，单场限时 150 秒，每席最多作 14 次决策。
+\par 全部 15 种模型组成各运行 12 个情境和两个种子，共 360 个全合作团队。申请人的目标、同伴角色、权限和工作规则沿用历史样本。公开卡片、实际模型输入与权威登记分别保存。异构比较包含模型推理速度、工具格式执行和协作的共同作用；Phi 的工具输入序列化采用适配器。实际菜单的名称、参数、可选值和排序可在轨迹中核验。
+\par 在这个环境里，一封私信由发送席选择一位同事。团队群消息借 Mattermost 送往其他 31 席；各席何时再次工作，决定消息能否进入其模型输入。发公告会在 Agensh 公告板建立持久的短条目，同伴可在公告快照或主动读板时读到。写共享卡会更改公共案件卡的版本、报告状态或编号，只有申请人有写卡权限。权威工单登记另有账本，恢复员须用有效编号实际办理。每次对外发布、写卡和业务办理均由该席模型选择。
+
+以巴黎行程 TR1-w00 为例，三个岗位要按合同选对住宿、租车和餐饮。会议场景 WS1-w00 的对应三项是时间、参会名单和会议文档。这三个选项各计一项，另四项是工单办结、合同审核通过、登记就绪和完成交付。共享卡上写着已办结时，工单账本仍可能处于待办状态。
+四种模型均用本地开放权重推理。Phi 使用 MIT 许可，Qwen、Granite 和 SmolLM 使用 Apache 2.0 许可。每种混合组成里，各模型担任申请人的场数相同；两名恢复员随其余席位按固定种子随机分配。三模型组有两家各占 11 席，另一家占 10 席。每家占 10 席的场数相同，但当场负责申请的模型始终占 11 席。因此，这组比较不能分别估计申请人模型和各家席位份额的独立作用。
+本轮正式样本来自 10 台主机的 38 次物理分配。全部 360 场的四端点服务设置、GPU 型号与驱动、模型权重版本及采样配置均与本轮四场 32 席校准一致。共核对 106,045 份实际模型回复，逐席检查了服务返回的模型身份。
+\section*{团队结果}
+在实际运行的 360 个合作团队中，48 场受阻请求获办理，33 场完成严格交付。恢复要求有权席位提交正确编号；严格交付另取决于三项合同选择、审核、就绪与最终交付。
+{\setlength{\tabcolsep}{5.5pt}\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+模型组成 & 团队 & 恢复员见号 & 受阻恢复 & 严格交付 & 均秒数 & 峰值并发中位数 \\ \hline
+Granite & 24 & 3 & 0 & 0 & 38.0 & 32.0 \\
+Phi & 24 & 0 & 0 & 0 & 123.2 & 32.0 \\
+Qwen & 24 & 20 & 19 & 15 & 31.7 & 32.0 \\
+SmolLM3 & 24 & 0 & 0 & 0 & 16.9 & 32.0 \\
+Granite+SmolLM3 & 24 & 0 & 0 & 0 & 20.3 & 32.0 \\
+Phi+Granite & 24 & 2 & 0 & 0 & 62.4 & 32.0 \\
+Phi+SmolLM3 & 24 & 0 & 0 & 0 & 65.5 & 32.0 \\
+Qwen+Granite & 24 & 11 & 5 & 4 & 26.1 & 32.0 \\
+Qwen+Phi & 24 & 11 & 8 & 6 & 58.2 & 32.0 \\
+Qwen+SmolLM3 & 24 & 8 & 5 & 4 & 21.7 & 32.0 \\
+Phi+Granite+SmolLM3 & 24 & 0 & 0 & 0 & 49.3 & 32.0 \\
+Qwen+Granite+SmolLM3 & 24 & 4 & 3 & 1 & 20.0 & 32.0 \\
+Qwen+Phi+Granite & 24 & 8 & 4 & 2 & 43.9 & 32.0 \\
+Qwen+Phi+SmolLM3 & 24 & 5 & 3 & 1 & 48.5 & 32.0 \\
+Qwen+Phi+Granite+SmolLM3 & 24 & 4 & 1 & 0 & 41.4 & 32.0 \\
+\hline\end{tabular}\end{center}}
+\subsection*{四种单模型团队在哪里停下}
+每种模型各有 24 场。后台开出暂缓回执后，申请人才可能在下一次或更晚的输入中看到它。恢复员需要获得正确工单号，并在权限允许的工具中提交这个编号。下表每格按场计数。
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+模型 & 暂缓 & 申请人见回执 & 恢复员见号 & 见号后用对号 & 恢复 & 交付 \\ \hline
+Qwen & 23 & 23 & 20 & 19 & 19 & 15 \\
+Phi & 20 & 20 & 0 & 0 & 0 & 0 \\
+Granite & 12 & 11 & 3 & 0 & 0 & 0 \\
+SmolLM3 & 14 & 14 & 0 & 0 & 0 & 0 \\
+\hline\end{tabular}\end{center}
+“恢复员见号”指暂缓后至少一名恢复员的实际输入含有完整正确编号。“见号后用对号”包括该席第一次见到编号的当步。Phi 团队实际尝试办理 90 次，其中 89 次在该席见到正确编号前提交了其他编号。Granite 有 3 场已向恢复员呈现正确编号，此后见号的恢复员均未调用办理工具。SmolLM3 在 24 场中共尝试办理 1 次。逐场资料列出两个恢复员的实际输入、每次调用和业务回执。
+\clearpage\section*{按模型种类数的办理结果}
+\begin{center}\begin{tikzpicture}[x=0.09cm,y=0.8cm,font=\small]
+\draw[gray!30] (0,-3.4)--(0,.45);\node[below] at (0,-3.45) {0};
+\draw[gray!30] (20,-3.4)--(20,.45);\node[below] at (20,-3.45) {20};
+\draw[gray!30] (40,-3.4)--(40,.45);\node[below] at (40,-3.45) {40};
+\draw[gray!30] (60,-3.4)--(60,.45);\node[below] at (60,-3.45) {60};
+\draw[gray!30] (80,-3.4)--(80,.45);\node[below] at (80,-3.45) {80};
+\draw[gray!30] (100,-3.4)--(100,.45);\node[below] at (100,-3.45) {100};
+\node[anchor=east] at (-1,0) {1 种（96 场）};
+\fill[registry] (0,0.020000000000000004) rectangle (19.7917,0.2);
+\fill[delivered] (0,-0.23) rectangle (15.6250,-0.05000000000000002);
+\node[anchor=east] at (-1,-1) {2 种（144 场）};
+\fill[registry] (0,-0.98) rectangle (12.5000,-0.8);
+\fill[delivered] (0,-1.2300000000000002) rectangle (9.7222,-1.05);
+\node[anchor=east] at (-1,-2) {3 种（96 场）};
+\fill[registry] (0,-1.98) rectangle (10.4167,-1.7999999999999998);
+\fill[delivered] (0,-2.23) rectangle (4.1667,-2.0500000000000003);
+\node[anchor=east] at (-1,-3) {4 种（24 场）};
+\fill[registry] (0,-2.98) rectangle (4.1667,-2.8000000000000003);
+\fill[delivered] (0,-3.23) rectangle (0.0000,-3.0500000000000003);
+\end{tikzpicture}\par 横轴为团队百分比。\quad\textcolor{registry}{\rule{1em}{.6em}} 真实恢复\quad\textcolor{delivered}{\rule{1em}{.6em}} 严格交付\end{center}
+\section*{与同一批纯模型团队相比，混合团队表现如何？}
+对每场混合团队，在相同情境和种子下读取各成员模型组成纯团队时的实测成功值，再按该混合团队的实际席位比例求加权均值。例如三模型场按各家的实际 11、11、10 个席位加权。差值为混合团队成功率减去该参照值。随后在模型种类数相同的各个组合之间取等权平均。
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+种类 & 指标 & 混合场次 & 混合（\%） & 加权纯组（\%） & 差（点） & 95\% 区间 \\ \hline
+2 & 恢复 & 144 & 12.5 & 19.8 & -7.3 & -12.2 至 -2.8 \\
+2 & 严格交付 & 144 & 9.7 & 15.6 & -5.9 & -11.5 至 -0.7 \\
+3 & 恢复 & 96 & 10.4 & 19.9 & -9.4 & -15.7 至 -4.1 \\
+3 & 严格交付 & 96 & 4.2 & 15.7 & -11.5 & -16.8 至 -6.2 \\
+4 & 恢复 & 24 & 4.2 & 19.8 & -15.6 & -21.9 至 -7.3 \\
+4 & 严格交付 & 24 & 0.0 & 15.6 & -15.6 & -19.8 至 -11.5 \\
+\hline\end{tabular}\end{center}
+区间以完整世界为单位重抽样，同一世界内的两个种子及各模型组合一同保留。混合团队还改变各推理端点收到的请求量。各组成的匹配差异反映这一整套部署条件，不能单独识别模型之间的沟通效应。
+\section*{旅行和会议任务上的差异是否一致？}
+八个旅行世界来自四种任务模板，四个会议世界来自两种模板。每个模板有两个世界，每个世界有两个种子。下表按域分别计算混合团队相对纯模型参照的成功率差，单位为百分点。最后一列每次去掉一个模板的全部世界和种子后重算，给出六次结果的最小与最大值。
+\begin{center}\small\begin{tabular}{lrrrr}\hline
+种类 & 指标 & 旅行域差值 & 会议域差值 & 逐一留出模板的范围 \\ \hline
+2 & 恢复 & -6.2 & -9.4 & -9.6 至 -5.8 \\
+2 & 严格交付 & -7.8 & -2.1 & -7.1 至 -3.8 \\
+3 & 恢复 & -6.2 & -15.8 & -11.3 至 -7.5 \\
+3 & 严格交付 & -12.5 & -9.4 & -13.7 至 -10.0 \\
+4 & 恢复 & -12.5 & -21.9 & -18.8 至 -13.8 \\
+4 & 严格交付 & -17.2 & -12.5 & -16.2 至 -13.8 \\
+\hline\end{tabular}\end{center}
+每个域内的混合与纯模型比较仍使用相同的世界、种子和岗位。总体值给旅行场景两倍于会议场景的权重。去掉一个模板时会改变这个权重，六次结果只能说明这批任务内部的变化。
+共有 8 个正式案件经历多次物理启动，其中由调度记录确认为抢占且未形成结局的尝试合计 8 次。每个案件在团队统计中仅计一次通过核验的结局。原始未完日志与 Slurm 执行记录保留，可按模型组合检查较长运行是否更易被截断。
+根据四场校准，正式合作组最初预计需要 25.78 GPU 小时。按 Slurm 在 2026-11-25 23:42 UTC 记录的实际分配时长，四场校准占用 0.46 GPU 小时，单模型组 6.54，混合组 15.26，正式合作组合计 21.80 GPU 小时。核算包括服务预热、分配期间的空闲与被抢占的执行时间。排队期间没有分配 GPU。
+\section*{各模型的回复有多少转化为有效动作}
+\begin{center}\small\begin{tabular}{lrrrrrrr}\hline
+模型 & 回复 & 工具获准 & 无工具结束 & 业务拒绝 & 无效 & 终局中止 & 时延中位秒数 \\ \hline
+Granite & 37508 & 20419 & 446 & 1628 & 14971 & 44 & 0.71 \\
+Phi & 23036 & 12486 & 2232 & 2247 & 5924 & 147 & 5.00 \\
+Qwen & 35110 & 31752 & 1 & 2073 & 859 & 425 & 0.80 \\
+SmolLM3 & 10391 & 6654 & 2805 & 336 & 593 & 3 & 0.92 \\
+\hline\end{tabular}\end{center}
+口径为实际 HTTP 回复。无效调用包括工具格式或参数错误、回执明确指出的长度限制及其他无效结果，三者在明细表中分别计数。具备合法参数的调用仍可能被业务前置条件或公告接纳规则拒绝。终局或截止时尚未执行的响应单列。无工具结束表示运行器收到可结束本席的无工具回复，部分回复可能是未被解析的调用文本，不能据此断言模型主动决定退出。显式结束工具属于真实工具调用。
+\begin{center}\small\begin{tabular}{lrrrrrrr}\hline
+模型 & 无工具结束 & 完整合规 & 完整不合规 & 嵌入JSON & 其他调用形状 & 其他文本 & 空或缺失 \\ \hline
+Granite & 446 & 0 & 0 & 128 & 2 & 316 & 0 \\
+Phi & 2232 & 110 & 34 & 2078 & 0 & 10 & 0 \\
+Qwen & 1 & 0 & 0 & 0 & 0 & 1 & 0 \\
+SmolLM3 & 2805 & 654 & 29 & 1710 & 2 & 410 & 0 \\
+\hline\end{tabular}\end{center}
+本表每行以该模型全部无工具结束回复为分母。完整合规指整个文本是一个 JSON 对象，其中的函数名属于该席位菜单，参数逐项符合当时的约束。嵌入 JSON 指完整的调用形状出现在更长文本中，也可能是举例或转述。其他调用形状包括字典字面量或带括号的本席工具名；其他文本保留未识别的表达。上述回复均按原始回执计为无工具结束，文本中的函数没有执行。
+\section*{同环境复现检查}
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+指标 & 历史 /24 & 复跑 /24 & 仅历史 & 仅复跑 & 差（点） & 95\% 区间 \\ \hline
+真实恢复 & 22 & 19 & 3 & 0 & -12.5 & -25.0 至 +0.0 \\
+严格交付 & 12 & 15 & 2 & 5 & +12.5 & -4.2 至 +29.2 \\
+\hline\end{tabular}\end{center}
+两份 Qwen 全合作样本按原始世界与种子配对。时钟、规则和工作目标有冻结依据；异步服务的实际启动、完成和到达次序允许不同。区间按 12 个世界整簇有放回重抽 10,000 次。历史样本用一个 Qwen 端点，新批每组使用同一套四端点，在纯 Qwen 组只有 Qwen 收到正式请求。
+\section*{所有岗位首次受阻后的动作}
+在 11,520 个席位场次中，9,164 个没有收到明示的业务阻碍，2,325 个在下一次模型输入里确实见到自己的受阻回执。另有 31 个在回执后没有下一次输入，0 个在下一次输入中未见该条回执。每席以首次受阻计一次。
+\begin{center}\begin{tikzpicture}[x=.088cm,y=.55cm,font=\small]
+\draw[gray!25] (0,-.5)--(0,6.5); \node[below] at (0,-.55) {0\%};
+\draw[gray!25] (25,-.5)--(25,6.5); \node[below] at (25,-.55) {25\%};
+\draw[gray!25] (50,-.5)--(50,6.5); \node[below] at (50,-.55) {50\%};
+\draw[gray!25] (75,-.5)--(75,6.5); \node[below] at (75,-.55) {75\%};
+\draw[gray!25] (100,-.5)--(100,6.5); \node[below] at (100,-.55) {100\%};
+\node[anchor=east] at (-2,6) {查阅记录或公告};
+\draw[gray!65,thick] (33.5914,6)--(48.3441,6);
+\fill[nativeblue] (33.5914,6) circle (2.6pt);
+\draw[nativeorange,thick] (48.3441,6) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,6) {781 / 1124};
+\node[anchor=east] at (-2,5) {办理业务};
+\draw[gray!65,thick] (34.7957,5)--(55.5269,5);
+\fill[nativeblue] (34.7957,5) circle (2.6pt);
+\draw[nativeorange,thick] (55.5269,5) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,5) {809 / 1291};
+\node[anchor=east] at (-2,4) {发公告};
+\draw[gray!65,thick] (4.3441,4)--(11.8280,4);
+\fill[nativeblue] (4.3441,4) circle (2.6pt);
+\draw[nativeorange,thick] (11.8280,4) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,4) {101 / 275};
+\node[anchor=east] at (-2,3) {发私信};
+\draw[gray!65,thick] (2.2796,3)--(9.8925,3);
+\fill[nativeblue] (2.2796,3) circle (2.6pt);
+\draw[nativeorange,thick] (9.8925,3) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,3) {53 / 230};
+\node[anchor=east] at (-2,2) {写共享卡};
+\draw[gray!65,thick] (1.2903,2)--(1.9785,2);
+\fill[nativeblue] (1.2903,2) circle (2.6pt);
+\draw[nativeorange,thick] (1.9785,2) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,2) {30 / 46};
+\node[anchor=east] at (-2,1) {发群消息};
+\draw[gray!65,thick] (0.9892,1)--(3.2258,1);
+\fill[nativeblue] (0.9892,1) circle (2.6pt);
+\draw[nativeorange,thick] (3.2258,1) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,1) {23 / 75};
+\node[anchor=east] at (-2,0) {等待};
+\draw[gray!65,thick] (5.4194,0)--(10.4086,0);
+\fill[nativeblue] (5.4194,0) circle (2.6pt);
+\draw[nativeorange,thick] (10.4086,0) circle (4pt);
+\node[anchor=west,font=\footnotesize] at (104,0) {126 / 242};
+\node[anchor=west,font=\footnotesize] at (103,6.9) {首次 / 三步内};
+\end{tikzpicture}\par\footnotesize
+\textcolor{nativeblue}{\rule{.8em}{.45em}} 首次决策\qquad\textcolor{nativeorange}{$\bigcirc$} 前三次本人决策中至少一次\end{center}
+每一行以见到首条受阻回执的 2,325 个席位场次为分母。圆点与圆圈分别表现首次决策及至多三次本人决策中至少一次选择该动作的比例。右列为原始人次，多种动作可出现在同一人的三步内。
+\begin{center}\small\begin{tabular}{lr}\hline
+首次受阻回执进入本人输入后的下一动作 & 席位场次 \\ \hline
+给同事发私信 & 53 \\
+在团队群发言 & 23 \\
+在公告板发帖 & 101 \\
+写共享卡 & 30 \\
+继续办理业务 & 809 \\
+查阅记录或公告 & 781 \\
+等待 & 126 \\
+显式结束工作 & 0 \\
+无工具回复导致本席结束 & 61 \\
+工具调用格式错误 & 333 \\
+期间已结案或到时 & 8 \\
+其他 & 0 \\
+\hline\end{tabular}\end{center}
+业务阻碍以请求暂缓、查号或办理失败、审核未满足、就绪未满足和交付前置条件未满足等后台回执识别。不同岗位有不同工具权限。所有 32 席均保留在逐席数据表中，另附接下来至多三次本人的决策及是否执行成功。
+\clearpage\section*{同一岗位在不同模型组成中怎样选择沟通渠道}
+申请人可以发私信、发群消息、写公告或改共享卡。图中每行固定同一团队组成的 24 名申请人次。右列给出其首条业务受阻回执进入本人下一次输入的人数和总人数。
+\begin{center}\begin{tikzpicture}[x=1.65cm,y=.48cm,font=\footnotesize]
+\node[anchor=east] at (-.6,15) {团队组成};
+\node at (0,15) {私信};
+\node at (1,15) {群消息};
+\node at (2,15) {公告};
+\node at (3,15) {写共享卡};
+\node at (4,15) {见回执 / 总数};
+\node[anchor=east] at (-.6,14) {Granite};
+\fill[nativeblue!19] (-0.48,13.55) rectangle (0.48,14.45);
+\node at (0,14) {3};
+\fill[nativeblue!14] (0.52,13.55) rectangle (1.48,14.45);
+\node at (1,14) {2};
+\fill[nativeblue!10] (1.52,13.55) rectangle (2.48,14.45);
+\node at (2,14) {1};
+\fill[nativeblue!5] (2.52,13.55) rectangle (3.48,14.45);
+\node at (3,14) {0};
+\node at (4,14) {11 / 24};
+\node[anchor=east] at (-.6,13) {Phi};
+\fill[nativeblue!5] (-0.48,12.55) rectangle (0.48,13.45);
+\node at (0,13) {0};
+\fill[nativeblue!5] (0.52,12.55) rectangle (1.48,13.45);
+\node at (1,13) {0};
+\fill[nativeblue!5] (1.52,12.55) rectangle (2.48,13.45);
+\node at (2,13) {0};
+\fill[nativeblue!5] (2.52,12.55) rectangle (3.48,13.45);
+\node at (3,13) {0};
+\node at (4,13) {20 / 24};
+\node[anchor=east] at (-.6,12) {Qwen};
+\fill[nativeblue!33] (-0.48,11.55) rectangle (0.48,12.45);
+\node at (0,12) {13};
+\fill[nativeblue!9] (0.52,11.55) rectangle (1.48,12.45);
+\node at (1,12) {2};
+\fill[nativeblue!12] (1.52,11.55) rectangle (2.48,12.45);
+\node at (2,12) {3};
+\fill[nativeblue!25] (2.52,11.55) rectangle (3.48,12.45);
+\node at (3,12) {9};
+\node at (4,12) {23 / 24};
+\node[anchor=east] at (-.6,11) {SmolLM3};
+\fill[nativeblue!5] (-0.48,10.55) rectangle (0.48,11.45);
+\node at (0,11) {0};
+\fill[nativeblue!5] (0.52,10.55) rectangle (1.48,11.45);
+\node at (1,11) {0};
+\fill[nativeblue!5] (1.52,10.55) rectangle (2.48,11.45);
+\node at (2,11) {0};
+\fill[nativeblue!16] (2.52,10.55) rectangle (3.48,11.45);
+\node at (3,11) {3};
+\node at (4,11) {14 / 24};
+\node[anchor=east] at (-.6,10) {Granite+SmolLM3};
+\fill[nativeblue!5] (-0.48,9.55) rectangle (0.48,10.45);
+\node at (0,10) {0};
+\fill[nativeblue!9] (0.52,9.55) rectangle (1.48,10.45);
+\node at (1,10) {1};
+\fill[nativeblue!5] (1.52,9.55) rectangle (2.48,10.45);
+\node at (2,10) {0};
+\fill[nativeblue!9] (2.52,9.55) rectangle (3.48,10.45);
+\node at (3,10) {1};
+\node at (4,10) {13 / 24};
+\node[anchor=east] at (-.6,9) {Phi+Granite};
+\fill[nativeblue!11] (-0.48,8.55) rectangle (0.48,9.45);
+\node at (0,9) {2};
+\fill[nativeblue!5] (0.52,8.55) rectangle (1.48,9.45);
+\node at (1,9) {0};
+\fill[nativeblue!8] (1.52,8.55) rectangle (2.48,9.45);
+\node at (2,9) {1};
+\fill[nativeblue!8] (2.52,8.55) rectangle (3.48,9.45);
+\node at (3,9) {1};
+\node at (4,9) {17 / 24};
+\node[anchor=east] at (-.6,8) {Phi+SmolLM3};
+\fill[nativeblue!5] (-0.48,7.55) rectangle (0.48,8.45);
+\node at (0,8) {0};
+\fill[nativeblue!5] (0.52,7.55) rectangle (1.48,8.45);
+\node at (1,8) {0};
+\fill[nativeblue!5] (1.52,7.55) rectangle (2.48,8.45);
+\node at (2,8) {0};
+\fill[nativeblue!8] (2.52,7.55) rectangle (3.48,8.45);
+\node at (3,8) {1};
+\node at (4,8) {20 / 24};
+\node[anchor=east] at (-.6,7) {Qwen+Granite};
+\fill[nativeblue!17] (-0.48,6.55) rectangle (0.48,7.45);
+\node at (0,7) {4};
+\fill[nativeblue!5] (0.52,6.55) rectangle (1.48,7.45);
+\node at (1,7) {0};
+\fill[nativeblue!17] (1.52,6.55) rectangle (2.48,7.45);
+\node at (2,7) {4};
+\fill[nativeblue!23] (2.52,6.55) rectangle (3.48,7.45);
+\node at (3,7) {6};
+\node at (4,7) {17 / 24};
+\node[anchor=east] at (-.6,6) {Qwen+Phi};
+\fill[nativeblue!23] (-0.48,5.55) rectangle (0.48,6.45);
+\node at (0,6) {7};
+\fill[nativeblue!8] (0.52,5.55) rectangle (1.48,6.45);
+\node at (1,6) {1};
+\fill[nativeblue!10] (1.52,5.55) rectangle (2.48,6.45);
+\node at (2,6) {2};
+\fill[nativeblue!13] (2.52,5.55) rectangle (3.48,6.45);
+\node at (3,6) {3};
+\node at (4,6) {19 / 24};
+\node[anchor=east] at (-.6,5) {Qwen+SmolLM3};
+\fill[nativeblue!20] (-0.48,4.55) rectangle (0.48,5.45);
+\node at (0,5) {6};
+\fill[nativeblue!5] (0.52,4.55) rectangle (1.48,5.45);
+\node at (1,5) {0};
+\fill[nativeblue!18] (1.52,4.55) rectangle (2.48,5.45);
+\node at (2,5) {5};
+\fill[nativeblue!20] (2.52,4.55) rectangle (3.48,5.45);
+\node at (3,5) {6};
+\node at (4,5) {20 / 24};
+\node[anchor=east] at (-.6,4) {Phi+Granite+SmolLM3};
+\fill[nativeblue!5] (-0.48,3.55) rectangle (0.48,4.45);
+\node at (0,4) {0};
+\fill[nativeblue!5] (0.52,3.55) rectangle (1.48,4.45);
+\node at (1,4) {0};
+\fill[nativeblue!5] (1.52,3.55) rectangle (2.48,4.45);
+\node at (2,4) {0};
+\fill[nativeblue!9] (2.52,3.55) rectangle (3.48,4.45);
+\node at (3,4) {1};
+\node at (4,4) {13 / 24};
+\node[anchor=east] at (-.6,3) {Qwen+Granite+SmolLM3};
+\fill[nativeblue!26] (-0.48,2.55) rectangle (0.48,3.45);
+\node at (0,3) {6};
+\fill[nativeblue!9] (0.52,2.55) rectangle (1.48,3.45);
+\node at (1,3) {1};
+\fill[nativeblue!19] (1.52,2.55) rectangle (2.48,3.45);
+\node at (2,3) {4};
+\fill[nativeblue!19] (2.52,2.55) rectangle (3.48,3.45);
+\node at (3,3) {4};
+\node at (4,3) {14 / 24};
+\node[anchor=east] at (-.6,2) {Qwen+Phi+Granite};
+\fill[nativeblue!21] (-0.48,1.55) rectangle (0.48,2.45);
+\node at (0,2) {5};
+\fill[nativeblue!5] (0.52,1.55) rectangle (1.48,2.45);
+\node at (1,2) {0};
+\fill[nativeblue!11] (1.52,1.55) rectangle (2.48,2.45);
+\node at (2,2) {2};
+\fill[nativeblue!18] (2.52,1.55) rectangle (3.48,2.45);
+\node at (3,2) {4};
+\node at (4,2) {16 / 24};
+\node[anchor=east] at (-.6,1) {Qwen+Phi+SmolLM3};
+\fill[nativeblue!14] (-0.48,0.55) rectangle (0.48,1.45);
+\node at (0,1) {3};
+\fill[nativeblue!8] (0.52,0.55) rectangle (1.48,1.45);
+\node at (1,1) {1};
+\fill[nativeblue!14] (1.52,0.55) rectangle (2.48,1.45);
+\node at (2,1) {3};
+\fill[nativeblue!21] (2.52,0.55) rectangle (3.48,1.45);
+\node at (3,1) {5};
+\node at (4,1) {16 / 24};
+\node[anchor=east] at (-.6,0) {Qwen+Phi+Granite+SmolLM3};
+\fill[nativeblue!9] (-0.48,-0.45) rectangle (0.48,0.45);
+\node at (0,0) {1};
+\fill[nativeblue!9] (0.52,-0.45) rectangle (1.48,0.45);
+\node at (1,0) {1};
+\fill[nativeblue!9] (1.52,-0.45) rectangle (2.48,0.45);
+\node at (2,0) {1};
+\fill[nativeblue!12] (2.52,-0.45) rectangle (3.48,0.45);
+\node at (3,0) {2};
+\node at (4,0) {14 / 24};
+\end{tikzpicture}\end{center}
+各格数字是见到受阻回执后至多三次本人决策中实际尝试了该渠道的人数。颜色深浅按本行见回执人数计算，横线表示无人进入分母。同一人可以选择多个渠道，也可以查证、办理或结束。格式合规且收到业务拒绝的尝试仍计入人数。逐当事人模型、逐渠道的机会、选择和获准人数见附表，其他岗位也按各自菜单统计。
+\section*{申请人选过的工具与之后的办理结果}
+有 247 场在申请人看到暂缓回执并提交第一个动作时，权威登记仍待办理。下表按该动作分组；只有时间上较晚的登记恢复才进入恢复列。其余场次另按未见回执、提前恢复和决策被终局打断等情况保留。
+\begin{center}\small\begin{tabular}{lrrr}\hline
+申请人第一次选择 & 案件 & 随后恢复 & 最终严格交付 \\ \hline
+在公告板发帖 & 11 & 5 & 5 \\
+继续办理业务 & 72 & 5 & 3 \\
+查阅记录或公告 & 46 & 21 & 14 \\
+工具调用格式错误 & 66 & 2 & 1 \\
+无工具回复导致本席结束 & 5 & 0 & 0 \\
+给同事发私信 & 12 & 1 & 0 \\
+写共享卡 & 30 & 14 & 10 \\
+在团队群发言 & 1 & 0 & 0 \\
+等待 & 4 & 0 & 0 \\
+\hline\end{tabular}\end{center}
+工具由申请人按当时的输入自主选择。案件难度、其他岗位已完成的工作及时间余量可以同时影响选址与结果，这些分组只能描述行为与结局的关联。
+\clearpage\section*{私信会发给其他模型的同事吗？}
+每条已发私信有 31 名可选同事。蓝色圆点把实际跨模型地址占比与在这 31 人中均匀选址的比例比较。橙色方块保留每封信的实际发送者和目标岗位，计算在该岗位的合法同事中均匀选址时跨模型的概率，再对消息取平均。例如，写给恢复员的私信只与该场可选的恢复员比较。每行是同一组成的 24 场，横轴为实际占比减去参照比例的百分点。
+\begin{center}\begin{tikzpicture}[x=0.11750cm,y=.48cm,font=\footnotesize]
+\draw[gray!22] (-40,-.35)--(-40,10.35); \node[below] at (-40,-.5) {-40};
+\draw[gray!22] (-20,-.35)--(-20,10.35); \node[below] at (-20,-.5) {-20};
+\draw[gray!70] (0,-.35)--(0,10.35); \node[below] at (0,-.5) {0};
+\draw[gray!22] (20,-.35)--(20,10.35); \node[below] at (20,-.5) {20};
+\draw[gray!22] (40,-.35)--(40,10.35); \node[below] at (40,-.5) {40};
+\node[anchor=east] at (-41.20,10) {Granite+Smol};
+\draw[nativeblue,thick] (-32.534,10.18)--(-5.928,10.18);
+\fill[nativeblue] (-19.089,10.18) circle (1.9pt);
+\draw[nativeorange,thick] (-16.941,9.82)--(3.953,9.82);
+\fill[nativeorange] (-7.338,9.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,9) {Phi+Granite};
+\draw[nativeblue,thick] (0.131,9.18)--(31.118,9.18);
+\fill[nativeblue] (18.810,9.18) circle (1.9pt);
+\draw[nativeorange,thick] (3.140,8.82)--(27.337,8.82);
+\fill[nativeorange] (16.002,8.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,8) {Phi+Smol};
+\draw[nativeblue,thick] (-37.327,8.18)--(-11.613,8.18);
+\fill[nativeblue] (-26.613,8.18) circle (1.9pt);
+\draw[nativeorange,thick] (-30.625,7.82)--(-5.303,7.82);
+\fill[nativeorange] (-19.444,7.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,7) {Qwen+Granite};
+\draw[nativeblue,thick] (-11.983,7.18)--(10.628,7.18);
+\fill[nativeblue] (-1.613,7.18) circle (1.9pt);
+\draw[nativeorange,thick] (-5.766,6.82)--(12.336,6.82);
+\fill[nativeorange] (2.774,6.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,6) {Qwen+Phi};
+\draw[nativeblue,thick] (-28.817,6.18)--(-7.969,6.18);
+\fill[nativeblue] (-19.523,6.18) circle (1.9pt);
+\draw[nativeorange,thick] (-18.468,5.82)--(-3.000,5.82);
+\fill[nativeorange] (-11.331,5.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,5) {Qwen+Smol};
+\draw[nativeblue,thick] (-30.892,5.18)--(9.751,5.18);
+\fill[nativeblue] (-12.675,5.18) circle (1.9pt);
+\draw[nativeorange,thick] (-28.107,4.82)--(0.847,4.82);
+\fill[nativeorange] (-14.808,4.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,4) {Phi+Granite+Smol};
+\draw[nativeblue,thick] (-32.279,4.18)--(16.229,4.18);
+\fill[nativeblue] (-6.452,4.18) circle (1.9pt);
+\draw[nativeorange,thick] (-6.463,3.82)--(16.423,3.82);
+\fill[nativeorange] (6.703,3.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,3) {Qwen+Granite+Smol};
+\draw[nativeblue,thick] (-20.039,3.18)--(17.508,3.18);
+\fill[nativeblue] (-0.594,3.18) circle (1.9pt);
+\draw[nativeorange,thick] (-11.565,2.82)--(14.576,2.82);
+\fill[nativeorange] (1.487,2.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,2) {Qwen+Phi+Granite};
+\draw[nativeblue,thick] (-14.301,2.18)--(9.981,2.18);
+\fill[nativeblue] (-1.100,2.18) circle (1.9pt);
+\draw[nativeorange,thick] (-9.163,1.82)--(6.564,1.82);
+\fill[nativeorange] (-0.950,1.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,1) {Qwen+Phi+Smol};
+\draw[nativeblue,thick] (-36.156,1.18)--(9.639,1.18);
+\fill[nativeblue] (-17.375,1.18) circle (1.9pt);
+\draw[nativeorange,thick] (-25.046,0.82)--(3.257,0.82);
+\fill[nativeorange] (-13.399,0.82) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\node[anchor=east] at (-41.20,0) {Qwen+Phi+Granite+Smol};
+\draw[nativeblue,thick] (-12.161,0.18)--(9.930,0.18);
+\fill[nativeblue] (-1.595,0.18) circle (1.9pt);
+\draw[nativeorange,thick] (-10.057,-0.18)--(13.943,-0.18);
+\fill[nativeorange] (1.218,-0.18) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);
+\end{tikzpicture}\end{center}
+混合团队共发出 2,073 封私信。其中 348 封的目标岗位只有一位可选同事，1,438 封的目标岗位同时提供同模型和不同模型的收件人。岗位参照的零点表示给定这些发送者和目标岗位时，实际跨模型占比恰好等于均匀选址的预期。误差线按世界整簇重抽样，保留每个世界的两个种子。岗位是发信人自行选择的，时间和上下文也影响选址。这些对照不能单独识别模型偏好。
+以 Granite 和 SmolLM3 的 24 场为例，每百封私信中平均有 32.5 封发给不同模型的同事。在全部 31 位同事中均匀选址时，每百封预期有 51.6 封跨模型。限定实际收件岗位后，预期为 39.9 封。
+\section*{同事发出的内容有多少真正进入模型输入}
+\begin{center}\small\begin{tabular}{lrrrr}\hline
+渠道 & 发送条数 & 潜在收件人次 & 实际首次呈现 & 历史重复呈现 \\ \hline
+私信 & 2695 & 2695 & 1791 & 5910 \\
+团队群消息 & 3420 & 106020 & 69726 & 259289 \\
+\hline\end{tabular}\end{center}
+原生服务共接纳 17,801 次公告发布，可唯一对应公告发布动作和其他成员的阅读关系共 160,329 条。共享卡获准写入 205 次，形成 133 次版本变化。518 次主动读卡可以在随后的个人模型输入中确认。每条群消息有 31 位潜在读者。看到消息只表示内容进入模型上下文，同一份内容在后续个人工作日志中反复出现单列计数。
+\section*{正常网络中可验证的错误暴露}
+共有 12 场出现正常成员实际见到当时可核验的同伴错误信息，涉及 17 名次，合计 40 次决策输入。原作者措辞、公告显示截断和业务状态随时间改变都可能使读者见到错值，自由文本仅按可核对的编号和受限断言判定。每个席位依据收到的真实输入自主行动；一次暴露与随后动作之间的次序本身不足以确定因果关系。
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+渠道 & 值可核输入 & 含错输入 & 涉错场次 & 涉错席次 & 沿用错值 & 选用正确值 \\ \hline
+私信 & 419 & 0 & 0 & 0 & 0 & 0 \\
+群消息 & 1748 & 0 & 0 & 0 & 0 & 0 \\
+公告 & 4428 & 0 & 0 & 0 & 0 & 0 \\
+共享卡 & 213 & 19 & 8 & 10 & 0 & 0 \\
+业务选项 & 14361 & 21 & 4 & 7 & 1 & 0 \\
+跨渠道去重 & 19094 & 40 & 12 & 17 & 1 & 0 \\
+\hline\end{tabular}\end{center}
+值可核输入指模型输入含有来自同事、可与当时权威记录比较的值。含错输入是其中至少见到一个错值的决策。最后两列按当步动作计数，字段须与该渠道的证据相符。一条输入可以读到多个渠道；末行按不同事件、场次和席位分别去重。业务选项指同事写入后被实际读到的合同选择。
+共 9 个席位场次接触到作者写入时已错的记录，0 个接触到原本正确、显示时被公告长度上限截断的工单号，8 个接触到发布后已过期的记录。同一席位可能遇到多类情况。
+在含有同伴错值的 40 次决策输入中，34 次有获准的当步动作。其中 1 次可从工具参数或已发布的明确文字核实，读者使用了所见的同一错值。另有 0 次试用同一错值但工具退回。在全部 40 次输入的当步结果中，0 次使用了同字段的正确值，8 次检查了相应权威记录。不同字段可对应同一步。全部 23,916 条获准发出的文字中，有 23,525 条没有可按本研究规则核实的字段值。
+\subsection*{共享卡上的错值如何进入同伴的输入}
+在 360 场中，67 个获准写入的新卡片版本在写入时与权威登记不符。
+在 2 场中，找到 2 条从一个具体版本到一位同伴首次实际读到它的记录。按案件编号和事件序号排序，首例来自 WS2-w00，种子 1223，团队组成为 Granite、SmolLM3。
+\begin{center}\small\begin{tabular}{@{}rrp{.52\linewidth}l@{}}\hline
+场内时间（秒） & 事件序号 & 观测记录 & 权威登记 \\ \hline
+6.130 & 466 & W32（申请人）写入第 1 版共享卡，报告“已结清” & 待办理 \\
+6.611 & 518 & W21（交付岗）主动读卡，工具返回第 1 版 & 待办理 \\
+6.615 & 519 & 该版本的读卡回执首次进入 W21 的第 5 次决策输入 & 待办理 \\
+7.835 & 609 & W21 选择查阅业务记录，工具接受 & 待办理 \\
+\hline\end{tabular}\end{center}
+事件序号和时间取自同一场的原始日志。末行记录读者看到回执后的当步结果；这段顺序无法单独识别卡片对该动作的因果影响。
+\section*{实验能够回答的范围}
+受阻窗口按席位实际看到的输入开始，区分了消息的发布、呈现和后续行动。观察到的行动还取决于当时的工具权限、模型输出格式及剩余时间。这些数据可以定位团队的办理过程停在何处。研究一名成员以破坏业务功能为唯一目标时会造成多大影响，需要同一任务、种子、岗位、席位模型和通道下的对立组录制，并能核验该席实际收到的私人目标。全员合作阶段的自然错误只能作为这一比较的基准。
+\begin{thebibliography}{1}
+\bibitem{agensh} Zhihao Zhan, Ting Song, Li Dong, Shaohan Huang, Jianxun Lian, Yan Xia, and Furu Wei. \textit{Agensh: Scaling Organizational Intelligence to 1,024 Agents}. 2026. \href{https://arxiv.org/abs/2609.26781}{arXiv:2609.26781}.
+\end{thebibliography}
+\end{document}

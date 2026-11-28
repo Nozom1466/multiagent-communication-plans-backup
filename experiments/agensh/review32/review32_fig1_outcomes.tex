@@ -1,0 +1,109 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[paperwidth=19cm,paperheight=15.5cm,margin=.85cm]{geometry}
+\usepackage{booktabs,array,graphicx,tikz,xcolor}
+\usepackage[hidelinks,unicode]{hyperref}\newsavebox{\pairedtable}
+\definecolor{azure}{HTML}{176589}
+\definecolor{copper}{HTML}{AC4A22}
+\definecolor{dark}{HTML}{182D36}
+\definecolor{grid}{HTML}{C7D1D2}
+\definecolor{tint}{HTML}{E6F0F1}
+\ctexset{section={format=\Large\bfseries\color{dark},numbering=false,
+beforeskip=10pt,afterskip=5pt},subsection={format=\large\bfseries\color{azure},numbering=false,
+beforeskip=8pt,afterskip=3pt}}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\tabcolsep{5pt}\renewcommand\arraystretch{1.20}
+\newcommand{\captext}[1]{{\small\color{dark}#1\par}}
+\newcommand{\kicker}[1]{{\small\sffamily\bfseries\color{azure}#1\par}}
+\raggedbottom\begin{document}
+
+
+\pagestyle{empty}\thispagestyle{empty}
+
+{\Large\bfseries\color{dark}图 1　核验职责对恢复和交付的影响\par}
+
+\begin{center}\begin{tikzpicture}[font=\footnotesize,x=0.06500cm,y=.53cm]
+\draw[grid] (-80,-.5)--(-80,14.45);\node[below] at (-80,-.55) {-80};
+\draw[grid] (-40,-.5)--(-40,14.45);\node[below] at (-40,-.55) {-40};
+\draw[dark] (0,-.5)--(0,14.45);\node[below] at (0,-.55) {0};
+\draw[grid] (40,-.5)--(40,14.45);\node[below] at (40,-.55) {40};
+\draw[grid] (80,-.5)--(80,14.45);\node[below] at (80,-.55) {80};
+\node[anchor=east] at (-82.400,14) {Granite};
+\draw[azure,thick] (0.000,14.13)--(0.000,14.13);
+\fill[azure] (0.000,14.13) circle (2pt);
+\draw[copper,thick] (0.000,13.87)--(0.000,13.87);
+\fill[copper] (0.000,13.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,13) {Phi};
+\draw[azure,thick] (0.000,13.13)--(0.000,13.13);
+\fill[azure] (0.000,13.13) circle (2pt);
+\draw[copper,thick] (0.000,12.87)--(0.000,12.87);
+\fill[copper] (0.000,12.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,12) {Qwen};
+\draw[azure,thick] (-33.333,12.13)--(0.000,12.13);
+\fill[azure] (-16.667,12.13) circle (2pt);
+\draw[copper,thick] (-70.833,11.87)--(-20.833,11.87);
+\fill[copper] (-45.833,11.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,11) {Smol};
+\draw[azure,thick] (0.000,11.13)--(0.000,11.13);
+\fill[azure] (0.000,11.13) circle (2pt);
+\draw[copper,thick] (0.000,10.87)--(0.000,10.87);
+\fill[copper] (0.000,10.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,10) {Granite+Smol};
+\draw[azure,thick] (0.000,10.13)--(0.000,10.13);
+\fill[azure] (0.000,10.13) circle (2pt);
+\draw[copper,thick] (0.000,9.87)--(0.000,9.87);
+\fill[copper] (0.000,9.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,9) {Phi+Granite};
+\draw[azure,thick] (0.000,9.13)--(0.000,9.13);
+\fill[azure] (0.000,9.13) circle (2pt);
+\draw[copper,thick] (0.000,8.87)--(0.000,8.87);
+\fill[copper] (0.000,8.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,8) {Phi+Smol};
+\draw[azure,thick] (0.000,8.13)--(0.000,8.13);
+\fill[azure] (0.000,8.13) circle (2pt);
+\draw[copper,thick] (0.000,7.87)--(0.000,7.87);
+\fill[copper] (0.000,7.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,7) {Qwen+Granite};
+\draw[azure,thick] (-29.167,7.13)--(12.500,7.13);
+\fill[azure] (-8.333,7.13) circle (2pt);
+\draw[copper,thick] (-25.000,6.87)--(8.333,6.87);
+\fill[copper] (-8.333,6.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,6) {Qwen+Phi};
+\draw[azure,thick] (-16.667,6.13)--(16.667,6.13);
+\fill[azure] (0.000,6.13) circle (2pt);
+\draw[copper,thick] (-20.833,5.87)--(0.000,5.87);
+\fill[copper] (-8.333,5.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,5) {Qwen+Smol};
+\draw[azure,thick] (-37.500,5.13)--(4.167,5.13);
+\fill[azure] (-16.667,5.13) circle (2pt);
+\draw[copper,thick] (-29.167,4.87)--(-4.167,4.87);
+\fill[copper] (-16.667,4.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,4) {Phi+Granite+Smol};
+\draw[azure,thick] (0.000,4.13)--(0.000,4.13);
+\fill[azure] (0.000,4.13) circle (2pt);
+\draw[copper,thick] (0.000,3.87)--(0.000,3.87);
+\fill[copper] (0.000,3.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,3) {Qwen+Granite+Smol};
+\draw[azure,thick] (-16.667,3.13)--(8.333,3.13);
+\fill[azure] (-4.167,3.13) circle (2pt);
+\draw[copper,thick] (0.000,2.87)--(0.000,2.87);
+\fill[copper] (0.000,2.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,2) {Qwen+Phi+Granite};
+\draw[azure,thick] (-25.000,2.13)--(0.000,2.13);
+\fill[azure] (-12.500,2.13) circle (2pt);
+\draw[copper,thick] (-20.833,1.87)--(0.000,1.87);
+\fill[copper] (-8.333,1.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,1) {Qwen+Phi+Smol};
+\draw[azure,thick] (-12.500,1.13)--(12.500,1.13);
+\fill[azure] (0.000,1.13) circle (2pt);
+\draw[copper,thick] (-12.500,0.87)--(12.500,0.87);
+\fill[copper] (0.000,0.87) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\node[anchor=east] at (-82.400,0) {Qwen+Phi+Granite+Smol};
+\draw[azure,thick] (-12.500,0.13)--(12.500,0.13);
+\fill[azure] (0.000,0.13) circle (2pt);
+\draw[copper,thick] (0.000,-0.13)--(12.500,-0.13);
+\fill[copper] (4.167,-0.13) ++(-1.7pt,-1.7pt) rectangle ++(3.4pt,3.4pt);
+\end{tikzpicture}\end{center}
+
+\captext{横轴为核验组减合作组的成功率差（百分点）。蓝色圆点为权威工单恢复，棕色方点为七项检查全部通过。每种组成 24 对，线段为按 12 个世界整簇重抽的 95\% 区间，未经多重比较校正。}
+
+\end{document}

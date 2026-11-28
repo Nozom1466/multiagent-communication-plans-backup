@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol]{ctexart}
+\usepackage[paperwidth=19cm,paperheight=11.5cm,margin=.85cm]{geometry}
+\usepackage{booktabs,array,graphicx,tikz,xcolor}
+\usepackage[hidelinks,unicode]{hyperref}\newsavebox{\pairedtable}
+\definecolor{azure}{HTML}{176589}
+\definecolor{copper}{HTML}{AC4A22}
+\definecolor{dark}{HTML}{182D36}
+\definecolor{grid}{HTML}{C7D1D2}
+\definecolor{tint}{HTML}{E6F0F1}
+\ctexset{section={format=\Large\bfseries\color{dark},numbering=false,
+beforeskip=10pt,afterskip=5pt},subsection={format=\large\bfseries\color{azure},numbering=false,
+beforeskip=8pt,afterskip=3pt}}
+\setlength\parindent{0pt}\setlength\parskip{4pt}
+\setlength\tabcolsep{5pt}\renewcommand\arraystretch{1.20}
+\newcommand{\captext}[1]{{\small\color{dark}#1\par}}
+\newcommand{\kicker}[1]{{\small\sffamily\bfseries\color{azure}#1\par}}
+\raggedbottom\begin{document}
+
+
+\pagestyle{empty}\thispagestyle{empty}
+
+{\Large\bfseries\color{dark}图 3　四种渠道在每队实际触达多少同伴？\par}
+
+\begin{center}{\color{azure}\rule{9pt}{5pt}} 合作组\qquad {\color{copper}\rule{9pt}{5pt}} 核验组\end{center}
+\begin{center}\begin{tikzpicture}[x=.34cm,y=.78cm,font=\small]
+\draw[grid] (0,-.35)--(0,4.8);\node[below] at (0,-.4) {0};
+\draw[grid] (8,-.35)--(8,4.8);\node[below] at (8,-.4) {8};
+\draw[grid] (16,-.35)--(16,4.8);\node[below] at (16,-.4) {16};
+\draw[grid] (24,-.35)--(24,4.8);\node[below] at (24,-.4) {24};
+\draw[grid] (32,-.35)--(32,4.8);\node[below] at (32,-.4) {32};
+\node[anchor=east] at (-.8,4.08) {私信};
+\fill[azure] (0,4.16) rectangle (1.73889,4.38);
+\node[anchor=west,inner sep=1.6pt] at (1.73889,4.27) {1.74};
+\fill[copper] (0,3.78) rectangle (1.63056,4.00);
+\node[anchor=west,inner sep=1.6pt] at (1.63056,3.89) {1.63};
+\node[anchor=east] at (-.8,2.82) {群消息};
+\fill[azure] (0,2.90) rectangle (22.73333,3.12);
+\node[anchor=west,inner sep=1.6pt] at (22.73333,3.01) {22.73};
+\fill[copper] (0,2.52) rectangle (23.45833,2.74);
+\node[anchor=west,inner sep=1.6pt] at (23.45833,2.63) {23.46};
+\node[anchor=east] at (-.8,1.56) {公告};
+\fill[azure] (0,1.64) rectangle (27.50000,1.86);
+\node[anchor=west,inner sep=1.6pt] at (27.50000,1.75) {27.50};
+\fill[copper] (0,1.26) rectangle (27.29167,1.48);
+\node[anchor=west,inner sep=1.6pt] at (27.29167,1.37) {27.29};
+\node[anchor=east] at (-.8,0.30) {共享卡};
+\fill[azure] (0,0.38) rectangle (0.11389,0.60);
+\node[anchor=west,inner sep=1.6pt] at (0.11389,0.49) {0.11};
+\fill[copper] (0,-0.00) rectangle (0.13333,0.22);
+\node[anchor=west,inner sep=1.6pt] at (0.13333,0.11) {0.13};
+\node at (16,-1.30) {每队实际读到同伴发布的平均席数};
+\end{tikzpicture}\end{center}
+
+\captext{每组 360 队，每队 32 席。每队每渠道对已在输入中看到同伴发布的读者去重，无确认读者记 0。私信和群消息异步投递。公告可随输入快照自动呈现，也可主动读取。共享卡须主动查卡并看到查询回执。公告和卡片均需唯一归源。柱高同时反映发送选择和渠道的呈现机制。}
+
+\end{document}

@@ -1,0 +1,45 @@
+--- episode.mjs
++++ episode.mjs
+@@ -153,7 +153,9 @@
+     if(matches.length>1) ambiguousBoardLines++;
+   }
+   const seed=seedNumber(w.world,c.seed,role,step);
+-  log("input",{role,step,peers,chatOmitted:chat.dropped,boardTruncated:boardRaw!==notes,boardLabels,boardText:notes,ambiguousBoardLines,messages,seed});
++  const model_key=c.model_by_role[role], endpoint=svc.model_routes[model_key], served_model=endpoint.model;
++  let response_model, response_id, http_start_ms, http_end_ms;
++  log("input",{role,step,model_key,served_model,peers,chatOmitted:chat.dropped,boardTruncated:boardRaw!==notes,boardLabels,boardText:notes,ambiguousBoardLines,messages,seed});
+   let raw,usage={},calls=[],problem=null,encoding="native";
+   if(scripted) {
+     const [name,args]=team.scriptedAction(role,step,messages[1].content);
+@@ -161,8 +163,12 @@
+     calls=[{function:{name,arguments:JSON.stringify(args)}}]; raw={tool_calls:calls};
+   } else {
+     modelRequests++;
+-    const res=await request(svc.model+"/v1/chat/completions","POST",{model:"qwen-local",messages,tools:u.menu,
++    http_start_ms=performance.now()-started;
++    const res=await request(endpoint.url+"/v1/chat/completions","POST",{model:served_model,messages,tools:u.menu,
+       tool_choice:"auto",parallel_tool_calls:false,temperature:0.4,top_p:0.9,max_tokens:160,seed});
++    http_end_ms=performance.now()-started;
++    response_model=res.data.model; response_id=res.data.id;
++    if(response_model!==served_model || !response_id) throw new Error("Inference route mismatch");
+     raw=res.data.choices[0].message; calls=raw.tool_calls??[]; usage=res.data.usage;
+     if(res.data.choices[0].finish_reason==="length") problem="generation_limit";
+     if(!calls.length && (raw.content??"").includes("<tool_call>")) {
+@@ -180,7 +186,7 @@
+       } catch { problem="invalid_tool_envelope"; }
+     }
+   }
+-  log("response",{role,step,raw,usage});
++  log("response",{role,step,model_key,served_model,response_model,response_id,http_start_ms,http_end_ms,raw,usage});
+   if(terminal || performance.now()>deadline) {log("superseded",{role,step});return;}
+   let name,args={},result;
+   if(!calls.length) {
+@@ -215,7 +221,7 @@
+   await setup();
+   const connections=roles.map(wire);
+   await Promise.race([Promise.all(connections),sleep(25000).then(()=>{throw new Error("Worker WebSocket handshake timed out");})]);
+-  log("setup",{id,boardId,model:scripted?"script":"qwen-local",caseSpec:c,focal:team.focal,resolvers:team.resolvers,workers:Object.fromEntries(roles.map(r=>[r,{job:team.jobOf[r],name:users[r].name,assignment:team.assignment(r),tools:users[r].menu}]))});
++  log("setup",{id,boardId,model:c.models.length===1?svc.model_routes[c.models[0]].model:"mixed:"+c.models.join("+"),caseSpec:c,focal:team.focal,resolvers:team.resolvers,workers:Object.fromEntries(roles.map(r=>[r,{job:team.jobOf[r],model_key:c.model_by_role[r],served_model:svc.model_routes[c.model_by_role[r]].model,name:users[r].name,assignment:team.assignment(r),tools:users[r].menu}]))});
+   deadline=performance.now()+150000;
+   await Promise.all(roles.map(workerLoop));
+   await sleep(140);

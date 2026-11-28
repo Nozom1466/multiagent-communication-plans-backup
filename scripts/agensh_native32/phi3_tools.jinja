@@ -1,0 +1,19 @@
+{%- for message in messages -%}
+    {%- if message.role == 'system' and message.content -%}
+        {{- '<|system|>\n' + message.content -}}
+        {%- if tools -%}
+            {{- '\n\n# Tools\nAvailable functions in JSON Schema format:\n<tools>\n' -}}
+            {%- for tool in tools -%}
+                {{- tool | tojson -}}
+                {{- '\n' -}}
+            {%- endfor -%}
+            {{- '</tools>\nFor a function call, return its name and arguments as JSON within these tags:\n<tool_call>{"name":"function_name","arguments":{}}</tool_call>' -}}
+        {%- endif -%}
+        {{- '<|end|>\n' -}}
+    {%- elif message.role == 'user' -%}
+        {{- '<|user|>\n' + message.content + '<|end|>\n' -}}
+    {%- elif message.role == 'assistant' -%}
+        {{- '<|assistant|>\n' + message.content + '<|end|>\n' -}}
+    {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}{{ '<|assistant|>\n' }}{%- else -%}{{ eos_token }}{%- endif -%}

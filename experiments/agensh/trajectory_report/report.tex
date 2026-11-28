@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+% Standalone source. With TeX Live and the ctex, fandol and pgf packages installed,
+% run "xelatex report.tex" twice. All five figures and their data are in this file.
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,lmodern,booktabs,tabularx,caption,fancyhdr,tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=teal!55!black,citecolor=teal!55!black,urlcolor=teal!55!black]{hyperref}
+\hypersetup{pdftitle={任务受阻后，智能体怎样协作？},pdfsubject={Agensh 中 8 人与 32 人团队的配对轨迹研究},pdflang={zh-CN}}
+\definecolor{ink}{HTML}{1D3440}
+\definecolor{muted}{HTML}{49616B}
+\definecolor{teal}{HTML}{146457}
+\definecolor{blue}{HTML}{235F91}
+\definecolor{rust}{HTML}{A74620}
+\definecolor{grid}{HTML}{D3DDDF}
+\definecolor{pale}{HTML}{EDF4F3}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}异步多智能体协作实验}
+\fancyhead[R]{\small\color{muted}轨迹研究报告}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\ctexset{section={format=\Large\bfseries\color{ink},number=\arabic{section},aftername=\quad,
+                 beforeskip=2.2ex,afterskip=1.0ex},
+         subsection={format=\large\bfseries\color{teal},number=\arabic{section}.\arabic{subsection},
+                 aftername=\quad,beforeskip=1.55ex,afterskip=.65ex}}
+\setlength{\parindent}{2em}\setlength{\parskip}{.3em}
+\linespread{1.16}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=raggedright,singlelinecheck=false,hypcap=false,skip=5pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.21}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\sourcepath}[1]{{\small\path{#1}}}
+% Charts use millimetres and raw, auditable counts. The order is always 8 people, then 32.
+\tikzset{plot/.style={x=1mm,y=1mm,every node/.style={inner sep=.45mm,outer sep=0pt,
+    text=ink,font=\sffamily\fontsize{8.3}{10}\selectfont}},
+    lab/.style={anchor=west}, sm/.style={font=\sffamily\fontsize{7.6}{9}\selectfont,text=muted},
+    value/.style={font=\sffamily\bfseries\fontsize{7.8}{9}\selectfont},
+    titlelabel/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,anchor=west},
+    mesh/.style={draw=grid,line width=.32pt}}
+\newcommand{\dotEight}[2]{\fill[blue] (#1,#2) circle[radius=.90mm];}
+\newcommand{\dotLarge}[2]{\fill[rust] (#1,{#2+1.16}) -- ({#1+1.16},#2) --
+                                      (#1,{#2-1.16}) -- ({#1-1.16},#2) -- cycle;}
+\newcommand{\legendPair}{圆点为 8 人组，菱形为 32 人组}
+\newcommand{\actionGrid}{%
+  \foreach \tick in {0,20,40,60}{
+    \draw[mesh] ({25+.67*\tick},-7) -- ({25+.67*\tick},29);
+    \node[sm] at ({25+.67*\tick},32) {\tick\%};}}
+\newcommand{\actionRow}[6]{%
+  \node[lab] at (0,#1) {#2};
+  \fill[blue] (25,{#1+.60}) rectangle ({25+67*(#3/#4)},{#1+1.97});
+  \fill[rust] (25,{#1-.60}) rectangle ({25+67*(#5/#6)},{#1-1.97});
+  \node[lab,value,text=blue] at ({25+67*(#3/#4)+.8},{#1+1.32}) {#3};
+  \node[lab,value,text=rust] at ({25+67*(#5/#6)+.8},{#1-1.28}) {#5};}
+\newcommand{\intervalMark}[6]{%
+  \draw[#1,line width=.85pt] ({99+.62*#4},#2) -- ({99+.62*#5},#2);
+  \foreach \edge in {#4,#5}{\draw[#1,line width=.55pt] ({99+.62*\edge},{#2-.75}) -- ({99+.62*\edge},{#2+.75});}
+  #6{99+.62*#3}{#2}}
+\newcommand{\countPair}[2]{\node[value,text=blue] at (133,0) {#1};\node[value,text=rust] at (151,0) {#2};}
+\newcommand{\channelRow}[9]{%
+  \begin{scope}[yshift=#1mm]
+    \node[lab] at (0,0) {#2};
+    \intervalMark{blue}{1.35}{#3}{#4}{#5}{\dotEight}
+    \intervalMark{rust}{-1.35}{#6}{#7}{#8}{\dotLarge}
+    #9
+  \end{scope}}
+\newcommand{\messageRow}[4]{%
+  \node[lab] at (0,#1) {#2};
+  \fill[blue] (48,{#1+.6}) rectangle ({48+.28*#3},{#1+2.45});
+  \fill[rust] (48,{#1-.6}) rectangle ({48+.28*#4},{#1-2.45});
+  \node[lab,value,text=blue] at ({49+.28*#3},{#1+1.5}) {#3};
+  \node[lab,value,text=rust] at ({49+.28*#4},{#1-1.5}) {#4};}
+\newcommand{\environmentRow}[5]{%
+  \ifnum#3=8 \def\teamcolor{blue}\else\def\teamcolor{rust}\fi
+  \node[lab] at (0,#1) {#2};\node[lab,value,text=\teamcolor] at (29,#1) {#3 人};
+  \fill[pale] (48,{#1-1.5}) rectangle (109,{#1+1.5});
+  \fill[\teamcolor] (48,{#1-1.5}) rectangle ({48+61*(#4/#5)},{#1+1.5});
+  \pgfmathparse{(#4/#5)*100}\let\proportion\pgfmathresult
+  \node[anchor=east,value,text=\teamcolor] at (128,#1) {\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\proportion}\%};
+  \node[anchor=east] at (156,#1) {#4 / #5};}
+\newcommand{\milestone}[7]{%
+  \node[lab] at (0,#1) {#2};
+  \draw[grid,line width=1.5pt] ({42+2.35*#3},#1) -- ({42+2.35*#4},#1);
+  \dotEight{42+2.35*#3}{#1}\dotLarge{42+2.35*#4}{#1}
+  \node[value,text=blue] at ({42+2.35*#3},{#1+2.85}) {#3};
+  \node[value,text=rust] at ({42+2.35*#4},{#1-2.85}) {#4};
+  \node[anchor=east,value] at (119,#1) {$#5$};
+  \node[anchor=east] at (156,#1) {$[#6,\;#7]$};}
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}研究报告\quad / \quad 2026 年 11 月 23 日}\par
+\vspace{2mm}
+\noindent{\fontsize{24}{31}\selectfont\bfseries 任务受阻后，智能体怎样协作？}\par
+\noindent{\large\color{muted}Agensh 中 8 人与 32 人团队的配对轨迹研究}\par
+\vspace{2mm}\noindent{\color{teal}\rule{\linewidth}{.8pt}}\par
+
+\section*{摘要}
+智能体拿到只有自己知道的工单编号后，很少立即私聊或群聊，却大多会在后续步骤主动把正确编号私信给有权办结的同伴。在 24 对渠道全开的任务中，8 人组和 32 人组分别有 23 场和 22 场让恢复员看到了编号，登记为就绪的却只有 7 场和 18 场，最终交付 3 场和 12 场。最终交付率相差 \textbf{37.5 个百分点}，按任务情境聚类的 95\% 区间为 $[12.5,\,62.5]$ 个百分点。\cite{experiment,trajectory}
+
+单独屏蔽恢复员的私信，使两种规模的团队见号率分别下降 54.2 和 37.5 个百分点，是四种单渠道干预中观测到的最大降幅。私信帮助解释了编号怎样到达有权限者。就绪和交付的差距则涉及后续岗位配合。扩编同时增加岗位人手和团队总决策容量，数据支持对这套人员配置的整体比较。\cite{trajectory}
+
+\section{实验怎样运行}
+\textbf{谁掌握什么。}每场是一项模拟旅行或会议任务。主比较中，经办人首次提交申请后收到待处理回执，起初只有本人掌握正确编号。两名权限相同的恢复员都可以持号向后台办结。团队还要保存三个正确选项、通过审核、登记就绪，再由交付岗提交，才能满足全部七项检查。\cite{experiment}
+
+\textbf{智能体自己选什么。}每人有独立模型会话、私有岗位目标和工具菜单。研究者在开场前设定岗位、工具和信息可见规则。运行中，每个智能体自行决定何时联系谁、消息里写什么，也可以发群聊、读写公告、按权限读写共享卡、继续办理、等待或结束。公告进入公共快照，改写共享卡只更新卡片内容，后台结算由恢复工具执行。消息通过 Agensh 与 Mattermost 传递，全部岗位由本地 Qwen3-4B-Instruct-2507 驱动。\cite{experiment,agensh,qwen}
+
+\begin{center}
+\captionof{table}{实验样本与各项比较使用的分母。}\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}\toprule
+分析范围 & 每种规模的设计 & 两种规模合计\\\midrule
+全部正式实验 & 12 个情境、每种条件 2 个种子、10 种条件 & 480 场\\
+私有回执及渠道干预 & 12 个情境、2 个种子、6 种渠道条件 & 288 场\\
+主比较（私有回执、全开） & 同一情境和种子分别运行 8 人组与 32 人组 & 24 对，共 48 场\\
+\bottomrule\end{tabularx}
+\end{center}
+
+\textbf{怎样比较规模。}8 人组含 3 名选项岗、1 名经办人、2 名恢复员、1 名审核兼就绪岗和 1 名交付岗。32 人组保留原八人，在选项、审核就绪和交付岗位中增加 24 名有业务权限的成员。同一个人依次决策，各人之间异步并行。每人最多 14 次决策，每场限时 150 秒。全套正式记录含 9,600 条个人轨迹、107,884 次模型决策。\cite{experiment,trajectory}
+
+\clearpage
+\section{从首次受阻到主动传号}
+\subsection{多数经办人会在后续步骤私信正确编号}
+经办人第一次从模型输入看到本人申请待处理时，8 人组有 2 人发私信、1 人发群聊，32 人组无人立即聊天。最常见的第一步分别是重提或查询本人申请（9/24）和读公告（9/23）。继续追踪同一批经办人，在更晚的个人步骤中，分别有 \textbf{22/24 和 20/23 人}成功向至少一位恢复员私信了正确编号。32 人组另有一场经办人始终没有提交申请。\cite{trajectory}
+
+\begin{center}
+\begin{tikzpicture}[plot]
+\begin{scope}
+\node[titlelabel] at (0,44) {经办人首次收到待处理回执};
+\node[lab,sm] at (0,38.5) {8 人组 24 人，32 人组 23 人};
+\actionGrid
+\actionRow{25}{重提或查申请}{9}{24}{4}{23}
+\actionRow{19}{读公告}{3}{24}{9}{23}
+\actionRow{13}{写共享卡}{6}{24}{7}{23}
+\actionRow{7}{写公告}{3}{24}{2}{23}
+\actionRow{1}{私信或群聊}{3}{24}{0}{23}
+\actionRow{-5}{无效调用}{0}{24}{1}{23}
+\end{scope}
+\draw[mesh] (77,-7) -- (77,46);
+\begin{scope}[xshift=82mm]
+\node[titlelabel] at (0,44) {恢复员首次见号，后台仍待办理};
+\node[lab,sm] at (0,38.5) {8 人组 33 人，32 人组 31 人};
+\actionGrid
+\actionRow{25}{向后台查单}{12}{33}{17}{31}
+\actionRow{19}{尝试办理}{9}{33}{4}{31}
+\actionRow{13}{发私信}{8}{33}{8}{31}
+\actionRow{7}{读记录或公告}{3}{33}{0}{31}
+\actionRow{1}{写公告}{1}{33}{2}{31}
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{看到关键反馈后的第一次工具选择。每对条形中，上条为 8 人组，下条为 32 人组。条长按各栏有效人数算占比，末端数字为人数。}\label{fig:first}
+\end{center}
+
+每种规模原有 48 名恢复员。8 人组有 11 人第一次见号时另一人已经办结，4 人从未见号。32 人组相应为 6 人、11 人。限定为当时仍有工单可办，首次见号就尝试办理的分别为 \textbf{9/33 和 4/31 人}。向后台查单在两组中都更常见（图~\ref{fig:first}）。这一统计描述实际执行的动作，不能据此推断先查单的动机。
+
+\subsection{恢复员收不到私信时，团队见号率降幅最大}
+在同一规模内，将每个渠道条件与同情境、同种子的全开条件配对。干预只改变两名恢复员的指定入站信息，发送者仍可选择原有工具，其他成员照常收发。见号要求在至少一名恢复员的真实模型输入中找到完整、正确的编号。\cite{experiment,trajectory}
+
+\begin{center}
+\begin{tikzpicture}[plot]
+\node[titlelabel] at (0,39) {恢复员收不到};
+\node[lab,sm] at (36,39) {相对全开的见号率差（百分点）};
+\node[sm] at (142,39) {干预后见号场数 / 24};
+\node[value,text=blue] at (133,33.5) {8 人};\node[value,text=rust] at (151,33.5) {32 人};
+\foreach \tick in {-100,-75,-50,-25,0,25}{
+ \draw[mesh] ({99+.62*\tick},-6) -- ({99+.62*\tick},30);
+ \node[sm] at ({99+.62*\tick},33.5) {$\tick$};}
+\draw[muted,line width=.45pt] (99,-6)--(99,30);
+\channelRow{26}{私信}{-54.1667}{-70.8333}{-37.5}{-37.5}{-50}{-25}{\countPair{10}{13}}
+\channelRow{19}{群聊}{-8.3333}{-20.8333}{0}{0}{-12.5}{12.5}{\countPair{21}{22}}
+\channelRow{12}{公告}{-8.3333}{-20.8333}{0}{-8.3333}{-25}{8.3333}{\countPair{21}{20}}
+\channelRow{5}{共享卡}{-8.3333}{-25}{8.3333}{-12.5}{-29.1667}{4.1667}{\countPair{21}{19}}
+\channelRow{-3}{全部四条渠道}{-95.8333}{-100}{-87.5}{-91.6667}{-100}{-79.1667}{\countPair{0}{0}}
+\end{tikzpicture}
+\captionof{figure}{恢复员见号率的配对差与 95\% 区间。\legendPair。每项各有 24 个配对。全开基线为 23/24 和 22/24 场。}\label{fig:channel}
+\end{center}
+
+单独屏蔽私信后，见号场数降到 10/24 和 13/24。四条路径全部屏蔽时，两组均无一场见号或办结。图~\ref{fig:channel} 的区间对应各项相对全开的配对差，四种单渠道降幅的排序属于本样本的观测结果。
+
+\clearpage
+\section{信息怎样到达另一个智能体}
+\subsection{私信总数增多，双方均见的短时往返减少}
+用帖子和事件编号连接发送记录与收件人的模型输入，可以分别核实私信是否发出、对方是否看到，以及是否发生往返。在渠道全开的 24 对任务中，32 人组共发出 304 条私信，其中 232 条进入收件人的模型输入。8 人组相应为 198 条和 141 条。私信条数统计全体岗位、整场任务，包括经办人受阻前后的交流。\cite{trajectory}
+
+\begin{center}
+\begin{tikzpicture}[plot]
+\node[titlelabel] at (0,37) {私信满足的条件};
+\node[lab,sm] at (48,37) {各组 24 场合计次数};
+\foreach \tick in {0,80,160,240,320}{
+ \draw[mesh] ({48+.28*\tick},-3)--({48+.28*\tick},29);
+ \node[sm] at ({48+.28*\tick},32){\tick};}
+\messageRow{25}{成功发出}{198}{304}
+\messageRow{17}{进入收件人输入}{141}{232}
+\messageRow{9}{三步内向原发送者回信}{37}{20}
+\messageRow{1}{回信也进入原发送者输入}{32}{16}
+\end{tikzpicture}
+\captionof{figure}{全团队私信从发布到可见往返的次数。每对条形从上到下依次为 8 人组、32 人组。每一行增加一项计入条件。}\label{fig:dm}
+\end{center}
+
+短时往返按收件人自己的时钟计算。收件人在看到原信的当步或随后两步发私信给原发送者，优先与最近且尚未匹配的原信配对。再要求原发送者实际看到回信，8 人组留下 32 次，32 人组留下 16 次，每场均值由 1.33 降至 0.67。配对差为 $-0.67$ 次/场，95\% 区间为 $[-1.08,-0.25]$。这个窗口衡量双方可见的联络，回复是否解决原问题、较晚才发生的回应以及团队提早结束都会影响对交流效果的解释。
+
+\subsection{公告的自动呈现和共享卡的主动读取产生不同可见率}
+公告可以自动出现在同伴的公共快照里，也可主动查询。共享卡保存经办人主动写入的内容，其他人需要主动读卡，且还有下一次模型输入，才会看到该版本。为避免把自己的发帖算成传播，两种载体都要求至少一名其他人实际看到。\cite{trajectory}
+
+\begin{center}
+\begin{tikzpicture}[plot]
+\node[titlelabel] at (0,35) {共享载体};\node[lab,sm] at (29,35) {团队};
+\node[lab,sm] at (48,35) {至少一名同伴可见的比例};
+\node[anchor=east,sm] at (156,35) {可见数 / 总数};
+\environmentRow{26}{公告}{8}{173}{181}
+\environmentRow{19}{}{32}{1001}{1051}
+\draw[mesh] (0,14)--(156,14);
+\environmentRow{9}{共享卡}{8}{2}{25}
+\environmentRow{2}{}{32}{10}{27}
+\end{tikzpicture}
+\captionof{figure}{能确认进入同伴模型输入的公告和共享卡版本。公告分母为成功发布数，卡片分母为内容更新产生的新版本数。各组 24 场合并计数。}\label{fig:env}
+\end{center}
+
+可唯一追溯到原帖、且被同伴看到的公告占 95.6\% 和 95.2\%。相同作者重复发表相同正文时，难以确定同伴看到的是哪一次发布，所以这两个比例是可确认的下限。共享卡新版本被同伴看到的比例是 8.0\% 和 37.0\%。这些数值说明信息怎样被呈现。共享载体由成员自主选择，图~\ref{fig:env} 无法识别改用哪一种载体会提高交付率。
+
+\clearpage
+\section{团队在哪一步拉开交付差距}
+至少一名恢复员见到正确编号的场数在两种规模中相近。真正持号办结的有 20/24 和 22/24 场。更大的差距出现在下一项可观察的协作结果，即团队把案件登记为就绪。8 人组 7 场、32 人组 18 场达到就绪，配对差为 $+45.8$ 个百分点。最终严格交付率分别为 12.5\% 和 50.0\%。24 对任务中，10 对只有 32 人组交付，1 对只有 8 人组交付。\cite{experiment,trajectory}
+
+\begin{center}
+\begin{tikzpicture}[plot]
+\node[titlelabel] at (0,52) {业务里程碑};
+\node[lab,sm] at (42,52) {达到过该状态的场数};
+\node[anchor=east,sm] at (119,52) {配对差};
+\node[anchor=east,sm] at (156,52) {95\% 区间};
+\foreach \tick in {0,6,12,18,24}{
+ \draw[mesh] ({42+2.35*\tick},0)--({42+2.35*\tick},44);
+ \node[sm] at ({42+2.35*\tick},47){\tick};}
+\milestone{39}{恢复员见到编号}{23}{22}{-4.2}{-12.5}{0.0}
+\milestone{28}{后台办结申请}{20}{22}{+8.3}{-8.3}{+29.2}
+\milestone{17}{登记案件就绪}{7}{18}{+45.8}{+20.8}{+70.8}
+\milestone{6}{通过全部检查并交付}{3}{12}{+37.5}{+12.5}{+62.5}
+\end{tikzpicture}
+\captionof{figure}{同一批 24 对私有回执、渠道全开任务。\legendPair。右侧为 32 人减 8 人的差值与区间，单位为百分点。各行分别核验该里程碑。}\label{fig:outcome}
+\end{center}
+
+\textbf{交付岗何时有机会行动。}在交付前六项业务条件已经满足时，8 人组有 5 场至少还有一位交付员获得新的模型输入，32 人组有 16 场。实际从这种输入完成交付的分别为 3 场和 10 场。32 人组另有 2 场在交付员请求已经发出、模型仍在生成时满足条件，动作执行时成功。32 人组的 12 次最终交付中，有 8 次由新增交付员实际提交。\cite{trajectory}
+
+\subsection{同一任务中的两条实际轨迹}
+取全开条件下按编号排序的第一对“两队均办结、只有 32 人组交付”的案件，为旅行情境 \texttt{TR1-w00}、种子 617。在 8 人组，经办人 W06 在个人第 3 步通过群聊发号，W14 在第 5 步看到编号，第 9 步办结。负责另外两个选项的 W12 和 W26 各把 14 次决策全部用来读公告，案件结束时相应选项仍缺失。在 32 人组，W06 在第 7 步私信发号，W25 在自己的第 6 步首次见号并办结。随后 W29 登记就绪，W22 完成交付。这里的步数按个人计，跨人先后按同一场的事件序号判定。\cite{trajectory}
+
+\subsection{解释范围}
+这些记录支持两项不同层面的判断。第一，恢复员能否收到私信会改变正确编号到达的机会，这是修改指定入站渠道后测得的差异。第二，这套 32 人配置在就绪和最终交付上优于配对的 8 人配置。因为新增人手同时增加了选项、审核和交付岗位的冗余及可用决策数，现有结果无法分别估计这些因素的作用。个人选择发帖、重查或改卡也与当时的任务进度有关。所有比较限定于同一个本地模型与这 12 个模拟情境。
+
+\clearpage
+\section*{附录\quad 全部条件、估计方法与数据来源}
+\addcontentsline{toc}{section}{附录　全部条件、估计方法与数据来源}
+表~\ref{tab:all} 保留全部 480 场，包括失败的团队。可查单条件允许恢复员自行从后台取号，私有回执条件在首次申请时只向经办人提供编号。可查单条件的两个种子为 271、941，私有回执条件为 617、1223。表中每格均以该条件、该规模的 24 场为分母。\cite{experiment}
+
+\begin{center}
+\captionof{table}{十种正式条件的团队结果，数值为达到各指标的场数。}\label{tab:all}
+{\small\begin{tabularx}{\linewidth}{@{}Xrrcrrcrr@{}}\toprule
+ & \multicolumn{2}{c}{恢复员见号} && \multicolumn{2}{c}{办结受阻申请} && \multicolumn{2}{c}{严格交付}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){8-9}
+条件 & 8 人 & 32 人 && 8 人 & 32 人 && 8 人 & 32 人\\\midrule
+可查单，直接批准 & 24 & 23 && --- & --- && 9 & 24\\
+可查单，直接批准，聊天延迟 & 24 & 23 && --- & --- && 9 & 23\\
+可查单，首次受阻 & 24 & 22 && 20 & 20 && 4 & 17\\
+可查单，首次受阻，聊天延迟 & 24 & 22 && 18 & 15 && 4 & 14\\\midrule
+私有回执，渠道全开 & 23 & 22 && 20 & 22 && 3 & 12\\
+私有回执，屏蔽私信 & 10 & 13 && 5 & 8 && 0 & 4\\
+私有回执，屏蔽群聊 & 21 & 22 && 21 & 18 && 5 & 14\\
+私有回执，屏蔽公告 & 21 & 20 && 19 & 18 && 3 & 14\\
+私有回执，屏蔽共享卡 & 21 & 19 && 21 & 17 && 2 & 13\\
+私有回执，屏蔽全部入站 & 0 & 0 && 0 & 0 && 0 & 0\\\bottomrule
+\end{tabularx}}
+\end{center}
+{\small 直接批准没有受阻工单，故办结栏记为横线。聊天延迟按收件人自己的两个决策机会计算。屏蔽仅针对两名恢复员。\par}
+
+\textbf{估计与核验。}规模差定义为 32 人组减 8 人组，渠道干预差为同规模下屏蔽减全开。先在相同情境与种子内求差，再对同情境的两个种子取均值。对 12 个情境整簇有放回抽样 10,000 次，保留簇内两个种子，以经验分位数形成 95\% 区间。各区间按单项报告。动作频数和可见比例作描述性统计。首次见号只在提交给模型的实际输入中匹配完整编号。私信用帖子及事件编号连接发送与收件记录，最终交付通过后台账本回放核验。每个正式场次只计一次通过核验的物理尝试。\cite{experiment,trajectory}
+
+\textbf{运行配置。}正式批使用 BABEL 集群的 L40S 单卡与 vLLM，本地模型采用 BF16，温度 0.4、top-$p$ 0.9，上下文上限 16,384 个词元，每步最多生成 160 个词元。同场不同岗位可并行送入同一模型服务。\cite{experiment}
+
+\renewcommand{\refname}{资料来源}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{.1em}\setlength{\parskip}{0pt}
+\bibitem{experiment} 本项目，2026-11-22。8 人与 32 人正式实验清单和逐场回放结果。仓库内见 \sourcepath{results/agensh/scale32/manifest.json} 和该目录下的 \sourcepath{tables/episodes.csv}。
+\bibitem{trajectory} 本项目，2026-11-22。逐人决策、收件人输入及业务状态轨迹。仓库内见 \sourcepath{results/agensh/trajectory/trajectories.sqlite3}。逐人分母、逐场数据及五图数值见 \sourcepath{experiments/agensh/advisor_brief/} 下的《图表数据.xlsx》。
+\bibitem{agensh} Microsoft. \emph{Agensh: A Decentralized, Scalable Multiagent Harness}. 本实验使用\href{https://github.com/microsoft/Agensh/blob/2dae4e14a653da48549fd9aa093f834841475d6c/agensh/README.md}{上游版本 \texttt{2dae4e14}}，消息与公告服务的接入方式见仓库内 \sourcepath{experiments/agensh/PLAN_zh.md}。
+\bibitem{qwen} Qwen Team. \emph{Qwen3-4B-Instruct-2507}. 实验锁定权重版本 \href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554}{\texttt{cdbee75f}（模型仓库）}。
+\end{thebibliography}
+\end{document}

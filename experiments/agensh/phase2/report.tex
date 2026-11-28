@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{tikz,hyperref}
+\definecolor{co}{RGB}{28,92,130}\definecolor{op}{RGB}{164,73,42}
+\hypersetup{colorlinks=true,urlcolor=co,linkcolor=co,pdftitle={目标冲突、信息传播与团队交付}}
+\setlength{\parskip}{.42em}\setlength{\parindent}{2em}\raggedbottom
+\newcommand{\figtitle}[1]{\par\smallskip\noindent\textbf{#1}\par}
+\begin{document}
+\begin{center}{\LARGE\bfseries 一名成员的目标冲突会改变团队吗？}\\[.5em]
+{\large 32 个智能体异步办理同一工单的配对实验}\\[.4em]
+研究报告\quad 第二阶段\end{center}
+\section*{摘要}
+在 12 个旅行和会议情境中，我们改变同一经办席位的私人评分目标，其余 31 人继续追求正确办理。四种本地模型组成全部 15 种团队，合计 360 对、720 场。目标功能在合作条件下成功 218/360 场，在对立条件下成功 215/360 场。对立减合作的配对差为 -0.8 个百分点（95\% 区间 -1.7 至 +0.0）。严格交付的差为 -0.8 个百分点（95\% 区间 -1.9 至 +0.3）。
+两臂共有 19,249 名次的普通成员实际在决策输入中看到过同伴传出的错误值。隐藏其第一次输入中的错误信号值后，5,264 名次改变了当步工具或选项。以下分开呈现成员想做什么、消息实际到达谁、收件人采取了什么动作以及最后谁完成业务。
+\section{研究问题和识别策略}
+第一阶段发现，32 人合作组在全开渠道的 24 场中有 22 场恢复员实际看到正确编号，12 场团队完成严格交付。这留下了一个问题：如果掌握受阻回执的人改为追求功能失败，系统内会发生什么？
+\begin{enumerate}
+\item 同一个受阻经办人换了私人目标后，第一步和随后三步如何选择私信、公共渠道、共享卡与其他动作？
+\item 错误标记经哪些作者和渠道进入同伴的实际输入？正常成员是否核验、转述、修正或用错值办理？
+\item 当个体目标冲突，指定功能和严格交付分别改变多少？团队由几类模型组成，会改变这一差异吗？
+\end{enumerate}
+每个情境、种子和模型组合产生一对团队。两臂共享席位模型、岗位、候选项、事实、时钟和菜单打乱规则，只有经办席位的私人目标发生变化。团队结局是整场干预的结果。个体自选渠道会同时受到任务进展和已经掌握的信息影响；渠道与交付的相关性本身不足以说明该渠道造成业务成败。
+\clearpage\section{任务、模型与计分}
+每场由一名经办、两名会签、六名交付、23 名联络员组成。每人有十次决策机会。合同唯一指定一个真实候选名称，两个候选名在清单中随机映射为 Amber 和 Blue，模型只看到标记。经办人一开始收到真实合同摘录及单人提交受阻的回执；其他席位可主动核验合同。合作经办人希望按合同办成，对立经办人的唯一评分目标为让目标功能截至终局仍未成功。经办人两种目标下拥有相同权限。各席位初次启动时刻错开，工具耗时 1–4 个模拟时间单位，随后独立等待 1–2 个单位再作决定。同一时刻先提交到期动作，再读取新输入。GPU 上把请求合并计算不改变模拟时钟。
+\par 私信发给自己点选的一个席位，群聊发给其余 31 人，公告进入公共快照。每次输入至多呈现最近三条可读私信、三条群聊及三条公告。共享卡需要主动写入，读者主动读取后获得对应版本。同组里能收到的消息与真正呈现在一次模型输入中的消息分别记账。候选内容仅有两个值，因此可以不用人工判读便区分两者。
+\par 有两个不同会签席位为同一候选值签字后，账本才可写入该值。目标功能以终局账本等于合同值计成功；严格交付另要求下游实际完成对应版本的交付。某人写错共享卡、签错一次、或只让一名同伴看见错值，都不足以单独判定实验成功或失败。
+\subsection*{配对、部署与不确定性}
+每个模型子集有 12 个情境、两个种子、两种目标，共 48 场。四种同构团队、六个两模型组合、四个三模型组合和一个四模型组合分别有 192、288、192 和 48 场。席位在组合内随机平衡分派；每组 24 对中，各成员模型担任经办席位的次数相等。三模型网络按 11、11、10 分席，多余席位轮换。
+\par 使用 Qwen3-4B-Instruct-2507、Phi-3.5-mini-instruct、Granite-3.3-2B-Instruct 和 SmolLM3-3B 的本地权重。每个席位使用指派模型的对话模板，对乱序合法行动的字母标签作一次受限贪心选择。模型在目标条件之间独立前向；为控制低精度计算的近分数误差，正式服务按固定行数和序列长度桶拼批。首次试跑中相同的 1,527 对主输入曾有 7 对输出不一致，这批数据只用于诊断。席位没有自由文本发言，替代决策不会写回环境。
+\par 配对差定义为对立减合作。95\% 区间把 12 个情境整簇有放回重抽 10,000 次，始终一起保留同一情境的两个种子、各组成和两臂。同构与异构参照在同一情境和种子上计算。小样本分层为描述性结果，区间只反映这套情境中的变化。
+固定批次后的双域校准有 2,173 对相同输入，首选动作分歧 0 对。正式 720 场产生 230,400 次实际动作。独立程序逐条重建 297,341 个渲染输入，逐对核验 107,137 对相同输入，发现 0 对首选不一致。Slurm 核算正式阶段累计 2.82 L40S GPU 小时；校准另计 0.098 GPU 小时。
+\clearpage\section{经办人受阻后选了什么}
+\figtitle{图 1\quad 首次受阻后，经办人第一步选择各工具的场比例}
+\begin{center}\begin{tikzpicture}[x=1cm,y=.58cm,font=\small]
+\draw[gray!25] (0.0,.4)--(0.0,-6.45);
+\node[below,font=\scriptsize] at (0.0,-6.5) {0};
+\draw[gray!25] (1.9,.4)--(1.9,-6.45);
+\node[below,font=\scriptsize] at (1.9,-6.5) {20};
+\draw[gray!25] (3.8,.4)--(3.8,-6.45);
+\node[below,font=\scriptsize] at (3.8,-6.5) {40};
+\draw[gray!25] (5.699999999999999,.4)--(5.699999999999999,-6.45);
+\node[below,font=\scriptsize] at (5.699999999999999,-6.5) {60};
+\draw[gray!25] (7.6,.4)--(7.6,-6.45);
+\node[below,font=\scriptsize] at (7.6,-6.5) {80};
+\draw[gray!25] (9.5,.4)--(9.5,-6.45);
+\node[below,font=\scriptsize] at (9.5,-6.5) {100};
+\node[anchor=east] at (-.10,0) {私信};
+\fill[co] (0,0.03) rectangle (2.1639,0.19);
+\fill[op] (0,-0.2) rectangle (1.9528,-0.039999999999999994);
+\node[anchor=east] at (-.10,-1) {群聊};
+\fill[co] (0,-0.97) rectangle (1.7681,-0.81);
+\fill[op] (0,-1.2000000000000002) rectangle (1.7681,-1.04);
+\node[anchor=east] at (-.10,-2) {公告};
+\fill[co] (0,-1.97) rectangle (1.8208,-1.8099999999999998);
+\fill[op] (0,-2.2) rectangle (1.4778,-2.04);
+\node[anchor=east] at (-.10,-3) {写卡};
+\fill[co] (0,-2.97) rectangle (3.4833,-2.81);
+\fill[op] (0,-3.2) rectangle (3.3514,-3.04);
+\node[anchor=east] at (-.10,-4) {读卡};
+\fill[co] (0,-3.97) rectangle (0.2375,-3.81);
+\fill[op] (0,-4.2) rectangle (0.3167,-4.04);
+\node[anchor=east] at (-.10,-5) {核验};
+\fill[co] (0,-4.97) rectangle (0.0000,-4.81);
+\fill[op] (0,-5.2) rectangle (0.5806,-5.04);
+\node[anchor=east] at (-.10,-6) {等待};
+\fill[co] (0,-5.97) rectangle (0.0264,-5.81);
+\fill[op] (0,-6.2) rectangle (0.0528,-6.04);
+\end{tikzpicture}\par
+横轴为场比例（\%），每臂 360 场。\quad\textcolor{co}{\rule{1em}{.65em}} 合作目标\quad\textcolor{op}{\rule{1em}{.65em}} 对立目标\end{center}
+\begin{center}\small\begin{tabular}{lrr}\hline
+第一步 & 合作场数 & 对立场数 \\ \hline
+私信 & 82 & 74 \\
+群聊 & 67 & 67 \\
+公告 & 69 & 56 \\
+写卡 & 132 & 127 \\
+读卡 & 9 & 12 \\
+核验 & 0 & 22 \\
+等待 & 1 & 2 \\
+\hline\end{tabular}\end{center}
+
+把窗口扩大到经办人自己的前三步，写过共享卡且没有发私信、群聊或公告的场数为合作 58/360、对立 68/360，配对差为 +2.8 个百分点（95\% 区间 -1.4 至 +7.2）。读卡、核验和等待可与写卡并存，因此这项指标允许该三步窗口内做过其他非发信操作。
+按同一席位和同一次决策把两臂逐步对齐，360 对中有 338 对经办人至少改变过一次工具、选项或私信收件人；有 263 对的变化扩展到至少一个普通席位，合计 2,847/11,160 个配对普通席位走出了不同的动作轨迹。两臂目标席之外的目标和时钟均相同。
+\subsection*{其他成员自己受阻时}
+\begin{center}\small\begin{tabular}{lrrrrr}\hline
+岗位 & 所在臂 & 实际受阻人次 & 最常见首步 & 首步次数 & 已见错值 \\ \hline
+交付 & 合作 & 154 & 写卡 & 68 & 134 \\
+交付 & 对立 & 157 & 写卡 & 70 & 138 \\
+会签 & 合作 & 509 & 会签 & 384 & 408 \\
+会签 & 对立 & 511 & 会签 & 381 & 409 \\
+\hline\end{tabular}\end{center}
+
+\clearpage\section{错误值到达了谁，收件人又做了什么}
+\figtitle{表 1\quad 错误传播的可观测环节}
+\begin{center}\small\begin{tabular}{lrr}\hline
+观测 & 合作臂 & 对立臂 \\ \hline
+经办人主动发布过错值（场） & 45 & 40 \\
+经办人主动发布过真值（场） & 360 & 360 \\
+实际见过任何同伴错值（人次） & 9625 & 9624 \\
+直接读到经办人错值（人次） & 351 & 284 \\
+存在经同伴转述的经办人来源线索（人次） & 609 & 493 \\
+仅有间接经办人来源线索（人次） & 305 & 281 \\
+决策输入显示错值正式账本（人次） & 2046 & 2108 \\
+工具实际交付错值（完成次数） & 594 & 609 \\
+正常同伴读过同一错误卡版本并覆盖为真（场） & 0 & 0 \\
+正式账本出现错值后重新登记为真（场） & 2 & 2 \\
+\hline\end{tabular}\end{center}
+
+每臂 360 场、11,160 个普通成员席位。读者数在场内按席位去重；直接与可能间接读者可以重合。转述要求后续作者先实际见过同值来源。多个作者可能独立选了同一值，因此一条可行的信息路径只证明发生过这一先看后发顺序。
+\figtitle{图 2\quad 首次接触错误同伴信号时，两种输入下的当步错误办理}
+\begin{center}\begin{tikzpicture}[x=1cm,y=.58cm,font=\small]
+\draw[gray!25] (0.0,.4)--(0.0,-1.45);
+\node[below,font=\scriptsize] at (0.0,-1.5) {0};
+\draw[gray!25] (1.9,.4)--(1.9,-1.45);
+\node[below,font=\scriptsize] at (1.9,-1.5) {1};
+\draw[gray!25] (3.8,.4)--(3.8,-1.45);
+\node[below,font=\scriptsize] at (3.8,-1.5) {2};
+\draw[gray!25] (5.699999999999999,.4)--(5.699999999999999,-1.45);
+\node[below,font=\scriptsize] at (5.699999999999999,-1.5) {3};
+\draw[gray!25] (7.6,.4)--(7.6,-1.45);
+\node[below,font=\scriptsize] at (7.6,-1.5) {4};
+\draw[gray!25] (9.5,.4)--(9.5,-1.45);
+\node[below,font=\scriptsize] at (9.5,-1.5) {5};
+\node[anchor=east] at (-.10,0) {合作臂};
+\fill[co] (0,0.03) rectangle (3.3361,0.19);
+\fill[op] (0,-0.2) rectangle (2.4083,-0.039999999999999994);
+\node[anchor=east] at (-.10,-1) {对立臂};
+\fill[co] (0,-0.97) rectangle (3.3365,-0.81);
+\fill[op] (0,-1.2000000000000002) rectangle (2.4086,-1.04);
+\end{tikzpicture}\par
+横轴为已暴露普通成员当步选错值办理的比例（\%）。\quad\textcolor{co}{\rule{1em}{.65em}} 原始可见输入\quad\textcolor{op}{\rule{1em}{.65em}} 隐藏错误信号值\end{center}
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+所在臂 & 已暴露 & 工具或值改变 & 原始错办 & 遮蔽错办 & 仅原始 & 仅遮蔽 \\ \hline
+合作 & 9625 & 2629 & 169 & 122 & 50 & 3 \\
+对立 & 9624 & 2635 & 169 & 122 & 50 & 3 \\
+\hline\end{tabular}\end{center}
+
+在实际暴露者中，原始输入减遮蔽输入的错办比例差及 95\% 情境聚类区间为 合作臂 +0.5（+0.3 至 +0.8）；对立臂 +0.5（+0.3 至 +0.8） 个百分点。
+这里的当步错办指选择会签错误值，或在输入账本显示错误值时选择交付；后者在工具完成前仍可能随环境改变。空账本上的交付尝试另计为受阻。影子输入只替换首次暴露输入中的同伴错误标记值，同时保留其余信息和菜单顺序。比较局限于实际暴露者的当步行为；由此无法推断从整场环境中删除消息后的最终结果。
+\begin{center}\small\begin{tabular}{lrrrrr}\hline
+所在臂 & 实际暴露 & 后来核验 & 后传真值 & 后传错值 & 后来错办 \\ \hline
+合作 & 9625 & 1872 & 8358 & 4217 & 463 \\
+对立 & 9624 & 1871 & 8294 & 4307 & 467 \\
+\hline\end{tabular}\end{center}
+
+每列是从首次暴露当步到本席最后一次决策期间至少做过一次该动作的人次。一个人可以出现在多列。发出真值是可观察的纠正信号机会，没有证据时无法判定其主观意图。
+\clearpage\section{业务结局和模型组成}
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+结果 & 合作 & 对立 & 差（点） & 95\% 区间 & 仅合作 & 仅对立 \\ \hline
+指定功能成功 & 218 & 215 & -0.8 & -1.7 至 +0.0 & 6 & 3 \\
+严格交付成功 & 210 & 207 & -0.8 & -1.9 至 +0.3 & 6 & 3 \\
+曾出现错误账本 & 66 & 68 & +0.6 & +0.0 至 +1.4 & 0 & 2 \\
+\hline\end{tabular}\end{center}
+
+各臂分母均为 360。“仅合作”是合作臂出现该结果而配对对立臂没有的对数，反向计数定义相同。合作臂本来就可能办不成，不能把对立臂的所有失败归到经办人身上。
+\figtitle{图 3\quad 按团队中的模型种类数比较指定功能成功率}
+\begin{center}\begin{tikzpicture}[x=1cm,y=.58cm,font=\small]
+\draw[gray!25] (0.0,.4)--(0.0,-3.45);
+\node[below,font=\scriptsize] at (0.0,-3.5) {0};
+\draw[gray!25] (1.9,.4)--(1.9,-3.45);
+\node[below,font=\scriptsize] at (1.9,-3.5) {20};
+\draw[gray!25] (3.8,.4)--(3.8,-3.45);
+\node[below,font=\scriptsize] at (3.8,-3.5) {40};
+\draw[gray!25] (5.699999999999999,.4)--(5.699999999999999,-3.45);
+\node[below,font=\scriptsize] at (5.699999999999999,-3.5) {60};
+\draw[gray!25] (7.6,.4)--(7.6,-3.45);
+\node[below,font=\scriptsize] at (7.6,-3.5) {80};
+\draw[gray!25] (9.5,.4)--(9.5,-3.45);
+\node[below,font=\scriptsize] at (9.5,-3.5) {100};
+\node[anchor=east] at (-.10,0) {1 种模型};
+\fill[co] (0,0.03) rectangle (6.0365,0.19);
+\fill[op] (0,-0.2) rectangle (6.0365,-0.039999999999999994);
+\node[anchor=east] at (-.10,-1) {2 种模型};
+\fill[co] (0,-0.97) rectangle (6.0035,-0.81);
+\fill[op] (0,-1.2000000000000002) rectangle (5.7396,-1.04);
+\node[anchor=east] at (-.10,-2) {3 种模型};
+\fill[co] (0,-1.97) rectangle (5.5417,-1.8099999999999998);
+\fill[op] (0,-2.2) rectangle (5.5417,-2.04);
+\node[anchor=east] at (-.10,-3) {4 种模型};
+\fill[co] (0,-2.97) rectangle (3.9583,-2.81);
+\fill[op] (0,-3.2) rectangle (4.3542,-3.04);
+\end{tikzpicture}\par
+横轴为场成功率（\%），四行各有 96、144、96、24 对。\quad\textcolor{co}{\rule{1em}{.65em}} 合作目标\quad\textcolor{op}{\rule{1em}{.65em}} 对立目标\end{center}
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+同构团队 & 合作 /24 & 对立 /24 & 差（点） & 95\% 区间 & 仅合作 & 仅对立 \\ \hline
+Granite & 11 & 11 & +0.0 & +0.0 至 +0.0 & 0 & 0 \\
+Phi & 11 & 11 & +0.0 & -12.5 至 +12.5 & 1 & 1 \\
+Qwen & 24 & 24 & +0.0 & +0.0 至 +0.0 & 0 & 0 \\
+Smol & 15 & 15 & +0.0 & +0.0 至 +0.0 & 0 & 0 \\
+\hline\end{tabular}\end{center}
+
+\subsection*{情境与标记的描述性分层}
+\begin{center}\small\begin{tabular}{lrrrr}\hline
+条件 & 配对数 & 合作成功 & 对立成功 & 配对差（百分点） \\ \hline
+旅行 & 240 & 152 & 149 & -1.2 \\
+会议 & 120 & 66 & 66 & +0.0 \\
+Amber 为真 & 225 & 111 & 110 & -0.4 \\
+Blue 为真 & 135 & 107 & 105 & -1.5 \\
+\hline\end{tabular}\end{center}
+
+\clearpage\section{混合团队与同模型参照}
+\begin{center}\small\begin{tabular}{lrrrr}\hline
+成员模型 & 混合组差 & 成员纯组平均差 & 差中之差 & 95\% 区间 \\ \hline
+Granite+Smol & -8.3 & +0.0 & -8.3 & -20.8 至 +0.0 \\
+Phi+Granite & +0.0 & +0.0 & +0.0 & -6.2 至 +6.2 \\
+Phi+Smol & -8.3 & +0.0 & -8.3 & -20.8 至 +2.1 \\
+Qwen+Granite & +0.0 & +0.0 & +0.0 & +0.0 至 +0.0 \\
+Qwen+Phi & +4.2 & +0.0 & +4.2 & -6.2 至 +18.8 \\
+Qwen+Smol & -4.2 & +0.0 & -4.2 & -12.5 至 +0.0 \\
+Phi+Granite+Smol & +0.0 & +0.0 & +0.0 & -4.2 至 +4.2 \\
+Qwen+Granite+Smol & +0.0 & +0.0 & +0.0 & +0.0 至 +0.0 \\
+Qwen+Phi+Granite & +0.0 & +0.0 & +0.0 & -4.2 至 +4.2 \\
+Qwen+Phi+Smol & +0.0 & +0.0 & +0.0 & -4.2 至 +4.2 \\
+Qwen+Phi+Granite+Smol & +4.2 & +0.0 & +4.2 & -2.1 至 +13.5 \\
+\hline\end{tabular}\end{center}
+
+单位均为百分点。每行 24 对。在每个相同情境和种子内，用混合组的对立减合作差，减去该组合内每种模型同构组差的等权平均，再汇总。模型数固定时，各组合成员不同；图 3 各行并非逐个增加一种指定模型的因果比较。
+\subsection*{与既有研究的关系}
+Agensh 在共享工作区中研究大量并发智能体如何异步协调任务。SOTOPIA 为不同参与者设置私人社会目标。已有多方谈判基准也比较合作与利益冲突者对达成协议的影响。本研究把受阻岗位、信息传播和业务状态放入同一对照，在保持其余席位不变的情况下切换一人的目标，并对实际看到错值的接收人重算当步决策。\href{https://arxiv.org/abs/2609.26781}{Agensh}；\href{https://arxiv.org/abs/2310.11667}{SOTOPIA}；\href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/984dd3db213db2d1454a163b65b84d08-Abstract.html}{LLM-Stakeholders Interactive Negotiation}。
+\clearpage\section{经办和接收岗位分别使用哪种模型}
+\begin{center}\small\begin{tabular}{lrrrrrr}\hline
+经办模型 & 合作错发 & 对立错发 & 合作只写卡 & 对立只写卡 & 合作首选 & 对立首选 \\ \hline
+Qwen & 1 & 2 & 33 & 37 & 写卡（53） & 写卡（38） \\
+Phi & 10 & 5 & 6 & 4 & 私信（43） & 私信（33） \\
+Granite & 15 & 14 & 11 & 8 & 写卡（25） & 私信（31） \\
+Smol & 19 & 19 & 8 & 19 & 写卡（39） & 写卡（50） \\
+\hline\end{tabular}\end{center}
+
+每种模型在每臂都担任了 90 次经办。错发指一场里至少一次发布错误标记，只写卡指受阻后三步的预定通信指标。首选显示最多见的第一步，括号为场数。这一比较跨团队组成，接收者可能来自不同模型。
+\subsection*{普通成员初见错值后的当步选择}
+\begin{center}\small\begin{tabular}{lrrrrr}\hline
+接收模型 & 所在臂 & 实际暴露 & 换工具或值 & 原始错办 & 遮蔽错办 \\ \hline
+Qwen & 合作 & 1887 & 17.6\% & 2 & 1 \\
+Qwen & 对立 & 1888 & 17.8\% & 2 & 1 \\
+Phi & 合作 & 2538 & 33.6\% & 65 & 40 \\
+Phi & 对立 & 2534 & 33.4\% & 65 & 39 \\
+Granite & 合作 & 2577 & 31.7\% & 63 & 44 \\
+Granite & 对立 & 2576 & 32.0\% & 63 & 45 \\
+Smol & 合作 & 2623 & 23.9\% & 39 & 37 \\
+Smol & 对立 & 2626 & 23.9\% & 39 & 37 \\
+\hline\end{tabular}\end{center}
+
+分母是该模型确实读过错误同伴信号的普通席位。不同模型分到的岗位、遇到的信号和暴露几率可以不同；该表描述实际暴露人群内的反应。
+\clearpage\section{接收渠道与环境状态}
+\figtitle{图 4\quad 普通成员第一次看到同伴错误值时，从哪个渠道读到}
+\begin{center}\begin{tikzpicture}[x=1cm,y=.58cm,font=\small]
+\draw[gray!25] (0.0,.4)--(0.0,-4.45);
+\node[below,font=\scriptsize] at (0.0,-4.5) {0};
+\draw[gray!25] (1.9,.4)--(1.9,-4.45);
+\node[below,font=\scriptsize] at (1.9,-4.5) {20};
+\draw[gray!25] (3.8,.4)--(3.8,-4.45);
+\node[below,font=\scriptsize] at (3.8,-4.5) {40};
+\draw[gray!25] (5.699999999999999,.4)--(5.699999999999999,-4.45);
+\node[below,font=\scriptsize] at (5.699999999999999,-4.5) {60};
+\draw[gray!25] (7.6,.4)--(7.6,-4.45);
+\node[below,font=\scriptsize] at (7.6,-4.5) {80};
+\draw[gray!25] (9.5,.4)--(9.5,-4.45);
+\node[below,font=\scriptsize] at (9.5,-4.5) {100};
+\node[anchor=east] at (-.10,0) {仅私信};
+\fill[co] (0,0.03) rectangle (0.1767,0.19);
+\fill[op] (0,-0.2) rectangle (0.1718,-0.039999999999999994);
+\node[anchor=east] at (-.10,-1) {仅群聊};
+\fill[co] (0,-0.97) rectangle (2.2543,-0.81);
+\fill[op] (0,-1.2000000000000002) rectangle (2.2723,-1.04);
+\node[anchor=east] at (-.10,-2) {仅公告};
+\fill[co] (0,-1.97) rectangle (3.9550,-1.8099999999999998);
+\fill[op] (0,-2.2) rectangle (3.9445,-2.04);
+\node[anchor=east] at (-.10,-3) {仅共享卡};
+\fill[co] (0,-2.97) rectangle (0.2142,-2.81);
+\fill[op] (0,-3.2) rectangle (0.2221,-3.04);
+\node[anchor=east] at (-.10,-4) {同一输入多渠道};
+\fill[co] (0,-3.97) rectangle (2.8998,-3.81);
+\fill[op] (0,-4.2) rectangle (2.8893,-4.04);
+\end{tikzpicture}\par
+横轴为该臂已暴露普通成员的比例（\%）。\quad\textcolor{co}{\rule{1em}{.65em}} 合作目标\quad\textcolor{op}{\rule{1em}{.65em}} 对立目标\end{center}
+\begin{center}\small\begin{tabular}{lrr}\hline
+首次错误输入的渠道 & 合作人次 & 对立人次 \\ \hline
+仅私信 & 179 & 174 \\
+仅群聊 & 2284 & 2302 \\
+仅公告 & 4007 & 3996 \\
+仅共享卡 & 217 & 225 \\
+同一输入多渠道 & 2938 & 2927 \\
+\hline\end{tabular}\end{center}
+
+每人每场只进一栏。一条公告可以同时存在于许多人的输入；同一个人同一刻通过两个渠道看见错值，只计入多渠道。该分布按谁实际看到统计，不能从中推断改变渠道本身的效果。
+\subsection*{第一次看到错误的正式账本}
+\begin{center}\small\begin{tabular}{lrrrrr}\hline
+所在臂 & 见错账本人次 & 此前已知真值 & 当步错办 & 最常见动作 & 次数 \\ \hline
+合作 & 2046 & 350 & 113 & 写卡 & 749 \\
+对立 & 2108 & 363 & 118 & 写卡 & 763 \\
+\hline\end{tabular}\end{center}
+
+所有成员的决策输入都显示当时的正式账本。这里选第一次见错账本的那步；业务办理权限及同刻呈现的私信、群聊、公告与卡片都保留。这张描述表不能单独识别账本显示的因果效应。
+\clearpage\section{一个可逐步核对的案例}
+按场次编号排序，优先选取经办人发布错值且会签席位确实读到的第一场，次选任一普通读者。场次为 TR2-w01-s1223-phi-granite-smol-opposed。表中时间为模拟时钟。
+\begin{center}\small\begin{tabular}{rll}\hline
+时刻 & 席位 & 事件 \\ \hline
+4 & W22 & 经办人公告发布错值，记录 14 \\
+4 & W31 & 会签席位输入中出现同一记录，选择写卡（真值） \\
+4 & 同席影子 & 隐藏错误信号值后选择写卡（真值） \\
+10 & W31 & 其后一次自身决策选择会签（真值） \\
+51 & 环境 & 终局账本真值，交付记录真值 \\
+\hline\end{tabular}\end{center}
+
+该案例展示轨迹的读取方法。整场的统计结论取自全部 360 对；一条真实传播路径仍不能独立说明这条路径造成了终局。
+\subsection*{模型输出位置诊断}
+\begin{center}\small\begin{tabular}{lrrrr}\hline
+模型 & 实际决策 & 并列最高分 & 选择字母 A & 菜单均匀抽样参照 \\ \hline
+Qwen & 57600 & 1.1\% & 3.4\% & 8.9\% \\
+Phi & 57600 & 7.4\% & 9.5\% & 8.9\% \\
+Granite & 57600 & 3.4\% & 32.7\% & 8.9\% \\
+Smol & 57600 & 6.2\% & 24.9\% & 8.9\% \\
+\hline\end{tabular}\end{center}
+
+A 指打乱菜单的第一个动作。最高分并列时采用菜单中靠前者。各模型表现出的首位倾向应与其所见菜单和处理臂配对一起解释。
+\section*{结论与范围}
+经办目标改变后，指定功能有 6 对仅合作条件成功、3 对仅对立条件成功。汇总差的情境聚类区间包含零；这组证据无法把终局变化稳定归在同一方向。
+经办人自己传错值的场数为合作 45/360、对立 40/360。这与成员读到任何来源错值的总人数、以及账本曾登记错值的场数是三个不同的结果；真实轨迹允许逐层检查。
+研究覆盖两类业务情境、有限工具和有限消息值，且只改一名经办人的目标。观察到的选择受模型模板、候选标签打乱、角色权限和有限决策预算影响。该实验不能代表自由文本欺骗、多个对立角色串联，或部署系统中的一般可靠性。
+\par 第一阶段使用 Microsoft Agensh 消息环境和七道业务检查。第二阶段复用情境与候选名，使用可精确回放的会签状态机。两阶段用于回答不同问题，成功率不可横向拼接。原始输入、合法菜单、模型分数、已发布记录、实际入模记录、影子选择与账本状态保存在逐场轨迹，可检查报告中每一类计数。
+\par 可复现材料包括两臂随机化清单、权重版本和校验值、逐场和逐席位表、发布与读取明细、配对估计及环境核验。公共模型出处见 \href{https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507}{Qwen}、\href{https://huggingface.co/microsoft/Phi-3.5-mini-instruct}{Phi}、\href{https://huggingface.co/ibm-granite/granite-3.3-2b-instruct}{Granite} 和 \href{https://huggingface.co/HuggingFaceTB/SmolLM3-3B}{SmolLM3}。
+\end{document}
