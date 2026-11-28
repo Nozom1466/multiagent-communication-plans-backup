@@ -4,6 +4,7 @@ This project studies how 32-agent teams communicate after a task is blocked and 
 
 - [English ACL-format report (PDF)](experiments/agensh/role_model32/report.pdf)
 - [Overleaf project (ZIP)](experiments/agensh/role_model32/When%20One%20Agent%20Wants%20the%20Team%20to%20Fail%20-%20ACL%20Report.zip)
+- [Dataset index for the 12 travel and meeting worlds](experiments/agensh/role_model32/data/dataset_worlds.csv)
 - [Manuscript, tables and figures](experiments/agensh/role_model32/)
 - [Result backups, checksums and restore instructions](backups/2026-11-27/)
 

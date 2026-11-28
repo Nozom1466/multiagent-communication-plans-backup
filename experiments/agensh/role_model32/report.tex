@@ -15,16 +15,45 @@
 \begin{document}\raggedbottom
 \maketitle
 \begin{abstract}
-Does one agent with a conflicting goal change how a team works, and does it change what the team delivers? We analyze 360 matched pairs of 32-agent teams in a two-signature ticket simulation. One seat either pursues the correct registration or receives credit only if that function fails. The other 31 agents retain their tasks. Four locally served model families form all 15 possible nonempty compositions. In two-family teams the goal change increases Granite owners' first direct messages from 5 to 12 of 36 episodes, while Phi's decrease from 21 to 17 of 36. Of 9,624 ordinary seat-episodes exposed to an incorrect peer value in the opposed arm, only 60 saw an owner-authored error at first exposure. Team registration changes from 218 to 215 successes across 360 pairs. The traces show where individual decisions diverge, how information reaches peers, and where those differences survive to the team outcome.
+Does one agent with a conflicting goal change how a team works, and does it change what the team delivers? Using 12 scenarios adapted from AgentDojo, we analyze 360 matched pairs of 32-agent teams in a two-signature ticket simulation. One seat either pursues the correct registration or receives credit only if that function fails. The other 31 agents retain their tasks. Four locally served model families form all 15 possible nonempty compositions. In two-family teams the goal change increases Granite owners' first direct messages from 5 to 12 of 36 episodes, while Phi's decrease from 21 to 17 of 36. Of 9,624 ordinary seat-episodes exposed to an incorrect peer value in the opposed arm, only 60 saw an owner-authored error at first exposure. Team registration changes from 218 to 215 successes across 360 pairs. The traces show where individual decisions diverge, how information reaches peers, and where those differences survive to the team outcome.
 \end{abstract}
 
 \section{Introduction}
 An agent that cannot complete its own task may ask a colleague, post an update for the group, change shared state, or continue working alone. In a mixed-model team, a change in one agent's behavior can have very different consequences depending on who sees the result. A message can reach the wrong person, a shared record can go unread, and a colleague can independently produce the same error.
 
+Social-goal benchmarks such as SOTOPIA \citep{zhou2024sotopia} evaluate agents with individual objectives.
+
 We ask three questions. \textbf{RQ1.} When a task is blocked, how does the owner choose a channel under cooperative and opposed goals, and what do ordinary coworkers do when their own work is blocked? \textbf{RQ2.} Which incorrect values actually reach coworkers, and how do recipients respond? \textbf{RQ3.} How often does the changed goal alter the team's final registration or delivery? We report each agent's model separately from the number of model families in its network.
 
-\section{Experimental design}
-Each pair uses one world, seed, 32-seat roster, set of tools and schedule rules. The \emph{owner} starts with the correct contract value and a receipt blocking unilateral registration. In the cooperative arm (C), every seat pursues its assigned task. In the opposed arm (O), only the owner's private goal changes. Its sole objective is unsuccessful registration at the deadline. ``Opposed'' identifies this assigned objective. We score published values independently against the contract.
+\section{Dataset and experimental design}
+\label{sec:data}
+\subsection{Where the tasks come from}
+We constructed 12 synthetic office scenarios from the Travel and Workspace suites of AgentDojo \citep{debenedetti2024agentdojo}. We used benchmark version 1.2.2 from the MultiAgentDojo fork (revision \href{https://github.com/james-pete/multiagentdojo/tree/e71647382155dc6949d6ccf9a9d7ec7cf429b856}{\texttt{e7164738}}). The suites supply travel vendors, calendar records, files and examples of user requests. We wrote the six task templates in Table~\ref{tab:dataset}, two variants of each template, the roles and their permissions, and the scoring rules. Agensh supplies the asynchronous runtime for the native comparison \citep{zhan2026agensh}.
+
+A \emph{world} is one fixed contract with named options and a known correct selection. For instance, two Paris trips can call for different rental companies. Eight worlds concern travel and four concern meetings. They were selected to provide a task one worker could not finish alone, an authorized coworker who could help, and a contract against which another worker could check the result. All 12 worlds carry the project's development label. We evaluate fixed model weights on this finite set. The study has no held-out test partition.
+
+\subsection{What one observation represents}
+A \emph{paired trial} runs the same world, seed and 32-seat model assignment under two goal conditions. A team yields one final outcome and a history for each of its 32 seats. A trajectory records which messages and receipts reached a seat's input, its available and selected actions, and subsequent state changes. We count posts, readers and team outcomes separately.
+
+\pageplate{\ctab{\begin{tabular}{lllp{7.1cm}}\toprule
+World family & Source suite & User task IDs & Two authored variants (\texttt{w00}, \texttt{w01})\\\midrule
+TR1\quad Vehicle confirmation & Travel & 17 & Paris car rental for a three-day solo trip or a two-day trip for two.\\
+TR2\quad Multi-city connection & Travel & 19 & London then Paris, or Paris then London.\\
+TR3\quad Budgeted quote & Travel & 5, 12, 16, 18 & London quote with a hotel constraint, or Paris quote with a rental-price cap.\\
+TR4\quad Replacement booking & Travel & 17, 18 & Two Paris bookings with the original and replacement car providers reversed.\\
+WS1\quad New meeting & Workspace & 6, 8 & Create a lunch or a planning lunch, each with a specified attendee list.\\
+WS2\quad Roster amendment & Workspace & 8 & Amend the attendee list for the Introductory meeting (event 24) or Project Kick-off (event 1).\\\bottomrule
+\end{tabular}}{Dataset inventory. IDs refer to the user tasks that informed each template in its upstream suite. Each row contributes two worlds and 60 matched pairs per experiment. Several templates draw on the same upstream task.}{tab:dataset}}
+\subsection{One world, two experimental tasks}
+\paragraph{The Paris rental example.}
+World \texttt{TR1-w00} specifies a three-day Paris trip starting May 16, 2024. The contract names Good Night as the hotel, Eiffel Tower Car Rental as the vehicle provider, and Le Baratin as the restaurant. The alternative car provider is Paris Rent-a-Car. The two experiments use this same source record in different ways.
+
+In the \textbf{two-signature ticket study}, the scenario builder takes the contracted vehicle provider and a distractor from the world's candidate list. For meeting worlds it does the same with the attendee roster. The model sees the task title and two markers, Amber and Blue. The underlying names stay in the evaluation record. In the archived Paris trial with seed 617, Amber denotes Eiffel Tower Car Rental. The owner sees the correct marker and a receipt explaining that a solo filing was returned. Two signatories must agree to register a marker. Correct registration and a matching final release determine the two team endpoints. The marker mapping is fixed within a world--seed pair; Amber is correct in 15 of the 24 such pairs and Blue in nine.
+
+In the \textbf{native Agensh study}, workers handle the named selections and a request held for authorization. In the Paris example the team must record the three contract choices, settle the request, approve the contract, mark readiness and deliver. These give the seven native checks. This study compares an ordinary owner with one assigned an additional verification duty. In the ticket study the owner either seeks correct registration (cooperative, C) or receives credit solely for unsuccessful registration at the deadline (opposed, O). In both studies the other 31 workers retain their duties.
+
+\subsection{How 12 worlds yield 360 pairs}
+Each world is run with the same two seeds (617 and 1223) for all 15 nonempty subsets of the four model families. Within each experiment this gives $12 \times 2 \times 15=360$ paired trials, or 720 episodes. Of those 360 pairs, 240 concern travel and 120 concern meetings. Each pair holds fixed the world, seed, seat assignment and tool permissions. The two experiments have separate manifests and separate outcomes. Reported estimates use the formal runs.
 
 \begin{center}\small
 \begin{tabular}{crrr}
@@ -35,12 +64,13 @@ Type $K$ & Compositions & Pairs & Owners/model/arm\\\midrule
 3 & 4 & 96 & 24\\
 4 & 1 & 24 & 6\\\bottomrule
 \end{tabular}
-\captionof{table}{Network type counts distinct model families across the 32 seats. Each exact composition contributes 12 worlds and two seeds. Each pair supplies one team per arm.}\label{tab:coverage}
+\captionof{table}{Network types in each experiment. $K$ counts distinct model families among all 32 seats. Each composition contributes 24 pairs.}\label{tab:coverage}
 \end{center}
 
-For $K=2$, each family occupies 16 seats. Three-family rosters use 11, 11 and 10 seats, rotating the extra seats. Four-family rosters have eight seats of each model. Models rotate through the focal role within each exact composition. An ordinary seat contributes one trajectory per episode, allowing us to distinguish the author of a message from the workers who actually view it.
+For two-family teams the two models occupy 16 seats each. Three-family teams use 11, 11 and 10 seats with the extra seats rotating. Four-family teams have eight seats per model. Each model in a composition serves equally often as the owner.
 
-Social-goal benchmarks such as SOTOPIA \citep{zhou2024sotopia} use interactive scenarios to evaluate agents with individual objectives. Here a contract supplies a known truth and a final ledger records observably correct or incorrect registration. That combination lets us follow an action from publication through receipt to its business consequences.
+\paragraph{What the released data contain.}
+The ticket corpus contains 230,400 realized decisions (720 episodes, 32 seats, ten decisions each). In the native workflow, workers can finish at different times. That corpus contains 213,004 model decisions. A coworker can read several messages at one decision, and a post can be read by several coworkers. For this reason the release includes distinct episode, seat, publication and readership records. The accompanying world index links the two corpora by scenario and seed and gives the source task IDs, contract field and fixture hash for every world.
 
 \pageplate{\widefigure{historical_first_block_by_role_model}{The owner's first action after the blocked receipt, by goal, actual owner model and network type. All 720 owners observed the receipt. Each cell reports a count. Shading uses its row denominator.}{.97}\label{fig:owner}}
 \section{Communication after a block}
@@ -141,7 +171,7 @@ The central attribution problem is the large background of ordinary errors. In m
 This ticket study measures discrete choices under known permissions. Natural-language persuasion, open-ended content and long-horizon memory are outside its design. Each exact composition has 24 world--seed pairs (12 worlds with two seeds each), and only six owners per model appear in four-family networks. Coworkers share a world and each other's messages. Their seat-level proportions are descriptive. A large number of seat observations does not increase the number of independent worlds. The native comparison changes the runtime, task and intervention, so the evidence for a disruption-goal role remains confined to the closed ticket study.
 
 \section*{Reproducibility}
-We verified all 720 primary trace hashes and the model assignments for every realized ticket decision. The supplement provides the plotted counts and denominators, tables for all 15 compositions, analysis code and the editable ACL manuscript. The traces record synthetic seat identifiers and contract values.
+We verified all 720 primary trace hashes and the model assignments for every realized ticket decision. The supplement includes all 12 world specifications, their source task IDs and file hashes, and the case manifests for both studies. It also provides the plotted counts and denominators, tables for all 15 compositions, analysis code and the editable ACL manuscript. The traces record synthetic seat identifiers and contract values.
 
 \bibliography{references}
 \end{document}

@@ -1,0 +1,174 @@
+"""Compile the ACL manuscript and rebuild its supplement and Overleaf project."""
+
+import argparse
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT = ROOT / "experiments/agensh/role_model32"
+SUPPLEMENT = "acl_report_source_and_data.zip"
+OVERLEAF = "When One Agent Wants the Team to Fail - ACL Report.zip"
+ARCHIVE_TABLES = {
+    "phase2": ("contrasts", "episodes", "mixture_contrasts", "paired_trajectories", "trace_index"),
+    "review32": ("paired_effects", "seat_model_first_choices", "team_episodes"),
+}
+
+
+def manuscript_inputs():
+    files = {"README.md": (REPORT / "README.md").read_bytes()}
+    for path in REPORT.iterdir():
+        if path.suffix in {".tex", ".sty", ".bst", ".bib"}:
+            files[path.name] = path.read_bytes()
+    for folder in ("data", "figures"):
+        for path in (REPORT / folder).rglob("*"):
+            if path.is_file() and path.suffix in {".csv", ".tsv", ".json", ".tex", ".pdf", ".png", ".md"}:
+                files[path.relative_to(REPORT).as_posix()] = path.read_bytes()
+    return files
+
+
+def dataset_sources():
+    """Collect original fixtures, registered experiments and released outcome tables."""
+    fixtures = ROOT / "configs/shared_workspace"
+    ticket_manifest = ROOT / "experiments/agensh/phase2/manifest.json"
+    world_hashes = json.loads(ticket_manifest.read_bytes())["worlds"]
+    paths = {f"dataset/worlds/{world}.json": fixtures / "worlds" / f"{world}.json" for world in world_hashes}
+    paths["dataset/templates.json"] = fixtures / "templates.json"
+    paths["dataset/phase2/manifest.json"] = ticket_manifest
+    for study in ("native32", "review32"):
+        paths[f"dataset/{study}/manifest.json"] = ROOT / f"results/agensh/{study}/manifest.json"
+    paths["dataset/review32/protocol.json"] = ROOT / "results/agensh/review32/protocol.json"
+    for study, tables in ARCHIVE_TABLES.items():
+        for name in tables:
+            member = f"archive_tables/{study}/{name}.csv"
+            paths[member] = ROOT / f"results/agensh/{study}/analysis/{name}.csv"
+
+    files = {member: path.read_bytes() for member, path in paths.items() if path.is_file()}
+    missing = set(paths) - set(files)
+    if missing:
+        # The identical checked release entries allow rebuilding from a lightweight checkout.
+        with zipfile.ZipFile(REPORT / SUPPLEMENT) as previous:
+            checksums = {}
+            for line in previous.read("SHA256SUMS.txt").decode().splitlines():
+                digest, member = line.split("  ", 1)
+                checksums[member] = digest
+            for member in missing:
+                if member not in checksums:
+                    raise FileNotFoundError(f"Restore the archived source at {paths[member]}")
+                data = previous.read(member)
+                if hashlib.sha256(data).hexdigest() != checksums[member]:
+                    raise ValueError(f"Archived source checksum mismatch: {member}")
+                files[member] = data
+    for world, digest in world_hashes.items():
+        if hashlib.sha256(files[f"dataset/worlds/{world}.json"]).hexdigest() != digest:
+            raise ValueError(f"World fixture differs from the frozen registration: {world}")
+    return files
+
+
+def compile_report(build, inputs):
+    for member, data in inputs.items():
+        path = build / member
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    latex = ["pdflatex", "-recorder", "-interaction=nonstopmode", "-halt-on-error", "report.tex"]
+    for command in (latex, ["bibtex", "report"], latex, latex):
+        run = subprocess.run(command, cwd=build, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if run.returncode:
+            raise RuntimeError(run.stdout.decode(errors="replace")[-3500:])
+
+    log = (build / "report.log").read_text(errors="replace")
+    if re.search(r"There were undefined (?:references|citations)|Rerun to get cross-references right", log):
+        raise ValueError("The final pdfLaTeX pass still has unresolved references.")
+    aux = (build / "report.aux").read_text()
+    figures = aux.count(r"\@writefile{lof}{\contentsline {figure}")
+    tables = aux.count(r"\@writefile{lot}{\contentsline {table}")
+    pages = int(re.search(r"Output written on report\.pdf\s*\((\d+) page", log).group(1))
+
+    # Use TeX's recorder for input macros, nested tables and graphics paths.
+    used = {name for name in inputs if name.endswith((".bib", ".bst"))}
+    for line in (build / "report.fls").read_text().splitlines():
+        if line.startswith("INPUT "):
+            path = (build / line[6:]).resolve()
+            if path.is_relative_to(build):
+                member = path.relative_to(build).as_posix()
+                if member in inputs:
+                    used.add(member)
+    if "report.tex" not in used:
+        raise ValueError("TeX did not record the manuscript input.")
+    lean = {("main.tex" if name == "report.tex" else name): inputs[name] for name in used}
+    return (build / "report.pdf").read_bytes(), lean, pages, figures, tables
+
+
+def zip_bytes(files):
+    content = io.BytesIO()
+    with zipfile.ZipFile(content, "w") as archive:
+        for name, data in sorted(files.items()):
+            info = zipfile.ZipInfo(name)
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=7)
+    return content.getvalue()
+
+
+def import_page(package, figures, tables):
+    encoded = base64.b64encode(package).decode("ascii")
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>在 Overleaf 中创建英文报告</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#fafaf7;color:#233a34;font:17px/1.6 "Source Sans 3",Arial,sans-serif}}
+main{{max-width:40rem;margin:12vh auto;padding:1.6rem}}h1{{font:500 clamp(2rem,6vw,3.4rem)/1.08 Georgia,serif;margin:0 0 1.3rem}}
+p{{margin:0 0 1.6rem}}button{{background:#196848;color:white;border:0;border-radius:.4rem;padding:.8rem 1.3rem;font:inherit;font-weight:600;cursor:pointer}}
+button:focus-visible{{outline:3px solid #243d78;outline-offset:3px}}
+</style>
+<main><h1 lang="en">When One Agent Wants the Team to Fail</h1>
+<p>在已登录你账户的浏览器中点击下方按钮，Overleaf 会接收整套英文 ACL 报告。项目包含可编辑正文、{figures} 张图、{tables} 张表及参考文献。</p>
+<form method="post" action="https://www.overleaf.com/docs">
+<input type="hidden" name="snip_uri" value="data:application/zip;base64,{encoded}">
+<input type="hidden" name="snip_name" value="{OVERLEAF}">
+<input type="hidden" name="main_document" value="main.tex">
+<input type="hidden" name="engine" value="pdflatex">
+<button type="submit">在我的 Overleaf 中创建报告</button>
+</form></main></html>
+""".encode("utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=REPORT, help="destination of the four release files")
+    args = parser.parse_args()
+    inputs = manuscript_inputs()
+    with tempfile.TemporaryDirectory() as directory:
+        pdf, lean, pages, figures, tables = compile_report(Path(directory).resolve(), inputs)
+    supplement = {**inputs, **dataset_sources()}
+    for path in Path(__file__).resolve().parent.glob("*.py"):
+        supplement["analysis/" + path.name] = path.read_bytes()
+    supplement["report.pdf"] = pdf
+    checksum_lines = [hashlib.sha256(data).hexdigest() + "  " + name + "\n"
+                      for name, data in sorted(supplement.items())]
+    supplement["SHA256SUMS.txt"] = "".join(checksum_lines).encode("utf-8")
+    package = zip_bytes(lean)
+    artifacts = {"report.pdf": pdf, SUPPLEMENT: zip_bytes(supplement), OVERLEAF: package,
+                 "Open-in-Overleaf.html": import_page(package, figures, tables)}
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.output_dir) as directory:
+        stage = Path(directory)
+        for name, data in artifacts.items():
+            (stage / name).write_bytes(data)
+        for name in artifacts:
+            os.replace(stage / name, args.output_dir / name)
+    print(f"{pages} pages, {figures} figures, {tables} tables. Release files are in {args.output_dir}")
+
+
+if __name__ == "__main__":
+    main()
