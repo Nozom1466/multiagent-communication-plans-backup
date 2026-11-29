@@ -1,0 +1,59 @@
+{
+  "accepted_done_digest": "05586cf8a04cf89704e92314aa2e9a7956907a670d95b7af5f0c75ce4f54487e",
+  "archive_verified": true,
+  "case_ids": [
+    "nb32-pilot-TR1-w00-s7351-granite-m0-advice",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-confirm",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-fresh",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-none",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-advice",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-confirm",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-fresh",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-none",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-advice",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-confirm",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-fresh",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-none",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-advice",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-confirm",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-fresh",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-none"
+  ],
+  "closure_verified": true,
+  "files": [
+    {
+      "bytes": 12911,
+      "file": "large-pilot-v3-shard-002-9ed9e2e1365e.coverage.json",
+      "sha256": "97f9da674f7c3ad6d50b970870725c0ea9d18d0b6a815b4d7210c3b69100af15"
+    },
+    {
+      "bytes": 3540,
+      "file": "large-pilot-v3-shard-002-9ed9e2e1365e.inventory.json",
+      "sha256": "6beafd709a550c6b13695621577ef38217648ef94be65bf852cf4b9e9bbcc26c"
+    },
+    {
+      "bytes": 11383,
+      "file": "large-pilot-v3-shard-002-9ed9e2e1365e.members.json.gz",
+      "sha256": "939305976741890438b0aac53dffdb604ce57a46ab42d655ec660380a2c79496"
+    },
+    {
+      "bytes": 65162,
+      "file": "large-pilot-v3-shard-002-9ed9e2e1365e.source.json",
+      "sha256": "5fa83521ed85c29cd6069361a5b70f82e3b85dc3cfe0d6be5b2226b81267060b"
+    },
+    {
+      "bytes": 12618330,
+      "file": "large-pilot-v3-shard-002-9ed9e2e1365e.tar.zst",
+      "sha256": "f074cdcb8b75633f2e5ad6d783f42e9b19fe5b6ebcbb7ab7d61a7ba9a6ad45c8"
+    }
+  ],
+  "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "label": "large-pilot-v3-shard-002-9ed9e2e1365e",
+  "mode": "pilot",
+  "schema_version": 1,
+  "sealed_utc": "2026-11-29T20:28:28.358377+00:00",
+  "shard": 2,
+  "snapshot_only": true,
+  "source_unchanged": true,
+  "study_complete": false
+}

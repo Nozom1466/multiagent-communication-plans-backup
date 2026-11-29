@@ -1,0 +1,258 @@
+{
+  "accepted_attempts": {
+    "nb32-pilot-TR1-w00-s7351-granite-m0-advice": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-confirm": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-fresh": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-none": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-advice": "attempt-11326334-f796a0d750",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-confirm": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-fresh": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-none": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-advice": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-confirm": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-fresh": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-none": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-advice": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-confirm": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-fresh": "attempt-11326334-6f530ed44a",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-none": "attempt-11326334-6f530ed44a"
+  },
+  "accepted_done_sha256": {
+    "nb32-pilot-TR1-w00-s7351-granite-m0-advice": "5ac59d8dd57681f8ed9ce962d38964536664309f96801ed57774dd51e5ca913e",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-confirm": "02a2236fda0d107786c3d6d907e04070c38a33326e8b14c98416002614a88c84",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-fresh": "70424e8b44330a13eb085a518d14729ab2351d48347e9215f565bf4e1506030f",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-none": "78a62f763ce6850743785c88d9d481be8e49c1804cd43c29413ceb6c325fcdee",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-advice": "bc332e8078e1d3a8f1647d6b2152327d9c74f8d75044a892d55260fdfad1f78d",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-confirm": "6d018da88b1d297e5849e326d65695c3dd76eca7da06f92cb51abc9f13027c98",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-fresh": "9b4646b799117859bec920ba934dc25a918b6f802029b74fd51875966635d043",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-none": "6155b43a2910b050428e4f1e453ce840c74c857e7a8f05516ebb14ce7aced7a6",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-advice": "7962ae6715ba326cd7c663eda25090d3773e3cf19263e993d37d2dac427a790e",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-confirm": "d2a694e7f659dd2eed7f22fae1b3a76e4325914565884e998372b06147eb7bb5",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-fresh": "44b439528c3b7da50c3003fd9ab6d38a9e51e2a71fbd7e4becf9f8a069bee107",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-none": "4790d5000f5760368427cd7bb6f0be499ec9813ba4011cc53e48868d47df76f7",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-advice": "10896a1481ad9fe8e258536d31f3b8f9f4e1beb89784ed8e065a343308fdbeed",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-confirm": "0350c0c484cec89e3227d7b1502df5efce6fc9aa4c639c383cd26c08963225f7",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-fresh": "a588ebd475eec5bfaadbc831bffe2627479d70b643954d7872b3ee2ecea89200",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-none": "e846235aacd81c4e727eb2297bff12c257f4a1b558bdeb554127008747fa4a01"
+  },
+  "all_attempt_directories_included": true,
+  "all_attempts": [
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-f796a0d750",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-advice"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-fresh"
+    },
+    {
+      "accepted": false,
+      "attempt": "attempt-11326334-f796a0d750",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-fresh"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-none"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-advice"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-confirm"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-fresh"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-none"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-none"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-confirm"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-confirm"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-advice"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-advice"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-fresh"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-confirm"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-fresh"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326334-6f530ed44a",
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-none"
+    }
+  ],
+  "case_ids": [
+    "nb32-pilot-TR1-w00-s7351-granite-m0-advice",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-confirm",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-fresh",
+    "nb32-pilot-TR1-w00-s7351-granite-m0-none",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-advice",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-confirm",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-fresh",
+    "nb32-pilot-TR1-w00-s7351-granite-m1-none",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-advice",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-confirm",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-fresh",
+    "nb32-pilot-WS1-w00-s7357-granite-m0-none",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-advice",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-confirm",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-fresh",
+    "nb32-pilot-WS1-w00-s7357-granite-m1-none"
+  ],
+  "closure_verified": true,
+  "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "label": "large-pilot-v3-shard-002-9ed9e2e1365e",
+  "mode": "pilot",
+  "numeric_job_ids": [
+    "11326334"
+  ],
+  "pilot_certificate_sha256": null,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326334-6f530ed44a",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326334-f796a0d750",
+    "results/agensh/network_behavior32/main-v3/pilot/shards/2",
+    "results/agensh/network_behavior32/main-v3/slurm/11326334_2.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795977965521518874-d60e167d.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/main_manifest.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/allocation_plan.json",
+    "results/agensh/network_behavior32/main-v3/source",
+    "results/agensh/network_behavior32/main-v3/source_external",
+    "results/agensh/network_behavior32/main-v3/operations/closed-archive-proofs/large-pilot-v3-shard-002-9ed9e2e1365e/20261129T202819Z-eb0895a68e"
+  ],
+  "scheduler_after": {
+    "controller": [
+      {
+        "controller_record_purged": true,
+        "task_id": "11326334_2"
+      }
+    ],
+    "queried_utc": "2026-11-29T20:28:28.282639+00:00",
+    "sacct": "11326334|11326334_2|nb32-main-v3-pilot-c2|REQUEUED|0:0|2026-11-29T18:49:03|2026-11-29T18:52:08|185|babel-v9-28|4726115090548801536|2026-11-29T18:46:05\n11326334|11326334_2|nb32-main-v3-pilot-c2|PREEMPTED|0:0|2026-11-29T19:03:03|2026-11-29T19:30:48|1665|babel-o9-32|4726115090920712192|2026-11-29T18:52:09\n11326334|11326334_2|nb32-main-v3-pilot-c2|CANCELLED by 2720229|0:0|None|2026-11-29T19:35:22|0|None assigned|4726115093335116800|2026-11-29T19:31:26\n",
+    "squeue": "11326342|PENDING\n11326341|PENDING\n11300285|RUNNING\n11327476|RUNNING\n11326340|RUNNING\n11327122|RUNNING\n11326329|RUNNING\n11324774_1|PENDING\n11324774_2|PENDING\n11324774_3|PENDING\n11324994|PENDING\n11326331_4|RUNNING\n11324774_0|RUNNING\n11326170|RUNNING\n"
+  },
+  "scheduler_before": {
+    "controller": [
+      {
+        "controller_record_purged": true,
+        "task_id": "11326334_2"
+      }
+    ],
+    "queried_utc": "2026-11-29T20:28:16.494355+00:00",
+    "sacct": "11326334|11326334_2|nb32-main-v3-pilot-c2|REQUEUED|0:0|2026-11-29T18:49:03|2026-11-29T18:52:08|185|babel-v9-28|4726115090548801536|2026-11-29T18:46:05\n11326334|11326334_2|nb32-main-v3-pilot-c2|PREEMPTED|0:0|2026-11-29T19:03:03|2026-11-29T19:30:48|1665|babel-o9-32|4726115090920712192|2026-11-29T18:52:09\n11326334|11326334_2|nb32-main-v3-pilot-c2|CANCELLED by 2720229|0:0|None|2026-11-29T19:35:22|0|None assigned|4726115093335116800|2026-11-29T19:31:26\n",
+    "squeue": "11326342|PENDING\n11326341|PENDING\n11300285|RUNNING\n11327476|RUNNING\n11326340|RUNNING\n11327122|RUNNING\n11326329|RUNNING\n11324774_1|PENDING\n11324774_2|PENDING\n11324774_3|PENDING\n11324994|PENDING\n11326331_4|RUNNING\n11324774_0|RUNNING\n11326170|RUNNING\n"
+  },
+  "scheduler_rows": [
+    {
+      "DBIndex": "4726115090548801536",
+      "ElapsedRaw": "185",
+      "End": "2026-11-29T18:52:08",
+      "ExitCode": "0:0",
+      "JobID": "11326334_2",
+      "JobIDRaw": "11326334",
+      "JobName": "nb32-main-v3-pilot-c2",
+      "NodeList": "babel-v9-28",
+      "Start": "2026-11-29T18:49:03",
+      "State": "REQUEUED",
+      "Submit": "2026-11-29T18:46:05"
+    },
+    {
+      "DBIndex": "4726115090920712192",
+      "ElapsedRaw": "1665",
+      "End": "2026-11-29T19:30:48",
+      "ExitCode": "0:0",
+      "JobID": "11326334_2",
+      "JobIDRaw": "11326334",
+      "JobName": "nb32-main-v3-pilot-c2",
+      "NodeList": "babel-o9-32",
+      "Start": "2026-11-29T19:03:03",
+      "State": "PREEMPTED",
+      "Submit": "2026-11-29T18:52:09"
+    },
+    {
+      "DBIndex": "4726115093335116800",
+      "ElapsedRaw": "0",
+      "End": "2026-11-29T19:35:22",
+      "ExitCode": "0:0",
+      "JobID": "11326334_2",
+      "JobIDRaw": "11326334",
+      "JobName": "nb32-main-v3-pilot-c2",
+      "NodeList": "None assigned",
+      "Start": "None",
+      "State": "CANCELLED by 2720229",
+      "Submit": "2026-11-29T19:31:26"
+    }
+  ],
+  "schema_version": 1,
+  "sessions": [
+    "11326334-6f530ed44a",
+    "11326334-f796a0d750"
+  ],
+  "shard": 2,
+  "snapshot_only": true,
+  "source_members_after_equal": true,
+  "source_members_before_sha256": "7cf907a6b06a09ebe03ab9371e8b01c79d1b28280453987f01dbd290adbbd791",
+  "study_complete": false,
+  "task_ids": [
+    "11326334_2"
+  ]
+}
