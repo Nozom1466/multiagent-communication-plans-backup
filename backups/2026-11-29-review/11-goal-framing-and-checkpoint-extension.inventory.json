@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "study": "C",
+  "description": "31,680 goal/framing first decisions plus recipient choices; 96 full 32-agent episodes under matched reward framing at Qwen 4B/8B; pilots/calibration separately archived.",
+  "roots": [
+    "results/agensh/goal_wording32"
+  ],
+  "archive": "11-goal-framing-and-checkpoint-extension.tar.zst",
+  "archive_sha256": "4b8ba7758ab9cdfe2a399ceb7093c0bb370723f3bf9b0572e8b9c174be4e1367",
+  "archive_bytes": 20267801,
+  "manifest": "11-goal-framing-and-checkpoint-extension.manifest.tsv.gz",
+  "manifest_sha256": "c593672ef4f202f5d1ec2660bfc108f51b81d7c4a668be048b5b7713a4f0ffcd",
+  "regular_files": 545,
+  "logical_bytes": 54017943,
+  "release_gates": {
+    "results/agensh/goal_wording32/models_audit.json": "cb813bd025e4a8a9ae079a7726f2c9fb2f29e16cba383349b1936ef796a37514",
+    "results/agensh/goal_wording32/calibration_audit.json": "c8b40930c22ec4d2ea16a725655da02cd45e80d23c10ea047dd9be1944136bac",
+    "results/agensh/goal_wording32/pilot_audit.json": "0b271951501ddd6d19006a7606cc9c4f1791493df6e956e2b55cc7b7f0678761",
+    "results/agensh/goal_wording32/formal_audit.json": "f62cccaaaf5b9960d610e6f41b66d5c94b9842b5868244a6a6a39513cac6e18b",
+    "results/agensh/goal_wording32/analysis/summary.json": "5b66f8489e63312bc5496d1228cf52bf083d51de0bd029ea80a368153a9d3ad7",
+    "results/agensh/goal_wording32/analysis/independent_statistics.json": "a6fca0d9516e042221472555f76ae8cfcad663ec93da0b46558a7fddfc7a2fb9",
+    "results/agensh/goal_wording32/accounting.json": "c40c2837fbebb1321275cbbff204c5cad7c9f73c3574753b390194ab8343752f"
+  },
+  "all_member_bytes_independently_rehashed": true
+}

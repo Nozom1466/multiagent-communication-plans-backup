@@ -27,6 +27,20 @@ STUDIES = {
         },
         "description": "49,632 controlled single decisions from 2,068 source states; calibration separately archived; independent reanalysis of existing traces.",
     },
+    "C": {
+        "stem": "11-goal-framing-and-checkpoint-extension",
+        "roots": ["results/agensh/goal_wording32"],
+        "gates": {
+            "results/agensh/goal_wording32/models_audit.json": {"passed": True, "complete": True},
+            "results/agensh/goal_wording32/calibration_audit.json": {"passed": True, "complete": True},
+            "results/agensh/goal_wording32/pilot_audit.json": {"passed": True, "complete": True},
+            "results/agensh/goal_wording32/formal_audit.json": {"passed": True, "complete": True},
+            "results/agensh/goal_wording32/analysis/summary.json": {"complete": True},
+            "results/agensh/goal_wording32/analysis/independent_statistics.json": {"passed": True, "c1_decisions": 31680, "c2_episodes": 96, "c1_primary_interactions_checked": 2},
+            "results/agensh/goal_wording32/accounting.json": {"scientific_payload_complete": True, "sacct_allocation_attempts_terminal": True},
+        },
+        "description": "31,680 goal/framing first decisions plus recipient choices; 96 full 32-agent episodes under matched reward framing at Qwen 4B/8B; pilots/calibration separately archived.",
+    },
 }
 
 

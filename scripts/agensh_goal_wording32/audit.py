@@ -237,7 +237,7 @@ class NativeRenderer:
     def __init__(self):
         self.specs = read(ROOT / "scripts/agensh_phase2/MODELS.json")
         self.specs["qwen8"] = read(DOC / "QWEN8.json")
-        self.tokenizers, self.cache = {}, {}
+        self.tokenizers, self.cache, self.answers = {}, {}, {}
         self.counts, self.tokens = Counter(), Counter()
 
     def check(self, request, inference):
@@ -270,6 +270,11 @@ class NativeRenderer:
         sha, tokens = self.cache[key]
         same(inference["prompt_sha256"], sha, "independently rendered native prompt hash")
         same(inference["prompt_tokens"], tokens, "native token count")
+        identity = model, sha
+        if identity in self.answers:
+            same(inference, self.answers[identity], "identical model/input has identical scores")
+        else:
+            self.answers[identity] = inference
         purpose = request["purpose"]
         self.counts[model + "/" + purpose] += 1
         self.tokens[model + "/" + purpose] += tokens
@@ -410,6 +415,10 @@ def audit_scope(scope, workers):
     try:
         sources = sources_and_manifest(manifest, workers)
         counts.update(source_pairs=360, source_traces=720)
+        registered_teams = {c["id"] for c in expected_full_cases(list(sources.values())) + pilot_cases(sources)}
+        observed_teams = {p.parent.name for p in (OUT / "episodes").glob("*/done.json")}
+        check(observed_teams <= registered_teams, "no unregistered completed team cases")
+        check({p.parent.name for p in (OUT / "shards").glob("*/done.json")} <= {str(i) for i in range(28)}, "no unregistered completed shards")
         if scope in ("calibration", "replay", "formal"):
             identifiers = list(MODELS) if scope == "calibration" else list(range(20))
             seen, originals = set(), 0
