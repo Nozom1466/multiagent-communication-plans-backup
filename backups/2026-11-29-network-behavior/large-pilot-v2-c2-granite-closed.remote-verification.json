@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "remote_commit": "4baeefa4b0ed55ee18e650d9b082824889001c81",
+  "verified_at": "2026-11-29T17:26:49.009751+00:00",
+  "label": "large-pilot-v2-c2-granite-closed",
+  "source": "actual GitHub downloads at exact commit",
+  "all_files_match": true,
+  "study_complete": false,
+  "files": [
+    {
+      "file": "large-pilot-v2-c2-granite-closed.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c2-granite-closed.tar.zst",
+      "bytes": 10328113,
+      "sha256": "2e238f7757c0bfa1c57ada41640e0c34694e733e815aec5faed54a2aefda37b3",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c2-granite-closed.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c2-granite-closed.inventory.json",
+      "bytes": 2927,
+      "sha256": "709a34a6ba1400424217a34ed63c52f4a4a2c19855218f8216340c5140ab7989",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c2-granite-closed.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c2-granite-closed.members.json.gz",
+      "bytes": 6539,
+      "sha256": "d1fa4e895f1701a4c672e5ee1c32c5a42973a90548fc8f153622d05e13f560e0",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c2-granite-closed.coverage.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c2-granite-closed.coverage.json",
+      "bytes": 942,
+      "sha256": "c7c4e9f01e75d402b6fc916d771010a26de4d4db14d4eff8d60bce373a2b306d",
+      "verified": true
+    }
+  ]
+}

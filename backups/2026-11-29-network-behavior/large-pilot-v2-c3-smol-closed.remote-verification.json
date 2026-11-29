@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "remote_commit": "4baeefa4b0ed55ee18e650d9b082824889001c81",
+  "verified_at": "2026-11-29T17:26:49.713329+00:00",
+  "label": "large-pilot-v2-c3-smol-closed",
+  "source": "actual GitHub downloads at exact commit",
+  "all_files_match": true,
+  "study_complete": false,
+  "files": [
+    {
+      "file": "large-pilot-v2-c3-smol-closed.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c3-smol-closed.tar.zst",
+      "bytes": 5772291,
+      "sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c3-smol-closed.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c3-smol-closed.inventory.json",
+      "bytes": 3094,
+      "sha256": "ed1bbda2d45b87f86e1398c3e4079195f1f3852738cb8d68089ffa493806c128",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c3-smol-closed.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c3-smol-closed.members.json.gz",
+      "bytes": 7425,
+      "sha256": "ae9ee5d7f90241865eb9f8c894ef5253ec437ca96424fedf422eb2c5b63c9da2",
+      "verified": true
+    },
+    {
+      "file": "large-pilot-v2-c3-smol-closed.coverage.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4baeefa4b0ed55ee18e650d9b082824889001c81/backups/2026-11-29-network-behavior/large-pilot-v2-c3-smol-closed.coverage.json",
+      "bytes": 927,
+      "sha256": "2332bed62f8bd0a0836adabe7552fbc94138a37b08de541e1fde3828d1298692",
+      "verified": true
+    }
+  ]
+}
