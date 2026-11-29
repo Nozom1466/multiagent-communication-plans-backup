@@ -10,4 +10,4 @@
 #SBATCH --requeue
 set -eu -o pipefail
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-exec python scripts/agensh_handoff32/operations_watch.py
+exec /home/tianshim/.venvs/kvpacket-paper/bin/python scripts/agensh_handoff32/operations_watch.py
