@@ -130,6 +130,22 @@ def recompute(episodes):
                 L0_level=dict(estimate=mean(levels), ci95=intervals(levels)["ci95"]))
 
 
+def accepted_auditor(out, expected_source, current_source=None):
+    """A historical archived pass cannot supersede the accepted auditor revision."""
+    pointer_path = out / "audit/accepted_auditor.json"
+    pointer_hash = sha(pointer_path)
+    pointer = read(pointer_path)
+    require(pointer.get("accepted_audit_source_sha256") == expected_source,
+            "Formal audit does not use the currently accepted independent auditor")
+    require(pointer.get("regressions_passed") is True, "Accepted auditor regression gate failed")
+    current_source = current_source or Path(__file__).with_name("audit_independent.py")
+    archived_source = out / "audit/source" / ("audit_independent-" + expected_source + ".py")
+    require(sha(current_source) == expected_source, "Current independent auditor differs from accepted source")
+    require(sha(archived_source) == expected_source, "Archived accepted independent auditor differs")
+    require(sha(pointer_path) == pointer_hash, "Accepted auditor pointer changed during validation")
+    return dict(accepted_auditor_pointer_sha256=pointer_hash, accepted_audit_source_sha256=expected_source)
+
+
 def gate(out):
     path = out / "audit/formal/summary.json"
     require(path.exists(), "Independent formal audit is missing")
@@ -146,8 +162,7 @@ def gate(out):
     require(sha(out / "freeze.json") == FREEZE_SHA256, "Runtime freeze differs")
     require(summary["registration"]["freeze"] == FREEZE_SHA256, "Independent audit used another freeze")
     require(summary["metrics_sha256"] == sha(out / "audit/formal/metrics.csv"), "Independent metrics digest differs")
-    source = out / "audit/source" / ("audit_independent-" + summary["audit_source_sha256"] + ".py")
-    require(sha(source) == summary["audit_source_sha256"], "Archived independent auditor differs")
+    accepted_auditor(out, summary["audit_source_sha256"])
     return summary
 
 
@@ -402,11 +417,40 @@ def self_test():
         close(value, (i + 1) / 60, "Two-replicate/world weighting test")
     close(varied["estimate"], 6.5 / 60, "World equal-weight test")
     require(varied["ci9875"][0] <= varied["ci95"][0] <= varied["estimate"] <= varied["ci95"][1] <= varied["ci9875"][1], "Multiplicity interval nesting")
-    return dict(passed=True, tests=7, uses_real_outcomes=False)
+    with tempfile.TemporaryDirectory(prefix="handoff-statistics-gate-") as directory:
+        fixture = Path(directory)
+        current = fixture / "audit_independent.py"
+        current.write_text("accepted synthetic auditor\n")
+        digest = sha(current)
+        archived = fixture / "audit/source" / ("audit_independent-" + digest + ".py")
+        archived.parent.mkdir(parents=True)
+        archived.write_bytes(current.read_bytes())
+        pointer = fixture / "audit/accepted_auditor.json"
+        pointer.write_text(json.dumps(dict(accepted_audit_source_sha256=digest, regressions_passed=True)))
+        accepted_auditor(fixture, digest, current)
+        for failure in ("old_pointer", "current_source", "archived_source"):
+            original = {path: path.read_bytes() for path in (current, archived, pointer)}
+            if failure == "old_pointer":
+                pointer.write_text(json.dumps(dict(accepted_audit_source_sha256="0" * 64, regressions_passed=True)))
+            else:
+                (current if failure == "current_source" else archived).write_text("different revision\n")
+            try:
+                accepted_auditor(fixture, digest, current)
+            except ValueError:
+                pass
+            else:
+                raise ValueError("Accepted auditor gate allowed " + failure)
+            for path, data in original.items():
+                path.write_bytes(data)
+    return dict(passed=True, tests=10, uses_real_outcomes=False)
 
 
 def verify(out, paper_figure=None):
+    pointer_hash = sha(out / "audit/accepted_auditor.json")
     audit_summary = gate(out)
+    accepted_binding = accepted_auditor(out, audit_summary["audit_source_sha256"])
+    require(accepted_binding["accepted_auditor_pointer_sha256"] == pointer_hash,
+            "Accepted auditor pointer changed while opening the verification gate")
     gate_sha = sha(out / "audit/formal/summary.json")
     cases, inventory, actor_groups, owner_groups = registration(out)
     episodes, proof_hashes = audited_episodes(out, cases, audit_summary)
@@ -425,12 +469,15 @@ def verify(out, paper_figure=None):
             "Author analysis release gate differs")
     require(summary["independent_audit_sha256"] == gate_sha and summary["freeze_sha256"] == FREEZE_SHA256, "Author analysis audit binding differs")
     require(sha(out / "audit/formal/summary.json") == gate_sha, "Independent formal audit changed during verification")
+    require(accepted_auditor(out, audit_summary["audit_source_sha256"]) == accepted_binding,
+            "Accepted auditor pointer or source changed during verification")
     bound_files = ("episodes.csv", "actors.csv", "condition_summary.csv", "owner_model_by_K.csv", "actor_model_by_job_by_K.csv",
                    "exact_composition.csv", "by_world.csv", "by_domain.csv", "owner_first_channel.csv", "useful_leakage_joint.csv",
                    "replicate_agreement.csv", "primary_statistics.json", "summary.json", "figures/manifest.json")
     return dict(passed=True, complete=True, created_at=datetime.now(timezone.utc).isoformat(),
                 verifier_source_sha256=sha(Path(__file__)), execution_freeze_sha256=FREEZE_SHA256,
                 independent_audit_sha256=gate_sha, independent_audit_source_sha256=audit_summary["audit_source_sha256"],
+                **accepted_binding,
                 independent_metrics_sha256=audit_summary["metrics_sha256"], independent_case_proof_sha256=proof_hashes,
                 formal_episodes=3600, conditions=dict(Counter(row["condition"] for row in episodes)),
                 paired_base_cases=360, worlds=12, bases_per_world=30, replicates_per_condition=2,

@@ -17,6 +17,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/"results/agensh/handoff32-2026-11-28"
 SCRIPT=Path(__file__).with_name("audit_independent.py")
 WATCHER_NAME="handoff-audit-watch"
+GUARD_WRITERS={}
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -27,6 +28,9 @@ def write(path,data):
         with os.fdopen(fd,"w") as stream:
             stream.write(json.dumps(data,sort_keys=True)+"\n");stream.flush();os.fsync(stream.fileno())
         os.replace(temp,path)
+        directory=os.open(path.parent,os.O_RDONLY)
+        try:os.fsync(directory)
+        finally:os.close(directory)
     finally:
         if os.path.exists(temp):os.unlink(temp)
 
@@ -64,32 +68,83 @@ def requeue_decision(identity,description,threshold=120):
                 controller_job_id=fields["JobId"],controller_job_name=fields["JobName"],threshold_seconds=threshold)
 
 
-def deadline_monitor(identity,stop):
+def guard_warning(identity,phase,error):
+    try:
+        print(json.dumps(dict(kind="deadline_guard_warning",job=identity,observed_at=time.time(),phase=phase,error=str(error))),file=sys.stderr,flush=True)
+    except Exception:pass
+
+
+def guard_status(path,value,identity):
+    """A stalled shared mount must not stall or exhaust the deadline thread."""
+    alive={name:thread for name,thread in GUARD_WRITERS.items() if thread.is_alive()}
+    GUARD_WRITERS.clear();GUARD_WRITERS.update(alive)
+    if str(path) in alive or len(alive)>=4:
+        guard_warning(identity,"shared_copy_deferred","Previous shared writes remain blocked; phase receipts remain node-local when available")
+        return False
+    errors=[]
+    def copy():
+        try:write(path,value)
+        except Exception as error:
+            errors.append(error);guard_warning(identity,"status_or_result_write_failed",error)
+    thread=threading.Thread(target=copy,daemon=True);GUARD_WRITERS[str(path)]=thread
+    thread.start();thread.join(timeout=2)
+    if thread.is_alive():guard_warning(identity,"shared_copy_pending","Bounded shared copy exceeded2seconds: "+str(path))
+    return not thread.is_alive() and not errors
+
+
+def guard_receipt(identity,token,phase,value):
+    """Fsync the node-local phase before publishing a bounded shared copy."""
+    name=identity+"-"+token+"-"+phase+".json"
+    local=Path(tempfile.gettempdir())/("handoff-audit-deadline-"+str(os.getuid())+"-"+identity)/name
+    shared=OUT/"audit/requeues"/name
+    payload=dict(value,phase=phase,local_receipt=str(local),shared_receipt=str(shared))
+    write(local,payload)  # Failure is fail-closed: no command without durable intent.
+    published=guard_status(shared,payload,identity)
+    guard_warning(identity,"deadline_receipt",dict(local=str(local),shared=str(shared),shared_published=published))
+    return dict(local=str(local),shared=str(shared),shared_published=published)
+
+
+def deadline_monitor(identity,stop,health=None):
     """Requeue this registered batch job before timeout, preserving dependencies."""
+    if health is None:health={}
+    health.update(enabled=True,job=identity,state="polling")
     while not stop.is_set():
+        health.update(state="polling",last_poll=time.time())
         try:
             query=["scontrol","show","job",identity,"-o"]
             result=subprocess.run(query,capture_output=True,text=True,check=True,timeout=15)
             decision=requeue_decision(identity,result.stdout)
+            health.update(last_successful_controller_query=time.time(),last_decision=decision["reason"])
             status=dict(job=identity,observed_at=time.time(),query=query,**decision)
-            write(OUT/"audit/deadline_guard_status.json",status)
+            guard_status(OUT/"audit/deadline_guard_status.json",dict(status,health=dict(health)),identity)
             if decision["command"] and not stop.is_set():
-                receipt=OUT/"audit/requeues"/(identity+"-"+str(time.time_ns())+".json")
+                token=str(time.time_ns())
                 intent=dict(status,phase="intent",restart_count=os.environ.get("SLURM_RESTART_COUNT","0"),
-                            wrapper_source_sha256=sha(Path(__file__)),audit_source_sha256=sha(SCRIPT),
+                            wrapper_source_sha256=health.get("wrapper_source_sha256"),audit_source_sha256=health.get("audit_source_sha256"),
+                            source_digest_unavailable_during_setup=not health.get("audit_source_sha256"),
                             job_identity_preserved=True,scientific_execution_changed=False)
-                write(receipt,intent)
+                receipt=guard_receipt(identity,token,"intent",intent)
                 # Slurm may kill the job before this command returns. The durable
                 # intent and the next allocation's restart count then remain.
                 attempt=subprocess.run(decision["command"],capture_output=True,text=True,timeout=20)
                 intent.update(phase="command_returned",returned_at=time.time(),returncode=attempt.returncode,
                               stdout=attempt.stdout[-4096:],stderr=attempt.stderr[-4096:])
-                write(receipt,intent)
-                if attempt.returncode==0:return
+                if attempt.returncode==0:
+                    health.update(state="requeue_requested",requeue_command_returned_at=time.time(),receipt=receipt)
+                try:
+                    returned=guard_receipt(identity,token,"command_returned",intent)
+                    health["result_receipt"]=returned
+                except Exception as error:
+                    guard_warning(identity,"result_receipt_write_failed_after_command",error)
+                if attempt.returncode==0:
+                    return
         except Exception as error:
-            write(OUT/"audit/deadline_guard_status.json",dict(job=identity,observed_at=time.time(),error=str(error),
-                  phase="query_or_requeue_error",retry_seconds=20))
+            health.update(last_error=str(error),last_error_at=time.time())
+            guard_warning(identity,"query_intent_or_requeue_error",error)
+            guard_status(OUT/"audit/deadline_guard_status.json",dict(job=identity,observed_at=time.time(),error=str(error),
+                         phase="query_or_requeue_error",retry_seconds=20,health=dict(health)),identity)
         stop.wait(20)
+    health.update(state="stopped",stopped_at=time.time())
 
 
 def dispatch_audit(command,log,lock_path,summary_path):
@@ -108,17 +163,22 @@ def dispatch_audit(command,log,lock_path,summary_path):
         return json.loads(summary_path.read_bytes())
 
 
-def run_watcher(args):
-    original=sha(SCRIPT);manifest=json.loads((OUT/"manifest.json").read_bytes())
+def run_watcher(args,monitor=None,health=None):
+    original=sha(SCRIPT)
+    if health is not None:health.update(audit_source_sha256=original,wrapper_source_sha256=sha(Path(__file__)))
+    manifest=json.loads((OUT/"manifest.json").read_bytes())
     cases={case["id"] for case in manifest["cases"]};previous=-1;last_audit=0
     logs=OUT/"audit"/"logs";logs.mkdir(parents=True,exist_ok=True)
     status_path=OUT/"audit"/("serial-status-"+str(os.getpid())+".json" if args.once else "watcher_status.json")
     while True:
+        if monitor and not monitor.is_alive() and health.get("state")!="requeue_requested":
+            raise RuntimeError("Deadline guard exited unexpectedly; no successful audit job exit allowed")
         if sha(SCRIPT)!=original:raise RuntimeError("Independent audit source changed; restart watcher explicitly with preserved provenance")
         completed={path.parent.name for path in (OUT/"main").glob("*/DONE.json")} & cases
         final=len(completed)==len(cases)
         status=dict(job=os.environ.get("SLURM_JOB_ID"),observed_at=time.time(),completed=len(completed),expected=len(cases),
-                    last_audited_count=previous,source_sha256=original,workers=args.workers,final=final)
+                    last_audited_count=previous,source_sha256=original,workers=args.workers,final=final,
+                    deadline_guard=dict(health or {"enabled":False},thread_alive=monitor.is_alive() if monitor else False))
         write(status_path,status)
         due=final or args.once or (len(completed)>=10 and (len(completed)-previous>=60 or time.time()-last_audit>=600))
         if due and (final or args.once or len(completed)>previous):
@@ -148,10 +208,10 @@ def main():
     args=parser.parse_args()
     records=json.loads((OUT/"audit/jobs.json").read_bytes()) if (OUT/"audit/jobs.json").exists() else []
     identity=registered_watcher(os.environ,args.once,records)
-    stop=threading.Event();monitor=None
+    stop=threading.Event();monitor=None;health=dict(enabled=False)
     if identity:
-        monitor=threading.Thread(target=deadline_monitor,args=(identity,stop),daemon=True);monitor.start()
-    try:run_watcher(args)
+        monitor=threading.Thread(target=deadline_monitor,args=(identity,stop,health),daemon=True);monitor.start()
+    try:run_watcher(args,monitor,health)
     finally:
         stop.set()
         if monitor:monitor.join(timeout=20)

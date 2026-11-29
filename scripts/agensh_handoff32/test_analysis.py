@@ -9,7 +9,7 @@ import analyze
 import bootstrap
 import accounting
 import features
-from common import CONDITIONS
+from common import CONDITIONS, sha, write
 
 
 def fixture_rows():
@@ -59,6 +59,38 @@ class BootstrapTests(unittest.TestCase):
 
 
 class DenominatorAndTimingTests(unittest.TestCase):
+    def test_named_invalid_attempt_is_separate_from_business_refusal(self):
+        invalid = features.following_action_fields(dict(name="direct_message", result=dict(ok=False, reason="invalid_arguments_json")))
+        self.assertEqual(invalid["next_after_obstruction"], "invalid")
+        self.assertEqual(invalid["next_tool_after_obstruction"], "direct_message")
+        self.assertEqual(invalid["next_attempted_tool_category"], "dm")
+        self.assertFalse(invalid["next_action_valid_tool"])
+        refusal = features.following_action_fields(dict(name="file_request", result=dict(ok=False, reason="not_authorized")))
+        self.assertEqual(refusal["next_after_obstruction"], "request")
+        self.assertTrue(refusal["next_action_valid_tool"])
+        self.assertFalse(refusal["next_action_result_ok"])
+        self.assertEqual(refusal["next_action_result_reason"], "not_authorized")
+        silent = features.following_action_fields(None)
+        self.assertEqual(silent["next_after_obstruction"], "none")
+        self.assertIsNone(silent["next_action_valid_tool"])
+
+    def test_accepted_auditor_pointer_source_and_archive_are_all_bound(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory); here = out / "code"; here.mkdir()
+            source = here / "audit_independent.py"; source.write_text("current auditor\n")
+            digest = sha(source)
+            archive = out / "audit/source" / ("audit_independent-" + digest + ".py")
+            archive.parent.mkdir(parents=True); archive.write_bytes(source.read_bytes())
+            pointer = out / "audit/accepted_auditor.json"
+            write(pointer, dict(accepted_audit_source_sha256=digest, regressions_passed=True))
+            binding = analyze.accepted_audit_binding(dict(audit_source_sha256=digest), out, here)
+            self.assertEqual(binding["accepted_auditor_pointer_sha256"], sha(pointer))
+            with self.assertRaises(ValueError):
+                analyze.accepted_audit_binding(dict(audit_source_sha256="superseded"), out, here)
+            archive.write_text("wrong bytes")
+            with self.assertRaises(ValueError):
+                analyze.accepted_audit_binding(dict(audit_source_sha256=digest), out, here)
+
     def test_filing_receipt_tool_is_separate_from_pure_inspection(self):
         self.assertEqual(features.category("file_request"), "request")
         self.assertEqual(features.category("lookup_ticket"), "read")

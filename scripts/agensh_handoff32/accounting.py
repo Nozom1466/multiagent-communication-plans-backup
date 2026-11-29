@@ -17,7 +17,9 @@ def job_records():
     rows = []
     audit_path = "audit/jobs.json" if (OUT / "audit/jobs.json").exists() else "audit_jobs.json"
     for filename, category in (("calibration_jobs.json", "calibration"), ("formal_jobs.json", "formal"),
-                               (audit_path, "auxiliary_audit"), ("analysis_jobs.json", "auxiliary_analysis")):
+                               ("formal_recovery_jobs.json", "formal"),
+                               (audit_path, "auxiliary_audit"), ("analysis_jobs.json", "auxiliary_analysis"),
+                               ("operations_jobs.json", "auxiliary_operations")):
         path = OUT / filename
         if not path.exists():
             continue
@@ -126,7 +128,7 @@ def collect(final=False):
         unique[key] = row
     allocations = list(unique.values())
     by_category = {}
-    for category in ("calibration", "formal", "auxiliary_audit", "auxiliary_analysis"):
+    for category in ("calibration", "formal", "auxiliary_audit", "auxiliary_analysis", "auxiliary_operations"):
         rows = [row for row in allocations if row["category"] == category and row["allocated"]]
         by_category[category] = dict(allocations=len(rows), state_counts=dict(Counter(row["state_code"] for row in rows)),
             recorded_GPUh=sum(row["recorded_GPUh"] for row in rows), recorded_CPUh=sum(row["recorded_CPUh"] for row in rows),

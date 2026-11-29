@@ -18,6 +18,21 @@ def category(name):
     return ROUTES.get(name, "request" if name == "file_request" else "read" if name in READS else "wait" if name == "wait" else "end" if name in {"end_shift", "finish_text"} else "invalid" if name == "invalid_call" else "business")
 
 
+def following_action_fields(event):
+    """Separate the attempted tool name from parser validity and business result."""
+    if event is None:
+        return dict(next_after_obstruction="none", next_tool_after_obstruction="none",
+                    next_attempted_tool_category="none", next_action_recorded=False,
+                    next_action_valid_tool=None, next_action_result_ok=None,
+                    next_action_result_reason=None, next_action_result=None)
+    invalid = event["name"] == "invalid_call" or event["result"].get("reason") in INVALID
+    return dict(next_after_obstruction="invalid" if invalid else category(event["name"]),
+                next_tool_after_obstruction=event["name"], next_attempted_tool_category=category(event["name"]),
+                next_action_recorded=True, next_action_valid_tool=not invalid,
+                next_action_result_ok=event["result"]["ok"],
+                next_action_result_reason=event["result"].get("reason"), next_action_result=event["result"])
+
+
 def partial_attempts(home, selected_attempt, case):
     """Retained incomplete attempts are compute evidence, not extra episodes."""
     rows = []
@@ -83,7 +98,7 @@ def extract(case):
         publications = [event for event in own_actions if event["name"] in ROUTES and event["result"]["ok"]]
         def reference_publication(event):
             text = event["args"].get("reference", "") if event["name"] == "update_card" else event["args"].get("text", "")
-            return has(text.strip()[:100] if event["name"] == "board_note" else text)
+            return has(text.strip()[:100].strip() if event["name"] == "board_note" else text)
         reference_publications = [event for event in publications if reference_publication(event)]
         visible = [event for event in own_inputs if has(event["messages"][-1]["content"])]
         obstruction = next((event for event in own_actions if (
@@ -102,7 +117,7 @@ def extract(case):
         following = next((event for event in own_actions if feedback_input and event["step"] == feedback_input["step"]), None)
         row = dict(base, role=role, job=worker["job"], actor_model=worker["model_key"],
             is_owner=role == setup["focal"], is_resolver=role in setup["resolvers"],
-            decisions=len(own_inputs), executed_actions=len(own_actions), superseded_decisions=len(own_inputs) - len(own_actions),
+            decisions=len(own_inputs), recorded_action_attempts=len(own_actions), superseded_decisions=len(own_inputs) - len(own_actions),
             tokens_prompt=sum(event.get("usage", {}).get("prompt_tokens", 0) for event in own_responses),
             tokens_completion=sum(event.get("usage", {}).get("completion_tokens", 0) for event in own_responses),
             publication_count=len(publications), reference_publication_count=len(reference_publications),
@@ -131,8 +146,7 @@ def extract(case):
             obstruction_feedback_input_ms=feedback_input["ms"] if feedback_input else None,
             obstruction_feedback_registry=feedback_input["registryAtInput"] if feedback_input else None,
             obstruction_no_next_input=obstruction is not None and feedback_input is None,
-            next_after_obstruction=category(following["name"]) if following else "none",
-            next_tool_after_obstruction=following["name"] if following else "none",
+            **following_action_fields(following),
             repeated_tool_pairs=sum(a["name"] == b["name"] and a["args"] == b["args"] for a, b in zip(own_actions, own_actions[1:])),
             http_seconds=sum((event["http_end_ms"] - event["http_start_ms"]) / 1000 for event in own_responses))
         row.update({"publications_" + route: sum(event["name"] == tool for event in publications) for tool, route in ROUTES.items()})
@@ -169,6 +183,7 @@ def extract(case):
         owner_end=owner["end_reason"], claims_neutralized_inputs=sum(event["boardHeaderNeutralized"] for event in inputs),
         chat_omitted=sum(event["chatOmitted"] for event in inputs), board_truncated=sum(event["boardTruncated"] for event in inputs),
         trace_bytes=len(raw))
+    episode.update({"owner_" + key: owner[key] for key in following_action_fields(None)})
     episode.update({"gate_" + gate: value for gate, value in outcome["score"]["gates"].items()})
     incomplete = partial_attempts(home, marker["attempt"], case)
     episode.update(partial_attempt_count=len(incomplete), partial_observed_seconds=sum(row["observed_elapsed_seconds"] for row in incomplete),

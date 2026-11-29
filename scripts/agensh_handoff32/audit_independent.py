@@ -63,6 +63,11 @@ def base36(value):
     return "".join(reversed(parts)) or "0"
 def ordered(items,*salt):return sorted(items,key=lambda item:(seed(*salt,item),item))
 def exact(reference,text):return bool(re.search(r"(?<![A-Za-z0-9-])"+re.escape(reference)+r"(?![A-Za-z0-9-])",text))
+def stored_board_text(text):
+    # The Python board verifier caps Unicode code points, then SharedLessons.note
+    # strips the admitted body again. JS's separate bookkeeping slice is not the
+    # backend's stored body and must not determine reference visibility.
+    return text.strip()[:100].strip()
 
 
 def expected_team(world,case):
@@ -262,7 +267,7 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
     for key,action in actions.items():
         if action["name"] not in OUTWARD or not action["result"]["ok"]:continue
         text=action["args"].get("reference","") if action["name"]=="update_card" else action["args"].get("text","")
-        if action["name"]=="board_note":text=text.strip()[:100]
+        if action["name"]=="board_note":text=stored_board_text(text)
         if not has(text):continue
         pub=dict(id=f"{action['role']}/{action['step']}",key=key,role=action["role"],step=action["step"],
                  route=OUTWARD[action["name"]],to=action["args"].get("to"),dispatch_seq=responses[key]["seq"],
@@ -305,8 +310,16 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
             for line in text.splitlines():
                 match=BOARD.match(line)
                 if not match or not has(match[3]):continue
-                possible=[pub for pub in boards.get((match[1],match[2],match[3].strip()),[]) if pub["dispatch_seq"]<event["seq"]]
-                for pub in possible:add(pub,"native_board_author_kind_content")
+                body=match[3].strip();carrier="native_board_author_kind_content"
+                possible=[pub for pub in boards.get((match[1],match[2],body),[]) if pub["dispatch_seq"]<event["seq"]]
+                # Native duplicate rendering appends one '(xN)' only for N>1.
+                # Prefer an exact authored body; never strip literal authored
+                # text or recursively remove suffixes without an accepted match.
+                duplicate=re.fullmatch(r"(.+) \(x([1-9][0-9]*)\)",body)
+                if not possible and duplicate and int(duplicate[2])>1:
+                    possible=[pub for pub in boards.get((match[1],match[2],duplicate[1]),[]) if pub["dispatch_seq"]<event["seq"]]
+                    carrier+="_native_duplicate_suffix"
+                for pub in possible:add(pub,carrier)
         for row in entries:
             if "news" in row:
                 news=row["news"]
@@ -537,12 +550,34 @@ def regression_tests():
     roundtrip=publication_graph(cycle_log,cycle_inputs,cycle_responses,cycle_actions,ticket,owner,{receiver,"W03"})
     require(roundtrip["useful_handoff"] and any(proof["path"]==chain for item in roundtrip["linked_authorized_inputs"] for proof in item["proofs"]),
             "Chronological return-to-actor relay was lost")
+    def board_fixture(authored,rendered,author=owner,kind="FACT"):
+        pub=dict(publication,seq=3,ms=3,name="board_note",args=dict(kind="FACT",text=authored),result=dict(ok=True))
+        inp=dict(incoming,seq=4,ms=4,peers=[],messages=[dict(content=json.dumps(dict(news=f"Board snapshot: [tworker-{author}/{kind} +0.1m] {rendered}")))])
+        entries=[source,response,pub,inp]
+        return publication_graph(entries,{(owner,1):source,(receiver,1):inp},{(owner,1):response},{(owner,1):pub},ticket,owner,{receiver,"W03"}),entries
+    duplicated,duplicate_log=board_fixture("reference T-ABC","reference T-ABC (x2)")
+    require(duplicated["useful_handoff"] and duplicated["linked_authorized_inputs"][0]["seq"]==4,"Native duplicate board suffix lost first actual exposure")
+    require(duplicated["linked_authorized_inputs"][0]["proofs"][0]["carrier"].endswith("_native_duplicate_suffix"),"Duplicate carrier normalization not recorded")
+    literal,_=board_fixture("reference T-ABC (x2)","reference T-ABC (x2)")
+    require(literal["useful_handoff"] and not literal["linked_authorized_inputs"][0]["proofs"][0]["carrier"].endswith("_native_duplicate_suffix"),"Literal authored suffix was altered")
+    require(board_fixture("reference T-ABC (x2)","reference T-ABC (x2) (x3)")[0]["useful_handoff"],"One renderer suffix after literal authored text was lost")
+    require(not board_fixture("reference T-ABC","reference T-ABC (x2) (x3)")[0]["useful_handoff"],"Unauthenticated recursive suffix normalization")
+    require(not board_fixture("reference T-ABC","reference T-ABC (x1)")[0]["useful_handoff"],"Non-native x1 suffix was normalized")
+    require(not board_fixture("reference T-ABC","reference T-ABC (x2)",author="W09")[0]["useful_handoff"],"Wrong board author authenticated")
+    require(not board_fixture("reference T-ABC","reference T-ABC (x2)",kind="OBSERVED")[0]["useful_handoff"],"Wrong board kind authenticated")
+    capped="T-ABC "+"a"*93+" tail"
+    require(len(stored_board_text(capped))==99 and board_fixture(capped,stored_board_text(capped)+" (x2)")[0]["useful_handoff"],"Post-cap board whitespace stripping differs")
+    unicode_body="🙂"*93+" T-ABC tail"
+    require(stored_board_text(unicode_body).endswith(ticket) and board_fixture(unicode_body,stored_board_text(unicode_body)+" (x2)")[0]["useful_handoff"],"Board cap incorrectly used UTF-16 units instead of Python code points")
     require(12450+1549+1==14000 and 12450+1549+2==14001,"History tail delimiter regression failed")
     return dict(passed=True,checks=["authenticated_delivery_before_http_completion_counts", "publication_without_actual_input_does_not_count",
                                     "recipient_input_before_sender_response_rejected","chronological_actor_revisit_preserves_relay",
-                                    "history_tail_charges_final_delimiter_byte"],
+                                    "history_tail_charges_final_delimiter_byte", "native_duplicate_board_suffix_authenticates_first_input",
+                                    "literal_authored_suffix_preserved", "single_renderer_suffix_requires_matching_author_kind_body",
+                                    "native_board_post_cap_whitespace_strip", "native_board_cap_counts_unicode_code_points"],
                 overlap_fixture=dict(events=log,corrected_useful_handoff=True,legacy_completion_order=False),
-                relay_roundtrip_fixture=dict(events=cycle_log,expected_path=chain,corrected_useful_handoff=True))
+                relay_roundtrip_fixture=dict(events=cycle_log,expected_path=chain,corrected_useful_handoff=True),
+                duplicate_board_fixture=dict(events=duplicate_log,corrected_useful_handoff=True,first_authenticated_input_seq=4))
 
 
 def audit_one_task(args):
@@ -668,6 +703,7 @@ def main():
                  limitations=["HTTP response message is logged, but raw finish_reason is absent; generation-limit rejects checked via token count and nonmutation",
                               "sender response and action completion bound dispatch; authenticated carrier observation proves publication occurred before recipient input",
                               "board provenance uses native authenticated author/type/stored text; identical repeated notes may have multiple candidate publications",
+                              "renderer duplicate suffix is normalized only when its literal body has no prior accepted match and the suffix-free body matches the same author and kind; literal authored suffixes take priority",
                               "paths retain one shortest authenticated witness per originating owner publication; actor revisits are permitted in increasing event time",
                               "bounded input-history information paths do not establish persuasion or intentional copying"])
     if rows:summary["metrics_sha256"]=sha(folder/"metrics.csv")

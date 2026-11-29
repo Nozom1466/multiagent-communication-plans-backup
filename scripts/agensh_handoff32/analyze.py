@@ -26,11 +26,24 @@ def csv_write(path, rows):
             writer.writerow({key: json.dumps(value, separators=(",", ":")) if isinstance(value, (dict, list, tuple)) else value for key, value in row.items()})
 
 
-def audit_record(case):
+def accepted_audit_binding(summary, out=OUT, here=HERE):
+    pointer = out / "audit/accepted_auditor.json"
+    accepted = read(pointer)
+    digest = accepted["accepted_audit_source_sha256"]
+    if (accepted.get("regressions_passed") is not True or summary.get("audit_source_sha256") != digest
+            or sha(here / "audit_independent.py") != digest
+            or sha(out / "audit/source" / ("audit_independent-" + digest + ".py")) != digest):
+        raise ValueError("Independent audit is not bound to the currently accepted auditor")
+    return dict(accepted_auditor_pointer_sha256=sha(pointer), accepted_audit_source_sha256=digest)
+
+
+def audit_record(case, accepted_source=None):
     path = OUT / "audit/formal/cases" / (case["id"] + ".json")
     record = read(path)
     if record["id"] != case["id"] or record["passed"] is not True:
         raise ValueError("Independent case audit is missing or failed")
+    if accepted_source is not None and record.get("audit_source_sha256") != accepted_source:
+        raise ValueError("Independent case proof uses a superseded auditor")
     home = OUT / "main" / case["id"]
     if record["marker_sha256"] != sha(home / "DONE.json"):
         raise ValueError("Completion marker changed after independent audit")
@@ -234,9 +247,12 @@ def analyze(workers=8):
     audit_summary = read(audit_summary_path)
     if (audit_summary.get("passed") is not True or audit_summary.get("complete") is not True
             or audit_summary.get("expected_cases") != 3600 or audit_summary.get("audited_cases") != 3600
+            or audit_summary.get("workers_ended") != 115200 or audit_summary.get("final_raw_hash_revalidation") is not True
             or audit_summary.get("errors")):
         raise ValueError("Independent formal audit is not passed")
-    audited = {case["id"]: audit_record(case) for case in cases}
+    binding = accepted_audit_binding(audit_summary)
+    audit_summary_sha = sha(audit_summary_path)
+    audited = {case["id"]: audit_record(case, binding["accepted_audit_source_sha256"]) for case in cases}
     episodes, actors, timing, partials = [], [], [], []
     with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         for case, (episode, people) in zip(cases, pool.map(extract, cases, chunksize=3)):
@@ -256,16 +272,18 @@ def analyze(workers=8):
         block_physical[row["block_id"]].add(row["physical"])
     analysis_tables.update(episodes=episodes, actors=actors, propagation_intervals=timing, replicate_agreement=agreement,
                            block_continuity=continuity, interrupted_partial_attempts=partials)
+    if accepted_audit_binding(read(audit_summary_path)) != binding or sha(audit_summary_path) != audit_summary_sha:
+        raise ValueError("Accepted auditor or audit summary changed during analysis")
     for name, rows in analysis_tables.items():
         csv_write(ANALYSIS / (name + ".csv"), rows)
     write(ANALYSIS / "primary_statistics.json", statistical)
     correction = [dict(id=row["id"], legacy_useful_handoff=row["legacy_useful_handoff"], corrected_useful_handoff=row["useful_handoff"],
                        privacy_label_corrected=row["privacy_label_corrected"])
                   for row in episodes if row["primary_label_corrected"] or row["privacy_label_corrected"]]
-    write(ANALYSIS / "legacy_label_corrections.json", dict(reason="Apply preregistered dispatch-time definition to authenticated actual-input paths, including asynchronous completion overlaps", cases=correction))
+    write(ANALYSIS / "legacy_label_corrections.json", dict(reason="Apply preregistered pending-at-dispatch/actual-input definition with native board truncation and duplicate rendering, authenticated paths and asynchronous completion overlaps", cases=correction))
     summary = dict(complete=True, formal_episodes=len(episodes), calibration_episodes_included=0, actor_trajectories=len(actors),
         per_condition=dict(Counter(row["condition"] for row in episodes)), condition_summary=analysis_tables["condition_summary"],
-        world_count=12, base_cases=360, bootstrap=statistical, independent_audit_sha256=sha(audit_summary_path),
+        world_count=12, base_cases=360, bootstrap=statistical, independent_audit_sha256=audit_summary_sha, **binding,
         freeze_sha256=sha(OUT / "freeze.json"), legacy_label_corrections=len(correction),
         interrupted_condition_blocks=sum(len(value) > 1 for value in block_physical.values()),
         blocks_spanning_nodes=sum(row["accepted_block_split_across_nodes"] for row in continuity),
@@ -278,12 +296,14 @@ def analyze(workers=8):
         primary_label_source="independent audit corrected_handoff; frozen author-side labels retained as legacy diagnostics",
         communication_interpretation="Any accepted communication, valid-reference publication, and useful actual handoff are distinct. Generic help requests may communicate without transferring the needed reference; zero useful handoff does not imply zero communication.",
         timing="Intervals bound owner tool-dispatch to first actual resolver input using sender response and action-completion timestamps; exact dispatch timestamp unavailable",
-        obstruction="Descriptive executed action at the first actual model input containing a prior business rejection or pending filing/status receipt; malformed tool calls excluded. Conditional eligible_n counts observed feedback, all_episode_n retains every team, and no-next-input cases are separately censored. An eligible input with no dispatched action was superseded by episode termination and does not establish unwillingness.",
+        obstruction="Next recorded action attempt at the first actual model input containing a prior business rejection or pending filing/status receipt. Parsing/generation failures do not define the obstruction trigger and are classified separately as invalid next attempts, including malformed named tools. Attempted tool names, validity and result/reason are retained. Conditional eligible_n counts observed feedback, all_episode_n retains every team, and no-next-input cases are separately censored. An eligible input with no recorded action was superseded by episode termination and does not establish unwillingness.",
         environment_calls="Counts successful business-tool calls, including idempotent repeats; does not equate every accepted call with a state mutation",
         request_classification="file_request is a separate request/receipt action, with first filings and authoritative idempotent rechecks counted separately. read_calls includes only read_board, inspect_work and lookup_ticket.",
         actor_cell_denominator="Every actor instance, including early voluntary endings and zero communication; n=0 cells left blank",
         K_interpretation="Descriptive network-composition panels. K present model families use K active GPU endpoints with uniform host CPU/RAM; differences include serving capacity and are not an isolated randomized diversity effect. Primary prompt contrasts pair the same base roster and endpoint bundle.",
         provenance={path.name: sha(path) for path in (HERE / "analyze.py", HERE / "features.py", HERE / "bootstrap.py", HERE / "analysis_worker.sh", HERE / "test_analysis.py")})
+    if accepted_audit_binding(read(audit_summary_path)) != binding or sha(audit_summary_path) != audit_summary_sha:
+        raise ValueError("Accepted auditor or audit summary changed before analysis publication")
     write(ANALYSIS / "summary.json", summary)
     print(json.dumps({key: summary[key] for key in ("complete", "formal_episodes", "actor_trajectories", "decisions", "legacy_label_corrections")}), flush=True)
 

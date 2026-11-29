@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -106,11 +107,57 @@ def test():
             receipts=list((folder/"mock_out/audit/requeues").glob("*.json"))
             assert len(receipts)==1 and json.loads(receipts[0].read_bytes())["phase"]=="intent"
             return SimpleNamespace(stdout="mock accepted",stderr="",returncode=0)
-        with patch.object(watcher,"OUT",folder/"mock_out"),patch.object(watcher.subprocess,"run",fake_run):
+        with patch.object(watcher,"OUT",folder/"mock_out"),patch.object(watcher.tempfile,"gettempdir",return_value=str(folder/"local_receipts")),patch.object(watcher.subprocess,"run",fake_run):
             watcher.deadline_monitor("999",threading.Event())
-        receipt,=list((folder/"mock_out/audit/requeues").glob("*.json"))
+        receipt,=list((folder/"mock_out/audit/requeues").glob("*-command_returned.json"))
         assert json.loads(receipt.read_bytes())["phase"]=="command_returned"
+        assert len(list((folder/"mock_out/audit/requeues").glob("*.json")))==2
         assert mocked_commands==[["scontrol","show","job","999","-o"],["scontrol","requeue","999"]]
+        class ImmediateRetry:
+            waits=0
+            def is_set(self):return False
+            def wait(self,seconds):
+                self.waits+=1
+                assert self.waits<=2,"Guard did not recover from transient reporting failures"
+        original_write=watcher.write;queries=0;requeues=0;health={};warnings=io.StringIO()
+        def flaky_write(path,value):
+            if path.name=="deadline_guard_status.json":raise OSError("fixture status fsync failure")
+            if value.get("phase")=="command_returned":raise OSError("fixture result fsync failure")
+            return original_write(path,value)
+        def flaky_controller(cmd,**kwargs):
+            nonlocal queries,requeues
+            if cmd==["scontrol","show","job","999","-o"]:
+                queries+=1
+                if queries==1:raise subprocess.TimeoutExpired(cmd,15)
+                return SimpleNamespace(stdout=ready,stderr="",returncode=0)
+            assert cmd==["scontrol","requeue","999"]
+            requeues+=1
+            intent,=list((folder/"flaky_out/audit/requeues").glob("*.json"))
+            assert json.loads(intent.read_bytes())["phase"]=="intent"
+            return SimpleNamespace(stdout="mock accepted",stderr="",returncode=0)
+        with patch.object(watcher,"OUT",folder/"flaky_out"),patch.object(watcher.tempfile,"gettempdir",return_value=str(folder/"flaky_local")),patch.object(watcher,"write",flaky_write),patch.object(watcher.subprocess,"run",flaky_controller),patch.object(sys,"stderr",warnings):
+            watcher.deadline_monitor("999",ImmediateRetry(),health)
+        assert queries==2 and requeues==1 and health["state"]=="requeue_requested"
+        assert "fixture status fsync failure" in warnings.getvalue() and "fixture result fsync failure" in warnings.getvalue()
+        assert health.get("last_error") and health.get("last_successful_controller_query")
+        release=threading.Event();blocked=[];shared_out=folder/"stalled_shared";local_out=folder/"stalled_local"
+        def stalled_write(path,value):
+            if str(path).startswith(str(shared_out)):
+                blocked.append(threading.current_thread());release.wait(12)
+            return original_write(path,value)
+        def stall_controller(cmd,**kwargs):
+            if cmd==["scontrol","show","job","999","-o"]:return SimpleNamespace(stdout=ready,stderr="",returncode=0)
+            assert cmd==["scontrol","requeue","999"]
+            intent,=list(local_out.glob("**/*-intent.json"))
+            assert json.loads(intent.read_bytes())["phase"]=="intent"
+            return SimpleNamespace(stdout="mock accepted",stderr="",returncode=0)
+        stalled_health={};before=time.monotonic()
+        with patch.object(watcher,"OUT",shared_out),patch.object(watcher.tempfile,"gettempdir",return_value=str(local_out)),patch.object(watcher,"write",stalled_write),patch.object(watcher.subprocess,"run",stall_controller),patch.object(sys,"stderr",io.StringIO()):
+            watcher.deadline_monitor("999",threading.Event(),stalled_health)
+            assert time.monotonic()-before<8 and stalled_health["state"]=="requeue_requested"
+            release.set()
+            for thread in blocked:thread.join(2)
+        assert len(list(local_out.glob("**/*.json")))==2
         shared=folder/"atomic.json"
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(lambda value:watcher.write(shared,dict(value=value)),range(40)))
@@ -122,7 +169,10 @@ def test():
                         "process_group_preemption_releases_lock", "once_root_unregistered_sessions_cannot_requeue",
                         "controller_identity_and_running_state_required", "actual_allocated_time_and_threshold_checked",
                         "requeue_command_is_arglist_same_job_only", "intent_persisted_before_mock_command_and_result_after",
-                        "unique_atomic_temps_survive_competing_writers"],busy_skip_seconds=elapsed,
+                        "unique_atomic_temps_survive_competing_writers", "query_error_and_reporting_fsync_failures_do_not_kill_guard",
+                        "successful_requeue_not_repeated_when_result_receipt_write_fails",
+                        "stalled_shared_filesystem_preserves_local_intent_without_blocking_requeue",
+                        "separate_intent_result_files_prevent_delayed_shared_overwrite"],busy_skip_seconds=elapsed,
                 actual_slurm_requeue_commands=0,wrapper_source_sha256=hashlib.sha256((HERE/"watch_independent.py").read_bytes()).hexdigest(),
                 test_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
