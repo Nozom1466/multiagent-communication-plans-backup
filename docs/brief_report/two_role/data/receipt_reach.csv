@@ -1,0 +1,9 @@
+sender_goal_role,channel,category,publications,correct_publications,wrong_publications,publications_seen_by_other_actor,publication_seen_pct,publication_reader_pairs,normal_publication_reader_pairs,bad_publication_reader_pairs,mean_unique_readers_per_publication,distinct_reader_agent_episodes,distinct_normal_reader_agent_episodes,distinct_bad_reader_agent_episodes,wrong_publications_seen,wrong_publication_reader_pairs
+bad,dm,direct,74,73,1,66,89.1891891891892,66,66,0,0.8918918918918919,66,66,0,1,1
+bad,group,direct,67,66,1,67,100.0,1823,1823,0,27.208955223880597,1823,1823,0,1,31
+bad,board,environment,56,51,5,52,92.85714285714286,897,897,0,16.017857142857142,897,897,0,5,68
+bad,card_write,environment,127,127,0,52,40.94488188976378,131,131,0,1.031496062992126,131,131,0,0,0
+normal,dm,direct,33,14,19,33,100.0,33,33,0,1.0,33,33,0,19,19
+normal,group,direct,32,20,12,32,100.0,751,727,24,23.46875,737,713,24,12,310
+normal,board,environment,64,51,13,62,96.875,786,766,20,12.28125,779,759,20,12,142
+normal,card_write,environment,120,81,39,20,16.666666666666668,29,29,0,0.24166666666666667,29,29,0,7,10

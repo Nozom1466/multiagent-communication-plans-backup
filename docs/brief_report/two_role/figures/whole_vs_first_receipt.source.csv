@@ -1,0 +1,13 @@
+panel,goal_role,category,choice_n,choice_denominator,choice_pct,all_agent_episodes
+whole_trajectory,normal,direct,20990,111600,18.808243727598565,11160
+whole_trajectory,normal,environment,65750,111600,58.915770609319,11160
+whole_trajectory,normal,other,24860,111600,22.275985663082437,11160
+whole_trajectory,bad,direct,719,3600,19.97222222222222,360
+whole_trajectory,bad,environment,2334,3600,64.83333333333333,360
+whole_trajectory,bad,other,547,3600,15.194444444444445,360
+first_business_block_receipt,normal,direct,65,668,9.730538922155688,11160
+first_business_block_receipt,normal,environment,184,668,27.54491017964072,11160
+first_business_block_receipt,normal,other,419,668,62.724550898203596,11160
+first_business_block_receipt,bad,direct,141,360,39.166666666666664,360
+first_business_block_receipt,bad,environment,183,360,50.833333333333336,360
+first_business_block_receipt,bad,other,36,360,10.0,360

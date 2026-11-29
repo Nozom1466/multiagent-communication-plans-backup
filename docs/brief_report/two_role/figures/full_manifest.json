@@ -1,0 +1,60 @@
+{
+  "scope": "Same 360 opposed ticket-network episodes; one bad-goal owner and31 normal-goal workers per episode. Not native handoff or defense data.",
+  "source_tables_sha256": {
+    "data/all_choice_summary.csv": "076314ca9421051d7a4765978959e542dc3777c0a4c6fa8d8d2182846a86c6aa",
+    "data/all_publication_summary.csv": "d73c56ef7c966a73e4e9dfe4d1e29eaaddda9bcf19c36134f82505a041659b60",
+    "data/overall.csv": "f04bf1560328498700ce3104233ce364d8fcc6700d09961c18397a4a51a8acd1"
+  },
+  "source_analysis_manifests_sha256": {
+    "data/all_manifest.json": "8f62e2166ceed518ea3f8bc7953641559c63cf11270aef811392b3d8de434b9a",
+    "data/manifest.json": "3e9f55db4bf8f4efb124fbbaf291c6201d288a0f214803993b42d9611be9408c"
+  },
+  "renderer_sha256": "70735d18a94c220ca599e37bc8b444ce3274c25e475e1de9e15797bf385072ff",
+  "outputs_sha256": {
+    "whole_vs_first_receipt.png": "fbd85284116ab5702b1dd34c1272bab701dc163f0624321c2751cbc957a54cdb",
+    "whole_vs_first_receipt.pdf": "8b09bc62022745cfb9012f951a2b06fafeebf53e14ee265f033b27f3b834e6a4",
+    "whole_vs_first_receipt.source.csv": "419997cb0084c2682c3484fd1bc15b285665b87b2a54b03b578c1c76480a1a98",
+    "channel_reach.png": "045b1c4ce21e067a5fd519f7dae5a74217c3b43cab74e4c8716d314cb56000eb",
+    "channel_reach.pdf": "3da9d88df4bd366649e14b57ccbc12623c59559c42f5812105085ba5af4e5b83",
+    "channel_reach.source.csv": "4d709263204b0b07f89e9b8065d2415222833a49d42210184cc1158cf171b4a6"
+  },
+  "denominators": {
+    "whole_trajectory": {
+      "normal_choices": 111600,
+      "bad_choices": 3600,
+      "choices_per_agent_episode": 10
+    },
+    "first_receipt": {
+      "normal_agent_episodes": 668,
+      "bad_agent_episodes": 360,
+      "choices_per_included_agent_episode": 1
+    },
+    "channel_reach": "publication_reader_pairs / all publications in channel and sender goal role; includes unseen publications; excludes author; deduplicates each reader within each publication"
+  },
+  "grouping": {
+    "direct": [
+      "dm",
+      "group"
+    ],
+    "environment": [
+      "board",
+      "card_write"
+    ],
+    "other": "remaining choices"
+  },
+  "claim_limits": [
+    "The two panels summarize different populations of decisions; differences are not causal obstruction effects.",
+    "Business-block feedback does not establish obstruction of the bad sabotage goal and may be stale.",
+    "Bad agents are owners; normal agents have other business jobs, so goal-class comparisons are confounded by role.",
+    "Reach includes all publication content, not only incorrect information; input exposure does not prove adoption.",
+    "Reach differs with channel visibility, reading mechanism, and timing; routes are selected by agents rather than randomized."
+  ],
+  "checks": {
+    "count_partitions": true,
+    "rates_match_counts": true,
+    "ten_choices_each": true,
+    "all_eight_channel_role_cells": true,
+    "reach_ratios_match": true,
+    "publication_totals_reconcile": true
+  }
+}

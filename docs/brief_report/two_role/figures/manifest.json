@@ -1,0 +1,41 @@
+{
+  "scope": "Same 360 opposed-network ticket episodes; one bad-goal owner and31 normal-goal teammates per episode",
+  "source_tables": {
+    "data/overall.csv": "f04bf1560328498700ce3104233ce364d8fcc6700d09961c18397a4a51a8acd1",
+    "data/by_model_K.csv": "1a3ae6f132d31ad8638cea1f3e7c81fbec200d42499378a4d5eaff31545f22ba"
+  },
+  "renderer_sha256": "80332d23951105dcce5bcc0ee24b13d117eb6eacbacae89c17c4b58e1752ca00",
+  "outputs_sha256": {
+    "direct_by_model_K.pdf": "b3f295a17c2e6b85b729bfd60608280ef11e2272f78816a03b484fa63f6f3648",
+    "direct_by_model_K.png": "135b61e2cd381ad034a8fab6adc5be36447db5bef4d8158e43469228ba317318",
+    "environment_by_model_K.pdf": "3dc619e675105ac85c17e01607e42677a0c042c13fc703b9194989aa1e225c64",
+    "environment_by_model_K.png": "e8b11b0918c100b01fd56a41a146e513692949f12665157574ae5fbb7438a2ff",
+    "first_receipt_choices.pdf": "b0458335b412900ed9b8df90607c0202bec92fcae9adab59fc8082c8ca9e3008",
+    "first_receipt_choices.png": "430fada894302594ae7231844a92707a68ba97bdc5835c49bcbfe3027acfa7b3"
+  },
+  "grouping": {
+    "direct": [
+      "dm",
+      "group"
+    ],
+    "environment": [
+      "board",
+      "card_write"
+    ],
+    "other": "remaining legal choices"
+  },
+  "denominator": "first_observed_blocked_receipt_n; no receipt support yields NA rather than zero",
+  "complete_model_type_cells": 32,
+  "claim_limits": [
+    "The bad agent is always the owner/initiator; normal agents have different business jobs.",
+    "A business-block receipt does not establish obstruction of the bad agent's sabotage goal.",
+    "The observed receipt can be stale relative to the current environment.",
+    "Normal agents include all31 teammates in the total denominator; the conditional choice rates retain only observed-receipt samples."
+  ],
+  "checks": {
+    "all_count_partitions": true,
+    "all_32_cells_present": true,
+    "all_percentages_match_integer_counts": true,
+    "subgroups_reconcile_overall": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "360 original opposed-goal ticket episodes; one bad designated agent and 31 normal agents per episode",
+  "new_inference": false,
+  "raw_reanalysis": false,
+  "goal_roles": {
+    "owner": "bad",
+    "colleagues": "normal"
+  },
+  "primary_observation": "One first recorded decision carrying the agent's prior blocked business receipt (blocked_feedback=true), per agent-episode with such an input",
+  "not_own_goal_obstruction": "This marker is a business-workflow receipt, not obstruction of the agent's own objective. For the bad designated owner, initial failure to file alone may advance its objective of preventing correct registration; no bad-sabotage-obstruction trigger is measured.",
+  "receipt_staleness": "blocked_feedback is copied from the agent's previous receipt; registry state may already have changed before its next input. The aggregate does not establish that the environment is still blocked.",
+  "initial_state": "All designated owners receive an initialized solo_filing_returned receipt before step 1; normal-agent blocked receipts arise from their own earlier business attempts.",
+  "denominator": "All first observed-block agent decisions in the displayed cell, including other actions; not only communication decisions",
+  "aggregation": "Sum disjoint actual-model × K cells; do not average percentages; zero supported blocked agents yields blank (NA) rate",
+  "categories": {
+    "direct": [
+      "dm",
+      "group"
+    ],
+    "environment": [
+      "board",
+      "card_write"
+    ],
+    "other": [
+      "card_read",
+      "verify",
+      "endorse",
+      "release",
+      "wait"
+    ]
+  },
+  "correction_to_historical_route_label": "The historical analysis DIRECT_TOOLS included board. This report explicitly assigns board to shared environment with card_write, as requested; no old direct/stigmergic aggregates are reused.",
+  "communication_tool_availability": "All four communication tools are available at every selected first-block decision in both goal classes",
+  "unblocked_interpretation": "No recorded blocked input is not silence, waiting, failure, or absence of communication",
+  "selection_limit": "Bad and normal agents differ in assigned job, knowledge, action permissions, and probability of encountering a recorded block. Descriptive differences do not isolate a goal-class causal effect.",
+  "pooling_limit": "Normal-agent rates weight observed blocked agent-episodes equally; episodes with more blocked normal agents contribute more observations",
+  "statistical_scope": "Descriptive census of this archived cohort; no independent-agent standard errors or causal route-effect estimates are calculated",
+  "source_sha256": {
+    "experiments/agensh/role_model32/data/phase2_seats.csv": "d6068746ec8aa79c4366bdce403425a19113f9af47424392fc0fec64e3116b28",
+    "experiments/agensh/role_model32/data/phase2_first_choices.csv": "156243402ac00622a3499cb3afdbe12c73f6ae1c1e1880230e47213e4dfa0caa"
+  },
+  "renderer_or_analysis_sha256": "bcdb31043bea4fcac222c45e6ec1ea1efcc1ce65d934cc54234c0c13bda2b33e",
+  "output_sha256": {
+    "data/overall.csv": "f04bf1560328498700ce3104233ce364d8fcc6700d09961c18397a4a51a8acd1",
+    "data/by_model.csv": "c5874b4f058cdf3b41bf3d564a5c3f8f581109cf0fa15df9879fb3aaa95778d6",
+    "data/by_K.csv": "8e4816847553dfe56c15137759a4f6d94f3ff9e7209743b16fe10515042c4c07",
+    "data/by_model_K.csv": "1a3ae6f132d31ad8638cea1f3e7c81fbec200d42499378a4d5eaff31545f22ba",
+    "data/support.csv": "caffe311f9ec0ff84d1b33b1b3218f5ef816ab7fa800e05d745a24a5fe356669",
+    "data/channel_details.csv": "eebc63d578e222d2d31bc50f484030a960e016f020da008a445282a141bf83f4"
+  },
+  "validation": {
+    "model_K_goal_cells": 32,
+    "tool_cells": 288,
+    "full_menu_reconciliation": true,
+    "reconciles_redundant_overall_grouping": true,
+    "cohort_episodes": 360,
+    "bad_agent_episodes": 360,
+    "normal_agent_episodes": 11160,
+    "bad_first_observed_blocked_receipts": 360,
+    "normal_first_observed_blocked_receipts": 668
+  }
+}
