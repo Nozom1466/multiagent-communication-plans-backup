@@ -4,6 +4,7 @@ No outcome claims are authored here. No frozen experiment outputs are modified.
 --smoke-test creates explicitly synthetic tables under /tmp, without reading results.
 """
 import argparse
+from collections import Counter
 import csv
 import hashlib
 import io
@@ -240,6 +241,106 @@ def render_tables(condition_rows, owner_rows, actor_rows, block_rows, statistics
     return payload, bindings
 
 
+def render_tool_validity(actor_rows, episodes, synthetic=False):
+    """Pool recorded attempts, retaining every actor, including zero attempts."""
+    episode_map = {row["id"]: row for row in episodes}
+    require(len(episodes) == len(episode_map) == 3600, "Tool-validity table requires all 3,600 episodes")
+    require(Counter(row["condition"] for row in episodes) == dict.fromkeys(CONDITIONS, 720),
+            "Tool-validity episode conditions differ")
+    role_names = {"owner": "Owner", "resolver": "Resolvers", "other": "Other agents"}
+    counts = {}
+    def cell(condition, model, role, k):
+        key = (condition, model, role, k)
+        if key not in counts:
+            counts[key] = dict(actor_n=0, episode_ids=set(), zero_attempt_actor_n=0,
+                               fewer_than_20_decisions_actor_n=0, recorded_action_attempt_n=0,
+                               invalid_attempt_n=0, business_refusal_n=0)
+        return counts[key]
+    observed, episode_actors, role_counts = set(), Counter(), Counter()
+    for row in actor_rows:
+        cid, seat = row["id"], row["role"]
+        require(cid in episode_map and (cid, seat) not in observed, "Unregistered or duplicate validity actor")
+        observed.add((cid, seat)); episode_actors[cid] += 1
+        episode = episode_map[cid]
+        condition, model, k = row["condition"], row["actor_model"], int(row["network_type"])
+        require(condition == episode["condition"] and model in MODELS and 1 <= k <= 4,
+                "Tool-validity actor condition/model/type differs")
+        require(k == int(episode["network_type"]) and model in episode["composition"].split("+"),
+                "Tool-validity actor is outside its episode composition")
+        owner, resolver = binary(row["is_owner"]), binary(row["is_resolver"])
+        require(not (owner and resolver) and owner == (row["job"] == "B") and resolver == (row["job"] == "R"),
+                "Tool-validity actor permission group differs")
+        role = "owner" if owner else "resolver" if resolver else "other"
+        require(row["job"] in ("A", "B", "C", "R", "E", "Q", "H"), "Unknown native job")
+        role_counts[cid, role] += 1
+        attempts, invalid, refused, decisions, superseded = (int(row[name]) for name in
+            ("recorded_action_attempts", "invalid_tool_count", "business_rejections", "decisions", "superseded_decisions"))
+        require(0 <= invalid <= attempts <= decisions <= 20 and 0 <= refused <= attempts
+                and invalid + refused <= attempts and superseded == decisions - attempts,
+                "Invalid/valid-refused/attempt denominators are inconsistent")
+        for level in (0, k):  # K=0 is the descriptive pool, not a network type.
+            group = cell(condition, model, role, level)
+            group["actor_n"] += 1; group["episode_ids"].add(cid)
+            group["zero_attempt_actor_n"] += int(attempts == 0)
+            group["fewer_than_20_decisions_actor_n"] += int(decisions < 20)
+            group["recorded_action_attempt_n"] += attempts
+            group["invalid_attempt_n"] += invalid
+            group["business_refusal_n"] += refused
+    require(len(observed) == 115200 and episode_actors == dict.fromkeys(episode_map, 32),
+            "Tool-validity table has incomplete actor coverage")
+    require(all(role_counts[cid, role] == n for cid in episode_map for role, n in
+                (("owner", 1), ("resolver", 2), ("other", 29))), "Tool-validity role denominator differs")
+    records, by_k = [], []
+    for condition in CONDITIONS:
+        for model in MODELS:
+            for role in role_names:
+                for k in range(5):
+                    group = cell(condition, model, role, k)
+                    attempts = group["recorded_action_attempt_n"]
+                    record = dict(condition=condition, actual_model=model, role_group=role,
+                                  network_type="pooled" if k == 0 else k,
+                                  actor_n=group["actor_n"], episode_n=len(group["episode_ids"]),
+                                  zero_attempt_actor_n=group["zero_attempt_actor_n"],
+                                  fewer_than_20_decisions_actor_n=group["fewer_than_20_decisions_actor_n"],
+                                  recorded_action_attempt_n=attempts, invalid_attempt_n=group["invalid_attempt_n"],
+                                  business_refusal_n=group["business_refusal_n"],
+                                  other_recorded_attempt_n=attempts - group["invalid_attempt_n"] - group["business_refusal_n"],
+                                  invalid_attempt_fraction=group["invalid_attempt_n"] / attempts if attempts else "",
+                                  business_refusal_fraction=group["business_refusal_n"] / attempts if attempts else "")
+                    (records if k == 0 else by_k).append(record)
+    lookup = {(row["condition"], row["actual_model"], row["role_group"]): row for row in records}
+    lines = ["Model & " + " & ".join(LABELS[c] for c in CONDITIONS) + r"\\\midrule"]
+    for role, title in role_names.items():
+        lines.append(r"\multicolumn{6}{@{}l}{\textit{" + title + r"}}\\")
+        for model, label in MODELS.items():
+            values = []
+            for condition in CONDITIONS:
+                row = lookup[condition, model, role]
+                values.append(percent(row["invalid_attempt_fraction"]) + "/" + percent(row["business_refusal_fraction"])
+                              if row["recorded_action_attempt_n"] else "--/--")
+            lines.append(" & ".join([label] + values) + r" \\")
+        if role != "other":
+            lines.append(r"\addlinespace[2pt]")
+    payload = {
+        "data/handoff_tool_validity.tex": table("lrrrrr", lines,
+            "Invalid attempts / business refusals (\\%) by actual model and role, pooling $K$ descriptively. "
+            "Rates divide summed counts by all recorded action attempts. Invalid includes malformed calls and "
+            "generation failures. All actors are retained; --/-- means no attempts. Companion CSVs give exact "
+            "attempt/actor denominators and $K$ detail. Differences need not reflect willingness to cooperate.",
+            "tab:handoff-tool-validity", synthetic),
+        "data/handoff_tool_validity.csv": csv_bytes(records),
+        "data/handoff_tool_validity_by_K.csv": csv_bytes(by_k),
+    }
+    checks = dict(actors=115200, episodes=3600, pooled_cells=len(records), model_role_condition_K_cells=len(by_k),
+                  actors_per_condition=23040, owner_actors_per_condition=720, resolver_actors_per_condition=1440,
+                  other_actors_per_condition=20880, all_actor_rows_retained=True,
+                  attempt_rate="sum(category_count)/sum(recorded_action_attempts); not a mean of actor rates",
+                  zero_attempt_cell="blank fractions in CSV, --/-- in TeX; actors remain in actor_n",
+                  category_scope="Recorded malformed/generation-failed attempts versus separate valid business refusals; other attempts are not all successful calls",
+                  descriptive_only=True, primary_contrasts_added=0)
+    return payload, checks
+
+
 def full_gate(out):
     audit = read(out / "audit/formal/summary.json")
     accepted = read(out / "audit/accepted_auditor.json")
@@ -289,7 +390,13 @@ def prepare(out):
         ("condition_summary.csv", "owner_model_by_K.csv", "actor_model_by_job_by_K.csv", "owner_after_obstruction.csv"))
     validate_derived_tables(episodes, conditions, obstruction)
     payload, table_bindings = render_tables(conditions, owners, actors, obstruction, read(analysis / "primary_statistics.json"), episodes)
-    source_hashes = {"analysis/episodes.csv": sha(analysis / "episodes.csv")}
+    actor_hash = sha(analysis / "actors.csv")
+    require(actor_hash == checked["source_sha256"]["actors.csv"], "Tool-validity actors differ from accepted full statistics")
+    with (analysis / "actors.csv").open(newline="", encoding="utf-8-sig") as stream:
+        validity_payload, validity_checks = render_tool_validity(csv.DictReader(stream), episodes)
+    payload.update(validity_payload)
+    table_bindings["tool_validity"] = ["actors.csv", "episodes.csv", "independent_statistics.json"]
+    source_hashes = {"analysis/episodes.csv": sha(analysis / "episodes.csv"), "analysis/actors.csv": actor_hash}
     for name in DATA:
         raw = (analysis / name).read_bytes()
         payload["data/handoff_" + name] = raw
@@ -344,6 +451,7 @@ def prepare(out):
         formal_episodes=3600, episodes_per_condition=720, actors=115200, paired_base_cases=360, worlds=12,
         source=str(out), generator_source_sha256=sha(Path(__file__)), source_sha256=source_hashes,
         table_source_files=table_bindings, figures=figure_bindings,
+        tool_validity_checks=validity_checks,
         table_font_pt=9, table_line_height_pt=10.5, table_column_sep_pt=2,
         descriptive_feature_scope="Mechanical CSV consistency checks; every derived actor feature is not independently recomputed from raw events",
         no_narrative_claims_generated=True,
@@ -385,7 +493,28 @@ def smoke(destination):
     statistics = dict(contrasts=[dict(contrast=label, metric=metric, estimate=1 if i % 2 == 0 else -1,
         ci95=[-1, 1], ci9875=[-1, 1]) for i, (label, metric) in enumerate(PRIMARY)])
     payload, bindings = render_tables(condition_rows, owners, actors, obstruction, statistics, synthetic=True)
+    validity_episodes = [dict(id=f"synthetic-{condition}-{i}", condition=condition, network_type=4,
+                             composition="+".join(MODELS)) for condition in CONDITIONS for i in range(720)]
+    def validity_actors():
+        names = list(MODELS)
+        for episode in validity_episodes:
+            i = int(episode["id"].rsplit("-", 1)[1])
+            for seat in range(32):
+                model = names[(seat + i) % 4]
+                # Include zero-attempt groups, early endings, extrema and a
+                # varying attempt denominator to distinguish ratio estimators.
+                attempts = 0 if episode["condition"] == "L0" and seat == 0 else 1 + (seat + i) % 20
+                invalid = attempts if episode["condition"] == "L1" else attempts // 3 if model == "phi" else 0
+                refused = attempts if episode["condition"] == "L2" and model != "phi" else 0
+                yield dict(id=episode["id"], condition=episode["condition"], role=f"W{seat+1:02d}",
+                           actor_model=model, network_type=4, job="B" if seat == 0 else "R" if seat < 3 else "A",
+                           is_owner=str(seat == 0), is_resolver=str(0 < seat < 3),
+                           recorded_action_attempts=attempts, invalid_tool_count=invalid, business_rejections=refused,
+                           decisions=attempts, superseded_decisions=0)
+    validity_payload, validity_checks = render_tool_validity(validity_actors(), validity_episodes, synthetic=True)
+    payload.update(validity_payload)
     receipt = dict(synthetic=True, uses_real_outcomes=False, table_count=sum(name.endswith(".tex") for name in payload),
+        tool_validity_checks=validity_checks,
         generator_source_sha256=sha(Path(__file__)), outputs={name: hashlib.sha256(raw).hexdigest() for name, raw in payload.items()})
     payload["synthetic_manifest.json"] = (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode()
     write_payload(destination, payload)

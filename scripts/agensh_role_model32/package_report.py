@@ -52,6 +52,7 @@ HANDOFF_SPEC = {
     "audit": ("freeze.json", "calibration_certificate.json", "calibration_cost.json", "formal_release.json",
               "audit/calibration/summary.json", "audit/formal/summary.json", "audit/formal/regression_tests.json", "audit/accepted_auditor.json",
               "audit/secondary_feature_checks/verification-20261129-v1.json",
+              "audit/secondary_feature_checks/validity-counts-20261129-v1.json",
               "accounting/summary.json", "accounting/allocations.json", "accounting/controller_cleanup_history.json",
               "allocation_updates.json", "formal_jobs.json", "formal_recovery_jobs.json", "calibration_jobs.json",
               "analysis_jobs.json", "audit/jobs.json", "operations_jobs.json"),
