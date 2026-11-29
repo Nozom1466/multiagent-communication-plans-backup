@@ -26,3 +26,10 @@ Later snapshots supplement this one. Completed scientific failures are retained.
 
 - `calibration-v1-terminal.tar.zst`: the full first-calibration directory after all five allocations ended, including sixteen accepted episodes and the retained incomplete Phi attempt. Four of the twenty registered cases remain unaccepted; this is not a claim that all twenty succeeded or finished. The corrected eighty-case pilot is separate.
 - `main-v2-registration.tar.zst`: the exact frozen v2 source, analysis registration, 12,060 formal case specifications, eighty pilot specifications, resource allocation and actual private-prompt/tool inventory. This archive has no v2 outcome data. Its runtime freeze is `6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc`.
+
+## Closed v2 pilot shards
+
+- `pilot-v2-c0-qwen-closed.tar.zst`: all sixteen Qwen pilot episodes, all their attempts and closed service/scheduler logs; 141 files and 1,169,518,073 uncompressed bytes.
+- `pilot-v2-c4-all-models-closed.tar.zst`: all sixteen four-family pilot episodes, all their attempts and closed service/scheduler logs; 147 files and 1,134,937,891 uncompressed bytes.
+
+Both shards passed all 192 accepted-evidence file hashes across their 32 cases. Every archive member was independently rehashed and the source inventories were unchanged before and after packaging. These are engineering pilots, not formal findings. The other pilot shards and formal outcomes are not included in these two snapshots. Each accompanying remote-verification file, when present, identifies the exact GitHub commit downloaded and checked.

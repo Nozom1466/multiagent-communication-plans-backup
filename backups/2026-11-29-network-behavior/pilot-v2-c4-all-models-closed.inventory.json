@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "label": "pilot-v2-c4-all-models-closed",
+  "created_at": 1795969888.4205225,
+  "roots": [
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/logs/11324540-1946579a9e",
+    "results/agensh/network_behavior32/main-v2/pilot/shards/4",
+    "results/agensh/network_behavior32/main-v2/slurm/11324540_4.log"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 147,
+  "uncompressed_member_bytes": 1134937891,
+  "archive_bytes": 8076069,
+  "archive_sha256": "443726351f7423f5096fcf24999b511b4fafea71585d4f58f32af1ce9855452b",
+  "parts": [
+    {
+      "file": "pilot-v2-c4-all-models-closed.tar.zst",
+      "bytes": 8076069,
+      "sha256": "443726351f7423f5096fcf24999b511b4fafea71585d4f58f32af1ce9855452b"
+    }
+  ],
+  "member_manifest": {
+    "file": "pilot-v2-c4-all-models-closed.members.json.gz",
+    "sha256": "598fe92c08e5de3d7a051845159d4c2e81c4b0b0323e243ed221c5c8b09355e5"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
