@@ -1,0 +1,59 @@
+{
+  "accepted_done_digest": "c07175c0014e59893d5f71cb695b5852287153482130578c5558675da489f4ee",
+  "archive_verified": true,
+  "case_ids": [
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-advice",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-confirm",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-fresh",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-none",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-advice",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-confirm",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-fresh",
+    "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-none",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-advice",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-confirm",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-fresh",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-none",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-advice",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-confirm",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-fresh",
+    "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-none"
+  ],
+  "closure_verified": true,
+  "files": [
+    {
+      "bytes": 19398,
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.coverage.json",
+      "sha256": "4f6bf34097dd98279d5ea3d41ead3a6242cffd3afec37a82bdbc15893a683f72"
+    },
+    {
+      "bytes": 3924,
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.inventory.json",
+      "sha256": "da4cb847815adab25ed5d4ed0a83972719e260034e158dd69dc9b747b60e4c79"
+    },
+    {
+      "bytes": 13103,
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.members.json.gz",
+      "sha256": "e2405c4e24ee0941ab08777681c02ea0c6ece5f8ecf9adb4fcda13c70ca710de"
+    },
+    {
+      "bytes": 65986,
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.source.json",
+      "sha256": "a349ce9a00dea2984a32718cd851d3add73666a360139d9da12cd106a7335293"
+    },
+    {
+      "bytes": 10010424,
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.tar.zst",
+      "sha256": "de266ce17e8434eca6e13f2bf4ed3651a149531a0fa1f0ab6aa1dda757e8a921"
+    }
+  ],
+  "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "label": "large-pilot-v3-shard-004-9ed9e2e1365e",
+  "mode": "pilot",
+  "schema_version": 1,
+  "sealed_utc": "2026-11-29T21:07:14.949329+00:00",
+  "shard": 4,
+  "snapshot_only": true,
+  "source_unchanged": true,
+  "study_complete": false
+}

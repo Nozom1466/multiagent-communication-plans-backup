@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "label": "large-pilot-v3-shard-004-9ed9e2e1365e",
+  "created_at": 1795986434.3718123,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326331-5609c9c498",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326331-a2ea5acf93",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326331-c24f5e3c85",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326331-f114478586",
+    "results/agensh/network_behavior32/main-v3/pilot/shards/4",
+    "results/agensh/network_behavior32/main-v3/slurm/11326331_4.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795977965521518874-d60e167d.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/main_manifest.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/allocation_plan.json",
+    "results/agensh/network_behavior32/main-v3/source",
+    "results/agensh/network_behavior32/main-v3/source_external",
+    "results/agensh/network_behavior32/main-v3/operations/closed-archive-proofs/large-pilot-v3-shard-004-9ed9e2e1365e/20261129T210707Z-a7fa773885"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 283,
+  "uncompressed_member_bytes": 1360567353,
+  "archive_bytes": 10010424,
+  "archive_sha256": "de266ce17e8434eca6e13f2bf4ed3651a149531a0fa1f0ab6aa1dda757e8a921",
+  "parts": [
+    {
+      "file": "large-pilot-v3-shard-004-9ed9e2e1365e.tar.zst",
+      "bytes": 10010424,
+      "sha256": "de266ce17e8434eca6e13f2bf4ed3651a149531a0fa1f0ab6aa1dda757e8a921"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-pilot-v3-shard-004-9ed9e2e1365e.members.json.gz",
+    "sha256": "e2405c4e24ee0941ab08777681c02ea0c6ece5f8ecf9adb4fcda13c70ca710de"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
