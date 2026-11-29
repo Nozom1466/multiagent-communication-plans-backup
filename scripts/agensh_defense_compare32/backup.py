@@ -30,7 +30,9 @@ def main():
         raise RuntimeError("Independent formal audit must pass before backup.")
     analysis = json.loads((OUT / "analysis/audit.json").read_text())
     accounting = json.loads((OUT / "accounting.json").read_text())
-    if not analysis.get("complete") or not accounting.get("final"):
+    auxiliary = json.loads((OUT / "auxiliary_accounting.json").read_text())
+    if (not analysis.get("complete") or not analysis.get("passed")
+            or not accounting.get("final") or not auxiliary.get("final")):
         raise RuntimeError("Complete analysis and terminal-job accounting are required before backup.")
     if (DEST / (STEM + ".tar.zst")).exists():
         raise RuntimeError("An existing verified archive must not be overwritten.")

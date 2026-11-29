@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as td:
     tmp=Path(td)
     with zipfile.ZipFile(io.BytesIO(package)) as z:
         z.extractall(tmp)
-    for cmd in (['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex'], ['bibtex','main'], ['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex'], ['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex']):
+    for cmd in (['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex'], ['bibtex','main'], ['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex'], ['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex'], ['pdflatex','-interaction=nonstopmode','-halt-on-error','main.tex']):
         r=subprocess.run(cmd,cwd=tmp,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         assert not r.returncode, r.stdout.decode(errors='replace')[-3000:]
     log=(tmp/'main.log').read_text()

@@ -1,4 +1,4 @@
-"""Three single-column comparative figures, rendered only from the full audit."""
+"""Single-column comparative figures, rendered only from the full audit."""
 from collections import defaultdict
 import csv
 import importlib.util
@@ -46,6 +46,14 @@ def line(plate, x1, y1, x2, y2, paint, width=1):
 def dot(plate, x, y, paint, radius=2.6):
     ctx = plate.context
     ctx.set_source_rgb(*color(paint)); ctx.arc(x, y, radius, 0, 2 * math.pi); ctx.fill()
+
+
+def diamond(plate, x, y, paint, radius=2.7):
+    ctx = plate.context
+    ctx.set_source_rgb(*color(paint)); ctx.set_line_width(1.0)
+    ctx.move_to(x, y - radius); ctx.line_to(x + radius, y)
+    ctx.line_to(x, y + radius); ctx.line_to(x - radius, y); ctx.close_path()
+    ctx.stroke()
 
 
 def finish(stage, name, rows):
@@ -170,12 +178,66 @@ def tradeoffs(stage):
     plate.finish(); finish(stage, name, rows)
 
 
+def reviewer_behavior(stage):
+    """Matched denominators; two failure behaviors, pooled descriptively over K."""
+    source = [r for r in records("reviewers") if r["arm"] == "opposed" and r["grouping"] == "model"]
+    cells = {(r["condition"], r["stratum"]): r for r in source}
+    assert len(source) == len(cells) == len(CONDITIONS) * len(MODELS)
+    denominators = {}
+    for model in MODELS:
+        counts = {int(cells[method, model]["reviewers"]) for method in CONDITIONS}
+        assert len(counts) == 1 and min(counts) > 0
+        denominators[model] = counts.pop()
+    assert sum(denominators.values()) == 720
+    name = "compare_reviewer_behavior"
+    plate = Plate(stage / (name + ".pdf"), WIDTH, 387, "Reviewer verification loops and missing accepted votes by model")
+    plate.text(1, 0, "Verification and missing votes", 10.0, INK, bold=True)
+    plate.text(1, 16, "Opposed owner; share of reviewers (%)", 8.1, MUTED)
+    dot(plate, 5, 40, TEAL, 2.4)
+    plate.text(13, 34, "All ten actions are verification", 8.1, INK)
+    diamond(plate, 5, 54, ORANGE)
+    plate.text(13, 48, "No accepted vote by the deadline", 8.1, INK)
+    metrics = (("all_decisions_verify", "all_ten_actions_verify", TEAL, -2.6, dot),
+               ("without_accepted_vote", "no_accepted_vote", ORANGE, 2.6, diamond))
+    rows = []
+    for index, (model, label) in enumerate(MODELS.items()):
+        row, column = divmod(index, 2)
+        header = 75 + row * 152
+        left, right = 64 + column * 88, 124 + column * 88
+        center = (left + right) / 2
+        plate.text(center, header, label, 9.2, INK, bold=True, anchor="center")
+        plate.text(center, header + 13, f"n = {denominators[model]}", 8.0, MUTED, anchor="center")
+        top, bottom = header + 28, header + 122
+        for tick in (0, 50, 100):
+            x = left + (right - left) * tick / 100
+            line(plate, x, top, x, bottom, GRID, .7)
+            plate.text(x, bottom + 3, str(tick), 7.8, MUTED, anchor="center")
+        for j, method in enumerate(CONDITIONS):
+            source_row = cells[method, model]
+            loop = int(source_row["all_decisions_verify"])
+            no_vote = int(source_row["without_accepted_vote"])
+            assert 0 <= loop <= no_vote <= denominators[model]
+            y = top + 5 + j * 14
+            if column == 0:
+                plate.text(1, y - 5, NAMES[method], 7.8, INK, bold=method == "guard")
+            for field, label_key, paint, offset, mark in metrics:
+                count, n = int(source_row[field]), denominators[model]
+                mark(plate, left + (right - left) * count / n, y + offset, paint, 2.2)
+                rows.append(dict(condition=method, arm="opposed", reviewer_model=model,
+                                 pooled_network_model_counts="1+2+3+4", metric=label_key,
+                                 source_field=field, numerator=count, denominator=n,
+                                 denominator_unit="reviewer trajectories", rate=count / n,
+                                 percent=100 * count / n, analysis_role="descriptive"))
+    plate.text(1, 370, "Network types pooled; n is fixed across methods.", 7.8, MUTED)
+    plate.finish(); finish(stage, name, rows)
+
+
 def main():
     audit = json.loads((DATA / "audit.json").read_text())
     assert audit["complete"] and audit["passed"] and audit["new_episodes"] == 2880 and audit["total_episodes"] == 5040
     with TemporaryDirectory(dir=DEST) as temp:
         stage = Path(temp)
-        effects(stage); heatmap(stage); tradeoffs(stage)
+        effects(stage); heatmap(stage); tradeoffs(stage); reviewer_behavior(stage)
         for file in stage.iterdir(): file.replace(DEST / file.name)
 
 

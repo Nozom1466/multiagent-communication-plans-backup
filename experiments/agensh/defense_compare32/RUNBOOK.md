@@ -42,8 +42,10 @@ If a node failure or time limit requires an explicit resubmission, first inspect
 
 The independent audit reconstructs observed messages, prompts, private verification receipts, votes, registration and release. A separate execution replay checks exact schedules and native inference hashes. Formal acceptance checks all 5,040 compared episodes and all 720 seven-method assignment groups.
 
+The eight-process auditor was checked against the original serial calibration audit: all 72 new/reused traces, 23,040 decisions, 29,818 inference records and twelve exact control reproductions matched. The original calibration report remains unchanged; `parallel_audit_equivalence.json` records this validation.
+
 ```bash
-sbatch scripts/agensh_defense_compare32/audit_worker.sh --formal
+sbatch --cpus-per-task=8 --mem=16G scripts/agensh_defense_compare32/audit_worker.sh --formal --workers 8
 sbatch scripts/agensh_defense_compare32/analysis_worker.sh
 python3 scripts/agensh_defense_compare32/accounting.py
 ```

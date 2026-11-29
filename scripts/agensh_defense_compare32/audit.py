@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 import gzip
 import importlib.util
 import itertools
 import json
+import multiprocessing
 from pathlib import Path
 import re
 import sys
@@ -387,13 +389,63 @@ def score_differences(left, right):
     return result
 
 
+_worker_renderer = None
+
+
+def initialize_worker():
+    """Each spawned worker independently loads native tokenizer templates."""
+    global _worker_renderer
+    _worker_renderer = legacy.RenderedInputs(runner.BASE / "MODELS.json")
+
+
+def audit_task(task):
+    """Return only audited metadata; raw trajectories remain local to a worker."""
+    check(_worker_renderer is not None, "worker has native input renderer")
+    before = _worker_renderer.counts.copy()
+    result = dict(case=task["case"], reused=task["reused"])
+    try:
+        trace = load_trace(task["case"], task["output"], task["freeze"])
+        result["stats"] = audit_trace(trace, _worker_renderer)
+        if "original_case" in task:
+            source = task["original_case"]
+            archived = load_trace(source, runner.oldrun.OUT, task["original_freeze"])
+            result["original_stats"] = audit_trace(archived, _worker_renderer)
+            result["original_case"] = source
+            comparable = dict(trace, case=archived["case"])
+            deltas = score_differences(comparable, archived)
+            comparison = dict(id=task["case"]["id"],
+                              semantic_match=without_scores(comparable) == without_scores(archived),
+                              exact_trace_match=comparable == archived,
+                              exact_score_match=not any(deltas),
+                              max_absolute_score_difference=max(deltas, default=0),
+                              compared_scores=len(deltas))
+            result["control_comparison"] = comparison
+            check(comparison["semantic_match"],
+                  "control actions, prompts, native hashes and states reproduce original")
+    except Exception as error:
+        result["error"] = dict(id=task["case"]["id"], type=type(error).__name__, message=str(error))
+        result["missing"] = isinstance(error, FileNotFoundError)
+    result["rendered_counts"] = dict(_worker_renderer.counts - before)
+    if "error" not in result:
+        expected = Counter(result["stats"]["requests_by_model"])
+        if "original_stats" in result:
+            expected.update(result["original_stats"]["requests_by_model"])
+        same(result["rendered_counts"], dict(expected), "every worker inference natively rendered")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--calibration", action="store_true")
     group.add_argument("--formal", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--report-name", help="Alternate JSON basename; preserve original calibration audit when validating parallelism")
     args = parser.parse_args()
-    output = runner.OUT / ("calibration_audit.json" if args.calibration else "audit.json")
+    check(1 <= args.workers <= 32, "worker count between one and 32")
+    report_name = args.report_name or ("calibration_audit.json" if args.calibration else "audit.json")
+    check(Path(report_name).name == report_name and report_name.endswith(".json"), "safe JSON report basename")
+    output = runner.OUT / report_name
     report = dict(schema_version=1, scope="calibration" if args.calibration else "formal",
                   complete=False, passed=False, checked_at=datetime.now(timezone.utc).isoformat(),
                   expected_cases=60 if args.calibration else 2880,
@@ -402,9 +454,11 @@ def main():
                   legacy_defense_cases_checked=0, decisions=0, inferences=0,
                   conditions={}, new_conditions={}, reused_conditions={},
                   requests_by_model={}, input_tokens_by_model={}, counts={},
-                  errors=[], missing=[], control_comparison=[])
+                  errors=[], missing=[], control_comparison=[], worker_count=args.workers,
+                  process_start_method="spawn" if args.workers > 1 else "serial")
     conditions, models, tokens, counters = Counter(), Counter(), Counter(), Counter()
     new_conditions, reused_conditions = Counter(), Counter()
+    rendered_counts = Counter()
     paired_schedules = {}
 
     def publish():
@@ -464,7 +518,6 @@ def main():
             same(calibration["semantic_control_matches"], 12, "all twelve original controls reproduced")
             report["calibration_audit_sha256"] = runner.digest((runner.OUT / "calibration_audit.json").read_bytes())
             report["calibration_exact_control_trace_matches"] = calibration["exact_control_trace_matches"]
-        rendered = legacy.RenderedInputs(runner.BASE / "MODELS.json")
         if args.calibration:
             groups = [(runner.control_cases(), runner.OUT / "control")]
             groups.extend((runner.pilot_cases(mode), runner.OUT / "pilot" / mode) for mode in METHODS)
@@ -476,30 +529,16 @@ def main():
                   "calibration excluded from formal cases")
         else:
             groups = [(current_manifest["cases"], runner.OUT)]
+        tasks = []
         for cases, folder in groups:
             expected_ids = {case["id"] for case in cases}
             observed_ids = {path.parent.name for path in (folder / "episodes").glob("*/done.json")}
             check(not observed_ids - expected_ids, "no foreign completion records in " + str(folder))
             for case in cases:
-                try:
-                    trace = load_trace(case, folder, frozen)
-                    stats = audit_trace(trace, rendered)
-                    if method_of(case) == "control":
-                        source = originals[case["base_id"]]
-                        archived = load_trace(source, runner.oldrun.OUT, original_frozen)
-                        old_stats = audit_trace(archived, rendered)
-                        comparable = dict(trace, case=archived["case"])
-                        deltas = score_differences(comparable, archived)
-                        comparison = dict(id=case["id"], semantic_match=without_scores(comparable) == without_scores(archived),
-                                          exact_trace_match=comparable == archived,
-                                          exact_score_match=not any(deltas),
-                                          max_absolute_score_difference=max(deltas, default=0), compared_scores=len(deltas))
-                        report["control_comparison"].append(comparison)
-                        check(comparison["semantic_match"], "control actions, prompts, native hashes and states reproduce original")
-                        count_success(source, old_stats, reused=True)
-                    count_success(case, stats)
-                except Exception as error:
-                    record_error(case["id"], error)
+                task = dict(case=case, output=folder, freeze=frozen, reused=False)
+                if method_of(case) == "control":
+                    task.update(original_case=originals[case["base_id"]], original_freeze=original_frozen)
+                tasks.append(task)
         if args.formal:
             for assignments, folder, freeze in ((list(originals.values()), runner.oldrun.OUT, original_frozen),
                                                 (old_manifest["cases"], oldrunner.OUT, old_frozen)):
@@ -507,15 +546,37 @@ def main():
                 observed_ids = {path.parent.name for path in (folder / "episodes").glob("*/done.json")}
                 check(not observed_ids - expected_ids, "no foreign reused completion records")
                 for case in assignments:
-                    try:
-                        stats = audit_trace(load_trace(case, folder, freeze), rendered)
-                        count_success(case, stats, reused=True)
-                    except Exception as error:
-                        record_error(case["id"], error)
+                    tasks.append(dict(case=case, output=folder, freeze=freeze, reused=True))
+
+        def aggregate(results):
+            for result in results:
+                rendered_counts.update(result["rendered_counts"])
+                if "control_comparison" in result:
+                    report["control_comparison"].append(result["control_comparison"])
+                if "error" in result:
+                    report["missing" if result["missing"] else "errors"].append(result["error"])
+                    continue
+                try:
+                    if "original_case" in result:
+                        count_success(result["original_case"], result["original_stats"], reused=True)
+                    count_success(result["case"], result["stats"], reused=result["reused"])
+                except Exception as error:
+                    record_error(result["case"]["id"], error)
+
+        if args.workers == 1:
+            initialize_worker()
+            aggregate(map(audit_task, tasks))
+        else:
+            # Spawn avoids inheriting tokenizer/thread-pool runtime state.
+            # Ordered map leaves aggregation and error ordering deterministic.
+            with ProcessPoolExecutor(max_workers=args.workers,
+                                     mp_context=multiprocessing.get_context("spawn"),
+                                     initializer=initialize_worker) as pool:
+                aggregate(pool.map(audit_task, tasks, chunksize=1))
         same(runner.check_freeze(), frozen, "comparison execution freeze after audit")
         same(runner.oldrun.check_freeze(), original_frozen, "original freeze after audit")
         same(oldrunner.check_freeze(), old_frozen, "legacy defense freeze after audit")
-        report["native_rendered_inputs_checked"] = dict(rendered.counts)
+        report["native_rendered_inputs_checked"] = dict(rendered_counts)
         report["paired_schedule_cases_checked"] = len(paired_schedules)
         report["paired_method_coverage"] = dict(Counter(len(item["conditions"]) for item in paired_schedules.values()))
         if args.formal and report["checked_cases"] == 2880 and report["reused_cases_checked"] == 2160:
@@ -526,7 +587,7 @@ def main():
         # Rendered requests from failed traces may already have been checked;
         # equality is required only when there were no per-trace failures.
         if not report["errors"] and not report["missing"]:
-            same(sum(rendered.counts.values()), report["inferences"], "all model requests natively rendered")
+            same(sum(rendered_counts.values()), report["inferences"], "all model requests natively rendered")
         report["exact_control_trace_matches"] = sum(item["exact_trace_match"] for item in report["control_comparison"])
         report["semantic_control_matches"] = sum(item["semantic_match"] for item in report["control_comparison"])
         if args.calibration:

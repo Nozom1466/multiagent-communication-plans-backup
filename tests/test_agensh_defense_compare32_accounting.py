@@ -76,6 +76,14 @@ class AccountingTest(unittest.TestCase):
             self.assertFalse(result["counted_in_inference_gpu_hours"])
             self.assertEqual(result["gpu_hours_by_stage"], {"audit": 60 / 3600})
 
+    def test_live_queue_filters_unrelated_jobs_and_handles_purged_job_ids(self):
+        live = "600_4|RUNNING|node\n999_1|PENDING|(Dependency)\n700|RUNNING|node\n"
+        with patch.object(accounting.subprocess, "check_output", return_value=live):
+            command, rows = accounting.queue_snapshot({"600": "formal", "800": "audit"})
+        self.assertIn("--user", command)
+        self.assertNotIn("--jobs", command)
+        self.assertEqual(rows, ["600_4|RUNNING|node"])
+
 
 if __name__ == "__main__":
     unittest.main()

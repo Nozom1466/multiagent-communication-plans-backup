@@ -123,6 +123,16 @@ def parse_allocations(raw, stages):
     return rows, duplicate_rows, allocated
 
 
+def queue_snapshot(stages):
+    # Finished jobs eventually leave slurmctld's cache. Querying them by ID
+    # then errors, whereas absence from this user's live queue is well-defined.
+    command = ["squeue", "--noheader", "--array", "--user", str(os.getuid()),
+               "--format", "%i|%T|%R"]
+    raw = subprocess.check_output(command, text=True).strip().splitlines()
+    rows = [line for line in raw if line.partition("|")[0].partition("_")[0] in stages]
+    return command, rows
+
+
 def auxiliary_accounting(audits, analyses):
     stages = {}
     for stage, records in (("audit", audits), ("analysis", analyses)):
@@ -139,9 +149,7 @@ def auxiliary_accounting(audits, analyses):
                "JobIDRaw,JobID%45,State%35,ElapsedRaw,AllocTRES%200,Restarts,Submit,Start,End,NodeList%60,ExitCode"]
     raw = subprocess.check_output(command, text=True,
                                  env={**os.environ, "TZ": "UTC", "SLURM_TIME_FORMAT": "standard"})
-    queue_command = ["squeue", "--noheader", "--array", "--jobs", ",".join(stages),
-                     "--format", "%i|%T|%R"]
-    queue = subprocess.check_output(queue_command, text=True).strip().splitlines()
+    queue_command, queue = queue_snapshot(stages)
     rows, duplicates, _ = parse_allocations(raw, stages)
     missing_jobs = sorted(set(stages) - {row["parent"] for row in rows})
     gpu_seconds = Counter()
@@ -189,9 +197,7 @@ def collect(require_complete=True):
     ]
     raw = subprocess.check_output(command, text=True,
                                   env={**os.environ, "TZ": "UTC", "SLURM_TIME_FORMAT": "standard"})
-    queue_command = ["squeue", "--noheader", "--array", "--jobs", ",".join(stages),
-                     "--format", "%i|%T|%R"]
-    queue = subprocess.check_output(queue_command, text=True).strip().splitlines()
+    queue_command, queue = queue_snapshot(stages)
     rows, duplicate_rows, allocated = parse_allocations(raw, stages)
     missing_jobs = sorted(set(stages) - {row["parent"] for row in rows})
     active = [r for r in rows if r["state"] not in TERMINAL]

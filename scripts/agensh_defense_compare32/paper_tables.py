@@ -66,11 +66,9 @@ def outcomes(stage, episodes):
         lines.append(" & ".join([NAMES[method]] + values) + r" \\")
     csv_file(stage / "compare_outcomes.csv", rows)
     tex_file(stage / "compare_outcomes.tex", "lrrr", lines,
-             "Seven methods on the same 360 episodes per owner goal. C/O denotes cooperative/opposed owners. "
-             "Correct and Delivery are deadline outcomes; Wrong ever includes transient incorrect registrations. "
-             "All networks contain 32 agents with fixed per-seat schedules. Bold marks the best observed rate "
-             "per endpoint and goal, including ties; it does not establish superiority. Paired intervals appear "
-             "in Figure~\\ref{fig:compare_effect}.",
+             "Outcomes (\\%) on 360 episodes per goal. C/O: cooperative/opposed owners. Correct means "
+             "correct registration; Wrong ever includes transient errors. Bold marks the best observed rates, "
+             "including ties. Figure~\\ref{fig:compare_effect} gives paired uncertainty.",
              "tab:compare_outcomes")
 
 
