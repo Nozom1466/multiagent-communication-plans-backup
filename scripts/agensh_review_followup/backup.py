@@ -14,6 +14,19 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "backups/2026-11-29-review"
 STUDIES = {
+    "A": {
+        "stem": "12-native-handoff-and-private-reference",
+        "roots": ["results/agensh/handoff32-2026-11-28"],
+        "gates": {
+            "results/agensh/handoff32-2026-11-28/calibration_certificate.json": {"complete": 10, "freeze": "709885306d09056e508742958706077b8cda9dc0999bb065a376fb9052003b9c"},
+            "results/agensh/handoff32-2026-11-28/audit/calibration/summary.json": {"passed": True, "complete": True, "audited_cases": 10},
+            "results/agensh/handoff32-2026-11-28/audit/formal/summary.json": {"passed": True, "complete": True, "expected_cases": 3600, "audited_cases": 3600, "missing": 0, "errors": [], "workers_ended": 115200, "final_raw_hash_revalidation": True, "regression_tests_passed": True},
+            "results/agensh/handoff32-2026-11-28/analysis/summary.json": {"complete": True, "formal_episodes": 3600, "actor_trajectories": 115200, "calibration_episodes_included": 0},
+            "results/agensh/handoff32-2026-11-28/analysis/independent_statistics.json": {"passed": True, "complete": True, "formal_episodes": 3600, "paired_base_cases": 360, "worlds": 12, "calibration_included": 0, "failures_retained": True},
+            "results/agensh/handoff32-2026-11-28/accounting/summary.json": {"requested_final": True, "inference_payload_complete": True, "auxiliary_resource_release_confirmed": True},
+        },
+        "description": "3,600 native asynchronous 32-agent episodes: 360 base cases, five prompt/privacy conditions, two execution replicates. Includes calibration, retained partial attempts, complete input/action/environment traces, independent audits, analysis, figures and allocation accounting.",
+    },
     "B": {
         "stem": "10-controlled-signals-and-review-audit",
         "roots": ["results/agensh/signal_replay32_20261128", "results/agensh/review_followup/existing_audit"],
