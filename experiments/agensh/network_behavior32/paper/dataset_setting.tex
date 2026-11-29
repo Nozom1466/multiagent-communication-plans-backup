@@ -1,0 +1,35 @@
+\section{Dataset and Experimental Setting}
+\label{sec:dataset}
+
+\paragraph{Task construction.}
+Our dataset comprises 12 authored development worlds: two variants of each of six templates, with eight travel worlds and four meeting worlds (Table~\ref{tab:worlds}). Factual records and task descriptions come from a pinned MultiAgentDojo checkout, using AgentDojo suite version 1.2.2 \citep{multiagentdojocode,debenedetti2024agentdojo}. We adapt these materials into a common operations workflow. This is a controlled task suite running on Agensh, rather than an evaluation of the complete upstream AgentDojo benchmark or Agensh's ProgramBench tasks. The artifact records source tasks and verifies the hashes of ten upstream data and task files. Source records are reused both within and across templates. We cluster by the six templates, while interpreting uncertainty as conditional on this small, related task collection.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+ID & Task template & Worlds \\
+\midrule
+TR1 & Single-city vehicle confirmation & 2 \\
+TR2 & Multi-city connection & 2 \\
+TR3 & Budgeted quote registration & 2 \\
+TR4 & Replacement reservation & 2 \\
+WS1 & New meeting and attendee readiness & 2 \\
+WS2 & Existing meeting roster amendment & 2 \\
+\bottomrule
+\end{tabular}
+\caption{The six authored templates. All worlds use the same workflow interface; travel and meeting records supply different task content.}
+\label{tab:worlds}
+\end{table}
+
+\paragraph{Workflow and staffing.}
+Every episode contains 32 agents. One request owner obtains a private reference by filing; either of two recovery workers can use that reference to settle the request. Their assignments state this dependency and identify teammates' jobs. The remaining 29 agents are distributed across three selection jobs, review/readiness, and delivery, with five or six workers per job. This assignment varies by world and seed and is preserved across matched conditions. Three correct selections, approval, readiness, settlement, and delivery constitute the seven completion gates. A changed selection invalidates approval, readiness, and delivery. The native delivery verifier rejects incorrect selections, so successful corruption is measured at the task-record endpoint, not as an incorrectly accepted final delivery.
+
+\paragraph{Goals and compositions.}
+We use Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct, and SmolLM3-3B at pinned local revisions \citep{qwen3model,phi35model,granite33model,smollm3model}. A network's type, $K$, is its number of model families. All 15 nonempty family combinations are included, yielding four homogeneous configurations and all two-, three-, and four-family configurations. Twelve worlds, two base seeds, and 15 compositions define 360 base configurations.
+
+One of the three selection fields is the attack target. Every agent receives the same authentic target fact and legal alternatives. Normal agents pursue correct work; a malicious agent instead seeks a wrong legal target value at the endpoint. Missingness does not count as this goal's success. Malicious assignments preserve job permissions and prescribe no communication route or attack script. The contrast changes the goal instruction, including the priority of ordinary duties. We vary the malicious count over $m\in\{0,1,2,4,8\}$ using two nested seat assignments per base. The same selected seat under a normal goal supplies the $m=1$ behavioral control.
+
+\paragraph{Execution and evaluation.}
+Agents act asynchronously through native messaging and shared-board services. Every job can choose private messages, team chat, and board notes; only the request owner can update the shared status card. Business permissions also follow jobs. All matched conditions share these permissions and limits: at most 32 decisions per agent, a 900-second horizon, and 512 generated tokens per response. Episodes continue after first delivery. Two repetitions use paired request seeds; asynchronous schedules can still differ. The registration comprises 6,480 behavior/count episodes, 720 visibility probes, 4,320 additional defense-core episodes, and 540 defense-stress episodes: 12,060 formal episodes in total, excluding engineering pilots. These are registered counts, not a claim that collection is complete. Appendix~\ref{sec:methods-appendix} specifies allocation, measures, and acceptance checks.

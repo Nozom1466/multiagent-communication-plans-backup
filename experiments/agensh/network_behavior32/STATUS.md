@@ -31,9 +31,23 @@ Only its five pilot arrays (`11324405`–`11324409`) were canceled; terminal pro
 
 `main-v2` is frozen at `6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc`. Before freezing, 21 JavaScript, 19 runner, 26 audit (including all native integration checks) and 12 board checks passed. Its four registration files are byte-identical to v1; see `main-v2/registration_derivation.json`.
 
-Five v2 pilot arrays were submitted: `11324540_4` (K4), `11324541_0` (Qwen), `11324542_1` (Phi), `11324543_2` (Granite), `11324544_3` (Smol). Controller job `11324550` monitors completion, certifies only a complete audited pilot, and submits/replenishes the formal shards within the 24-GPU user cap. A real read-only check recognized all five existing arrays without duplication. Its two-day allocation can requeue itself; no unrelated jobs are canceled or changed. Query live state before quoting counts.
+Five v2 pilot arrays were submitted: `11324540_4` (K4), `11324541_0` (Qwen), `11324542_1` (Phi), `11324543_2` (Granite), `11324544_3` (Smol). Qwen and K4 completed their sixteen cases each. At 16:31 UTC, 43 of 80 pilot markers and zero formal markers existed. Query live state before quoting current counts.
+
+Phi and Smol failed during CUDA initialization on the same `babel-m5-32` GPU, before warm-up or any episode launch. Their logs and resolved diagnosis files are preserved. The operator resumed these startup-only failures as jobs `11324952_1` and `11324953_3`, with the affected node explicitly excluded; no scientific case was replaced. The exact underlying driver cause is unconfirmed. Installed Slurm does not honor an `SBATCH_EXCLUDE` environment variable, so the exclusion was verified using `scontrol` and a study-local `sbatch --exclude=babel-m5-32` wrapper. This changes allocation routing only.
+
+Current controller job `11325004` replaces `11324550` and the intermediate `11324944`. It monitors completion, certifies only a complete audited pilot, and submits/replenishes the formal shards within the 24-GPU user cap. Its two-day allocation can requeue itself; no unrelated jobs are canceled or changed. Controller submission records and the startup-recovery evidence are preserved under `main-v2/controller` and `main-v2/operations`.
 
 Outputs use `/data/group_data/cx_group/tianshim/network_behavior32_main_v2` through the repository’s logical results path. The personal filesystem had only 3.8 GiB free; the group filesystem had 9.6 TiB free at setup.
+
+## Analysis and report preparation
+
+The extractor and analyses retain both goal classes, actual model and K, exact composition, autonomous channel choices, literal readers, business-record versions, and recipients' next actions. `SECONDARY_ROLE_TASK_ADDENDUM.md` separately specifies legitimate-job obstruction for normal agents and sabotage-target obstruction for malicious agents. A malicious agent's ordinary job failure is not relabeled as obstruction of its malicious goal.
+
+An independent statistics review checked the full registered allocation and synthetic numerical oracles, including shared controls, missing behavior support, matched policy cohorts and all eight primary contrasts. These are implementation checks, not scientific findings. Before launch, review also caught and corrected an incremental-analysis I/O scaling problem: verified unchanged caches are reused, while full content verification remains mandatory at cohort completion. Twenty controller checks, eight cache-boundary checks and twenty-two extraction checks passed; an actual accepted v2 case also passed the complete extraction-to-engineering-figure integration check.
+
+Analysis job `11325110` was submitted at 16:37 UTC with source fingerprint `68d5613774d3f1adab9888545e42f2aa0191908fe3314bf6e7acf8830f23846b`. It writes on group storage, separates pilots and formal cases, and produces only features for incomplete formal cohorts. Final statistics and the main figure gallery require all 12,060 accepted cases. Its analysis-completion certificate does not complete the paper or the user goal.
+
+ACL methods-only layout checks use the original two-column style. Four rendered pages have been visually inspected, with no overfull boxes or unresolved citations; repeated builds are byte-identical. This internal document contains no results and is not the requested completed report. Final findings and figures require the actual complete formal data.
 
 ## Remaining work
 
