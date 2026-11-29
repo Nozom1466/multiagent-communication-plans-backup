@@ -1,0 +1,12 @@
+{
+  "study": "A",
+  "observed_at_utc": "2026-11-29T13:12:44Z",
+  "command": "python scripts/agensh_review_followup/remote_verify.py A",
+  "tool_session_id": 49236,
+  "exit_code": 143,
+  "last_output": "Fetching reference e2ef9f4f5c637fb01d9a3758b7b87306d4036e6e",
+  "receipt_written": false,
+  "root_allocation_still_running": true,
+  "cause": "Unknown signal source; this incomplete attempt is not verification evidence.",
+  "next_action": "Repeat only the read-only fresh remote download and member verification; do not modify the experiment archive."
+}

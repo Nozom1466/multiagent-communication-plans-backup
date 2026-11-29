@@ -1,0 +1,10 @@
+{
+  "study": "A",
+  "command": "python scripts/agensh_review_followup/remote_verify.py A",
+  "tool_session_id": 22065,
+  "exit_code": 143,
+  "log": "12-remote-verification.log",
+  "receipt_written": false,
+  "cause": "Unknown signal source; the second Git LFS fetch also ended before verification.",
+  "fallback": "Fresh streaming HTTPS download from GitHub's public pinned-commit media endpoint, with the same LFS pointer, full-object SHA-256 and independent per-member hash verification."
+}

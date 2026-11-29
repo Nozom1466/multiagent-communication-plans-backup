@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import urllib.request
 
 from backup import ROOT, DEST, STUDIES, checksum, verify
 
@@ -20,6 +21,8 @@ def git(*args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", choices=STUDIES)
+    parser.add_argument("--transport", choices=("git-lfs", "github-media"), default="git-lfs",
+                        help="Download through Git LFS or GitHub's pinned-commit public media endpoint")
     args = parser.parse_args()
     stem = STUDIES[args.study]["stem"]
     folder = DEST.relative_to(ROOT).as_posix()
@@ -42,14 +45,27 @@ def main():
     with tempfile.TemporaryDirectory(prefix="capstone-review-lfs-") as temporary:
         storage = Path(temporary) / "lfs"
         assert not storage.exists()
-        git("-c", f"lfs.storage={storage}", "lfs", "fetch", "origin", remote_commit,
-            "--include=" + archive_path, "--exclude=")
-        archive = storage / "objects" / digest[:2] / digest[2:4] / digest
+        if args.transport == "git-lfs":
+            git("-c", f"lfs.storage={storage}", "lfs", "fetch", "origin", remote_commit,
+                "--include=" + archive_path, "--exclude=")
+            archive = storage / "objects" / digest[:2] / digest[2:4] / digest
+        else:
+            # Public repository; no credentials or existing local LFS cache are used.
+            url = ("https://media.githubusercontent.com/media/Nozom1466/"
+                   "multiagent-communication-plans-backup/" + remote_commit + "/" + archive_path)
+            archive = Path(temporary) / inventory["archive"]
+            assert not archive.exists()
+            with urllib.request.urlopen(url, timeout=60) as response, archive.open("xb") as sink:
+                assert response.status == 200
+                while chunk := response.read(1 << 20):
+                    sink.write(chunk)
         assert archive.stat().st_size == inventory["archive_bytes"]
         assert checksum(archive) == digest
         verify(archive, records)
         receipt = dict(as_of_utc=datetime.now(timezone.utc).isoformat(), passed=True,
-                       verified_remote_commit=remote_commit, remote_branch="main", fresh_lfs_storage=True,
+                       verified_remote_commit=remote_commit, remote_branch="main",
+                       download_transport=args.transport, fresh_download=True,
+                       fresh_lfs_storage=args.transport == "git-lfs",
                        archive=inventory["archive"], archive_sha256=digest,
                        archive_bytes=inventory["archive_bytes"], regular_files=len(records),
                        logical_bytes=inventory["logical_bytes"], manifest_sha256=inventory["manifest_sha256"],

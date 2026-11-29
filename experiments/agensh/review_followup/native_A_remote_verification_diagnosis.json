@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-11-29T13:16:22.607269+00:00",
+  "scope": "Bounded read-only source/resource diagnosis after two git-lfs verification processes exited143; no new downloads/jobs/OUT writes",
+  "reviewed_source": "scripts/agensh_review_followup/remote_verify.py",
+  "reviewed_source_sha256": "ab493bdcd5c4d3ae5cba00ce774548639769f295a6468c2ca1c522a409235878",
+  "source_review": {
+    "passed": true,
+    "fresh_temp_destination": true,
+    "pinned_remote_commit_in_media_url": true,
+    "uses_public_https_without_credentials": true,
+    "download_chunk_bytes": 1048576,
+    "archive_size_and_sha256_checked": true,
+    "same_streaming_zstd_tar_member_verifier": true,
+    "receipt_distinguishes_media_transport_from_git_lfs": true
+  },
+  "observed_resource_context": {
+    "existing_allocation": "11300285",
+    "allocated_cpus": 1,
+    "memory_limit_bytes": 4294967296,
+    "initial_memory_current_bytes": 4217282560,
+    "user_cgroup_oom_events": 2,
+    "user_cgroup_oom_kill_events": 1,
+    "later_task_memory_current_bytes": 3908444160,
+    "later_task_anon_bytes": 721997824,
+    "later_task_file_cache_bytes": 2949308416,
+    "oom_kill_counter_did_not_increase_between_observations": true,
+    "lfs_error_log_files_observed": 0,
+    "configured_lfs_transfer_or_timeout_overrides_observed": false
+  },
+  "diagnosis": "Cause of exit143 is not established.143 denotesSIGTERM; historical cgroup OOM counters have no event timestamp and cannot be attributed to these verification attempts. Most observed memory usage was reclaimable file cache rather than live process RSS. No evidence identifies who sentSIGTERM.",
+  "fallback_interpretation": "Fresh pinned-commit HTTPS download preserves complete-object and per-member checksum verification; it does not claim the failed git-lfs transport succeeded.",
+  "out_mutations": 0,
+  "scheduler_mutations": 0,
+  "new_downloads": 0,
+  "credentials_read_or_printed": false
+}
