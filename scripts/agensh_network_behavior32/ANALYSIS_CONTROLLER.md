@@ -23,7 +23,8 @@ The prepared worker supports a two-day CPU allocation. The operator, not this
 script, submits it:
 
 ```bash
-sbatch scripts/agensh_network_behavior32/analysis_worker.sh \
+sbatch --job-name=nb32-main-v2-analysis --qos=brisket_qos \
+  scripts/agensh_network_behavior32/analysis_worker.sh \
   --watch --mode both --allow-partial --poll-seconds 60
 ```
 
