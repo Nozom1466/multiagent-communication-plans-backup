@@ -1,9 +1,12 @@
-import base64, hashlib, io, json, re, subprocess, tempfile, zipfile
+import argparse, base64, hashlib, io, json, re, subprocess, tempfile, zipfile
 from pathlib import Path
 import gi
 gi.require_version('Poppler', '0.18')
 from gi.repository import Poppler
 root = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=Path, default=root/'results/agensh/defense_compare32/release_audit.json')
+args = parser.parse_args()
 report = root/'experiments/agensh/role_model32'
 canonical = report/'Goal Conflict in 32-Agent Teams - ACL Report.zip'
 legacy = report/'When One Agent Wants the Team to Fail - ACL Report.zip'
@@ -46,5 +49,5 @@ with tempfile.TemporaryDirectory() as td:
         text=(tmp/name).read_text()
         assert not any(x in text for x in (r'\onecolumn',r'\begin{figure*}',r'\begin{table*}',r'pageplate'))
     result=dict(passed=True, pages=shipped.get_n_pages(), supplement_members=len(checks), overfull_warnings=overflow, source_zip_rebuilt=True, all_rebuilt_page_text_matches=True, legacy_and_html_packages_identical=True, official_acl_two_columns=True, pdf_sha256=hashlib.sha256((report/'report.pdf').read_bytes()).hexdigest(), overleaf_zip_sha256=hashlib.sha256(package).hexdigest())
-    (root/'results/agensh/defense_compare32/release_audit.json').write_text(json.dumps(result,indent=2)+'\n')
+    args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

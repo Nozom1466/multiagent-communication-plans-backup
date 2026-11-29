@@ -1,0 +1,79 @@
+{
+  "page_url": "https://chatgpt.com/space/page_860a3c523f308191abd7665666fdbe60",
+  "page_readback": {
+    "allRefs": true,
+    "archivePreserved": true,
+    "blocks": 77,
+    "sequence": 19,
+    "includesWordingLimitation": true,
+    "includesFixedSeedLimitation": true
+  },
+  "uploaded_pdf_readback": {
+    "pdfHashMatches": true,
+    "bytes": 325384,
+    "extracted": "extracted",
+    "includesFixedSeeds": true,
+    "newMethods": [
+      {
+        "s": "Datamark",
+        "present": true
+      },
+      {
+        "s": "Consistency",
+        "present": true
+      },
+      {
+        "s": "Repeat",
+        "present": true
+      }
+    ]
+  },
+  "uploads": {
+    "pdf": {
+      "bytes": 325384,
+      "sha256": "e0d106a5fb73c8ec5f84ae2849d5c7d37aaed98a5489eab6ffd4282176857295",
+      "file_access_confirmed": true
+    },
+    "tex": {
+      "bytes": 9578,
+      "sha256": "5e3a7260acc944a403f87815d6f8c3097bf4df8f66ec9efc7d803deb261d5a70",
+      "file_access_confirmed": true
+    },
+    "source": {
+      "bytes": 6105792,
+      "sha256": "a99ed47fcfbb80f6d6b33afbb3edb9ab812f7c99342f4256c8078ea2121af730",
+      "file_access_confirmed": true
+    },
+    "overleaf": {
+      "bytes": 223441,
+      "sha256": "e1cd534643993ba6d72ebbdb1da96a26d8d0b62e489573a5302bad1ba79bf7d8",
+      "file_access_confirmed": true
+    },
+    "html": {
+      "bytes": 299322,
+      "sha256": "c7644295d3ec95ab49efc143fe2ee1d83c70ad54e9c603a116ac5893d2d0c697",
+      "file_access_confirmed": true
+    },
+    "effects": {
+      "bytes": 87113,
+      "sha256": "ae0c8a88319e45c668d15a38f3155e1ae8ab46160fdb3285d48481ba2eb8bc39",
+      "file_access_confirmed": true
+    },
+    "behavior": {
+      "bytes": 106816,
+      "sha256": "748af9eec10be5a544cd33b49e56e9a985b09c20697151d124f2af5b3f9b37e1",
+      "file_access_confirmed": true
+    },
+    "types": {
+      "bytes": 127910,
+      "sha256": "b622bc38a645704510ef487bafb80a75e2bf08a26d570ad0e404a986b448f0cc",
+      "file_access_confirmed": true
+    },
+    "cost": {
+      "bytes": 61948,
+      "sha256": "53d7c4dc361d73eb13450c3cbaad97576c266b4c2c3bd716e0bb20557d0aac34",
+      "file_access_confirmed": true
+    }
+  },
+  "archived_chinese_blocks_preserved": 44
+}
