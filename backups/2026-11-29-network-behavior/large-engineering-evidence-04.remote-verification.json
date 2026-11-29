@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "remote_commit": "4cfd8299697e1d2feaca92eaaebfaaa3d87a9225",
+  "verified_at": "2026-11-29T18:56:58.965735+00:00",
+  "label": "large-engineering-evidence-04",
+  "source": "actual GitHub downloads at exact commit",
+  "all_files_match": true,
+  "study_complete": false,
+  "files": [
+    {
+      "file": "large-engineering-evidence-04.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/4cfd8299697e1d2feaca92eaaebfaaa3d87a9225/backups/2026-11-29-network-behavior/large-engineering-evidence-04.tar.zst",
+      "bytes": 3765162,
+      "sha256": "9134653221fb7708fef97a97d4f20ddc844f5fe66ae15273dccb9dbf12758e51",
+      "verified": true
+    },
+    {
+      "file": "large-engineering-evidence-04.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4cfd8299697e1d2feaca92eaaebfaaa3d87a9225/backups/2026-11-29-network-behavior/large-engineering-evidence-04.inventory.json",
+      "bytes": 1071,
+      "sha256": "3335f2d878bfc61759dd6f618dab3444443ce82477cdf3d3762c0467b511e8d9",
+      "verified": true
+    },
+    {
+      "file": "large-engineering-evidence-04.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4cfd8299697e1d2feaca92eaaebfaaa3d87a9225/backups/2026-11-29-network-behavior/large-engineering-evidence-04.members.json.gz",
+      "bytes": 11184,
+      "sha256": "90884f6e22e5972703614f765e162b22688587568c9a987c5a089394a05097b0",
+      "verified": true
+    },
+    {
+      "file": "v3-staging-failure-20261129T185340Z.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4cfd8299697e1d2feaca92eaaebfaaa3d87a9225/backups/2026-11-29-network-behavior/v3-staging-failure-20261129T185340Z.json",
+      "bytes": 381,
+      "sha256": "21a1b885a6d5126c85137e0d46f90fee8c89b72654179440e137ff4733926f8a",
+      "verified": true
+    }
+  ]
+}
