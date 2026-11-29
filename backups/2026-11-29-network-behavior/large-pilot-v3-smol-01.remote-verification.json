@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T19:14:12.989347+00:00",
+  "commit": "4dced0dacc8ddbdc62c906470cc9f71f5a9ab7c8",
+  "label": "large-pilot-v3-smol-01",
+  "actual_remote_downloads": true,
+  "all_downloads_rehashed": true,
+  "study_complete": false,
+  "files": [
+    {
+      "label": "large-pilot-v3-smol-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/4dced0dacc8ddbdc62c906470cc9f71f5a9ab7c8/backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.tar.zst",
+      "expected_bytes": 5687323,
+      "expected_sha256": "cae9960b9e0d861bcdc54df2e3b9635726eb1146a83a99242e2bc9467a3fd237",
+      "actual_bytes": 5687323,
+      "actual_sha256": "cae9960b9e0d861bcdc54df2e3b9635726eb1146a83a99242e2bc9467a3fd237",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-smol-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4dced0dacc8ddbdc62c906470cc9f71f5a9ab7c8/backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.inventory.json",
+      "expected_bytes": 3269,
+      "expected_sha256": "85826af4cfafca23278928921ebd10390c7a76765399e804c93154615c6cebde",
+      "actual_bytes": 3269,
+      "actual_sha256": "85826af4cfafca23278928921ebd10390c7a76765399e804c93154615c6cebde",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-smol-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4dced0dacc8ddbdc62c906470cc9f71f5a9ab7c8/backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.members.json.gz",
+      "expected_bytes": 6447,
+      "expected_sha256": "4e12c6d7eeac93fc5bd26c2fa0d377bfe8c90a8f23ff0bb1aec3ee81b51d95ca",
+      "actual_bytes": 6447,
+      "actual_sha256": "4e12c6d7eeac93fc5bd26c2fa0d377bfe8c90a8f23ff0bb1aec3ee81b51d95ca",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-smol-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.coverage.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/4dced0dacc8ddbdc62c906470cc9f71f5a9ab7c8/backups/2026-11-29-network-behavior/large-pilot-v3-smol-01.coverage.json",
+      "expected_bytes": 21858,
+      "expected_sha256": "b352af6885053d92699f50eb8278d695f5c1ec6b61eda54e2dda3de0767af841",
+      "actual_bytes": 21858,
+      "actual_sha256": "b352af6885053d92699f50eb8278d695f5c1ec6b61eda54e2dda3de0767af841",
+      "verified": true
+    }
+  ]
+}

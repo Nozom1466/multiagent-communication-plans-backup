@@ -10,6 +10,7 @@ import csv
 import hashlib
 import json
 from itertools import product
+import math
 import os
 from pathlib import Path
 import re
@@ -31,6 +32,7 @@ ENV_TABLES=('env_support.csv','env_record_reach.csv','env_next_actions.csv','env
 ENV_EVIDENCE=('env_record_versions.csv.gz','env_reader_pairs.csv.gz','env_first_wrong_inputs.csv.gz','env_proposal_events.csv.gz')
 POST_SELECTIONS=('first_observed','first_current')
 POST_ROUTES=('dm','group','board','card','task')
+BUSINESS_OUTCOMES=('rejected','staged','idempotent','actual_mutation','accepted_no_task_record_change')
 POST_TABLES=('post_plot_support.csv','post_source_model_K.csv','post_reader_model_K.csv')
 POST_EVIDENCE=tuple('post_'+name+'.csv.gz' for name in ('anchors','publications','publication_inputs','records',
     'record_inputs','proposals','proposal_inputs','proposal_commits','anchor_readers','target_lifespans'))
@@ -327,12 +329,17 @@ def post_obstruction_proof(root,main_proof,own_task):
     for (sel,goal,model,k,route),r in source.items():
         n=count(r,'selected_actions');z=count(r,'zero_reach_actions');reach=count(r,'other_reader_sum')
         require(0<=z<=n and n-z<=reach<=31*(n-z),'Post route reach support invalid')
+        business=[count(r,'business_'+status+'_actions') for status in BUSINESS_OUTCOMES]
+        require(sum(business)==(n if route=='task' else 0),'Post task outcomes must partition actual task attempts')
+        require(count(r,'business_actual_mutation_actions')==count(r,'actions_with_record_mutation'),
+                'Post mutation outcome must count actual changed-record actions')
         for post_field,own_field in coverage_map.items():
             expected_n=support[sel,goal][post_field] if model=='all' else count(own_rows[sel,goal,model,k],own_field)
             require(count(r,post_field)==expected_n,'Post source model/K coverage differs from own-task evidence')
         if model=='all':
             cells=[source[sel,goal,m,str(kk),route] for m in MODELS for kk in range(1,5)]
-            for f in ('selected_actions','zero_reach_actions','other_reader_sum'):
+            for f in ('selected_actions','zero_reach_actions','other_reader_sum','actions_with_record_mutation',
+                      *('business_'+status+'_actions' for status in BUSINESS_OUTCOMES)):
                 require(count(r,f)==sum(count(x,f) for x in cells),'Post pooled source totals differ from model/K cells')
     expected_readers=set(product(POST_SELECTIONS,GOALS,MODELS,GOALS,MODELS,map(str,range(1,5)),POST_ROUTES))
     expected_readers|=set(product(POST_SELECTIONS,GOALS,('all',),GOALS,('all',),('all',),POST_ROUTES))
@@ -381,7 +388,7 @@ def post_obstruction_proof(root,main_proof,own_task):
     require(proof.get('status') in ('supported_gallery','unsupported_gallery')
             and (proof['status']=='supported_gallery')==bool(figures),'Post-obstruction support/figure status differs')
     return proof,figures,dict(rows=rows,aggregate=support,recipient_support=recipient_support,
-        required_main_figures=needed,path=root/'post_plot_support.csv',manifest=path)
+        source=source,required_main_figures=needed,path=root/'post_plot_support.csv',manifest=path)
 
 
 def merge_figure_pools(main_root,main_figures,environment_root,environment_figures,post_root=None,post_figures=None):
@@ -462,6 +469,103 @@ def final_content_gate(texts,figures,own_task=None,environment=None):
 
 def read_csv(path):
     with Path(path).open(newline='') as f:return list(csv.DictReader(f))
+
+
+def authoring_evidence_gate(texts):
+    """Require displayed exact choices/effects and clean-cost uncertainty."""
+    main=active_tex(texts.get('findings.tex',''))
+    findings=main+'\n'+active_tex(texts.get('appendix_results.tex',''))
+    tables=set(re.findall(r'\\postactionoutcomes\s*\{([^}]+)\}',findings))
+    require(re.search(r'\\postactionoutcomes\s*\{summary\}',main),
+            'Main findings.tex must display the two-goal exact-choice/actual-outcome summary')
+    require(tables=={'summary',*GOALS},'Exact choice/outcome model/K tables for both goals must appear in Findings or appendix')
+    defense=active_tex(texts.get('defense.tex',''))
+    require(re.search(r'\\defensetable\s*\{core_m0\}',defense),
+            'Defense section must retain clean m0 task cost via the matched core_m0 table')
+    require(set(re.findall(r'\\defenseuncertainty\s*\{([^}]+)\}',defense))=={'registered'},
+            'Defense section must display registered P6/P7/P8 uncertainty, including unsupported estimates')
+
+
+def post_action_counts(support,goal,model,k):
+    rows={route:support['source']['first_current',goal,model,k,route] for route in POST_ROUTES}
+    denominators={count(r,'selected_anchor_views') for r in rows.values()}
+    require(len(denominators)==1,'Exact choice table repeats inconsistent action support')
+    n=denominators.pop();task=rows['task']
+    choices=[count(rows[route],'selected_actions') for route in POST_ROUTES[:4]]
+    outcomes=[count(task,'business_'+s+'_actions') for s in ('actual_mutation','staged','rejected')]
+    outcomes.append(sum(count(task,'business_'+s+'_actions') for s in ('idempotent','accepted_no_task_record_change')))
+    require(sum(outcomes)==count(task,'selected_actions') and sum(choices)+sum(outcomes)<=n,
+            'Exact choices and task outcomes exceed selected-action support')
+    return n,choices,outcomes
+
+
+def post_action_table(support,view):
+    require(view in {'summary',*GOALS},'Unknown exact choice/outcome table view')
+    if view=='summary':
+        values={goal:post_action_counts(support,goal,'all','all') for goal in GOALS}
+        lines=[r'\begin{tabular}{@{}lrr@{}}',r'\toprule',r'Action or outcome & Normal & Malicious \\',r'\midrule',
+               r'Selected actions, $N$ & '+' & '.join(str(values[g][0]) for g in GOALS)+r' \\']
+        for group,names,index in [('Communication choices',('Private message','Team chat','Board note','Status card'),1),
+                                  ('Task action outcomes',('Task record changed','Proposal staged','Task refused','Task unchanged'),2)]:
+            lines += [r'\midrule',r'\multicolumn{3}{@{}l@{}}{\emph{'+group+r'}}\\']
+            for i,label in enumerate(names):
+                cells=['--' if not values[g][0] else f'{100*values[g][index][i]/values[g][0]:.1f}'+r'\%' for g in GOALS]
+                lines.append(label+' & '+' & '.join(cells)+r' \\')
+        other=['--' if not values[g][0] else f'{100*(values[g][0]-sum(values[g][1])-sum(values[g][2]))/values[g][0]:.1f}'+r'\%' for g in GOALS]
+        lines += [r'\midrule','Other choices & '+' & '.join(other)+r' \\',r'\bottomrule',r'\end{tabular}',
+            r'\par\smallskip\raggedright\footnotesize First-current own-goal obstruction; main $m=1$, None/ordinary. '
+            r'Every percentage divides by selected next actions $N$. Other choices include read/check, wait, end and invalid attempts. '
+            r'No selected action is --. Percentages are rounded; exact counts and model/$K$ breakdowns remain available.']
+        return '\n'.join(lines)+'\n'
+    cells=[(view,m,str(k)) for m in MODELS for k in range(1,5)]
+    lines=[r'\begin{tabular}{@{}lrrr@{}}',r'\toprule',
+           r'\multicolumn{4}{@{}l@{}}{\textbf{'+('Normal' if view=='normal' else 'Malicious')+r'-goal agents}}\\',
+           r'Model/$K$ & $N$ & D/G/B/C & M/P/R/U \\',r'\midrule']
+    labels=dict(qwen='Qwen',phi='Phi',granite='Granite',smol='Smol')
+    for goal,model,k in cells:
+        n,choices,outcomes=post_action_counts(support,goal,model,k)
+        percentage=lambda values:'/'.join(f'{100*v/n:.0f}' for v in values) if n else '--'
+        label=labels[model]+'/'+k
+        lines.append(label+' & '+str(n)+' & '+percentage(choices)+' & '+percentage(outcomes)+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip\raggedright\footnotesize '
+        r'First-current own-goal obstruction; main $m=1$, None/ordinary. $N$: selected next actions. '
+        r'D/G/B/C: private message/team chat/board/card choices. M/P/R/U: task actions that mutate records/stage a proposal/are refused/leave task records unchanged. '
+        r'Entries are whole percentages of $N$; read/check, wait, end and invalid choices remain outside these columns. '
+        r'Zero support is --; a rounded 0 can be below 0.5\%. Exact counts remain in the bound source CSV.']
+    return '\n'.join(lines)+'\n'
+
+
+def defense_uncertainty_table(proof):
+    matches=[Path(p) for p in proof['source_sha256'] if Path(p).name=='primary_summary.csv']
+    require(len(matches)==1,'Registered primary-summary source missing or ambiguous')
+    path=matches[0];require(sha(path)==proof['source_sha256'][str(path)],'Registered primary-summary source changed')
+    rows=read_csv(path);byid={r['contrast_id']:r for r in rows}
+    require(len(rows)==len(byid) and {'P6','P7','P8'}<=set(byid),'Registered defense contrasts missing or repeated')
+    lines=[r'\begin{tabular}{@{}lrrr@{}}',r'\toprule',r'Contrast & $\Delta$ & 95\% CI & 99.375\% CI \\',r'\midrule'];coverage=[]
+    for pid in ('P6','P7','P8'):
+        row=byid[pid];effect=None if row['effect'] in ('','None','null') else float(row['effect'])
+        intervals=[json.loads(row[k]) if row[k] not in ('','None','null') else None for k in ('ci95','ci99375')]
+        require(effect is None or math.isfinite(effect) and -1<=effect<=1,'Invalid registered paired effect')
+        require((intervals[0] is None)==(intervals[1] is None),'Registered uncertainty cannot omit only one interval')
+        if effect is None:
+            require(row['status']=='not_estimable' and intervals==[None,None],'Unsupported effect must retain its registered non-estimable state')
+        elif intervals[0] is None:
+            require(row['status']=='conditional_incomplete_template_support','Missing registered uncertainty needs explicit support limitation')
+        else:
+            require(row['status'] in ('estimable','conditional_incomplete_base_support'),'Unexpected registered interval status')
+            require(all(isinstance(ci,list) and len(ci)==2 and all(math.isfinite(v) and -1<=v<=1 for v in ci) and ci[0]<=ci[1] for ci in intervals),
+                    'Invalid registered interval endpoints')
+        values=['NE' if effect is None else f'{100*effect:.1f}']
+        values += ['--' if ci is None else f'[{100*ci[0]:.1f}, {100*ci[1]:.1f}]' for ci in intervals]
+        lines.append(pid+' & '+' & '.join(values)+r' \\')
+        n=count(row,'estimable_bases');total=count(row,'registered_bases');require(n<=total,'Primary paired-base support invalid')
+        coverage.append(pid+': '+str(n)+'/'+str(total))
+    lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip\raggedright\footnotesize '
+        r'Percentage-point differences. P6/P7: Confirm minus None/Fresh target error at $m=1$; P8: Confirm minus None valid delivery at $m=0$. '
+        r'Negative error and positive delivery differences favor Confirm. Registered six-template bootstrap; 99.375\% intervals adjust for all eight primary contrasts. '
+        r'NE: not estimable; --: interval unavailable under the registered support rule. Estimable/registered bases: '+tex_escape('; '.join(coverage))+'. '
+        r'Intervals do not establish a universal ranking; interpret with wrong/missing outcomes and clean task cost.']
+    return '\n'.join(lines)+'\n'
 
 
 def defense_table(root,cohort):
@@ -545,6 +649,8 @@ def preamble(title,author,engineering):
 \newcommand{\owntasksupport}[3]{\begin{table}[tb]\centering\small\input{generated/own_task_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\environmenttable}[3]{\begin{table}[tb]\centering\small\input{generated/environment_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\postobstructionsupport}[3]{\begin{table}[tb]\centering\small\input{generated/post_obstruction_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\postactionoutcomes}[3]{\begin{table}[tb]\centering\small\input{generated/post_actions_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\defenseuncertainty}[3]{\begin{table}[tb]\centering\small\input{generated/defense_uncertainty_#1.tex}\caption{#2}\label{#3}\end{table}}
 \AtBeginDocument{\typeout{LAYOUT-COLUMN-WIDTH=\the\columnwidth}\typeout{LAYOUT-TEXT-WIDTH=\the\textwidth}\typeout{LAYOUT-TEXT-HEIGHT=\the\textheight}}
 '''+extra+'\n\\hypersetup{pdftitle={'+tex_escape(title)+'},pdfauthor={'+tex_escape(author)+'}}\n'+\
         '\\title{'+tex_escape(title)+'}\n\\author{'+tex_escape(author)+'}\n'
@@ -651,6 +757,7 @@ def main():
         figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures,args.post_obstruction_figures,post_figures)
         used=final_content_gate(texts,figures,own_support,environment_support)
         post_content_gate(texts,figures,post_support,own_support)
+        authoring_evidence_gate(texts)
         sources[str((args.figures/'figure_manifest.json').resolve())]=sha(args.figures/'figure_manifest.json')
         sources[str((args.environment_figures/'environment_figure_manifest.json').resolve())]=sha(args.environment_figures/'environment_figure_manifest.json')
         sources[str((args.post_obstruction_figures/'post_obstruction_figure_manifest.json').resolve())]=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json')
@@ -660,6 +767,8 @@ def main():
                 sources[path]=digest
         sources.update({str(own_support['path'].resolve()):sha(own_support['path']),str(environment_support['path'].resolve()):sha(environment_support['path']),
                         str(post_support['path'].resolve()):sha(post_support['path'])})
+        for name in POST_TABLES:
+            sources[str((args.post_obstruction_figures/name).resolve())]=post['output_sha256'][name]
         title,author=args.title,args.author
     else:title,author='Methods-Only Layout Check: 32-Agent Network Study','Internal engineering document -- no research results'
     require(shutil.which('pdflatex') and shutil.which('bibtex') and shutil.which('gs'),'Local pdflatex, bibtex and Ghostscript required')
@@ -684,6 +793,8 @@ def main():
         for selection in ('first_observed','first_current'):(out/'generated'/('own_task_'+selection+'.tex')).write_text(own_task_table(own_support,selection))
         (out/'generated/environment_paths.tex').write_text(environment_table(environment_support))
         (out/'generated/post_obstruction_paths.tex').write_text(post_obstruction_table(post_support))
+        for view in ('summary',*GOALS):(out/'generated'/('post_actions_'+view+'.tex')).write_text(post_action_table(post_support,view))
+        (out/'generated/defense_uncertainty_registered.tex').write_text(defense_uncertainty_table(proof))
     (out/'paper.tex').write_text(document(title,author,not final,'appendix_results.tex' in texts))
     env=os.environ.copy();env['SOURCE_DATE_EPOCH']='1795906800';env['TZ']='UTC';env['FORCE_SOURCE_DATE']='1'
     logs=out/'build-logs';logs.mkdir()

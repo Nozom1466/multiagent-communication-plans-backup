@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-29 19:12:33 UTC. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-29 19:20:37 UTC. This file is an operational summary, outside the frozen experiment and analyses.
 
 The question is: **after their own goal is obstructed, do normal and malicious agents contact other agents, publish shared information, attempt to change the environment, or take another action?** We compare both goal classes by model and network composition, then follow those choices into actual readers, subsequent actions and task outcomes. Whole-trajectory frequencies cannot answer this question.
 
@@ -8,7 +8,7 @@ The question is: **after their own goal is obstructed, do normal and malicious a
 
 | Item | Verified status |
 |---|---|
-| Calibration | 42 of 80 accepted markers observed; no diagnosis shards |
+| Calibration | 49 of 80 accepted markers observed; no diagnosis shards |
 | Formal experiments | 0 of 12,060 accepted; admission waits for all 80 calibration cases |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
@@ -33,4 +33,4 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 - Controller `11326329`; calibration arrays `11326331`–`11326335`; core analysis `11326340`; environment analysis `11326341`; post-obstruction analysis `11326342`. The last two depend on completed core analysis.
 - Execution and evidence: `results/agensh/network_behavior32/main-v3` → `/data/group_data/cx_group/tianshim/network_behavior32_main_v3`. Read the current controller/analysis records before quoting a newer count.
 - The [full earlier execution history](STATUS_HISTORY_20261129_1904.md) is preserved unchanged, including source fingerprints, validation, version transitions, resource estimates and backup proofs. Its older job states and counts are historical.
-- GitHub backup inventories are in `backups/2026-11-29-network-behavior/`. Existing archives are remotely verified; a live run is not yet a complete backup of its future output.
+- GitHub backup inventories are in `backups/2026-11-29-network-behavior/`. Qwen and Smol now have all 32 accepted v3 pilot trajectories backed up and remotely rehashed, including service logs and execution evidence. Existing archives are remotely verified; a live run is not yet a complete backup of its future output.

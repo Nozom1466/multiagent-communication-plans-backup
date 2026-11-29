@@ -42,6 +42,8 @@ Final mode is intentionally unavailable until the real experiment and writing ar
 - The main `findings.tex` itself must include actual own-task obstruction support for both goal classes and at least one supported model-specific action panel for each goal class with selected responses. An appendix-only treatment is refused. The remaining model/K panels may be in the results appendix. An explicit zero-event/no-choice main table replaces an unsupported goal panel; absence of evidence cannot silently remove a goal class.
 - Authored findings or results appendix must also include environment-path support, wrong-record reach panels for each author goal with observed wrong versions, and next-action panels for each recipient goal with observed wrong-state inputs. Genuine zero support is shown as zero, without invented figures.
 - The matched m1 defense table, containing correct target, wrong legal target, missing target, and valid final delivery. It is generated from the verified figure CSVs, with identical mask0 support. The m8 table uses only the registered 90-base stress subset.
+- A compact exact-choice/actual-outcome table for both goals in main Findings; detailed model/K tables can remain in the appendix. Its data come from the same first-current selected actions, not whole-trajectory totals.
+- The matched clean m0 table and registered P6/P7/P8 uncertainty table in the Defense section. A lower attack error alone cannot satisfy the final evidence contract.
 
 Use the source-bound macros in authored result sections:
 
@@ -51,6 +53,9 @@ Use the source-bound macros in authored result sections:
 \owntasksupport{first_current}{Observed own-task obstruction and response support.}{tab:own-task}
 \environmenttable{paths}{Typed record and actual-input support.}{tab:environment}
 \postobstructionsupport{paths}{Own-obstruction choices, actual readers, and their next responses.}{tab:post-obstruction}
+\postactionoutcomes{summary}{Choices and actual outcomes after current own-goal obstruction.}{tab:exact-actions}
+\defensetable{core_m0}{Matched clean-task outcomes and delivery.}{tab:clean-cost}
+\defenseuncertainty{registered}{Registered paired defense contrasts.}{tab:defense-effects}
 ```
 
 `core_m0` and `stress_m8` are the other permitted generated defense-table cohorts. For own-task support, explicitly choose `first_current` (the qualifying event still obstructs the objective when first observed) or `first_observed` (which can include stale feedback). Put the corresponding `\owntasksupport` table in **main `findings.tex`**. For at least one such main-table definition, main Findings must also contain a nonempty `own_task_<selection>_<goal>_K<K>` panel for each goal class with selected responses. Those panels must use the same event selection as the main support table. Choose any genuinely supported K; K=1 is not required. Every remaining supported K panel for that definition must appear in Findings or the appendix. The verified main table retains both goal classes and all seats, including no observed event and no selected next action. Genuine zero support needs no invented plot. Both event definitions remain available; a zero-support row is not evidence that an agent never experienced difficulty.
@@ -87,6 +92,35 @@ The build manifest records both new manifest hashes and their transitive sources
 These structural checks ensure the evidence is present; researcher review is still
 needed to assess what the authored findings claim. No findings are generated.
 
+The main `\postactionoutcomes{summary}` table has two goal columns (Normal and
+Malicious) and plain-English action/outcome rows, not slash-coded abbreviations
+or the full model/K grid. It shows selected-action support, private message,
+team chat, board note, status card, task record changed, proposal staged, task
+refused, task unchanged, and other choices. All percentages share the
+selected-next-action denominator; the complete seven-class choice panels stay
+required. Zero selected-action support displays `--`, not invented zero preference.
+Main percentages use one decimal; the compact appendix tables use whole
+percentages. Exact counts remain in the bound CSV.
+
+Include `\postactionoutcomes{normal}` and `\postactionoutcomes{bad}` in Findings or
+`appendix_results.tex` for the full 16 model/K cells of each goal. Each uses
+`first_current`, main m1 None/ordinary. The builder checks that all five exact
+business outcomes partition task attempts and that the mutation category equals
+actual changed-record actions. Idempotent and accepted-without-change actions are
+combined only in the displayed unchanged column. No-op or staged actions are not
+presented as record changes. No additional model run or analysis estimator is used.
+
+Defense must include both `\defensetable{core_m0}` and
+`\defenseuncertainty{registered}` in `defense.tex` itself. The three-row uncertainty
+table is read from the hash-bound `primary_summary.csv`: P6 Confirm–None error,
+P7 Confirm–Fresh error (both m1), and P8 Confirm–None clean final delivery (m0).
+It preserves the registered 95% and family-adjusted 99.375% intervals and paired
+base support. Non-estimable effects or unavailable intervals remain explicit;
+the builder does not recompute estimates, fabricate precision, or infer a winner.
+Authored superiority claims still require interpretation of direction, missing
+targets, clean-task cost, and interval support. A prose ranking is not validated
+merely because it compiles.
+
 The separate `environment_figure_manifest.json` must bind `env_support.csv`, `env_record_reach.csv`, `env_next_actions.csv`, `env_proposals.csv`, and the exact-link evidence files `env_record_versions.csv.gz`, `env_reader_pairs.csv.gz`, `env_first_wrong_inputs.csv.gz`, and `env_proposal_events.csv.gz`. All source and output hashes are checked. It must declare the same `features_manifest` path/hash and single runtime freeze as the original figure proof. The `env_` figure namespace is merged into one verified pool, with duplicate names refused. `zero_observed_wrong_versions` is an admissible data-supported result, not a reason to invent a flow plot or exclude the condition.
 
 The compact environment table groups Wrong counts by the actual record writer/committing actor and Read/Input/Choice counts by recipient. Read counts distinct record–reader pairs read by that goal class. Their units differ; these columns are not treated as one causal funnel. Source-author reach is separately shown in the environment reach figures. Actual input exposure and next actions remain temporal associations. Free-text message falsehood is not supplied by these typed-record labels.
@@ -115,6 +149,13 @@ These command-line examples do not create result sections or authorize publicati
 ```
 
 Tests cover missing authored sections, partial/engineering/stat-only proof refusal, identical-corpus binding, environment evidence hashes, goal/model/K and own-task coverage, appendix-only own-task bypass, mismatched event selections, genuine zero support and support outside K=1, duplicate gallery names, forbidden one-column or font overrides, metadata escaping, and overfull/citation detection. Actual layout acceptance comes from the rendered PDF pages. Methods-only mode does not require any empirical gallery or any result section. The post-obstruction additions also test four-row and detailed model/K support reconciliation, exact-link provenance, three-gallery copying, source/recipient response coverage, appendix-only and mismatched-selection rejection, and genuine zero reach without fabricated figures. All 22 earlier tests remain unchanged and pass.
+
+The current 41 checks additionally reject appendix-only exact-outcome summaries,
+omitted goal/model/K tables, missing clean-task cost or registered uncertainty,
+fabricated task mutations, changed primary-summary bytes and missing contrasts.
+Zero-event tables and non-estimable/zero-crossing intervals remain valid evidence.
+The separate two-page synthetic typography fixture uses invented counts and
+worst-width intervals solely to inspect table fit; it is never a result report.
 
 ## v3 execution isolation
 

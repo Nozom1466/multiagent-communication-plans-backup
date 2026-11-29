@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-05",
+  "created_at": 1795980041.0133078,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/runtime-forecast-v3-20261129T190652Z",
+    "results/agensh/network_behavior32/analysis-engineering/runtime-forecast-v3-earlier-attempts-20261129",
+    "results/agensh/network_behavior32/analysis-engineering/paper-authoring-evidence-layouts-20261129",
+    "results/agensh/network_behavior32/analysis-engineering/review-v3-paper-outcome-gates-20261129.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-v3-paper-outcome-gates-final-20261129.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-v3-paper-outcome-gates-visual-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/startup-recovery-review-20261129T190247Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/closed-shard-operational-review-20261129T191149Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-20261129T191730Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-runtime-forecast-independent-20261129.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 127,
+  "uncompressed_member_bytes": 1699979,
+  "archive_bytes": 364509,
+  "archive_sha256": "190808ad29c2734cf8542a84958395b594da6620bd1b712380e14ac4dbdfb3bd",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-05.tar.zst",
+      "bytes": 364509,
+      "sha256": "190808ad29c2734cf8542a84958395b594da6620bd1b712380e14ac4dbdfb3bd"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-05.members.json.gz",
+    "sha256": "95e3b513ee345839d40b625d31ca7d69923535c2e633fe0156aa3ce58cd4f16a"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

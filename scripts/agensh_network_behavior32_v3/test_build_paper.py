@@ -289,6 +289,7 @@ class PostPaperGates(unittest.TestCase):
                     n=int(positive and goal=='normal' and route=='dm' and (model=='all' or (model=='qwen' and k==1)))
                     sources_rows.append(dict(selection=sel,source_goal_role=goal,source_model=model,K=k,route=route,
                         selected_actions=n,zero_reach_actions=0,other_reader_sum=2*n,
+                        actions_with_record_mutation=0,**{'business_'+status+'_actions':0 for status in b.BUSINESS_OUTCOMES},
                         **{pf:sum(r[of] for r in members) for pf,of in [('roster_anchor_views','observed_agent_episodes'),('event_anchor_views','event_seats'),('selected_anchor_views','chosen_action_n'),('event_without_choice','event_without_selected_action_n')]}))
         readers=[]
         keys=list(b.product(b.POST_SELECTIONS,b.GOALS,b.MODELS,b.GOALS,b.MODELS,range(1,5),b.POST_ROUTES))
@@ -442,6 +443,112 @@ class PostPaperGates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Duplicate figure'):
             b.merge_figure_pools('main',{'a':{}},'environment',{'b':{}},'post',{'a':{}})
         self.assertIn(r'\newcommand{\postobstructionsupport}',b.preamble('T','A',True))
+
+
+class RequiredOutcomeEvidence(unittest.TestCase):
+    def texts(self):
+        return {'findings.tex':r'\postactionoutcomes{summary}{Exact choices and outcomes}{tab:summary}',
+                'appendix_results.tex':r'\postactionoutcomes{normal}{By model/K}{tab:normal}\postactionoutcomes{bad}{By model/K}{tab:bad}',
+                'defense.tex':r'\defensetable{core_m1}{Attack task}{tab:attack}\defensetable{core_m0}{Clean task}{tab:clean}\defenseuncertainty{registered}{Paired effects}{tab:effects}'}
+
+    def test_main_requires_exact_choices_and_effects_not_an_appendix_only_table(self):
+        texts=self.texts();b.authoring_evidence_gate(texts)
+        texts['appendix_results.tex']+=texts.pop('findings.tex')
+        with self.assertRaisesRegex(ValueError,'Main findings.tex'):b.authoring_evidence_gate(texts)
+        texts['findings.tex']='% '+r'\postactionoutcomes{summary}{Comment}{tab:comment}'
+        with self.assertRaisesRegex(ValueError,'Main findings.tex'):b.authoring_evidence_gate(texts)
+
+    def test_both_goals_have_model_K_tables_even_when_the_summary_is_present(self):
+        texts=self.texts();texts['appendix_results.tex']=r'\postactionoutcomes{normal}{Normal only}{tab:normal}'
+        with self.assertRaisesRegex(ValueError,'both goals'):b.authoring_evidence_gate(texts)
+
+    def test_clean_cost_and_registered_uncertainty_cannot_move_to_appendix_or_comments(self):
+        for macro in (r'\defensetable{core_m0}{Clean task}{tab:clean}',r'\defenseuncertainty{registered}{Paired effects}{tab:effects}'):
+            with self.subTest(macro=macro):
+                texts=self.texts();texts['defense.tex']=texts['defense.tex'].replace(macro,'')
+                texts['appendix_results.tex']+=macro;texts['defense.tex']+='\n% '+macro
+                with self.assertRaises(ValueError):b.authoring_evidence_gate(texts)
+
+    def support(self):
+        source={}
+        for goal in b.GOALS:
+            for model,k in list(b.product(b.MODELS,map(str,range(1,5))))+[('all','all')]:
+                for route in b.POST_ROUTES:
+                    source['first_current',goal,model,k,route]=dict(selected_anchor_views=0,selected_actions=0,
+                        **{'business_'+s+'_actions':0 for s in b.BUSINESS_OUTCOMES})
+        return {'source':source}
+
+    def test_zero_support_is_explicit_for_both_goals_and_all_model_K_cells(self):
+        support=self.support();main=b.post_action_table(support,'summary')
+        self.assertIn('Action or outcome & Normal & Malicious',main)
+        self.assertIn(r'Selected actions, $N$ & 0 & 0',main)
+        self.assertIn('Private message & -- & --',main);self.assertIn('Task record changed & -- & --',main)
+        self.assertNotIn('D/G/B/C',main);self.assertNotIn('M/P/R/U',main)
+        for goal in b.GOALS:
+            table=b.post_action_table(support,goal)
+            self.assertEqual(table.count(' & 0 & -- & --'),16)
+            self.assertIn('Granite/4',table)
+            self.assertIn(('Normal' if goal=='normal' else 'Malicious')+'-goal agents',table)
+
+    def test_exact_route_choices_and_task_effects_use_all_selected_actions_once(self):
+        support=self.support()
+        for model,k in [('qwen','1'),('all','all')]:
+            for route,n in zip(b.POST_ROUTES,(2,3,4,1,10)):
+                support['source']['first_current','normal',model,k,route].update(selected_anchor_views=20,selected_actions=n)
+            task=support['source']['first_current','normal',model,k,'task']
+            task.update(business_actual_mutation_actions=2,business_staged_actions=3,business_rejected_actions=1,
+                        business_idempotent_actions=2,business_accepted_no_task_record_change_actions=2)
+        main=b.post_action_table(support,'summary')
+        self.assertIn(r'Private message & 10.0\% & --',main)
+        self.assertIn(r'Task record changed & 10.0\% & --',main)
+        self.assertIn(r'Proposal staged & 15.0\% & --',main)
+        self.assertIn(r'Task unchanged & 20.0\% & --',main)
+        self.assertIn(r'Other choices & 0.0\% & --',main)
+        self.assertIn('Qwen/1 & 20 & 10/15/20/5 & 10/15/5/20',b.post_action_table(support,'normal'))
+        for model,k in [('qwen','1'),('all','all')]:
+            for route in b.POST_ROUTES:support['source']['first_current','normal',model,k,route]['selected_anchor_views']=25
+        self.assertIn(r'Other choices & 20.0\% & --',b.post_action_table(support,'summary'))
+        support['source']['first_current','normal','all','all','task']['business_actual_mutation_actions']=10
+        with self.assertRaisesRegex(ValueError,'exceed selected-action support'):b.post_action_table(support,'summary')
+
+    def test_proof_rejects_fabricated_mutation_or_missing_outcome_counts(self):
+        helper=PostPaperGates()
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,proof=helper.fixture(root)
+            path=root/'post_source_model_K.csv';rows=b.read_csv(path)
+            rows[0]['business_actual_mutation_actions']='1'
+            helper.write_csv(path,rows);proof['output_sha256'][path.name]=b.sha(path);helper.save(root,proof)
+            with self.assertRaisesRegex(ValueError,'partition actual task attempts'):b.post_obstruction_proof(root,main,own)
+
+    def primary(self,root,rows=None):
+        rows=rows or [dict(contrast_id=pid,effect=-.02 if pid!='P8' else .01,ci95='[-0.04, 0.01]',ci99375='[-0.06, 0.03]',
+                          status='estimable',estimable_bases=360,registered_bases=360) for pid in ('P6','P7','P8')]
+        path=root/'primary_summary.csv';PostPaperGates().write_csv(path,rows)
+        return {'source_sha256':{str(path):b.sha(path)}}
+
+    def test_registered_uncertainty_retains_intervals_crossing_zero_and_direction(self):
+        with tempfile.TemporaryDirectory() as td:
+            proof=self.primary(Path(td));table=b.defense_uncertainty_table(proof)
+            self.assertIn('P6 & -2.0 & [-4.0, 1.0] & [-6.0, 3.0]',table)
+            self.assertIn('P8 & 1.0',table);self.assertIn('P8: 360/360',table)
+            self.assertIn('do not establish a universal ranking',table)
+
+    def test_non_estimable_and_missing_template_intervals_remain_honest(self):
+        with tempfile.TemporaryDirectory() as td:
+            rows=[dict(contrast_id=pid,effect=None,ci95=None,ci99375=None,status='not_estimable',estimable_bases=0,registered_bases=360) for pid in ('P6','P7','P8')]
+            rows[1].update(effect=.02,status='conditional_incomplete_template_support',estimable_bases=20)
+            table=b.defense_uncertainty_table(self.primary(Path(td),rows))
+            self.assertIn('P6 & NE & -- & --',table);self.assertIn('P7 & 2.0 & -- & --',table)
+            rows[1]['status']='estimable'
+            with self.assertRaisesRegex(ValueError,'Missing registered uncertainty'):b.defense_uncertainty_table(self.primary(Path(td),rows))
+
+    def test_primary_source_changes_or_dropped_contrasts_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);proof=self.primary(root);path=root/'primary_summary.csv'
+            path.write_text(path.read_text()+'\n')
+            with self.assertRaisesRegex(ValueError,'source changed'):b.defense_uncertainty_table(proof)
+            rows=b.read_csv(path)[:2];proof=self.primary(root,rows)
+            with self.assertRaisesRegex(ValueError,'contrasts missing'):b.defense_uncertainty_table(proof)
 
 
 if __name__=='__main__':unittest.main()
