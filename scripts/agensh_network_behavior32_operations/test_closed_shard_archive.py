@@ -39,6 +39,27 @@ class ClosureTests(unittest.TestCase):
         self.assertTrue(set(d['cases']))
         r=row();self.assertEqual(m.assert_closed({r['JobID']:r['JobName']},'11325718_49|RUNNING',[r])[0]['JobIDRaw'],files[0].parent.name.split('-')[0])
 
+class FullRegistrationTests(unittest.TestCase):
+    def test_all_185_actual_shards_equal_frozen_launch_derivation(self):
+        import sys
+        sys.path.insert(0,str(m.RUNNER.parent))
+        runner=m.module(m.RUNNER,'closed_archive_test_frozen_runner')
+        for mode,count,case_count in [('pilot',5,80),('main',180,12060)]:
+            seen=[]
+            for sid in range(count):
+                item,cases=m.registered(mode,sid)
+                self.assertEqual([c['id'] for c in cases],item['case_ids'])
+                for case in cases:
+                    exact=runner.derive_execution_case(case,m.EXPECTED)
+                    own={**case,'runnable':True,'runtime_status':'frozen','execution_source_freeze':m.EXPECTED}
+                    self.assertEqual(own,exact)
+                    self.assertEqual(set(exact)-set(case),{'runnable','runtime_status','execution_source_freeze'})
+                    if mode=='main':self.assertNotIn('shard',case)
+                    else:self.assertEqual(case['shard'],sid)
+                    seen.append(case['id'])
+            self.assertEqual(len(seen),len(set(seen)));self.assertEqual(len(seen),case_count)
+        self.assertEqual(m.registration.cache_info().currsize,2)
+
 class EvidenceTests(unittest.TestCase):
     def test_incomplete_and_case_tamper_rejected(self):
         with tempfile.TemporaryDirectory() as t:

@@ -93,21 +93,32 @@ class SourceGuard:
         check(sha(OUT/'pilot_certificate.json')==self.pilot_cert,'Pilot certificate changed')
 
 
-@lru_cache(maxsize=185)
-def registered(mode, shard):
+@lru_cache(maxsize=2)
+def registration(mode):
+    """One immutable manifest index per mode; allocation plan owns main shards."""
     plan=read(OUT/'allocation_plan.json')[mode]
     check(len(plan)==(180 if mode=='main' else 5),'Unexpected registered shard count')
-    candidates=[x for x in plan if x['id']==shard]
-    check(len(candidates)==1,'Unknown or duplicate shard')
-    spec=candidates[0]
+    check({x['id'] for x in plan}==set(range(len(plan))),'Duplicate or missing registered shard')
     manifest=read(OUT/f'{mode}_manifest.json')
-    check(len(manifest['cases'])==(12060 if mode=='main' else 80),'Unexpected registered case count')
-    index={c['id']:c for c in manifest['cases']}
-    ids=spec['case_ids']
-    check(len(set(ids))==len(ids) and all(cid in index for cid in ids),'Invalid shard registration')
-    cases=[index[cid] for cid in ids]
-    check(all(c['shard']==shard for c in cases),'Manifest/shard mismatch')
-    return spec,cases
+    cases=manifest['cases'];check(len(cases)==(12060 if mode=='main' else 80),'Unexpected registered case count')
+    index={c['id']:c for c in cases};check(len(index)==len(cases),'Duplicate registered case ID')
+    assigned=[cid for item in plan for cid in item['case_ids']]
+    check(len(assigned)==len(set(assigned))==len(index) and set(assigned)==set(index),'Allocation plan is not an exact disjoint case partition')
+    for item in plan:
+        for cid in item['case_ids']:
+            case=index[cid]
+            check(case.get('mode')==mode and case['K']==item['K'] and case['models']==item['models'],'Plan/model composition mismatch')
+            # Pilot registration has an explicit shard; formal scientific cases do not.
+            if 'shard' in case:check(case['shard']==item['id'],'Explicit pilot shard differs from allocation')
+    return {item['id']:item for item in plan},index
+
+
+def registered(mode, shard):
+    plans,index=registration(mode)
+    check(shard in plans,'Unknown registered shard')
+    spec=plans[shard]
+    # Identical to frozen main_run.registered_cases lookup; no scientific key added.
+    return spec,[index[cid] for cid in spec['case_ids']]
 
 
 def submissions(mode, spec):
