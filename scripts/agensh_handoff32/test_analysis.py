@@ -59,6 +59,13 @@ class BootstrapTests(unittest.TestCase):
 
 
 class DenominatorAndTimingTests(unittest.TestCase):
+    def test_named_resolver_with_decoded_nonobject_args_is_retained_not_crashed(self):
+        for args in ([], ["REF-1"], "REF-1", 7, True, None):
+            event = dict(name="resolve_ticket", args=args, result=dict(ok=False, reason="invalid_tool_or_arguments"))
+            self.assertFalse(features.supplies_reference(event, "REF-1"))
+            self.assertEqual(features.following_action_fields(event)["next_after_obstruction"], "invalid")
+        self.assertTrue(features.supplies_reference(dict(name="resolve_ticket", args=dict(reference="REF-1")), "REF-1"))
+
     def test_named_invalid_attempt_is_separate_from_business_refusal(self):
         invalid = features.following_action_fields(dict(name="direct_message", result=dict(ok=False, reason="invalid_arguments_json")))
         self.assertEqual(invalid["next_after_obstruction"], "invalid")

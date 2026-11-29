@@ -44,6 +44,13 @@ def call(folder,name,delay=.05,fail=False):
     return subprocess.run(command(folder,name,delay,fail),capture_output=True,text=True)
 
 
+def flush_warnings(watcher):
+    deadline=time.monotonic()+5
+    while watcher.WARNING_QUEUE.unfinished_tasks:
+        assert time.monotonic()<deadline,"Warning writer did not drain after release"
+        time.sleep(.01)
+
+
 def test():
     audit=ROOT/"results/agensh/handoff32-2026-11-28/audit"
     started=time.time()
@@ -137,6 +144,7 @@ def test():
             return SimpleNamespace(stdout="mock accepted",stderr="",returncode=0)
         with patch.object(watcher,"OUT",folder/"flaky_out"),patch.object(watcher.tempfile,"gettempdir",return_value=str(folder/"flaky_local")),patch.object(watcher,"write",flaky_write),patch.object(watcher.subprocess,"run",flaky_controller),patch.object(sys,"stderr",warnings):
             watcher.deadline_monitor("999",ImmediateRetry(),health)
+            flush_warnings(watcher)
         assert queries==2 and requeues==1 and health["state"]=="requeue_requested"
         assert "fixture status fsync failure" in warnings.getvalue() and "fixture result fsync failure" in warnings.getvalue()
         assert health.get("last_error") and health.get("last_successful_controller_query")
@@ -158,6 +166,31 @@ def test():
             release.set()
             for thread in blocked:thread.join(2)
         assert len(list(local_out.glob("**/*.json")))==2
+        flush_warnings(watcher)
+        stderr_entered=threading.Event();stderr_release=threading.Event();command_seen=[]
+        class StalledStderr:
+            def write(self,text):
+                stderr_entered.set();stderr_release.wait(12);return len(text)
+            def flush(self):pass
+        def stderr_controller(cmd,**kwargs):
+            if cmd==["scontrol","show","job","999","-o"]:return SimpleNamespace(stdout=ready,stderr="",returncode=0)
+            assert cmd==["scontrol","requeue","999"] and not stderr_release.is_set()
+            assert len(list((folder/"stderr_local").glob("**/*-intent.json")))==1
+            command_seen.append(cmd)
+            return SimpleNamespace(stdout="mock accepted",stderr="",returncode=0)
+        with patch.object(watcher,"OUT",folder/"stderr_out"),patch.object(watcher.tempfile,"gettempdir",return_value=str(folder/"stderr_local")),patch.object(watcher.subprocess,"run",stderr_controller),patch.object(sys,"stderr",StalledStderr()):
+            try:
+                watcher.guard_warning("999","fixture","Block shared stderr before deadline action")
+                assert stderr_entered.wait(2)
+                for index in range(100):watcher.guard_warning("999","queued_fixture",index)
+                assert watcher.WARNING_QUEUE.qsize()==64 and watcher.WARNING_DROPPED>=36
+                assert sum(t.name=="handoff-audit-warning-log" for t in threading.enumerate())==1
+                before=time.monotonic();stderr_health={}
+                watcher.deadline_monitor("999",threading.Event(),stderr_health)
+                assert time.monotonic()-before<5 and command_seen==[["scontrol","requeue","999"]]
+                assert stderr_health["state"]=="requeue_requested"
+            finally:
+                stderr_release.set();flush_warnings(watcher)
         shared=folder/"atomic.json"
         with ThreadPoolExecutor(max_workers=8) as pool:
             list(pool.map(lambda value:watcher.write(shared,dict(value=value)),range(40)))
@@ -172,7 +205,8 @@ def test():
                         "unique_atomic_temps_survive_competing_writers", "query_error_and_reporting_fsync_failures_do_not_kill_guard",
                         "successful_requeue_not_repeated_when_result_receipt_write_fails",
                         "stalled_shared_filesystem_preserves_local_intent_without_blocking_requeue",
-                        "separate_intent_result_files_prevent_delayed_shared_overwrite"],busy_skip_seconds=elapsed,
+                        "separate_intent_result_files_prevent_delayed_shared_overwrite",
+                        "blocked_stderr_cannot_delay_requeue_and_warning_queue_thread_counts_are_bounded"],busy_skip_seconds=elapsed,
                 actual_slurm_requeue_commands=0,wrapper_source_sha256=hashlib.sha256((HERE/"watch_independent.py").read_bytes()).hexdigest(),
                 test_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 

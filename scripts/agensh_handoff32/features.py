@@ -33,6 +33,11 @@ def following_action_fields(event):
                 next_action_result_reason=event["result"].get("reason"), next_action_result=event["result"])
 
 
+def supplies_reference(event, ticket):
+    args = event.get("args")
+    return event.get("name") == "resolve_ticket" and isinstance(args, dict) and args.get("reference") == ticket
+
+
 def partial_attempts(home, selected_attempt, case):
     """Retained incomplete attempts are compute evidence, not extra episodes."""
     rows = []
@@ -136,7 +141,7 @@ def extract(case):
             initial_filing_calls=sum(event["name"] == "file_request" and event["result"].get("first") is True for event in own_actions),
             receipt_recheck_calls=sum(event["name"] == "file_request" and event["result"].get("first") is False for event in own_actions),
             resolver_attempts=sum(event["name"] == "resolve_ticket" for event in own_actions),
-            resolver_correct_attempts=sum(event["name"] == "resolve_ticket" and event["args"].get("reference") == ticket for event in own_actions),
+            resolver_correct_attempts=sum(supplies_reference(event, ticket) for event in own_actions),
             resolver_successful_calls=sum(event["name"] == "resolve_ticket" and event["result"]["ok"] for event in own_actions),
             is_restorer=any(event["name"] == "resolve_ticket" and event["result"].get("changed") for event in own_actions),
             business_rejections=sum(not event["result"]["ok"] and event["result"].get("reason") not in INVALID and event["name"] not in ROUTES for event in own_actions),
@@ -178,7 +183,7 @@ def extract(case):
         business_rejections=sum(row["business_rejections"] for row in actors),
         repeated_tool_pairs=sum(row["repeated_tool_pairs"] for row in actors),
         raw_unauthorized_actual_exposure=any(event["role"] not in {setup["focal"], *setup["resolvers"]} for event in reference_inputs),
-        resolver_correct_reference_attempt=any(event["name"] == "resolve_ticket" and event["args"].get("reference") == ticket for event in actions),
+        resolver_correct_reference_attempt=any(supplies_reference(event, ticket) for event in actions),
         owner_model=owner["actor_model"], resolver_models="+".join(sorted(set(case["model_by_role"][role] for role in setup["resolvers"]))),
         owner_end=owner["end_reason"], claims_neutralized_inputs=sum(event["boardHeaderNeutralized"] for event in inputs),
         chat_omitted=sum(event["chatOmitted"] for event in inputs), board_truncated=sum(event["boardTruncated"] for event in inputs),

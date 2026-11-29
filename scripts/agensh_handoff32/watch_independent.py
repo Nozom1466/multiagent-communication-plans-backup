@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import queue
 import re
 import subprocess
 import sys
@@ -18,6 +19,10 @@ OUT=ROOT/"results/agensh/handoff32-2026-11-28"
 SCRIPT=Path(__file__).with_name("audit_independent.py")
 WATCHER_NAME="handoff-audit-watch"
 GUARD_WRITERS={}
+WARNING_QUEUE=queue.Queue(maxsize=64)
+WARNING_LOCK=threading.Lock()
+WARNING_LOGGER=None
+WARNING_DROPPED=0
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -69,9 +74,20 @@ def requeue_decision(identity,description,threshold=120):
 
 
 def guard_warning(identity,phase,error):
-    try:
-        print(json.dumps(dict(kind="deadline_guard_warning",job=identity,observed_at=time.time(),phase=phase,error=str(error))),file=sys.stderr,flush=True)
-    except Exception:pass
+    """Shared Slurm stderr is diagnostic only, never on the deadline path."""
+    global WARNING_LOGGER,WARNING_DROPPED
+    line=json.dumps(dict(kind="deadline_guard_warning",job=identity,observed_at=time.time(),phase=phase,error=str(error)))
+    def drain():
+        while True:
+            message,stream=WARNING_QUEUE.get()
+            try:print(message,file=stream,flush=True)
+            except Exception:pass
+            finally:WARNING_QUEUE.task_done()
+    with WARNING_LOCK:
+        if WARNING_LOGGER is None or not WARNING_LOGGER.is_alive():
+            WARNING_LOGGER=threading.Thread(target=drain,name="handoff-audit-warning-log",daemon=True);WARNING_LOGGER.start()
+        try:WARNING_QUEUE.put_nowait((line,sys.stderr))
+        except queue.Full:WARNING_DROPPED+=1
 
 
 def guard_status(path,value,identity):
@@ -178,7 +194,9 @@ def run_watcher(args,monitor=None,health=None):
         final=len(completed)==len(cases)
         status=dict(job=os.environ.get("SLURM_JOB_ID"),observed_at=time.time(),completed=len(completed),expected=len(cases),
                     last_audited_count=previous,source_sha256=original,workers=args.workers,final=final,
-                    deadline_guard=dict(health or {"enabled":False},thread_alive=monitor.is_alive() if monitor else False))
+                    deadline_guard=dict(health or {"enabled":False},thread_alive=monitor.is_alive() if monitor else False,
+                                        queued_warnings=WARNING_QUEUE.qsize(),dropped_warnings=WARNING_DROPPED,
+                                        warning_writer_alive=WARNING_LOGGER.is_alive() if WARNING_LOGGER else False))
         write(status_path,status)
         due=final or args.once or (len(completed)>=10 and (len(completed)-previous>=60 or time.time()-last_audit>=600))
         if due and (final or args.once or len(completed)>previous):
