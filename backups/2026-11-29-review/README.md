@@ -36,6 +36,8 @@ receipts, environment transitions and diagnostic requests; calibration/pilots,
 durable recovery caches, source/model hashes, independent audits, analyses and
 cost records. Its SHA-256 is
 `4b8ba7758ab9cdfe2a399ceb7093c0bb370723f3bf9b0572e8b9c174be4e1367`.
+All 545 remote members were downloaded afresh and rehashed at commit
+`4dd5ac2`; see the [remote receipt](11-goal-framing-and-checkpoint-extension.remote-verification.json).
 The 61 checked model/tokenizer/config file hashes and pinned public revision
 allow restoring checkpoints; model weights themselves are not duplicated in
 the result archive. C1 is a single-decision factorial; C2 is 96 full episodes,
