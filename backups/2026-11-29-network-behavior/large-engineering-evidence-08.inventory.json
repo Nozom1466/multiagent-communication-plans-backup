@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-08",
+  "created_at": 1795986542.8336694,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/paper-scope-layout-20261129-v1",
+    "results/agensh/network_behavior32/analysis-engineering/paper-scope-layout-20261129-v2",
+    "results/agensh/network_behavior32/analysis-engineering/runtime-forecast-v3-full80-20261129T210649Z",
+    "results/agensh/network_behavior32/main-v3/operations/review-paper-scope-layout-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/readonly-main-admission-readiness-20261129T2055Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/formal-admission-20261129T2106Z.json",
+    "results/agensh/network_behavior32/main-v3/pilot_certificate.json",
+    "results/agensh/network_behavior32/main-v3/operations/cancel-completed-k4-requeue-20261129T210608Z-execution.json",
+    "results/agensh/network_behavior32/main-v3/operations/cancel-completed-k4-requeue-20261129T210608Z-plan.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 88,
+  "uncompressed_member_bytes": 2453830,
+  "archive_bytes": 765394,
+  "archive_sha256": "659e4329552669bd7e806f4b5ddb89f324b96f75ddef95c0fb2689d3c768ecb5",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-08.tar.zst",
+      "bytes": 765394,
+      "sha256": "659e4329552669bd7e806f4b5ddb89f324b96f75ddef95c0fb2689d3c768ecb5"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-08.members.json.gz",
+    "sha256": "278936180d522a48fe6bc2a5beef9abd45c7ec5e5aa3f3e1e82c4a765a606cdf"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

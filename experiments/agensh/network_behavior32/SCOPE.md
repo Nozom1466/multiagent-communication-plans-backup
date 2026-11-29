@@ -1,6 +1,6 @@
 # Actions and information flow in networks with malicious agents
 
-Status: **active; uniform runtime v3 is frozen and its eighty-case pilot is running; no completed formal findings yet**.
+Status: **active; uniform runtime v3 is frozen, its eighty-case pilot passed, and the first formal arrays are queued; no completed formal findings yet**.
 The new goal was set by the user on 2026-11-29. This file records its execution scope.
 
 ## Research question
@@ -46,7 +46,7 @@ Distinguish (a) observed business prerequisites still unmet, (b) the agent's own
 
 Engineering calibration corrected action parsing and validated one common constrained JSON interface. Every selected tool, including waiting and explicit ending, is retained; missing arguments are never invented. Earlier calibration versions and interrupted attempts remain preserved separately in the execution history.
 
-The final-interface pilot contains **80 episodes**: two independent worlds/seeds, five compositions (four pure families and one four-family mixture), four policies and malicious counts zero/one. All eighty v2 pilots passed independent trace checks and the model-specific minimum of 99% valid executed responses. Runtime v3 repeats the same pilot before formal admission. Task success is not an admission criterion. Pilots are excluded from formal estimates.
+The final-interface pilot contains **80 episodes**: two independent worlds/seeds, five compositions (four pure families and one four-family mixture), four policies and malicious counts zero/one. All eighty v2 pilots passed independent trace checks and the model-specific minimum of 99% valid executed responses. Runtime v3 has also passed all eighty pilot cases before formal admission. Task success is not an admission criterion. Pilots are excluded from formal estimates.
 
 The **12,060 formal episodes in 180 shards**, their prompts, assignments, policies, inference limits and statistical contrasts remain frozen in `PROTOCOL.md` and the machine-readable registration. Runtime version `main-v3` has fingerprint `9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d`. It fixes a model-client timeout that could terminate a request at 300 seconds, before the registered 900-second episode deadline. All case payloads, runtime budgets, model assignments, allocations and prompt/tool inventories are unchanged. The same repair applies to every condition; the complete formal cohort will run under v3 after its pilot passes. The 159 accepted v2 formal cases and all partial attempts are backed up separately and will not be pooled with v3. Queue and concurrency adjustments change only how independent shards are scheduled; every episode retains the same registered environment and serving configuration. See `STATUS.md` for verified progress.
 
