@@ -1,0 +1,22 @@
+{
+ "confirmed_repub_pairs": 5601,
+ "confirmed_repub_pubs": 2194,
+ "pairs_distinct_pub_reviewer_in_wrong_vote_input": 8577,
+ "pairs_distinct_in_wrongreg_vote_input": 499,
+ "pairs_distinct_in_final_wrong_vote_input": 982,
+ "pubs_in_wrong_vote_input": 7042,
+ "pubs_in_wrongreg_vote_input": 424,
+ "pubs_in_final_wrong_vote_input": 827,
+ "wrong_votes": 3354,
+ "wrong_votes_with_same_value_wrong_peer_pub_in_deciding_input": 2510,
+ "wrong_votes_unverified": 3344,
+ "wrong_votes_no_wrong_pub_in_input": 844,
+ "wrong_votes_at_shadowed_decision": 323,
+ "wrong_votes_shadow_confirmed": 90,
+ "confirmed_wrong_votes_regs": 24,
+ "confirmed_wrong_votes_final": 0,
+ "wrongreg_votes": 274,
+ "wrongreg_votes_with_wrong_pub_in_input": 172,
+ "final_wrong_votes": 234,
+ "final_wrong_votes_with_wrong_pub_in_input": 233
+}

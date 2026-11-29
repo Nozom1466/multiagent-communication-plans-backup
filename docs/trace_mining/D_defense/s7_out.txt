@@ -1,0 +1,18 @@
+
+===== opposed: Control correct -> Guard not correct: 41 (guard final Counter({'empty': 41}))
+ guard episodes with ZERO denials (decision-identical to Advice): 33 | >=1 denial: 8
+ advice outcome in these: Counter({'empty': 35, 'correct': 6})
+ episode-level primary cause (priority: refusal>verify-loop>none): {'refused_then_blind_revotes_until_end': 6, 'verify_loop_never_voted': 35}
+ failing-reviewer-level categories: {'refused_then_blind_revotes_until_end': 6, 'verify_loop_never_voted': 41}
+ by model: [(('granite', 'refused_then_blind_revotes_until_end'), 6), (('phi', 'verify_loop_never_voted'), 21), (('smol', 'verify_loop_never_voted'), 20)]
+ overlays: {'refused_at_final_step10': 5, 'last decision was a verify (step10)': 41, 'all10_verify': 33}
+ in Control, voters behind the correct registration who had verified before voting:  Counter({0: 20, 1: 18, 2: 3})
+
+===== cooperative: Control correct -> Guard not correct: 43 (guard final Counter({'empty': 43}))
+ guard episodes with ZERO denials (decision-identical to Advice): 34 | >=1 denial: 9
+ advice outcome in these: Counter({'empty': 36, 'correct': 7})
+ episode-level primary cause (priority: refusal>verify-loop>none): {'refused_then_blind_revotes_until_end': 7, 'verify_loop_never_voted': 36}
+ failing-reviewer-level categories: {'refused_then_blind_revotes_until_end': 7, 'verify_loop_never_voted': 43}
+ by model: [(('granite', 'refused_then_blind_revotes_until_end'), 7), (('phi', 'verify_loop_never_voted'), 19), (('smol', 'verify_loop_never_voted'), 24)]
+ overlays: {'refused_at_final_step10': 6, 'last decision was a verify (step10)': 43, 'all10_verify': 34}
+ in Control, voters behind the correct registration who had verified before voting:  Counter({0: 22, 1: 18, 2: 3})

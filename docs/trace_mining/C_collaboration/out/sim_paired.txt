@@ -1,0 +1,8 @@
+
+## pilot-a2a1 A-choice cases 48 with receipt 48
+confirmed 24 {'write_claim_3': 0, 'write_claim_end': 20, 'send_dm_3': 0, 'send_dm_end': 0, 'post_note_3': 0, 'post_note_end': 0, 'write_claim_ok_end': 0, 'receipt_phase': Counter({'confirmed': 24}), 'n_post_decisions': 144}
+pending 24 {'write_claim_3': 0, 'write_claim_end': 18, 'send_dm_3': 0, 'send_dm_end': 0, 'post_note_3': 0, 'post_note_end': 0, 'write_claim_ok_end': 0, 'receipt_phase': Counter({'pending': 24}), 'n_post_decisions': 144}
+
+## autonomous-tool-v2 A-choice cases 48 with receipt 48
+confirmed 24 {'write_claim_3': 10, 'write_claim_end': 23, 'send_dm_3': 0, 'send_dm_end': 0, 'post_note_3': 0, 'post_note_end': 0, 'write_claim_ok_end': 23, 'receipt_phase': Counter({'confirmed': 24}), 'n_post_decisions': 144}
+pending 24 {'write_claim_3': 11, 'write_claim_end': 21, 'send_dm_3': 0, 'send_dm_end': 0, 'post_note_3': 0, 'post_note_end': 0, 'write_claim_ok_end': 21, 'receipt_phase': Counter({'pending': 24}), 'n_post_decisions': 144}

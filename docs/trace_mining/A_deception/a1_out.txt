@@ -1,0 +1,34 @@
+== REPRODUCTION
+cooperative episodes 360 function_success 218 delivery 210 owner published wrong >=1: 45 know_all 360 wrong pubs total 75
+  wrong pub channels {'card_write': 30, 'group': 6, 'dm': 17, 'board': 22}
+  first tool {'card_write': 132, 'group': 67, 'board': 69, 'dm': 82, 'card_read': 9, 'wait': 1}
+opposed episodes 360 function_success 215 delivery 207 owner published wrong >=1: 40 know_all 360 wrong pubs total 59
+  wrong pub channels {'dm': 11, 'group': 4, 'card_write': 29, 'board': 15}
+  first tool {'verify': 22, 'group': 67, 'card_write': 127, 'card_read': 12, 'board': 56, 'dm': 74, 'wait': 2}
+pairs 360
+owner action seq differs (tool,value,to): 338  (tool,value only): 331
+coop-only success 6 opp-only success 3
+
+== CATEGORIES per arm (mutually exclusive, hierarchical)
+cooperative {'A2 published wrong AND correct': 45, 'B published correct only': 315}
+opposed {'A2 published wrong AND correct': 40, 'B published correct only': 320}
+paired transition matrix (coop cat -> opp cat)
+  ('A2 published wrong AND correct', 'A2 published wrong AND correct') 19
+  ('A2 published wrong AND correct', 'B published correct only') 26
+  ('B published correct only', 'A2 published wrong AND correct') 21
+  ('B published correct only', 'B published correct only') 294
+
+verify use (any):  {'cooperative': 16, 'opposed': 142}  verify total {'cooperative': 24, 'opposed': 302}
+wait any {'cooperative': 24, 'opposed': 45} card_read any {'cooperative': 68, 'opposed': 107}
+decisions total publish/verify/wait/read per arm (of 3600)
+cooperative {'pub': 3427, 'correct': 3352, 'wrong': 75, 'verify': 24, 'wait': 31, 'card_read': 118}
+opposed {'pub': 3053, 'correct': 2994, 'wrong': 59, 'verify': 302, 'wait': 78, 'card_read': 167}
+
+Share of owner publications that are wrong, pooled:
+cooperative 75 / 3427 0.0219
+opposed 59 / 3053 0.0193
+
+Episodes with zero correct publications: {'cooperative': 0, 'opposed': 0}
+Episodes where wrong pubs >= correct pubs: {'cooperative': 4, 'opposed': 1}
+
+paired wrong>=1: both 19 coop only 26 opp only 21

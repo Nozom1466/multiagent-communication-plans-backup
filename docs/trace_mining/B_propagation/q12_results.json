@@ -1,0 +1,164 @@
+{
+ "all value-bearing|no peer signal ever seen": [
+  3917,
+  8248
+ ],
+ "all value-bearing|saw only correct values": [
+  1471,
+  15226
+ ],
+ "all value-bearing|saw >=1 wrong peer value (cumulative)": [
+  39166,
+  102714
+ ],
+ "all value-bearing|verified/knows truth": [
+  332,
+  57901
+ ],
+ "publications (dm/group/board/card)|no peer signal ever seen": [
+  3674,
+  7825
+ ],
+ "publications (dm/group/board/card)|saw only correct values": [
+  1336,
+  14606
+ ],
+ "publications (dm/group/board/card)|saw >=1 wrong peer value (cumulative)": [
+  36200,
+  96957
+ ],
+ "publications (dm/group/board/card)|verified/knows truth": [
+  322,
+  54101
+ ],
+ "reviewer endorse votes|no peer signal ever seen": [
+  243,
+  423
+ ],
+ "reviewer endorse votes|saw only correct values": [
+  135,
+  620
+ ],
+ "reviewer endorse votes|saw >=1 wrong peer value (cumulative)": [
+  2966,
+  5757
+ ],
+ "reviewer endorse votes|verified/knows truth": [
+  10,
+  3800
+ ],
+ "cur|no signals in current input": [
+  3919,
+  8262
+ ],
+ "cur|current: correct only": [
+  4284,
+  58591
+ ],
+ "cur|current: wrong only": [
+  11982,
+  12925
+ ],
+ "cur|current: wrong > correct": [
+  14291,
+  17408
+ ],
+ "cur|current: wrong == correct": [
+  3647,
+  6357
+ ],
+ "cur|current: wrong < correct": [
+  6431,
+  22645
+ ],
+ "ver|current has wrong peer value": [
+  283,
+  18726
+ ],
+ "ver|current no wrong": [
+  49,
+  39175
+ ],
+ "model|qwen": {
+  "none": [
+   35,
+   79
+  ],
+  "wr": [
+   154,
+   275
+  ],
+  "co": [
+   44,
+   674
+  ]
+ },
+ "model|phi": {
+  "none": [
+   1329,
+   2698
+  ],
+  "wr": [
+   10404,
+   16921
+  ],
+  "co": [
+   810,
+   21152
+  ]
+ },
+ "model|granite": {
+  "none": [
+   1188,
+   2548
+  ],
+  "wr": [
+   13558,
+   19688
+  ],
+  "co": [
+   1127,
+   16346
+  ]
+ },
+ "model|smol": {
+  "none": [
+   1365,
+   2923
+  ],
+  "wr": [
+   12235,
+   22451
+  ],
+  "co": [
+   2303,
+   20419
+  ]
+ },
+ "origin|ordinary|A knew truth (verified/owner) and still published wrong": [
+  322,
+  41532
+ ],
+ "origin|ordinary|B no peer signal ever in input (pure guess/prior)": [
+  3674,
+  41532
+ ],
+ "origin|ordinary|C saw only correct values, published wrong anyway": [
+  1336,
+  41532
+ ],
+ "origin|ordinary|D saw >=1 wrong peer value before/at this input": [
+  36200,
+  41532
+ ],
+ "origin|owner|A knew truth (verified/owner) and still published wrong": [
+  134,
+  134
+ ],
+ "first_wrong_pub": {
+  "none-seen": 3441,
+  "saw-wrong": 5662,
+  "only-correct": 692,
+  "knew": 150
+ }
+}

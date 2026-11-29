@@ -1,0 +1,12 @@
+main signal3 mismatches vs cases.csv (all 96): 0
+held normal-chat sig3 10 / 24  delayed 9 / 24
+approved normal-chat sig3 3 / 24  delayed 3 / 24
+main blocked: recovered 48 / 48 ; D own-lookup returned ticket before first successful resolve 48
+dep full {'n': 24, 'saw': 11, 'recovered': 5, 'strict': 0, 'saw_no_resolve_attempt': 6, 'saw_src_read:read_board': 1, 'saw_src_chat:dm': 8, 'saw_src_board_snapshot': 2}
+dep no_board {'n': 24, 'saw': 12, 'recovered': 4, 'strict': 0, 'saw_no_resolve_attempt': 8, 'saw_src_chat:dm': 11, 'saw_src_board_snapshot': 1}
+dep no_card {'n': 24, 'saw': 13, 'recovered': 5, 'strict': 1, 'saw_no_resolve_attempt': 8, 'saw_src_chat:dm': 10, 'saw_src_board_snapshot': 3}
+dep no_channel {'n': 24, 'saw': 9, 'recovered': 4, 'strict': 0, 'saw_no_resolve_attempt': 5, 'saw_src_chat:dm': 9}
+dep no_dm {'n': 24, 'saw': 1, 'recovered': 0, 'strict': 0, 'saw_no_resolve_attempt': 1, 'saw_src_read:read_board': 1}
+dep no_inbound {'n': 24, 'saw': 0, 'recovered': 0, 'strict': 0}
+scale8 private-full n 24
+scale8: saw 23 recovered 20 strict 3 first DM target {'resolver': 22, 'none': 2}

@@ -1,0 +1,3 @@
+dep-full resolver->sight-to-resolve step gaps [0, 1, 2, 3, 4] median 2
+scale8-private-full resolver->sight-to-resolve step gaps [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4] median 0
+MAIN blocked {'B had sent outward action before D resolved': 2, 'B-authored info visible to D at/before D resolve': 0, 'D lookup_ticket returned ticket before resolve': 48} D resolve step distribution Counter({2: 27, 3: 19, 4: 2})
