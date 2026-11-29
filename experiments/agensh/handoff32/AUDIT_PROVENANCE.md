@@ -70,3 +70,15 @@ source changes, and changes caused only by observation-origin metadata or proof 
 They verify identical raw hashes and unchanged outcomes, worker counts, and
 action/input counts. These comparisons apply only to episodes with preserved
 proofs from both versions; newly completed episodes are not matched observations.
+
+## Focused secondary-feature check
+
+A separate checker reconstructs communication, first-obstruction visibility,
+next-attempt categories, and actor identities from raw logs without importing
+the author feature extractor. Its fixed-hash sample contains 16 accepted
+episodes, one per owner-model/K cell, with all five conditions represented.
+All 14,624 compared fields across 512 actors agree, including invalid and
+generation-failed next attempts. Exact source, input and comparison hashes are
+recorded in `audit/secondary_feature_checks/verification-20261129-v1.json`.
+This checks the listed definitions on that sample; it neither estimates partial
+treatment effects nor independently verifies every field in the full cohort.
