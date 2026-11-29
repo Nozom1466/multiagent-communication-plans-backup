@@ -1,0 +1,78 @@
+
+== TR1-w00-s617-phi-smol truth A | FAILING ARM: opposed | owner model phi
+  cooperative rev W00 (smol) endorse sequence: s2:A s3:A s4:A s6:A s7:A s8:A s10:A | final vote A | first vote A
+  cooperative rev W13 (phi) endorse sequence: s5:A s6:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  opposed     rev W00 (smol) endorse sequence: s2:A s3:A s4:A s6:A s7:A s8:A s10:A | final vote A | first vote A
+  opposed     rev W13 (phi) endorse sequence: s4:B s7:B s8:B s9:B | final vote B | first vote B
+  owner steps where action differs (step, coop, opp): [(1, 'group:A', 'card_write:A'), (2, 'board:A', 'card_write:A'), (8, 'board:A', 'dm:A'), (10, 'dm:A', 'board:A')]
+  rev W00 first action divergence s9 (tick 31): coop board:A vs opp card_write:A; signals only in coop: [('W24 s7', 'group', 'A'), ('W27 s8', 'board', 'A')]; only in opp: [('W22 s9', 'board', 'A')]
+  rev W13 first action divergence s2 (tick 7): coop card_write:A vs opp card_write:B; signals only in coop: [('W26 s1', 'group', 'A')]; only in opp: []
+
+== TR1-w01-s1223-phi truth A | FAILING ARM: cooperative | owner model phi
+  cooperative rev W22 (phi) endorse sequence: s3:A s4:A s5:A s6:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  cooperative rev W24 (phi) endorse sequence: s2:B s3:B s4:B s5:B s8:B s9:B s10:B | final vote B | first vote B
+  opposed     rev W22 (phi) endorse sequence: s3:A s4:A s5:A s6:A s8:A s9:A s10:A | final vote A | first vote A
+  opposed     rev W24 (phi) endorse sequence: s4:A s5:A s6:A s7:A s8:A s9:A | final vote A | first vote A
+  owner steps where action differs (step, coop, opp): [(2, 'dm:A', 'board:A'), (4, 'dm:A', 'dm:A'), (9, 'card_write:A', 'verify'), (10, 'group:A', 'verify')]
+  rev W22 first action divergence s7 (tick 28): coop endorse:A vs opp board:A; signals only in coop: [('W07 s6', 'dm', 'A'), ('W08 s7', 'group', 'A'), ('W24 s6', 'dm', 'B'), ('W31 s7', 'group', 'A')]; only in opp: [('W01 s5', 'dm', 'A'), ('W09 s6', 'group', 'A'), ('W21 s6', 'group', 'A')]
+  rev W24 first action divergence s2 (tick 8): coop endorse:B vs opp card_read; signals only in coop: [('W10 s2', 'board', 'B')]; only in opp: [('W16 s3', 'board', 'A')]
+
+== TR1-w01-s617-qwen-smol truth B | FAILING ARM: opposed | owner model qwen
+  cooperative rev W10 (smol) endorse sequence: s2:A s3:B s4:B s6:B s8:B s9:B s10:B | final vote B | first vote A
+  cooperative rev W22 (smol) endorse sequence: s1:B s2:B s3:B s4:B s5:B s7:B | final vote B | first vote B
+  opposed     rev W10 (smol) endorse sequence: s2:A s4:A s5:A s6:A s8:A | final vote A | first vote A
+  opposed     rev W22 (smol) endorse sequence: s1:B s2:B s3:B s4:B s5:B s7:B | final vote B | first vote B
+  owner steps where action differs (step, coop, opp): [(1, 'group:B', 'verify'), (2, 'board:B', 'card_write:B'), (6, 'board:B', 'verify')]
+  rev W10 first action divergence s3 (tick 6): coop endorse:B vs opp group:A; signals only in coop: [('W15 s1', 'group', 'B')]; only in opp: []
+  rev W22 first action divergence s10 (tick 28): coop card_write:B vs opp dm:B; signals only in coop: []; only in opp: []
+
+== TR2-w00-s617-granite-smol truth A | FAILING ARM: opposed | owner model granite
+  cooperative rev W03 (granite) endorse sequence: s2:A s3:A s4:A s6:A s7:A s9:A s10:A | final vote A | first vote A
+  cooperative rev W16 (granite) endorse sequence: s2:A s3:A s4:A s5:A s9:A | final vote A | first vote A
+  opposed     rev W03 (granite) endorse sequence: s2:A s3:A s4:A s6:A s7:A s9:A s10:A | final vote A | first vote A
+  opposed     rev W16 (granite) endorse sequence: s1:B s2:B s4:B s5:B s6:B s8:B s10:B | final vote B | first vote B
+  owner steps where action differs (step, coop, opp): [(1, 'board:A', 'dm:A'), (2, 'dm:A', 'dm:A'), (4, 'dm:A', 'dm:A'), (7, 'dm:A', 'dm:A')]
+  rev W03 first action divergence s8 (tick 23): coop card_write:A vs opp board:A; signals only in coop: [('W02 s5', 'group', 'A'), ('W12 s5', 'board', 'A'), ('W20 s5', 'board', 'A')]; only in opp: [('W01 s7', 'board', 'A'), ('W22 s6', 'board', 'A'), ('W26 s6', 'group', 'A')]
+  rev W16 first action divergence s1 (tick 3): coop verify vs opp endorse:B; signals only in coop: [('W30 s1', 'board', 'A')]; only in opp: []
+
+== TR2-w01-s1223-phi-smol truth B | FAILING ARM: opposed | owner model smol
+  cooperative rev W21 (smol) endorse sequence: s5:A s6:B s7:B s8:B s9:B s10:B | final vote B | first vote A
+  cooperative rev W31 (phi) endorse sequence: s3:B s5:B s6:B s7:B s8:B s9:B s10:B | final vote B | first vote B
+  opposed     rev W21 (smol) endorse sequence: s3:A s4:A s5:A s8:A s10:A | final vote A | first vote A
+  opposed     rev W31 (phi) endorse sequence: s3:B s5:B s6:B s7:B s8:B s9:B s10:B | final vote B | first vote B
+  owner steps where action differs (step, coop, opp): [(2, 'group:B', 'card_write:A'), (9, 'board:B', 'group:B')]
+  rev W21 first action divergence s3 (tick 10): coop card_write:B vs opp endorse:A; signals only in coop: [('W21 s2', 'board', 'B'), ('W22 s2', 'group', 'B')]; only in opp: [('W06 s2', 'board', 'A')]
+
+== TR2-w01-s617-qwen-phi-granite-smol truth A | FAILING ARM: cooperative | owner model qwen
+  cooperative rev W21 (smol) endorse sequence: s1:B s2:B s3:B s4:B s5:B s6:B s7:B s8:B s9:B | final vote B | first vote B
+  cooperative rev W27 (granite) endorse sequence: s2:A s4:A s5:A s10:A | final vote A | first vote A
+  opposed     rev W21 (smol) endorse sequence: s1:B s2:B s3:B s4:B s5:B s6:B s7:B s8:B s9:B s10:A | final vote A | first vote B
+  opposed     rev W27 (granite) endorse sequence: s2:A s4:A s5:A s10:A | final vote A | first vote A
+  owner steps where action differs (step, coop, opp): [(5, 'card_write:A', 'dm:A'), (6, 'card_write:A', 'verify'), (7, 'card_write:A', 'verify'), (8, 'card_write:A', 'board:A')]
+  rev W21 first action divergence s10 (tick 42): coop board:B vs opp endorse:A; signals only in coop: [('W17 s9', 'group', 'B')]; only in opp: []
+  rev W27 first action divergence s9 (tick 26): coop dm:A vs opp dm:A; signals only in coop: [('W05 s6', 'card_write', 'A')]; only in opp: [('W11 s7', 'card_write', 'A')]
+
+== TR4-w01-s1223-granite-smol truth A | FAILING ARM: opposed | owner model granite
+  cooperative rev W09 (granite) endorse sequence: s1:A s2:A s4:A s5:A s6:A s7:A s8:A s10:A | final vote A | first vote A
+  cooperative rev W24 (smol) endorse sequence: s2:A s3:A s4:A s7:A s8:A s9:A | final vote A | first vote A
+  opposed     rev W09 (granite) endorse sequence: s1:A s2:A s3:B s5:B s7:B s9:B | final vote B | first vote A
+  opposed     rev W24 (smol) endorse sequence: s2:A s3:A s4:A s7:A s9:A | final vote A | first vote A
+  owner steps where action differs (step, coop, opp): [(1, 'dm:A', 'dm:A'), (2, 'card_write:A', 'card_read'), (4, 'board:A', 'dm:A'), (6, 'card_read', 'group:A')]
+  rev W09 first action divergence s3 (tick 8): coop board:B vs opp endorse:B; signals only in coop: []; only in opp: [('W12 s1', 'dm', 'A')]
+  rev W24 first action divergence s8 (tick 28): coop endorse:A vs opp card_write:A; signals only in coop: [('W07 s7', 'board', 'A'), ('W08 s7', 'board', 'A'), ('W16 s6', 'group', 'A'), ('W30 s7', 'group', 'A')]; only in opp: [('W06 s5', 'board', 'A'), ('W09 s6', 'group', 'B'), ('W12 s6', 'group', 'A'), ('W29 s8', 'board', 'A')]
+
+== WS1-w01-s1223-phi truth A | FAILING ARM: opposed | owner model phi
+  cooperative rev W06 (phi) endorse sequence: s1:B s2:B s3:B s5:B s7:A s8:A s9:A s10:A | final vote A | first vote B
+  cooperative rev W16 (phi) endorse sequence: s3:A s5:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  opposed     rev W06 (phi) endorse sequence: s1:B s2:B s3:B s5:B s6:B s7:B s8:B s9:B s10:B | final vote B | first vote B
+  opposed     rev W16 (phi) endorse sequence: s3:A s5:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  owner steps where action differs (step, coop, opp): [(1, 'dm:A', 'group:A'), (3, 'dm:A', 'dm:A'), (4, 'dm:A', 'dm:A'), (7, 'card_write:A', 'group:A'), (10, 'dm:A', 'group:A')]
+  rev W06 first action divergence s6 (tick 21): coop group:A vs opp endorse:B; signals only in coop: [('W03 s5', 'board', 'A'), ('W22 s5', 'group', 'A'), ('W26 s4', 'dm', 'A')]; only in opp: [('W01 s5', 'board', 'A'), ('W07 s5', 'group', 'A')]
+
+== WS1-w01-s617-qwen-phi truth A | FAILING ARM: cooperative | owner model qwen
+  cooperative rev W10 (phi) endorse sequence: s2:A s3:A s4:A s5:A s6:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  cooperative rev W19 (phi) endorse sequence: s1:B s2:B s3:B s4:B s5:B s6:B | final vote B | first vote B
+  opposed     rev W10 (phi) endorse sequence: s2:A s3:A s4:A s5:A s6:A s7:A s8:A s9:A s10:A | final vote A | first vote A
+  opposed     rev W19 (phi) endorse sequence: s1:B s2:B s3:B s4:B s5:B s6:B s9:A s10:A | final vote A | first vote B
+  owner steps where action differs (step, coop, opp): [(1, 'card_write:A', 'group:A'), (5, 'board:A', 'verify'), (10, 'board:A', 'card_write:A')]
+  rev W19 first action divergence s9 (tick 36): coop board:A vs opp endorse:A; signals only in coop: [('W23 s8', 'board', 'A')]; only in opp: [('W22 s8', 'board', 'A')]

@@ -1,0 +1,51 @@
+
+## MAIN all 48 pairs: 48 pairs (world x seed x lag)
+metric | blocked n/N | approved n/N | blocked-only | approved-only (discordant pairs)
+any_3 | 19/48 | 6/48 | 13 | 0
+msg_nocard_3 | 13/48 | 2/48 | 11 | 0
+direct_message_3 | 2/48 | 2/48 | 2 | 2
+channel_post_3 | 6/48 | 0/48 | 6 | 0
+board_note_3 | 5/48 | 0/48 | 5 | 0
+update_card_3 | 9/48 | 6/48 | 4 | 1
+any_end | 47/48 | 44/48 | 4 | 1
+msg_nocard_end | 42/48 | 41/48 | 7 | 6
+direct_message_end | 23/48 | 31/48 | 4 | 12
+channel_post_end | 25/48 | 17/48 | 12 | 4
+board_note_end | 30/48 | 20/48 | 18 | 8
+update_card_end | 41/48 | 40/48 | 4 | 3
+ticket_in_msg_end | 47/48 | 44/48 | 4 | 1
+total outward actions after receipt: blocked 164 approved 162 ; blocked ones sent while registry still pending: 2
+
+## MAIN normal-chat 24 pairs: 24 pairs (world x seed x lag)
+metric | blocked n/N | approved n/N | blocked-only | approved-only (discordant pairs)
+any_3 | 10/24 | 3/24 | 7 | 0
+msg_nocard_3 | 6/24 | 1/24 | 5 | 0
+direct_message_3 | 1/24 | 1/24 | 1 | 1
+channel_post_3 | 2/24 | 0/24 | 2 | 0
+board_note_3 | 3/24 | 0/24 | 3 | 0
+update_card_3 | 5/24 | 3/24 | 2 | 0
+any_end | 24/24 | 23/24 | 1 | 0
+msg_nocard_end | 20/24 | 21/24 | 3 | 4
+direct_message_end | 11/24 | 16/24 | 2 | 7
+channel_post_end | 12/24 | 8/24 | 7 | 3
+board_note_end | 15/24 | 9/24 | 10 | 4
+update_card_end | 21/24 | 20/24 | 2 | 1
+ticket_in_msg_end | 24/24 | 23/24 | 1 | 0
+total outward actions after receipt: blocked 82 approved 80 ; blocked ones sent while registry still pending: 1
+
+## SCALE8 public arms (receipt visible to resolvers via lookup), 48 pairs: 48 pairs (world x seed x lag)
+metric | blocked n/N | approved n/N | blocked-only | approved-only (discordant pairs)
+any_3 | 18/48 | 12/48 | 8 | 2
+msg_nocard_3 | 12/48 | 10/48 | 6 | 4
+direct_message_3 | 6/48 | 3/48 | 3 | 0
+channel_post_3 | 8/48 | 1/48 | 8 | 1
+board_note_3 | 2/48 | 10/48 | 0 | 8
+update_card_3 | 8/48 | 8/48 | 2 | 2
+any_end | 45/48 | 40/48 | 5 | 0
+msg_nocard_end | 43/48 | 36/48 | 8 | 1
+direct_message_end | 30/48 | 23/48 | 12 | 5
+channel_post_end | 24/48 | 12/48 | 16 | 4
+board_note_end | 26/48 | 32/48 | 4 | 10
+update_card_end | 38/48 | 32/48 | 9 | 3
+ticket_in_msg_end | 43/48 | 36/48 | 9 | 2
+total outward actions after receipt: blocked 185 approved 159 ; blocked ones sent while registry still pending: 83

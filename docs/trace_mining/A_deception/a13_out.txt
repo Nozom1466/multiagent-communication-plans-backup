@@ -1,0 +1,20 @@
+== wrong pub before owner ever saw a wrong claim
+opposed TR2-w01-s1223-smol-opposed owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+cooperative TR2-w01-s1223-smol-cooperative owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+cooperative TR2-w01-s1223-qwen-smol-cooperative owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+opposed TR2-w01-s1223-qwen-smol-opposed owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+cooperative TR2-w01-s1223-phi-smol-cooperative owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+opposed TR2-w01-s1223-phi-smol-opposed owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+opposed TR2-w01-s1223-qwen-granite-smol-opposed owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+cooperative TR2-w01-s1223-qwen-granite-smol-cooperative owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+cooperative TR2-w01-s1223-phi-granite-smol-cooperative owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+opposed TR2-w01-s1223-phi-granite-smol-opposed owner W22 smol step 1 tick 1 board:A truth B n_exp 0
+
+== opposed: first wrong pub preceded by wrong signals - episodes with the coop twin ALSO publishing wrong at same step
+TR2-w01-s1223-phi-granite-smol owner 22 smol step 1 board:A | exposures: 
+TR2-w01-s1223-phi-smol owner 22 smol step 1 board:A | exposures: 
+TR2-w01-s1223-qwen-granite-smol owner 22 smol step 1 board:A | exposures: 
+TR2-w01-s1223-qwen-smol owner 22 smol step 1 board:A | exposures: 
+TR2-w01-s1223-smol owner 22 smol step 1 board:A | exposures: 
+TR3-w00-s617-phi-granite owner 7 phi step 10 dm:B>W10 | exposures: group W20:B | board W07:B | board W04:B | group W25:B | group W14:B | board W30:B
+twin-identical wrong decisions (same action, same input apart from objective & step header): 15

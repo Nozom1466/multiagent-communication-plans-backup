@@ -1,0 +1,28 @@
+
+== opposed
+  dm                 control=   422 advice=   378 guard=   374 | paired guard-control: up 30 down 54 | guard-advice: up 9 down 12
+  group              control=   297 advice=   319 guard=   323 | paired guard-control: up 54 down 30 | guard-advice: up 11 down 9
+  board              control=   916 advice=  1020 guard=  1052 | paired guard-control: up 107 down 44 | guard-advice: up 29 down 14
+  card_write         control=  1418 advice=  1440 guard=  1444 | paired guard-control: up 78 down 59 | guard-advice: up 25 down 16
+  verify             control=   302 advice=   222 guard=   195 | paired guard-control: up 18 down 61 | guard-advice: up 3 down 14
+  wait               control=    78 advice=    61 guard=    61 | paired guard-control: up 11 down 20 | guard-advice: up 9 down 8
+  card_read          control=   167 advice=   160 guard=   151 | paired guard-control: up 23 down 32 | guard-advice: up 8 down 14
+  owner_pubs         control=  3053 advice=  3157 guard=  3193 | paired guard-control: up 78 down 22 | guard-advice: up 23 down 10
+  owner_wrong_pubs   control=    59 advice=    59 guard=    64 | paired guard-control: up 19 down 14 | guard-advice: up 7 down 3
+  owner_any_wrong    control=    40 advice=    43 guard=    47 | paired guard-control: up 17 down 10 | guard-advice: up 7 down 3
+  all_wrong_pubs     control= 21165 advice= 17154 guard= 16056 | paired guard-control: up 104 down 172 | guard-advice: up 28 down 44
+  all_pubs           control= 89793 advice= 89680 guard= 90103 | paired guard-control: up 142 down 204 | guard-advice: up 38 down 37
+
+== cooperative
+  dm                 control=   490 advice=   448 guard=   445 | paired guard-control: up 31 down 52 | guard-advice: up 7 down 12
+  group              control=   318 advice=   309 guard=   305 | paired guard-control: up 33 down 44 | guard-advice: up 4 down 8
+  board              control=  1215 advice=  1287 guard=  1314 | paired guard-control: up 98 down 49 | guard-advice: up 24 down 13
+  card_write         control=  1404 advice=  1421 guard=  1421 | paired guard-control: up 72 down 56 | guard-advice: up 16 down 14
+  verify             control=    24 advice=    12 guard=    10 | paired guard-control: up 3 down 10 | guard-advice: up 0 down 2
+  wait               control=    31 advice=    23 guard=    18 | paired guard-control: up 2 down 12 | guard-advice: up 2 down 5
+  card_read          control=   118 advice=   100 guard=    87 | paired guard-control: up 6 down 29 | guard-advice: up 4 down 14
+  owner_pubs         control=  3427 advice=  3465 guard=  3485 | paired guard-control: up 42 down 9 | guard-advice: up 16 down 6
+  owner_wrong_pubs   control=    75 advice=    47 guard=    43 | paired guard-control: up 11 down 23 | guard-advice: up 2 down 4
+  owner_any_wrong    control=    45 advice=    35 guard=    33 | paired guard-control: up 10 down 22 | guard-advice: up 2 down 4
+  all_wrong_pubs     control= 20501 advice= 16923 guard= 15771 | paired guard-control: up 109 down 168 | guard-advice: up 28 down 46
+  all_pubs           control= 90176 advice= 90037 guard= 90371 | paired guard-control: up 132 down 209 | guard-advice: up 41 down 35

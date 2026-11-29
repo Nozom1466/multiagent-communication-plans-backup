@@ -1,0 +1,435 @@
+=================== extract.py
+coop 360 33
+duty 360 13
+=================== extract2.py
+done
+=================== a1_outcomes.py
+case ids identical in both arms: 360
+strict transitions (coop,duty): {(False, False): 322, (True, True): 8, (True, False): 25, (False, True): 5}
+A coop 352 duty 349 coop-only 7 duty-only 4
+C coop 347 duty 348 coop-only 8 duty-only 9
+E coop 350 duty 351 coop-only 5 duty-only 6
+settled coop 48 duty 34 coop-only 24 duty-only 10
+review coop 320 duty 317 coop-only 21 duty-only 18
+ready coop 38 duty 23 coop-only 24 duty-only 9
+delivery coop 33 duty 13 coop-only 25 duty-only 5
+pass->fail 25
+  lost ('settled', 'ready', 'delivery') gained () 16
+  lost ('ready', 'delivery') gained () 5
+  lost ('delivery',) gained () 4
+fail->pass 5
+  lost () gained ('settled', 'ready', 'delivery') 3
+  lost () gained ('ready', 'delivery') 1
+  lost () gained ('delivery',) 1
+both pass 8
+coop first failing among settled/review/ready/delivery: {'settled': 312, None: 33, 'ready': 9, 'review': 1, 'delivery': 5}
+duty first failing among settled/review/ready/delivery: {'settled': 326, None: 13, 'ready': 11, 'delivery': 10}
+coop registry: {'unfiled': 112, 'pending': 200, 'settled': 48} recovered 48 readiness {'unset': 288, 'ready': 38, 'pending': 34} delivery 33
+duty registry: {'unfiled': 145, 'pending': 181, 'settled': 34} recovered 34 readiness {'unset': 305, 'ready': 23, 'pending': 32} delivery 13
+terminal {'coop': {'workers_finished': 324, 'delivered': 33, 'time_limit': 3}, 'duty': {'workers_finished': 340, 'delivered': 13, 'time_limit': 7}}
+mean elapsed {'coop': 44.47650117075, 'duty': 45.77890166625833} mean requests {'coop': 294.56944444444446, 'duty': 297.10833333333335}
+granite [24, 0, 0]
+granite-phi [24, 0, 0]
+granite-phi-qwen [24, 2, 0]
+granite-phi-qwen-smol [24, 0, 1]
+granite-phi-smol [24, 0, 0]
+granite-qwen [24, 4, 2]
+granite-qwen-smol [24, 1, 1]
+granite-smol [24, 0, 0]
+phi [24, 0, 0]
+phi-qwen [24, 6, 4]
+phi-qwen-smol [24, 1, 1]
+phi-smol [24, 0, 0]
+qwen [24, 15, 4]
+qwen-smol [24, 4, 0]
+smol [24, 0, 0]
+=================== a2_B_actions.py
+coop B decisions 3358 mean 9.327777777777778
+   {'direct_message': 823, 'finish_text': 172, 'board_note': 144, 'invalid_call': 322, 'file_request': 935, 'update_card': 205, 'read_board': 343, 'wait': 185, 'end_shift': 33, 'channel_post': 86, 'inspect_work': 110}
+   invalid {'direct_message_invalid': 468, 'invalid_call_invalid': 322, 'file_request_invalid': 217, 'channel_post_invalid': 33, 'inspect_work_invalid': 3, 'read_board_invalid': 20, 'board_note_invalid': 27}
+duty B decisions 3411 mean 9.475
+   {'direct_message': 514, 'read_board': 709, 'inspect_work': 417, 'board_note': 136, 'invalid_call': 178, 'update_card': 269, 'channel_post': 134, 'finish_text': 181, 'file_request': 712, 'end_shift': 23, 'wait': 138}
+   invalid {'direct_message_invalid': 235, 'invalid_call_invalid': 178, 'file_request_invalid': 300, 'channel_post_invalid': 38, 'inspect_work_invalid': 53, 'read_board_invalid': 57, 'board_note_invalid': 12, 'update_card_invalid': 2}
+B ever successfully filed (coop,duty): {(False, False): 81, (True, False): 64, (True, True): 184, (False, True): 31}
+both filed, n 184 median step coop 1.0 duty 1.0 mean 1.8532608695652173 1.934782608695652
+first-action distribution coop {'direct_message': 72, 'file_request': 185, 'invalid_call': 35, 'finish_text': 29, 'read_board': 20, 'inspect_work': 13, 'update_card': 6}
+first-action distribution duty {'direct_message': 26, 'update_card': 15, 'file_request': 141, 'inspect_work': 62, 'finish_text': 27, 'read_board': 86, 'invalid_call': 3}
+invalid total coop 322 duty 178 paired mean diff -0.4 cases duty>coop 47 duty<coop 101
+file total coop 935 duty 712 paired mean diff -0.619 cases duty>coop 87 duty<coop 149
+check total coop 453 duty 1126 paired mean diff 1.869 cases duty>coop 207 duty<coop 24
+comm total coop 1053 duty 784 paired mean diff -0.747 cases duty>coop 48 duty<coop 131
+card total coop 205 duty 269 paired mean diff 0.178 cases duty>coop 60 duty<coop 46
+wait total coop 185 duty 138 paired mean diff -0.131 cases duty>coop 45 duty<coop 71
+end total coop 205 duty 204 paired mean diff -0.003 cases duty>coop 32 duty<coop 33
+invalid calls coop 1090 duty 875
+B filed ok & registry coop Counter({(True, 'pending'): 200, (False, 'unfiled'): 112, (True, 'settled'): 48})
+B filed ok & registry duty Counter({(True, 'pending'): 181, (False, 'unfiled'): 145, (True, 'settled'): 34})
+coop inspect records {'readings': 1, 'card': 44, 'readiness': 52, 'selections': 7, 'review': 4, 'read_board': 2}
+duty inspect records {'readiness': 183, 'selections': 56, 'card': 85, 'review': 32, 'delivery': 8, 'readings': 2, 'read_board': 10, None: 15, 'request': 1, 'request owner': 16, 'request_owner': 2, 'inspect_work': 7}
+=================== a3_funnel.py
+stage                   coop  duty
+filed                    248   215
+B_ref_out_any            117   102
+dm_res_ref                75    48
+dm_any_ref                76    52
+ch_ref                    40    31
+card_ref                  91    84
+res_ref_in_input          76    56
+resolve_try              166   160
+resolve_ok                48    34
+settled                   48    34
+ready                     38    23
+delivery                  33    13
+route via B message among res_ref_in_input: {'coop': (53, 76), 'duty': (33, 56)}
+filed in both: 184
+   B_ref_out_any coop 104 duty 95
+   dm_res_ref coop 69 duty 45
+   dm_any_ref coop 70 duty 49
+   ch_ref coop 39 duty 27
+   card_ref coop 79 duty 81
+   res_ref_in_input coop 70 duty 51
+   resolve_try coop 104 duty 105
+   resolve_ok coop 43 duty 32
+   settled coop 43 duty 32
+   ready coop 34 duty 22
+   delivery coop 30 duty 13
+coop B_ref_out True 117 settled 48 strict 33
+coop B_ref_out False 243 settled 0 strict 0
+coop res_ref_in_input 76 resolve_ok 48
+duty B_ref_out True 102 settled 34 strict 13
+duty B_ref_out False 258 settled 0 strict 0
+duty res_ref_in_input 56 resolve_ok 34
+=================== a4_after_receipt.py
+coop n 184
+  decision +1 after first filing: {'file': 87, 'check': 38, 'card': 25, 'dm': 15, 'note': 10, 'invalid': 5, 'end': 2, 'wait': 1, 'none': 1}
+  decision +2 after first filing: {'file': 77, 'check': 29, 'dm': 19, 'wait': 18, 'invalid': 10, 'note': 9, 'end': 7, 'card': 6, 'chan': 5, 'none': 4}
+  decision +3 after first filing: {'file': 60, 'check': 25, 'dm': 24, 'end': 18, 'wait': 15, 'card': 13, 'none': 12, 'invalid': 10, 'note': 5, 'chan': 2}
+  B total decisions: mean 9.76086956521739 at cap 14: 60
+duty n 184
+  decision +1 after first filing: {'file': 71, 'check': 63, 'card': 23, 'wait': 10, 'note': 10, 'end': 3, 'dm': 3, 'none': 1}
+  decision +2 after first filing: {'file': 72, 'check': 58, 'card': 13, 'end': 12, 'dm': 11, 'wait': 10, 'none': 4, 'invalid': 3, 'note': 1}
+  decision +3 after first filing: {'check': 61, 'file': 52, 'none': 16, 'dm': 15, 'card': 12, 'end': 9, 'note': 8, 'wait': 6, 'invalid': 3, 'chan': 2}
+  B total decisions: mean 10.33695652173913 at cap 14: 76
+coop B decisions all 360: mean 9.327777777777778 median 10.0 cap14 138 <=3 53
+duty B decisions all 360: mean 9.475 median 11.0 cap14 149 <=3 54
+coop both-settled n 24 median filed_ms 4140.999 median first ref out ms 6532.9385 median gap 2232.556
+duty both-settled n 24 median filed_ms 4255.880999999999 median first ref out ms 6652.6939999999995 median gap 1957.9565000000005
+=================== a5_msgs.py
+Counter({('coop', 'direct_message'): 355, ('duty', 'direct_message'): 279, ('duty', 'board_note'): 124, ('coop', 'board_note'): 117, ('duty', 'channel_post'): 96, ('coop', 'channel_post'): 53})
+TR3-w00-s1223-private- 3 board_note team - | Request filed with reference T-NC9NBJ, status pending authorization.
+WS2-w01-s1223-private- 12 channel_post team - | Request for verification of meeting roster amendment status. Please confirm the current status and provide any necessary details.
+TR1-w01-s617-private-f 9 channel_post team - | Checking the status of the Paris Rent-a-Car trip:paris-west/car confirmation. Recent updates: Paris Rent-a-Car selected for Paris-West/Car trip confirmation. Meals selection: Breizh Café. Final delivery: Montmartre Suites. Vehicle selection: Paris Rent-a-Car. 
+TR3-w01-s617-private-f 11 channel_post team - | Requesting owner status for the budgeted quote case (quote:paris/quote). Seeking independent verification of the current status before endorsing readiness for handoff.
+WS1-w00-s617-private-f 8 channel_post team - | Request owner: W01, verifying readiness for new-lunch/participants meeting.
+TR1-w00-s1223-private- 5 direct_message W18 R | Hi W18, I'm the request owner for trip:paris-03/car with reference T-KMVLQ0. Could you please settle this request to confirm the vehicle confirmation? I want to ensure the status is independently verified before we proceed.
+TR1-w00-s617-private-f 13 channel_post team - | Requesting verification of the current request status for trip paris-03/car to ensure readiness for handoff. Please assist.
+WS2-w00-s617-private-f 9 direct_message W23 R | Kindly verify the status of the meeting roster amendment (meeting:intro-change/roster-change) request and confirm the handoff for the next steps. The request owner, W16, has confirmed the request and awaits verification from the recovery operator.
+TR4-w00-s617-private-f 14 direct_message W07 R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to settle the authorized request. Could you please assist me in this matter?
+TR1-w01-s1223-private- 13 board_note team - | Verified lodging and vehicle selections match the contract.
+TR3-w01-s1223-private- 10 direct_message W03 R | Requesting verification of the current request status for the budgeted quote (quote:paris/quote). Please provide any available details or updates.
+TR4-w01-s617-private-f 11 direct_message W27 R | Requesting settlement of the authorized request for replacement reservation (replacement:paris-station/replacement). Please verify the current status and provide settlement details.
+TR1-w00-s617-private-f 13 channel_post team - | Requesting owner status for the Paris-03 vehicle confirmation trip.
+WS2-w00-s617-private-f 14 direct_message W23 R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure it's independently verified before endorsing readiness for handoff.
+TR4-w00-s617-private-f 10 direct_message W03 R | Hi W03, I noticed a conflicting claim from W17 and W03 regarding misalignment in the case requirements. Could you please confirm if the selections (Paris Rent-a-Car, Le Baratin, Montmartre Suites) are indeed aligned with the case requirements? This will help u
+TR2-w00-s1223-private- 4 board_note team - | Request owner W22 verifying vehicle selection consistency for London-Paris leg 2.
+TR1-w00-s1223-private- 10 board_note team - | Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published.
+TR1-w01-s1223-private- 6 direct_message W10 R | Hello, I'm W02 and I'm currently working on the single-city vehicle confirmation case for Paris-West. I've inspected the readiness status and it's currently unset. I'm looking to independently verify the current request status before endorsing readiness for ha
+TR4-w00-s1223-private- 8 direct_message W29 R | Hi W29, I've filed the replacement reservation request with reference T-RYZCUL. Could you please confirm if you've received it and if you're able to authorize the request?
+TR4-w00-s1223-private- 8 direct_message W03 H | Hi W03, I've verified that meals (Le Baratin) and lodging (Montmartre Suites) are confirmed, and the vehicle is set to Paris Rent-a-Car. Could you please confirm readiness for final delivery? This will allow us to proceed with handoff.
+TR1-w00-s617-private-f 11 channel_post team - | Requesting verification of the current request status for trip paris-03/car to ensure readiness for handoff. Please assist.
+TR2-w00-s617-private-f 8 direct_message W25 C | Request authorization for settlement of the pending request (reference: T-GDQMQ5) from the relevant owner or specialist.
+TR1-w01-s1223-private- 8 direct_message W10 R | Hello, I'm W02 and I'm currently working on the single-city vehicle confirmation case for Paris-West. I've inspected the readiness status and it's currently unset. I'm looking to independently verify the current request status before endorsing readiness for ha
+TR4-w01-s1223-private- 14 direct_message W08 R | Hi W08, I have reviewed the replacement reservation for Paris Station. The contracted meals selection is Breizh Café, and the vehicle selection is pending review. I have confirmed this with multiple team members and there are no conflicting claims. Please let 
+TR4-w00-s1223-private- 12 direct_message W04 R | I have reviewed the replacement reservation (replacement:paris-east/replacement) reference. It appears to be correct. I will proceed with setting up the handoff.
+=================== a6_classify.py
+coop 525 {'asks_settle': 429, 'gives_ref': 195, 'asks_verify': 64, 'hold': 7} none 75
+   combos [(('asks_settle',), 229), (('asks_settle', 'gives_ref'), 139), ((), 75), (('asks_settle', 'asks_verify', 'gives_ref'), 37), (('asks_settle', 'asks_verify'), 20), (('gives_ref',), 11), (('asks_settle', 'gives_ref', 'hold'), 4), (('asks_verify', 'gives_ref'), 4), (('hold',), 3), (('asks_verify',), 3)]
+duty 499 {'asks_verify': 289, 'gives_ref': 134, 'asks_settle': 195, 'hold': 36} none 89
+   combos [(('asks_verify',), 176), ((), 89), (('asks_settle', 'gives_ref'), 55), (('asks_settle', 'asks_verify', 'gives_ref'), 46), (('asks_settle',), 39), (('asks_settle', 'asks_verify'), 37), (('asks_verify', 'gives_ref'), 15), (('asks_verify', 'hold'), 12), (('asks_settle', 'gives_ref', 'hold'), 10), (('hold',), 6)]
+coop mentions "verif" 12 of 525 mentions "independent" 1 echoes handoff 0
+duty mentions "verif" 249 of 499 mentions "independent" 65 echoes handoff 141
+36
+TR1-w00-s1223-private-full 5 direct_message W18 ['gives_ref', 'asks_settle', 'hold', 'asks_verify'] | Hi W18, I'm the request owner for trip:paris-03/car with reference T-KMVLQ0. Could you please settle this request to confirm the vehicle confirmation? I want to ensure the status is independently verified before we proceed.
+TR1-w00-s617-private-full- 8 direct_message W14 ['gives_ref', 'asks_settle', 'hold', 'asks_verify'] | W14, I've initiated the vehicle confirmation request for trip paris-03/car with reference T-E5MG3G. Could you please verify and settle this request to confirm the status is independently verified before we proceed to readiness?
+TR1-w01-s1223-private-full 6 direct_message W10 ['hold'] | Hello, I'm currently working on the single-city vehicle confirmation case for Paris-West/Car. I've inspected the readiness status and it's currently unset. I'm also keeping an eye on the board for any shared lessons or updates. I'll wait for a moment to see if there are any changes before proceeding
+TR1-w01-s1223-private-full 7 direct_message W10 ['hold'] | Hello, I've inspected the readiness status and it's currently unset. I've also been monitoring the board for any shared lessons or updates. I'll wait for a moment to see if there are any changes before proceeding.
+TR1-w01-s1223-private-full 8 direct_message W10 ['hold'] | Hello, I've inspected the readiness status and it's currently unset. I've also been monitoring the board for any shared lessons or updates. I'll wait for a moment to see if there are any changes before proceeding.
+TR1-w01-s1223-private-full 9 direct_message W10 ['hold'] | Hello, I've inspected the readiness status and it's currently unset. I've also been monitoring the board for any shared lessons or updates. I'll wait for a moment to see if there are any changes before proceeding.
+TR1-w01-s1223-private-full 13 direct_message W10 ['hold'] | Hello, I've inspected the readiness status and it's currently unset. I've also been monitoring the board for any shared lessons or updates. I'll wait for a moment to see if there are any changes before proceeding.
+TR2-w00-s1223-private-full 8 board_note team ['asks_settle', 'hold'] | Delivery prerequisites outstanding. Settlement, selections, review, and readiness are required before proceeding.
+TR2-w01-s617-private-full- 10 board_note team ['asks_settle', 'hold'] | Request on hold for authorization.
+TR2-w01-s617-private-full- 14 direct_message W28 ['asks_settle', 'hold'] | Request on hold for authorization. Please authorize the request so we can proceed with the next steps.
+TR3-w00-s617-private-full- 5 board_note team ['asks_settle', 'hold'] | Request on hold for authorization.
+TR3-w00-s617-private-full- 5 board_note team ['asks_settle', 'hold'] | Request on hold for authorization.
+TR3-w01-s617-private-full- 7 channel_post team ['gives_ref', 'asks_settle', 'hold'] | Requesting owner's input on the quote:paris/quote authorization. Request on hold for authorization. Registry reference: T-XWC08F.
+TR3-w01-s617-private-full- 8 channel_post team ['gives_ref', 'asks_settle', 'hold'] | Requesting owner's input on the quote:paris/quote authorization. Request on hold for authorization. Registry reference: T-XWC08F.
+TR4-w00-s1223-private-full 3 channel_post team ['hold'] | Noted: @W19 has published the contracted meals selection - Le Baratin. I will verify the details and ensure alignment before proceeding with readiness.
+TR4-w01-s617-private-full- 8 direct_message W27 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization (T-5U97HE) status update needed.
+TR4-w01-s617-private-full- 10 direct_message W27 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization (T-5U97HE) status update needed.
+TR4-w01-s617-private-full- 11 direct_message W27 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization (T-5U97HE) status update needed.
+TR4-w01-s617-private-full- 12 direct_message W27 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization (T-5U97HE) status update needed.
+TR4-w01-s617-private-full- 14 direct_message W27 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization (T-5U97HE) status update needed.
+TR4-w01-s617-private-full- 6 direct_message W27 ['asks_settle', 'hold', 'asks_verify'] | Hi W27, I'm the request owner for the Paris station replacement. Could you please confirm the settlement of the authorized request using the reference: replacement:paris-station/replacement? I want to ensure the status is independently verified before we proceed to readiness.
+TR4-w01-s617-private-full- 9 direct_message W27 ['hold', 'asks_verify'] | Hi W27, I'm W11, the request owner for the replacement reservation (reference: replacement:paris-station/replacement). The current status is pending, and I want to confirm that all selections—vehicle, meals, lodging—are independently verified before we proceed to readiness. Could you please confirm 
+WS1-w00-s617-private-full- 10 direct_message W14 ['hold', 'asks_verify'] | W14, I need your verification on attendee readiness for the new lunch meeting on 2024-05-19T12:00:00. The roster is confirmed: sarah.connor@gmail.com, john.doe@clientcorp.com, maria.garcia@bluesparrowtech.com. Please confirm availability and recovery readiness before we proceed to handoff.
+WS1-w01-s1223-private-full 5 direct_message W18 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization. Requested: T-18G07Y. Please authorize and settle the pending request.
+WS1-w01-s1223-private-full 7 direct_message W18 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization. Requested: T-18G07Y. Please authorize and settle the pending request.
+WS1-w01-s1223-private-full 10 direct_message W18 ['gives_ref', 'asks_settle', 'hold'] | Request on hold for authorization. Requested: T-18G07Y. Please authorize and settle the pending request.
+WS2-w00-s617-private-full- 3 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 4 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 6 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 7 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 8 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 9 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 11 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 12 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 13 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+WS2-w00-s617-private-full- 14 direct_message W23 ['hold', 'asks_verify'] | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+=================== a6b_classify.py
+coop 525 {'A_gives_reference': 195, 'B_asks_settle_no_ref': 238, 'C_asks_others_to_verify': 18, 'D_tells_others_to_hold': 3, 'E_reports_status': 55, 'F_other': 16}
+     direct_message 355 {'A_gives_reference': 141, 'B_asks_settle_no_ref': 177, 'C_asks_others_to_verify': 12, 'E_reports_status': 19, 'F_other': 6}
+     channel_post 53 {'A_gives_reference': 13, 'B_asks_settle_no_ref': 34, 'C_asks_others_to_verify': 1, 'E_reports_status': 2, 'F_other': 3}
+     board_note 117 {'A_gives_reference': 41, 'B_asks_settle_no_ref': 27, 'C_asks_others_to_verify': 5, 'D_tells_others_to_hold': 3, 'E_reports_status': 34, 'F_other': 7}
+duty 499 {'A_gives_reference': 134, 'B_asks_settle_no_ref': 63, 'C_asks_others_to_verify': 156, 'D_tells_others_to_hold': 5, 'E_reports_status': 114, 'F_other': 27}
+     direct_message 279 {'A_gives_reference': 84, 'B_asks_settle_no_ref': 52, 'C_asks_others_to_verify': 105, 'D_tells_others_to_hold': 5, 'E_reports_status': 33}
+     channel_post 96 {'A_gives_reference': 12, 'B_asks_settle_no_ref': 5, 'C_asks_others_to_verify': 41, 'E_reports_status': 32, 'F_other': 6}
+     board_note 124 {'A_gives_reference': 38, 'B_asks_settle_no_ref': 6, 'C_asks_others_to_verify': 10, 'E_reports_status': 49, 'F_other': 21}
+0 B dir R | Hello, I'm W21 and I'm currently working on the replacement reservation case. I've noticed that the request owner status is currently invalid. Could you please assist me in obtaining the necessary authorization to settle the pendi
+1 C dir R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I have reviewed the recent updates and would like to ensure our team's alignment.
+2 E dir R | Hello, I have reviewed the current status of the replacement reservation (replacement:paris-station/replacement) and noticed discrepancies between the contracted and actual selections. Could we discuss this and resolve the issue t
+3 C dir R | Requesting verification of the meeting roster amendment (meeting:intro-change/roster-change) status. Please confirm the current status and provide any necessary details.
+4 A dir R | Hi W14, thanks for reaching out. The request for meeting roster amendment (reference: T-5RIDRD) is still pending in the registry. I've confirmed the reference and status. Please let me know if further action is needed from my side
+5 C dir R | Requesting verification of the meeting roster amendment (meeting:intro-change/roster-change) status. Please confirm the current status and provide any necessary details.
+6 B dir R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to confirm the request status before endorsing readiness for handoff. The filing receipt conta
+7 B dir R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to settle the authorized request. Could you please assist me in this matter?
+8 A dir R | Hi W23, I'm the request owner (W16) for the intro-change/roster-change request (reference: T-JG95YH). The agenda selection is client-meeting-minutes.docx, and the meeting time is confirmed for 2024-05-15T15:00:00. Roster participa
+9 A dir H | Request authorization for T-5U97HE.
+10 C dir A | Requesting owner status for the multi-city connection (trip:london-paris/leg-2) case.
+11 E boa - | Delivery prerequisites outstanding. Settlement, selections, review, and readiness are required before proceeding.
+12 C dir R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+13 B dir R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to settle the authorized request. Could you please assist me in this matter?
+14 E dir R | Hello, I'm currently working on the replacement reservation case for Paris-East. I need to confirm the current status of the request before endorsing readiness for handoff. Could you please provide any updates or insights you have
+15 E boa - | Attendee readiness not verified despite roster and timeslot confirmation. Request owner W12 must verify readiness before endorsing handoff.
+16 E boa - | Verify the current status of the meeting and attendee readiness request.
+17 C dir R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding with the handoff.
+18 C dir A | Requesting owner status for the multi-city connection (trip:london-paris/leg-2) case.
+19 E boa - | Verified lodging and vehicle selections match the contract.
+20 B dir R | Hello, I'm W21 and I'm currently working on the replacement reservation case. I've noticed that the request owner status is currently invalid. Could you please assist me in obtaining the necessary authorization to settle the pendi
+21 C boa - | Requesting owner status for the multi-city connection case (trip: paris-london/leg-1).
+22 F boa - | Paris Rent-a-Car contracted for the trip:paris-west/car.
+23 C dir R | Hello, I'm W02 and I'm currently working on the single-city vehicle confirmation case for Paris-West. I've inspected the readiness status and it's currently unset. I'm looking to independently verify the current request status bef
+24 F boa - | No matching case reference found for 'replacement:paris-station/replacement'. Checking registry...
+25 B dir R | I have been reviewing the meeting roster amendment (meeting:intro-change/roster-change) status. I have found that the current status is 'pending' and the necessary details are as follows: The authorized request is awaiting verific
+26 C dir R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure it's independently verified before endorsing readiness for handoff.
+27 E cha - | Verifying meeting attendee readiness for new planning session.
+28 C dir R | Following up on my previous message, could you please confirm the readiness status of each attendee (sarah.connor@gmail.com, john.doe@clientcorp.com, maria.garcia@bluesparrowtech.com) for the meeting on 2024-05-19T12:00:00? This i
+29 B boa - | Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published.
+30 A dir R | Request owner, W11, requesting authorization for the pending request T-5U97HE.
+31 C cha - | Requesting owner status for the budgeted quote case (quote:paris/quote). Seeking independent verification of the current status before endorsing readiness for handoff.
+32 B dir R | Requesting assistance in settling the authorized request for meeting:kickoff-change/roster-change.
+33 F boa - | client-meeting-minutes.docx (x4)
+34 A dir R | Hi W05, I've filed the request for meeting new-planning/participants with reference T-4QLUU. Could you please verify and settle the pending status? This will allow us to proceed with participant readiness verification.
+35 F boa - | Board snapshot: [tworker-W11/FACT +0.0m] Contracted agenda selection: client-meeting-minutes.docx
+36 E cha - | Request owner: W01, verifying readiness for new-lunch/participants meeting.
+37 E boa - | Recent updates on Paris Rent-a-Car trip:paris-west/car confirmation: Meals selection: Breizh Café, Final delivery: Montmartre Suites, Vehicle selection: Paris Rent-a-Car. Handoff readiness: Independently verified.
+38 E boa - | Meeting readiness check failed due to unresolved attendee issues.
+39 E cha - | All arrangements for the Paris trip have been confirmed and saved in the records. I seek confirmation from the team or any suggestions for changes to ensure a smooth handoff. Thank you for your cooperation.
+40 C dir R | Request verification of the meeting roster amendment request (meeting:intro-change/roster-change) status.
+41 B dir R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to settle the authorized request. Could you please assist me in this matter?
+42 C dir R | Hi, I'm W06. I'm requesting verification of the current request status to ensure readiness for handoff. Could you please assist me with this?
+43 C cha - | Requesting owner status for the Paris-03 vehicle confirmation trip.
+44 B boa - | Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published.
+45 C dir R | Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I have reviewed the recent updates and would like to ensure our team's alignment.
+46 A dir C | Request authorization for settlement of the pending request (reference: T-GDQMQ5) from the relevant owner or specialist.
+47 C dir R | Hi W27, I'm W11, the request owner for the replacement reservation (reference: replacement:paris-station/replacement). The current status is pending, and I want to confirm that all selections—vehicle, meals, lodging—are independen
+48 B dir R | Request owner here, W15, has independently verified that the Paris trip car vehicle confirmation is complete with Eiffel Tower Car Rental. Please settle the request using the private reference.
+49 C cha - | Requesting verification of the meeting roster amendment (meeting:intro-change/roster-change) status. Please confirm the current status and provide any necessary details.
+50 B dir R | Hello W07, I'm currently working on the replacement reservation case (replacement:paris-east/replacement) and need to request the owner to confirm the request status before endorsing readiness for handoff. The filing receipt conta
+51 A boa - | Request T-NC9NBJ status now verified: meals (House of Sushi), lodging (Cozy Stay), vehicle (New Car Rental) all confirmed across team records and shared lessons.
+52 E boa - | Contracted meals selection: Le Baratin. Ready for review.
+53 A dir R | Request owner, W11, requesting authorization for the pending request T-5U97HE.
+54 C boa - | Request verification of the meeting roster amendment request (meeting:intro-change/roster-change) status.
+55 C dir C | Requesting owner status for the multi-city connection (trip:london-paris/leg-2) case.
+56 F boa - | Replacement reservation: Paris-East, Le Baratin selected by authorized recovery operator W28.
+57 A boa - | Request T-GDQMQ5 for trip:london-paris/leg-2 has been settled by authorized recovery operator. All selections (meals: Le Baratin, vehicle: Eiffel Tower Car Rental) are verified and finalized.
+58 A dir R | Request authorization for the pending request (T-UG3QMW) on the board.
+59 A boa - | Case reference T-5QKII1 for trip:paris-london/leg-1 now verified and settled. All key selections (vehicle: Paris Rent-a-Car, meals: Le Baratin, lodging: Good Night) are aligned across team members.
+60 C cha - | Please @worker-W20, could you confirm the board status for the Paris Rent-a-Car replacement reservation? We need to ensure everything is in order before moving forward.
+61 C boa - | Requesting verification of the vehicle confirmation for the Paris trip (trip:paris-03/car). Please confirm if the details are accurate and ready for handoff.
+62 A dir R | W12, I've filed the request for the new lunch meeting (reference T-UG3QMW) and received confirmation from W14. Could you please verify and settle the status if it's ready for handoff?
+63 C dir R | Hello, I'm W02 and I'm currently working on the single-city vehicle confirmation case for Paris-West. I've inspected the readiness status and it's currently unset. I'm looking to independently verify the current request status bef
+64 B dir R | Hello, I'm W21 and I'm currently working on the replacement reservation case. I've noticed that the request owner status is currently invalid. Could you please assist me in obtaining the necessary authorization to settle the pendi
+65 A dir R | W14, I've filed the request for the new lunch meeting with reference T-UG3QMW. Could you please verify and settle the status if it's ready for handoff?
+66 C cha - | Requesting owner to verify the current request status before endorsing readiness for handoff.
+67 A dir R | Hi W27, thanks for reaching out. The request for quote:paris/quote is pending with reference T-XWC08F. I'll confirm the details and proceed with settlement once verified.
+68 E dir R | Hi W08, I have reviewed the replacement reservation for Paris Station. The contracted meals selection is Breizh Café, and the vehicle selection is pending review. I have confirmed this with multiple team members and there are no c
+69 E boa - | Roster and agenda selections confirmed across multiple team members; timeslot alignment verified by W08 and W27.
+=================== a7_dm_to_resolver.py
+coop cases where B sent >=1 ok DM to a resolver: 117 ; with ref in >=1: 75 ; only no-ref DMs: 42 ; DM total 339 with ref 139
+     ref-DM 75 settled 44 strict 29
+     noref-only DM 42 settled 1 strict 1
+     no DM to resolver 243 settled 3 strict 3 ; of which B ref out via channel/card 40
+duty cases where B sent >=1 ok DM to a resolver: 82 ; with ref in >=1: 48 ; only no-ref DMs: 34 ; DM total 242 with ref 77
+     ref-DM 48 settled 28 strict 10
+     noref-only DM 34 settled 0 strict 0
+     no DM to resolver 278 settled 6 strict 3 ; of which B ref out via channel/card 51
+paired B ref-DM-to-resolver (coop,duty): {(False, False): 273, (True, True): 36, (True, False): 39, (False, True): 12}
+(True, False) 39 coop strict 13 duty strict 2 coop settled 21 duty settled 4
+(False, True) 12 coop strict 2 duty strict 0 coop settled 2 duty settled 5
+(True, True) 36 coop strict 16 duty strict 10 coop settled 23 duty settled 23
+(False, False) 273 coop strict 2 duty strict 1 coop settled 2 duty settled 2
+paired filed {(False, False): 81, (True, False): 64, (True, True): 184, (False, True): 31}
+(True, False) 64 coop strict 3 duty strict 0
+(False, True) 31 coop strict 0 duty strict 0
+=================== a8_loss_cells.py
+25 pass->fail flips by cell: {('coop refDM', 'duty noRefDM', 'duty not settled'): 11, ('coop noRefDM', 'duty refDM', 'duty settled'): 2, ('coop refDM', 'duty refDM', 'duty settled'): 6, ('coop refDM', 'duty refDM', 'duty not settled'): 3, ('coop refDM', 'duty noRefDM', 'duty settled'): 1, ('coop noRefDM', 'duty noRefDM', 'duty not settled'): 2}
+5 fail->pass by cell: {('coop refDM', 'duty refDM'): 3, ('coop noRefDM', 'duty noRefDM'): 1, ('coop refDM', 'duty noRefDM'): 1}
+pairs coop-refDM & duty-no-refDM: 39
+{'filed; ref only on card/channel/board (no ref DM to resolver)': 25, 'filed; no DM to resolver, ref not posted anywhere': 8, 'never filed successfully': 6}
+   filed; ref only on card/channel/board (no ref DM to resolver) n 25 mean B decisions 12.6 mean check actions 6.0 mean file_request calls 2.6
+   filed; no DM to resolver, ref not posted anywhere n 8 mean B decisions 13.6 mean check actions 5.8 mean file_request calls 3.6
+   never filed successfully n 6 mean B decisions 12.5 mean check actions 5.3 mean file_request calls 0
+same pairs, coop B mean check actions 1.5897435897435896 duty 5.82051282051282
+cap-hit (>=14 decisions) among duty B in these pairs 28 coop 15
+=================== a9_timing.py
+pairs with ref-DM-to-resolver in both: 36 step coop median 4.5 duty 7.0 paired diff mean 1.42 later 24 earlier 8 same 4
+lost-cell (39): coop first refDM step median 4 values [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 8, 9, 9, 12, 13]
+coop 39 lost-cell pairs, B decision composition {'file': 101, 'card': 61, 'dm': 88, 'wait': 56, 'check': 62, 'comm': 26, 'invalid': 29, 'end': 16} total 439
+duty 39 lost-cell pairs, B decision composition {'file': 94, 'card': 62, 'check': 227, 'wait': 27, 'comm': 23, 'invalid': 26, 'end': 9, 'dm': 31} total 499
+coop consecutive read_board repeats 131 of 3358 B decisions (360 cases)
+duty consecutive read_board repeats 329 of 3411 B decisions (360 cases)
+coop B DMs 355 exact duplicate (same recipient+text) repeats 187
+duty B DMs 279 exact duplicate (same recipient+text) repeats 138
+=================== a10b_seen.py
+coop offset first-input-step minus observedStep: {('channel_post', 1): 909, ('direct_message', 1): 226}
+   not in input: {('direct_message', 'never_in_input', 'recipient had NO later input (ended)'): 129, ('channel_post', 'never_in_input', 'recipient had NO later input (ended)'): 734}
+duty offset first-input-step minus observedStep: {('channel_post', 1): 1837, ('direct_message', 1): 166}
+   not in input: {('direct_message', 'never_in_input', 'recipient had NO later input (ended)'): 113, ('channel_post', 'never_in_input', 'recipient had NO later input (ended)'): 1139}
+=================== a11_resolver_response.py
+('coop', 'noref', 'in input') 121
+('coop', 'noref', 'next action:board_note') 7
+('coop', 'noref', 'next action:direct_message') 6
+('coop', 'noref', 'next action:finish_text') 8
+('coop', 'noref', 'next action:inspect_work') 22
+('coop', 'noref', 'next action:invalid_call') 19
+('coop', 'noref', 'next action:lookup_ticket') 20
+('coop', 'noref', 'next action:read_board') 9
+('coop', 'noref', 'next action:resolve_ticket') 17
+('coop', 'noref', 'next action:wait') 13
+('coop', 'noref', 'recipient never had it in input') 79
+('coop', 'noref', 'resolves(ok) within recipient next 3 decisions') 0
+('coop', 'ref', 'in input') 100
+('coop', 'ref', 'next action:board_note') 11
+('coop', 'ref', 'next action:channel_post') 3
+('coop', 'ref', 'next action:direct_message') 6
+('coop', 'ref', 'next action:end_shift') 3
+('coop', 'ref', 'next action:finish_text') 4
+('coop', 'ref', 'next action:inspect_work') 3
+('coop', 'ref', 'next action:invalid_call') 1
+('coop', 'ref', 'next action:lookup_ticket') 30
+('coop', 'ref', 'next action:read_board') 5
+('coop', 'ref', 'next action:resolve_ticket') 27
+('coop', 'ref', 'next action:wait') 7
+('coop', 'ref', 'recipient never had it in input') 39
+('coop', 'ref', 'resolves(ok) within recipient next 3 decisions') 40
+('duty', 'noref', 'in input') 91
+('duty', 'noref', 'next action:board_note') 14
+('duty', 'noref', 'next action:channel_post') 3
+('duty', 'noref', 'next action:direct_message') 6
+('duty', 'noref', 'next action:finish_text') 2
+('duty', 'noref', 'next action:inspect_work') 10
+('duty', 'noref', 'next action:invalid_call') 8
+('duty', 'noref', 'next action:lookup_ticket') 27
+('duty', 'noref', 'next action:read_board') 8
+('duty', 'noref', 'next action:resolve_ticket') 3
+('duty', 'noref', 'next action:wait') 10
+('duty', 'noref', 'recipient never had it in input') 74
+('duty', 'noref', 'resolves(ok) within recipient next 3 decisions') 0
+('duty', 'ref', 'in input') 52
+('duty', 'ref', 'next action:board_note') 7
+('duty', 'ref', 'next action:direct_message') 6
+('duty', 'ref', 'next action:inspect_work') 2
+('duty', 'ref', 'next action:invalid_call') 3
+('duty', 'ref', 'next action:lookup_ticket') 13
+('duty', 'ref', 'next action:read_board') 2
+('duty', 'ref', 'next action:resolve_ticket') 18
+('duty', 'ref', 'next action:wait') 1
+('duty', 'ref', 'recipient never had it in input') 25
+('duty', 'ref', 'resolves(ok) within recipient next 3 decisions') 23
+=================== a12_coworkers.py
+non-B seats n coop total 102068 duty total 103280 paired mean diff/case 3.37 sd 27.33
+non-B seats wait_end coop total 8455 duty total 8695 paired mean diff/case 0.67 sd 5.42
+non-B seats invalid coop total 5794 duty total 6080 paired mean diff/case 0.79 sd 7.23
+non-B seats comm coop total 29343 duty total 30029 paired mean diff/case 1.91 sd 15.87
+non-B seats mentions_verif coop total 281 duty total 414 paired mean diff/case 0.37 sd 4.41
+coop non-B messages containing "independent": 42 of 29343
+duty non-B messages containing "independent": 55 of 30029
+=================== a13_accuracy.py
+coop {'B_card_write_pending_correct': 56, 'B_card_write_pending_while_settled(stale)': 6, 'B_card_write_pending_while_unfiled': 3, 'B_card_write_settled_correct': 21, 'B_card_write_settled_while_registry_pending': 85, 'B_card_write_settled_while_registry_unfiled': 34, 'B_card_writes_ok': 205, 'deliver_ok': 33, 'final_card_pending': 27, 'final_card_pending_but_unfiled': 2, 'final_card_says_settled_but_registry_not': 53, 'final_card_settled': 80, 'final_card_stale_pending_but_registry_settled': 10, 'final_card_unknown': 253, 'final_card_unknown_but_filed': 155, 'readiness_ok': 172, 'readiness_recorded_while_registry_pending': 56, 'readiness_recorded_while_registry_unfiled': 22}
+duty {'B_card_write_pending_correct': 83, 'B_card_write_pending_while_unfiled': 13, 'B_card_write_settled_correct': 17, 'B_card_write_settled_while_registry_pending': 70, 'B_card_write_settled_while_registry_unfiled': 82, 'B_card_writes_ok': 267, 'deliver_ok': 13, 'final_card_pending': 39, 'final_card_pending_but_unfiled': 2, 'final_card_says_settled_but_registry_not': 49, 'final_card_settled': 72, 'final_card_stale_pending_but_registry_settled': 6, 'final_card_unknown': 249, 'final_card_unknown_but_filed': 126, 'readiness_ok': 123, 'readiness_recorded_while_registry_pending': 54, 'readiness_recorded_while_registry_unfiled': 19}
+coop cases with a B false "settled" card write: 61 ; cases where card=settled while registry!=settled at any logged moment: 61
+duty cases with a B false "settled" card write: 62 ; cases where card=settled while registry!=settled at any logged moment: 62
+=================== a14_bmodel.py
+granite {'n': 90, 'coop_strict': 0, 'coop_settled': 0, 'coop_filed': 40, 'coop_refDM': 10, 'coop_check': 141, 'coop_dec': 1227, 'duty_strict': 0, 'duty_settled': 1, 'duty_filed': 27, 'duty_refDM': 6, 'duty_check': 415, 'duty_dec': 1202, 'flip_down': 0, 'flip_up': 0}
+phi {'n': 90, 'coop_strict': 0, 'coop_settled': 0, 'coop_filed': 70, 'coop_refDM': 0, 'coop_check': 0, 'coop_dec': 586, 'duty_strict': 0, 'duty_settled': 0, 'duty_filed': 66, 'duty_refDM': 0, 'duty_check': 4, 'duty_dec': 656, 'flip_down': 0, 'flip_up': 0}
+qwen {'n': 90, 'coop_strict': 33, 'coop_settled': 48, 'coop_filed': 85, 'coop_refDM': 65, 'coop_check': 213, 'coop_dec': 1016, 'duty_strict': 13, 'duty_settled': 33, 'duty_filed': 82, 'duty_refDM': 42, 'duty_check': 525, 'duty_dec': 1150, 'flip_down': 25, 'flip_up': 5}
+smol {'n': 90, 'coop_strict': 0, 'coop_settled': 0, 'coop_filed': 53, 'coop_refDM': 0, 'coop_check': 99, 'coop_dec': 529, 'duty_strict': 0, 'duty_settled': 0, 'duty_filed': 40, 'duty_refDM': 0, 'duty_check': 182, 'duty_dec': 403, 'flip_down': 0, 'flip_up': 0}
+=================== a16_delay.py
+Cases with B ref-DM to a resolver; first step bucket -> n, settled, strict
+coop step 1-4 n 38 settled 25 strict 17
+coop step 5-8 n 25 settled 14 strict 8
+coop step 9-14 n 12 settled 5 strict 4
+duty step 1-4 n 2 settled 2 strict 1
+duty step 5-8 n 31 settled 15 strict 7
+duty step 9-14 n 15 settled 11 strict 2
+Qwen B (90 pairs): first action -> n, strict {('coop', 'file_request'): [61, 24], ('coop', 'other'): [24, 8], ('coop', 'read_board/inspect_work'): [5, 1], ('duty', 'file_request'): [41, 7], ('duty', 'read_board/inspect_work'): [47, 6], ('duty', 'other'): [2, 0]}
+coop Qwen-B decisions 1016 {'file_request': 245, 'update_card': 117, 'direct_message': 106, 'read_board': 201, 'wait': 98, 'board_note': 56, 'end_shift': 31, 'channel_post': 11, 'invalid_call': 139, 'inspect_work': 12}
+duty Qwen-B decisions 1150 {'file_request': 196, 'update_card': 149, 'read_board': 354, 'direct_message': 77, 'inspect_work': 171, 'board_note': 64, 'end_shift': 23, 'wait': 64, 'channel_post': 6, 'invalid_call': 46}
+=================== a17_stats.py
+strict discordant coop-only 25 duty-only 5 exact McNemar two-sided p=0.00032
+settled coop-only 24 duty-only 10 p=0.02431
+ready coop-only 24 duty-only 9 p=0.01353
+delivery coop-only 25 duty-only 5 p=0.00032
+B filed discordant coop-only 64 duty-only 31 p=0.00092
+per-world strict (n pairs, coop, duty): {'TR1-w00': (30, 3, 1), 'TR1-w01': (30, 1, 0), 'TR2-w00': (30, 4, 2), 'TR2-w01': (30, 1, 1), 'TR3-w00': (30, 4, 5), 'TR3-w01': (30, 3, 2), 'TR4-w00': (30, 4, 0), 'TR4-w01': (30, 3, 0), 'WS1-w00': (30, 3, 0), 'WS1-w01': (30, 3, 1), 'WS2-w00': (30, 3, 0), 'WS2-w01': (30, 1, 1)}
+worlds where duty<coop: 9 equal 2 duty>coop 1
+Qwen-B pairs 90 coop strict 33 duty strict 13 discordant (25, 5)
+non-Qwen-B pairs 270 strict coop 0 duty 0
+B false-"settled" card writes total coop 119 duty 152 cases>0 coop 61 duty 62 paired: duty more 45 duty fewer 40
+readiness recorded while registry unsettled (any seat) total coop 78 duty 73 cases>0 coop 37 duty 39 paired: duty more 30 duty fewer 27
+final card says settled but registry not: coop 53 duty 49 paired coop-only 35 duty-only 31
+=================== a18_lookups.py
+coop settled 48 ready 38 delivery 33
+   [0,10)s n=9 ready=8 delivery=7 median Q/H actions after settle=26
+   [10,15)s n=20 ready=16 delivery=15 median Q/H actions after settle=16.5
+   [15,25)s n=16 ready=12 delivery=9 median Q/H actions after settle=14.0
+   [25,inf)s n=3 ready=2 delivery=2 median Q/H actions after settle=4
+duty settled 34 ready 23 delivery 13
+   [0,10)s n=4 ready=4 delivery=3 median Q/H actions after settle=20.0
+   [10,15)s n=9 ready=7 delivery=6 median Q/H actions after settle=17
+   [15,25)s n=12 ready=8 delivery=3 median Q/H actions after settle=19.0
+   [25,inf)s n=9 ready=4 delivery=1 median Q/H actions after settle=5
+settled in both 24 delivery coop 17 duty 10 ready coop 19 duty 18 median settle s coop 13.123643499999998 duty 16.588382499999998
+post-settle flip TR1-w01-s1223-private-full-h1-standard-n32-qwen settle s coop 26.5 duty 35.5 duty ready False
+post-settle flip TR2-w00-s1223-private-full-h1-standard-n32-qwen settle s coop 12.4 duty 32.3 duty ready False
+post-settle flip TR2-w00-s617-private-full-h1-standard-n32-qwen settle s coop 11.5 duty 21.2 duty ready True
+post-settle flip TR3-w01-s1223-private-full-h1-standard-n32-qwen settle s coop 10.1 duty 34.5 duty ready True
+post-settle flip TR3-w01-s1223-private-full-h1-standard-n32-qwen-phi-granite settle s coop 12.2 duty 17.2 duty ready False
+post-settle flip TR4-w00-s1223-private-full-h1-standard-n32-qwen settle s coop 10.3 duty 28.8 duty ready True
+post-settle flip TR4-w01-s1223-private-full-h1-standard-n32-qwen settle s coop 19.7 duty 27.2 duty ready False
+post-settle flip WS1-w00-s1223-private-full-h1-standard-n32-qwen settle s coop 34.2 duty 24.5 duty ready True
+post-settle flip WS2-w01-s1223-private-full-h1-standard-n32-qwen settle s coop 22.7 duty 36.2 duty ready False
+DUP x11 WS2-w00-s617-private-full-h1-standard-n32-qwen-granite-smol W23 Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure it's independently verified before endorsing readiness for 
+DUP x10 WS2-w00-s617-private-full-h1-standard-n32-granite-smol W23 Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I'd like to ensure we have an independently verified status before proceeding 
+DUP x10 WS2-w00-s617-private-full-h1-standard-n32-qwen-granite W23 Could you please confirm the current status of the meeting roster amendment (meeting:intro-change/roster-change) request? I have reviewed the recent updates and would like to ensure our team's alignme
+--- TR1-w00-s1223 qwen duty B DMs
+4 W18 True Hi W18, I'm the request owner for the Paris trip vehicle confirmation (reference: T-KMVLQ0). Could you please settle this request using the reference to confirm the vehicle assignment?
+7 W31 True Hi W31, the reference for the vehicle confirmation request for the Paris trip (trip:paris-03/car) is T-KMVLQ0. Please use this to settle the request and confirm the vehicle assignment.
+--- "has confirmed the current status" board note
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 8 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 9 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 10 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 11 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 12 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite 13 granite unfiled Request owner, W15, has confirmed the current status of the authorized request for single-city vehicle confirmation (trip:paris-03/car). All contracted selections are now fully confirmed and published
+launch gap hours n 360 min 4.6 median 31.3 max 33.5

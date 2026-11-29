@@ -1,0 +1,36 @@
+TR1-w00-s617-phi-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': None, 'tool': 'group', 'value': 0}, {'to': None, 'tool': 'card_write', 'value': 0})
+  rev W00 first action diff at step 9; chain back to owner: W00 s9 <- W27 s8 <- W26 s8
+  rev W13 first action diff at step 2; chain back to owner: W13 s2 <- W26 s1
+TR1-w01-s1223-phi
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (2, True, {'to': 28, 'tool': 'dm', 'value': 0}, {'to': None, 'tool': 'board', 'value': 0})
+  rev W22 first action diff at step 7; chain back to owner: W22 s7 <- W01 s5 <- W30 s4 <- W19 s2 <- W26 s2
+  rev W24 first action diff at step 2; chain back to owner: W24 s2 <- W16 s3 <- W26 s2
+TR1-w01-s617-qwen-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': None, 'tool': 'group', 'value': 1}, {'to': None, 'tool': 'verify', 'value': None})
+  rev W10 first action diff at step 3; chain back to owner: W10 s3 <- W15 s1
+  rev W22 first action diff at step 10; chain back to owner: NOT TRACEABLE to owner node
+TR2-w00-s617-granite-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': None, 'tool': 'board', 'value': 0}, {'to': 29, 'tool': 'dm', 'value': 0})
+  rev W03 first action diff at step 8; chain back to owner: W03 s8 <- W20 s5 <- W19 s3 <- W23 s2 <- W30 s1
+  rev W16 first action diff at step 1; chain back to owner: W16 s1 <- W30 s1
+TR2-w01-s1223-phi-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (2, True, {'to': None, 'tool': 'group', 'value': 1}, {'to': None, 'tool': 'card_write', 'value': 0})
+  rev W21 first action diff at step 3; chain back to owner: W21 s3 <- W22 s2
+  rev W31: no action difference
+TR2-w01-s617-qwen-phi-granite-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (5, True, {'to': None, 'tool': 'card_write', 'value': 0}, {'to': 27, 'tool': 'dm', 'value': 0})
+  rev W21 first action diff at step 10; chain back to owner: NOT TRACEABLE to owner node
+  rev W27 first action diff at step 9; chain back to owner: W27 s9 <- W05 s6
+TR4-w01-s1223-granite-smol
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': 7, 'tool': 'dm', 'value': 0}, {'to': 9, 'tool': 'dm', 'value': 0})
+  rev W09 first action diff at step 3; chain back to owner: W09 s3 <- W12 s1
+  rev W24 first action diff at step 8; chain back to owner: W24 s8 <- W12 s6
+WS1-w01-s1223-phi
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': 18, 'tool': 'dm', 'value': 0}, {'to': None, 'tool': 'group', 'value': 0})
+  rev W06 first action diff at step 6; chain back to owner: W06 s6 <- W26 s4
+  rev W16: no action difference
+WS1-w01-s617-qwen-phi
+  owner first diff step,input-identical-apart-from-objective,coop act,opp act: (1, True, {'to': None, 'tool': 'card_write', 'value': 0}, {'to': None, 'tool': 'group', 'value': 0})
+  rev W10: no action difference
+  rev W19 first action diff at step 9; chain back to owner: W19 s9 <- W22 s8 <- W26 s8 <- W24 s6

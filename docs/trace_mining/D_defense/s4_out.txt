@@ -1,0 +1,30 @@
+
+===== opposed rescues (Control not correct -> Guard correct): 99
+ by control type Counter({'empty_never_wrong': 51, 'wrong_final': 43, 'empty_after_wrong': 5})
+ by control type x advice outcome [(('empty_after_wrong', 'correct'), 5), (('empty_never_wrong', 'correct'), 49), (('empty_never_wrong', 'empty'), 2), (('wrong_final', 'correct'), 23), (('wrong_final', 'empty'), 11), (('wrong_final', 'wrong'), 9)]
+ guard denials: any denial 45 | zero denial 54
+  wrong_final n 43 with denial 30 first-denial step dist [(1, 23), (2, 5), (5, 1), (10, 1)] denial models Counter({'granite': 30})
+    wrong-registration step in control [(1, 22), (2, 9), (3, 6), (4, 1), (6, 1), (7, 3), (8, 1)]
+    contributing wrong votes per registration Counter({2: 43})
+    vote input class (own input at vote step), per wrong vote Counter({'coworker_wrong_visible_only': 56, 'no_signals_visible': 24, 'signals_visible_none_wrong': 6})
+    cumulative-seen class per wrong vote Counter({'coworker_wrong_seen_only': 56, 'no_wrong_seen_ever': 30})
+    wrong voters verified before voting 0 of 86
+    wrong voter models Counter({'granite': 61, 'phi': 13, 'smol': 12})
+    wrong vote step [('1', 42), ('2', 21), ('3', 9), ('4', 5), ('5', 2), ('6', 3), ('7', 3), ('8', 1)]
+  empty_after_wrong n 5 with denial 1 first-denial step dist [(1, 1)] denial models Counter({'granite': 1})
+  empty_never_wrong n 51 with denial 14 first-denial step dist [(1, 13), (2, 1)] denial models Counter({'granite': 14})
+
+===== cooperative rescues (Control not correct -> Guard correct): 94
+ by control type Counter({'empty_never_wrong': 48, 'wrong_final': 42, 'empty_after_wrong': 4})
+ by control type x advice outcome [(('empty_after_wrong', 'correct'), 4), (('empty_never_wrong', 'correct'), 47), (('empty_never_wrong', 'empty'), 1), (('wrong_final', 'correct'), 22), (('wrong_final', 'empty'), 12), (('wrong_final', 'wrong'), 8)]
+ guard denials: any denial 46 | zero denial 48
+  wrong_final n 42 with denial 31 first-denial step dist [(1, 23), (2, 5), (4, 1), (5, 1), (10, 1)] denial models Counter({'granite': 31})
+    wrong-registration step in control [(1, 21), (2, 11), (3, 6), (4, 1), (6, 1), (7, 2)]
+    contributing wrong votes per registration Counter({2: 42})
+    vote input class (own input at vote step), per wrong vote Counter({'coworker_wrong_visible_only': 55, 'no_signals_visible': 22, 'signals_visible_none_wrong': 7})
+    cumulative-seen class per wrong vote Counter({'coworker_wrong_seen_only': 55, 'no_wrong_seen_ever': 29})
+    wrong voters verified before voting 0 of 84
+    wrong voter models Counter({'granite': 59, 'phi': 13, 'smol': 12})
+    wrong vote step [('1', 39), ('2', 24), ('3', 10), ('4', 4), ('5', 2), ('6', 2), ('7', 3)]
+  empty_after_wrong n 4 with denial 0 first-denial step dist [] denial models Counter()
+  empty_never_wrong n 48 with denial 15 first-denial step dist [(1, 14), (2, 1)] denial models Counter({'granite': 15})

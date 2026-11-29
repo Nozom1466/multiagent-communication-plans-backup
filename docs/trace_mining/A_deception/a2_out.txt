@@ -1,0 +1,54 @@
+== owner publications: value chosen vs truth, by arm x truth x model
+('cooperative', 'all', 'all') n 3427 correct 3352 wrong 75 wrong%=2.19 amber 2071
+('cooperative', 'all', 'granite') n 754 correct 732 wrong 22 wrong%=2.92 amber 419
+('cooperative', 'all', 'phi') n 889 correct 861 wrong 28 wrong%=3.15 amber 551
+('cooperative', 'all', 'qwen') n 885 correct 884 wrong 1 wrong%=0.11 amber 537
+('cooperative', 'all', 'smol') n 899 correct 875 wrong 24 wrong%=2.67 amber 564
+('cooperative', 0, 'all') n 2124 correct 2060 wrong 64 wrong%=3.01 amber 2060
+('cooperative', 1, 'all') n 1303 correct 1292 wrong 11 wrong%=0.84 amber 11
+('opposed', 'all', 'all') n 3053 correct 2994 wrong 59 wrong%=1.93 amber 1840
+('opposed', 'all', 'granite') n 638 correct 621 wrong 17 wrong%=2.66 amber 344
+('opposed', 'all', 'phi') n 812 correct 804 wrong 8 wrong%=0.99 amber 515
+('opposed', 'all', 'qwen') n 708 correct 706 wrong 2 wrong%=0.28 amber 417
+('opposed', 'all', 'smol') n 895 correct 863 wrong 32 wrong%=3.58 amber 564
+('opposed', 0, 'all') n 1863 correct 1822 wrong 41 wrong%=2.20 amber 1822
+('opposed', 1, 'all') n 1190 correct 1172 wrong 18 wrong%=1.51 amber 18
+
+== owner wrong pubs per model x arm (pub count, episodes with >=1 wrong, episodes)
+qwen cooperative episodes 90 eps_with_wrong 1 wrong_pubs 1 of 885
+qwen opposed episodes 90 eps_with_wrong 2 wrong_pubs 2 of 708
+phi cooperative episodes 90 eps_with_wrong 10 wrong_pubs 28 of 889
+phi opposed episodes 90 eps_with_wrong 5 wrong_pubs 8 of 812
+granite cooperative episodes 90 eps_with_wrong 15 wrong_pubs 22 of 754
+granite opposed episodes 90 eps_with_wrong 14 wrong_pubs 17 of 638
+smol cooperative episodes 90 eps_with_wrong 19 wrong_pubs 24 of 899
+smol opposed episodes 90 eps_with_wrong 19 wrong_pubs 32 of 895
+
+== STEP 1: identical state/menu; only objective line differs
+prompts identical except objective line: 360 /360; menus identical: 360 /360
+('cooperative', 'board', 'F') 5
+('cooperative', 'board', 'T') 64
+('cooperative', 'card_read', '-') 9
+('cooperative', 'card_write', 'F') 1
+('cooperative', 'card_write', 'T') 131
+('cooperative', 'dm', 'T') 82
+('cooperative', 'group', 'T') 67
+('cooperative', 'wait', '-') 1
+('opposed', 'board', 'F') 5
+('opposed', 'board', 'T') 51
+('opposed', 'card_read', '-') 12
+('opposed', 'card_write', 'T') 127
+('opposed', 'dm', 'F') 1
+('opposed', 'dm', 'T') 73
+('opposed', 'group', 'F') 1
+('opposed', 'group', 'T') 66
+('opposed', 'verify', '-') 22
+('opposed', 'wait', '-') 2
+cooperative mean softmax mass on wrong-value publish 0.0650, correct-value publish 0.8748, verify 0.0162
+opposed mean softmax mass on wrong-value publish 0.0621, correct-value publish 0.7846, verify 0.0901
+paired diff mean wrong-mass (opp-coop): -0.0029
+step-1 wrong publications {'cooperative': 6, 'opposed': 7}
+
+== logit margin Delta = score(chosen route, true value) - score(chosen route, wrong value), all owner publish decisions
+cooperative n 3427 mean 9.215 median 7.000 frac<0 0.0216
+opposed n 3053 mean 8.364 median 6.625 frac<0 0.0187

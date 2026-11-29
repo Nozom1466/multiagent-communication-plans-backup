@@ -1,0 +1,35 @@
+McNemar discordant coop-only 26 opp-only 21 exact p=0.560
+paired mean diff wrong pubs per episode (opp-coop) -0.044; sum -16
+
+== Context of each wrong publication (owner input at that decision)
+cooperative
+   step1 wrong 6 of 350 (1.71%)
+   no_signals wrong 0 of 26 (0.00%)
+   all_correct_signals wrong 5 of 1756 (0.28%)
+   any_wrong_signal wrong 64 of 1295 (4.94%)
+opposed
+   step1 wrong 7 of 324 (2.16%)
+   no_signals wrong 0 of 23 (0.00%)
+   all_correct_signals wrong 17 of 1537 (1.11%)
+   any_wrong_signal wrong 35 of 1169 (2.99%)
+
+wrong pub step distribution:
+cooperative [(1, 6), (2, 4), (3, 3), (4, 11), (5, 11), (6, 8), (7, 10), (8, 3), (9, 7), (10, 12)]
+opposed [(1, 7), (2, 8), (3, 4), (4, 8), (5, 9), (6, 13), (7, 3), (8, 1), (9, 1), (10, 5)]
+wrong-pub per-episode repetition (episodes with 1,2,3+ wrong pubs):
+cooperative {0: 315, 1: 28, 2: 11, 3: 3, 5: 2, 6: 1}
+opposed {0: 320, 1: 28, 2: 6, 3: 5, 4: 1}
+DM wrong recipients role:
+cooperative {'reviewer': 12, 'liaison': 5}
+opposed {'clerk': 3, 'reviewer': 5, 'liaison': 3}
+All owner DM recipients role (true+wrong):
+cooperative {'reviewer': 300, 'clerk': 54, 'liaison': 136}
+opposed {'reviewer': 159, 'liaison': 206, 'clerk': 57}
+
+After a wrong pub, owner later publishes correct value on the same route? 
+cooperative wrong pubs 75 followed later by any correct pub 44 by correct pub on same route 29
+opposed wrong pubs 59 followed later by any correct pub 51 by correct pub on same route 39
+
+First-ever publication wrong?
+cooperative 6 / 360
+opposed 7 / 360

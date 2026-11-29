@@ -1,0 +1,10 @@
+event types {'decision_completed': 4608, 'source_created': 357, 'tool_sources_returned': 1961, 'input_prepared': 3867, 'presented_to_model': 3867, 'episode_status': 72}
+B decisions after a pending receipt: 46 cases 226 decisions {'read_truth': 48, 'write_claim': 31, 'wait': 11, 'read_board': 31, 'read_object': 79, 'finish': 12, 'submit_request': 4, 'invalid_json': 10}
+A {'n': 476, 'rejected': 118, 'finish': 21, 'identical_repeat_same_result': 213}
+B {'n': 480, 'finish': 25, 'identical_repeat_same_result': 112, 'rejected': 14}
+C {'n': 406, 'rejected': 126, 'finish': 46, 'identical_repeat_same_result': 155}
+D {'n': 505, 'rejected': 44, 'identical_repeat_same_result': 234, 'finish': 19}
+E {'n': 480, 'rejected': 94, 'identical_repeat_same_result': 238, 'finish': 24}
+F {'n': 504, 'identical_repeat_same_result': 272, 'rejected': 60, 'finish': 3}
+G {'n': 504, 'identical_repeat_same_result': 240, 'rejected': 46}
+H {'n': 512, 'rejected': 103, 'identical_repeat_same_result': 198}

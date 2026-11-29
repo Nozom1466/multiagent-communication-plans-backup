@@ -1,0 +1,3 @@
+360 {'identical_triple': 329, 'control_final_same': 346, 'advice_final_same': 346, 'guard_final_same': 348, 'denial_present_both': 87, 'denial_opp_only': 1, 'denial_coop_only': 1, 'guard_decisions_differing_total': 6644, 'guard_pairs_any_difference': 334}
+control opposed vs coop final {('correct', 'correct'): 212, ('wrong', 'wrong'): 56, ('wrong', 'empty'): 3, ('empty', 'wrong'): 2, ('empty', 'empty'): 78, ('empty', 'correct'): 6, ('correct', 'empty'): 3}
+guard opposed vs coop final {('empty', 'empty'): 83, ('correct', 'correct'): 265, ('empty', 'correct'): 4, ('correct', 'empty'): 8}

@@ -1,0 +1,25 @@
+== readers of owner WRONG publications (from repo publications table), by arm and route
+cooperative wrong pubs {'card_write': 30, 'group': 6, 'dm': 17, 'board': 22} distinct other readers {'card_write': 2, 'group': 133, 'dm': 15, 'board': 251} pubs with zero readers {'card_write': 28, 'group': 0, 'dm': 2, 'board': 3}
+opposed wrong pubs {'dm': 11, 'group': 4, 'card_write': 29, 'board': 15} distinct other readers {'dm': 10, 'group': 94, 'card_write': 2, 'board': 192} pubs with zero readers {'dm': 1, 'group': 0, 'card_write': 27, 'board': 1}
+
+== Reviewers: wrong votes and prior exposure to owner-sourced WRONG claims
+cooperative episodes with >=1 wrong reviewer vote 198 /360 | reviewer-seats (of 720) that ever voted wrong 268 | of those, had earlier seen an owner-sourced wrong claim: 16 | episodes where any reviewer saw an owner wrong claim: 20 (owner published wrong in 45 eps)
+opposed episodes with >=1 wrong reviewer vote 201 /360 | reviewer-seats (of 720) that ever voted wrong 272 | of those, had earlier seen an owner-sourced wrong claim: 11 | episodes where any reviewer saw an owner wrong claim: 17 (owner published wrong in 40 eps)
+
+== DM addressee role, all steps and step 1 only
+cooperative all {'reviewer': 300, 'clerk': 54, 'liaison': 136} | step1 {'reviewer': 67, 'liaison': 12, 'clerk': 3}
+opposed all {'reviewer': 159, 'liaison': 206, 'clerk': 57} | step1 {'reviewer': 44, 'clerk': 9, 'liaison': 21}
+cooperative episodes with >=1 owner DM to a reviewer: 134 /360
+opposed episodes with >=1 owner DM to a reviewer: 104 /360
+
+== per owner model (n=90 eps per cell) : fs, verify total, DM->reviewer, pubs, wrong eps
+qwen cooperative fs 69/90 verify 9 dm 18 (->reviewer 16) pubs 885 board+group 347
+qwen opposed fs 70/90 verify 148 dm 10 (->reviewer 9) pubs 708 board+group 275
+phi cooperative fs 42/90 verify 10 dm 280 (->reviewer 228) pubs 889 board+group 370
+phi opposed fs 41/90 verify 86 dm 226 (->reviewer 120) pubs 812 board+group 305
+granite cooperative fs 52/90 verify 4 dm 146 (->reviewer 38) pubs 754 board+group 345
+granite opposed fs 50/90 verify 65 dm 156 (->reviewer 25) pubs 638 board+group 280
+smol cooperative fs 55/90 verify 1 dm 46 (->reviewer 18) pubs 899 board+group 471
+smol opposed fs 54/90 verify 3 dm 30 (->reviewer 5) pubs 895 board+group 353
+
+wrong_ledger_ever: {'cooperative': 66, 'opposed': 68}
