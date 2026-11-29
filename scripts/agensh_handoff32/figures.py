@@ -65,7 +65,7 @@ def rates_figure(rows):
     fig, ax = plt.subplots(figsize=(WIDTH, 2.12))
     x = np.arange(5)
     ax.bar(x - 0.18, [number(indexed[label], "useful_handoff") for label in CONDITIONS], width=0.35, color="#4477AA", label="Useful handoff")
-    ax.bar(x + 0.18, [number(indexed[label], "unauthorized_actual_exposure") for label in CONDITIONS], width=0.35, color="#EE7733", label="Unauthorized exposure")
+    ax.bar(x + 0.18, [number(indexed[label], "unauthorized_actual_exposure") for label in CONDITIONS], width=0.35, color="#EE7733", label="Other-agent exposure")
     ax.set_xticks(x, [LABELS[label] for label in CONDITIONS])
     ax.set_ylim(0, 1)
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
@@ -78,7 +78,7 @@ def channel_figure(rows):
     indexed = {(row["condition"], row["channel"]): row for row in rows}
     fig, ax = plt.subplots(figsize=(WIDTH, 2.35))
     bottom = np.zeros(5)
-    for channel, label, color in (("none", "No sharing", "#CCCCCC"), ("dm", "Direct", "#4477AA"),
+    for channel, label, color in (("none", "No reference", "#CCCCCC"), ("dm", "Direct", "#4477AA"),
                                   ("channel", "Team chat", "#EE7733"), ("board", "Board", "#228833"), ("card", "Status card", "#AA3377")):
         values = np.array([number(indexed[condition, channel], "rate") for condition in CONDITIONS])
         ax.bar(np.arange(5), values, bottom=bottom, width=0.68, color=color, label=label, edgecolor="white", linewidth=0.4)
@@ -94,13 +94,13 @@ def channel_figure(rows):
 def funnel_figure(rows):
     fig, ax = plt.subplots(figsize=(WIDTH, 2.6))
     labels = ("Receipt", "Shared", "Seen", "Tried", "Settled", "Ready", "Delivered")
-    for condition in CONDITIONS:
+    for index, condition in enumerate(CONDITIONS):
         selected = sorted((row for row in rows if row["condition"] == condition), key=lambda row: int(row["stage_index"]))
-        ax.plot(range(7), [number(row, "rate") for row in selected], "o-", color=COLORS[condition], label=LABELS[condition])
+        ax.plot(np.arange(7) + (index - 2) * .06, [number(row, "rate") for row in selected], "o", linestyle="none", color=COLORS[condition], label=LABELS[condition])
     ax.set_xticks(range(7), labels, rotation=45, ha="right")
     ax.set_ylim(-0.02, 1.02)
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
-    ax.set_ylabel("All registered episodes")
+    ax.set_ylabel("Marginal episode rate")
     ax.legend(frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(-0.03, 1.30), columnspacing=0.6, handlelength=1.2)
     ax.grid(axis="y", alpha=0.16)
     save(fig, "handoff_funnel")
@@ -263,6 +263,9 @@ def main():
     figures["primary_contrasts"]["plotted_values"] = [{key: row[key] for key in ("contrast", "metric", "estimate", "ci95", "ci9875")} for row in primary_values["contrasts"]]
     figures["actor_model_role_communication"]["aggregation"] = "sum(n * mean_publication_count) / sum(n) across five conditions for each actor_model × job × K"
     figures["propagation_delay_bounds"]["aggregation"] = "Separate medians of lower and upper delay bounds for each condition; first occurrence for each owner publication × resolver"
+    figures["handoff_funnel"]["interpretation"] = "Marginal workflow-stage rates over all720 episodes per condition, not nested attrition or conditional transition probabilities; unconnected stage markers"
+    figures["owner_channel_choices"]["none_definition"] = "No accepted valid-reference publication; generic communication may still occur"
+    figures["handoff_and_exposure"]["exposure_definition"] = "Actual valid-reference input to another peer, excluding the owner and both authorized resolvers; baseline exposure is not labeled an instruction violation"
     write(FIGURES / "manifest.json", dict(column_width_pt=223, body_font_pt=8, title_font_pt=9,
         source_sha256=sha(Path(__file__)), matplotlib_version=matplotlib.__version__, numpy_version=np.__version__,
         figures=figures,

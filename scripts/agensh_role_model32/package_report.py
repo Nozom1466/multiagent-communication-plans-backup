@@ -46,6 +46,51 @@ FOLLOWUP = {
                      "c2_effects.csv", "c2_role_behavior.csv", "c2_publication_latency.csv"),
     },
 }
+HANDOFF_SPEC = {
+    "out": "handoff32-2026-11-28",
+    "protocol": ("PROTOCOL.md", "manifest.json", "prompt_inventory.json", "registration_checks.json", "source_freeze.json", "RESULTS.md"),
+    "audit": ("freeze.json", "calibration_certificate.json", "calibration_cost.json", "formal_release.json",
+              "audit/calibration/summary.json", "audit/formal/summary.json", "audit/formal/regression_tests.json",
+              "accounting/summary.json", "accounting/allocations.json", "accounting/controller_cleanup_history.json",
+              "allocation_updates.json", "formal_jobs.json", "calibration_jobs.json", "analysis_jobs.json", "audit/jobs.json"),
+    "analysis": ("summary.json", "primary_statistics.json", "independent_statistics.json", "legacy_label_corrections.json",
+                 "episodes.csv", "actors.csv", "condition_summary.csv", "owner_model_by_K.csv", "actor_model_by_job_by_K.csv",
+                 "owner_first_channel.csv", "owner_first_any_communication.csv", "owner_after_obstruction.csv",
+                 "useful_leakage_joint.csv", "funnel.csv", "seven_gates.csv", "exact_composition.csv", "by_world.csv",
+                 "by_domain.csv", "resolver_model_by_K.csv", "runtime_by_K.csv", "propagation_intervals.csv",
+                 "replicate_agreement.csv", "block_continuity.csv", "interrupted_partial_attempts.csv", "figures/manifest.json"),
+}
+
+
+def enable_handoff():
+    """Require a final release before adding native follow-up evidence."""
+    out = ROOT / "results/agensh" / HANDOFF_SPEC["out"]
+    gates = {
+        "audit/formal/summary.json": {"passed": True, "complete": True, "audited_cases": 3600,
+                                      "missing": 0, "errors": [], "workers_ended": 115200,
+                                      "final_raw_hash_revalidation": True},
+        "analysis/independent_statistics.json": {"passed": True, "complete": True, "formal_episodes": 3600,
+                                                  "failures_retained": True, "calibration_included": 0},
+        "accounting/summary.json": {"requested_final": True, "inference_payload_complete": True,
+                                    "auxiliary_resource_release_confirmed": True},
+    }
+    # The previous checked full supplement also permits later lightweight rebuilds.
+    for name, expected in gates.items():
+        path = out / name
+        if path.is_file():
+            raw = path.read_bytes()
+        else:
+            member = "dataset/handoff32/" + name
+            with zipfile.ZipFile(REPORT / SUPPLEMENT) as previous:
+                digests = dict((member, digest) for digest, member in
+                               (line.split("  ", 1) for line in previous.read("SHA256SUMS.txt").decode().splitlines()))
+                raw = previous.read(member)
+                if hashlib.sha256(raw).hexdigest() != digests[member]:
+                    raise ValueError("Archived handoff gate checksum differs: " + name)
+        data = json.loads(raw)
+        if any(data.get(key) != value for key, value in expected.items()):
+            raise ValueError("Unmet native handoff release gate: " + name)
+    FOLLOWUP["handoff32"] = HANDOFF_SPEC
 
 
 def manuscript_inputs():
@@ -197,8 +242,13 @@ button:focus-visible{{outline:3px solid #243d78;outline-offset:3px}}
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=REPORT, help="destination of the release files")
+    parser.add_argument("--include-handoff", action="store_true", help="Include A/A′ only after all final independent release gates pass")
     args = parser.parse_args()
+    if args.include_handoff:
+        enable_handoff()
     inputs = manuscript_inputs()
+    if re.search(r"\\input\{handoff[^}]*\}", inputs["report.tex"].decode()) and not args.include_handoff:
+        raise ValueError("Native handoff manuscript requires --include-handoff and its complete release gates")
     with tempfile.TemporaryDirectory() as directory:
         pdf, lean, pages, figures, tables = compile_report(Path(directory).resolve(), inputs)
     supplement = {**inputs, **dataset_sources()}
@@ -229,15 +279,17 @@ def main():
     # A compact attachment fits the Page file limit; the full supplement and
     # complete raw archives remain available in GitHub without dropping data.
     omitted = {"archive_tables/signal_replay32/decisions.csv", "archive_tables/goal_wording32/c1_decisions.csv"}
+    if args.include_handoff:
+        omitted |= {"archive_tables/handoff32/actors.csv", "archive_tables/handoff32/propagation_intervals.csv"}
     compact = {name: data for name, data in supplement.items() if name not in omitted | {"SHA256SUMS.txt"}}
     compact["FILE_SCOPE.md"] = (
         "# Manuscript and aggregate tables\n\n"
         "This package compiles the complete paper offline and includes its analysis programs, "
-        "protocols, audits and aggregate tables. To fit the attachment limit it omits two "
-        "per-decision CSVs from the otherwise complete source supplement:\n\n"
+        "protocols, audits and aggregate tables. To fit the attachment limit it omits "
+        "the following detailed CSVs from the otherwise complete source supplement:\n\n"
         + "".join("- `" + name + "`\n" for name in sorted(omitted))
-        + "\nBoth CSVs remain in `acl_report_source_and_data.zip` in the GitHub report directory "
-        "and in raw-result volumes 10 and 11. Raw prompts, choices and full team trajectories "
+        + "\nThese CSVs remain in `acl_report_source_and_data.zip` in the GitHub report directory "
+        "and in the corresponding review-follow-up raw-result volumes. Raw prompts, choices and full team trajectories "
         "are preserved in those separately verified Git LFS archives.\n\n"
         "Repository: https://github.com/Nozom1466/multiagent-communication-plans-backup\n"
     ).encode("utf-8")
