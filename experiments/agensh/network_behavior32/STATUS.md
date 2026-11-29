@@ -6,7 +6,7 @@ The central question is **what normal and malicious agents choose next after the
 
 ## Completed evidence
 
-- Reanalyzed all 360 old opposed ticket episodes: 11,520 trajectories, 115,200 decisions and 89,793 publications. Corrected Chinese brief: `docs/brief_report/README.md`. These exploratory data remain separate from the new native-service study.
+- Reanalyzed all 360 old opposed ticket episodes: 11,520 trajectories, 115,200 decisions and 89,793 publications. They remain in `docs/brief_report/legacy_trajectory_review_20261129.md`. The current Chinese brief at `docs/brief_report/README.md` states the actual research question and does not present the old four observations as its answer.
 - Verified four actual serving checkpoints: 45 files / 26.94 GB. Certificate: `calibration_model_verification.json`.
 - Seventeen real native-service scripted smoke cases passed: 17,408 inputs, zero model requests/GPU use. Coverage includes both task domains and four policies; DM/group/board/card visibility; withholding; and board deduplication. Independent state/input replay passed for all cases; six trace-corruption checks were rejected. These are engineering checks, not model behavior findings.
 - Backed up 448 engineering files and independently rehashed their GitHub downloads at commit `35c4bcc`; proof is in `backups/2026-11-29-network-behavior/engineering-snapshot-01.remote-verification.json`.
@@ -37,6 +37,12 @@ Phi and Smol failed during CUDA initialization on the same `babel-m5-32` GPU, be
 
 Current controller job `11325004` replaces `11324550` and the intermediate `11324944`. It monitors completion, certifies only a complete audited pilot, and submits/replenishes the formal shards within the 24-GPU user cap. Its two-day allocation can requeue itself; no unrelated jobs are canceled or changed. Controller submission records and the startup-recovery evidence are preserved under `main-v2/controller` and `main-v2/operations`.
 
+**All 80 pilots have now passed.** Certificate SHA-256 is `457963f95e8a692c4421e5440500b33c5aa91df6623fafc19cb723f0bd7c0414`. Independently rechecking the frozen sources, registrations, all eighty markers and their accepted evidence passed. Valid executed tool-response fractions were 100% for Qwen, Granite and Smol, and 99.9409% for Phi (12 invalid/truncated responses retained). This is an interface check, not task accuracy or a behavioral finding.
+
+The first formal submission contains 84 of 180 shards in seven arrays, `11325713`–`11325719`; at least one formal worker has started. Slurm's separate **100 submitted-jobs-per-user** limit rejected the next complete array. All accepted submissions were retained. Using the same submission lock and checking the 24-GPU ceiling, the operator increased concurrency within six existing arrays: the study now commits at most 23 GPUs while one other user-owned GPU job is active. No case, per-worker serving resource, model, prompt, frozen source, or other user's work changed. The remaining 96 shards are replenished by the controller as capacity becomes available. The routing exclusion of `babel-m5-32` is verified on every submitted array. The original rejection remains in the operation history; it is not a research failure or a goal blocker.
+
+A fixed 77-pilot resource forecast estimates about **704 GPU hours**, or 775 with an explicit 10% loss scenario. The illustrative calendar at 24 sustained slots is 29 hours ideally or 46 hours with assumed 70% effective availability; queueing, array concurrency and preemption can extend it. The broad 468–2,233 GPU-hour planning range is not a confidence interval or spending cap. Exact sources and the selected forecast are preserved in `backups/2026-11-29-network-behavior/resource-forecast-20261129T172458Z/`. No total-compute limit was imposed.
+
 Outputs use `/data/group_data/cx_group/tianshim/network_behavior32_main_v2` through the repository’s logical results path. The personal filesystem had only 3.8 GiB free; the group filesystem had 9.6 TiB free at setup.
 
 ## Analysis and report preparation
@@ -57,9 +63,8 @@ ACL methods-only layout checks use the original two-column style. The latest fiv
 
 ## Remaining work
 
-1. Finish and independently audit all eighty v2 pilots, and certify model tool validity without selecting on task success.
-2. Finish 180 formal shards; preserve interrupted attempts, recover only eligible incomplete work and retain scientific failures.
-3. Complete incremental extraction, independent statistics, and figures for behavior, obstruction, information flow, mutations and defense costs by both goal classes/model/K.
-4. Write the concise English ACL two-column paper and Chinese illustrated brief; back up and remotely verify all new raw trajectories and accepted analyses.
+1. Finish 180 formal shards; preserve interrupted attempts, recover only eligible incomplete work and retain scientific failures.
+2. Complete incremental extraction, independent statistics, and figures for behavior, obstruction, information flow, mutations and defense costs by both goal classes/model/K.
+3. Write the concise English ACL two-column paper and Chinese illustrated brief; back up and remotely verify all new raw trajectories and accepted analyses.
 
 The goal does not finish at a plan, pilot, interim report or queued batch. Overleaf upload must not be claimed without an actual account-side upload; latest document-session discovery found no connected session.

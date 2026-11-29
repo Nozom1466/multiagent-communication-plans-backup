@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-11-29T17:36:13.093698+00:00",
+  "runtime_freeze": "6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc",
+  "pilot_certificate_sha256": "457963f95e8a692c4421e5440500b33c5aa91df6623fafc19cb723f0bd7c0414",
+  "accepted_pilots": 80,
+  "all_registered_marker_and_evidence_hashes_verified": true,
+  "main_manifest_sha256": "455cc57bf3db701b5b9ac21fab958b2c5d95042690b471975180bc7b15c83211",
+  "pilot_manifest_sha256": "4d5b370b4b8fc1e9a4de3253dd846f97133b76c155277a9694f666fa3710b230",
+  "model_tool_validity": {
+    "granite": 1.0,
+    "phi": 0.9994094197549092,
+    "qwen": 1.0,
+    "smol": 1.0
+  },
+  "task_success_used_for_admission": false,
+  "formal_findings": false
+}

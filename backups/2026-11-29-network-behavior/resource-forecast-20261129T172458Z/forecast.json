@@ -1,0 +1,6338 @@
+{
+  "schema_version": 1,
+  "purpose": "resource_planning_extrapolation_not_scientific_results",
+  "snapshot": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_planning/forecast-20261129T172458Z/pilot_snapshot.json",
+    "sha256": "6aa417e01d33309390280192e2abc1ea13d97b702ceeac77809d95c35ece7dd6",
+    "cutoff_utc": "2026-11-29T17:24:58.539228+00:00",
+    "accepted_pilots": 77,
+    "registered_pilots": 80,
+    "missing_at_cutoff": [
+      "nb32-pilot-TR1-w00-s7351-phi-m1-fresh",
+      "nb32-pilot-WS1-w00-s7357-phi-m0-advice",
+      "nb32-pilot-WS1-w00-s7357-phi-m0-fresh"
+    ]
+  },
+  "no_jobs_or_limits_changed": true,
+  "compute_cap": null,
+  "models_hardware": "one L40S per family, 32 agents, same registered runtime",
+  "observed_compositions": [
+    [
+      "granite"
+    ],
+    [
+      "phi"
+    ],
+    [
+      "qwen"
+    ],
+    [
+      "qwen",
+      "phi",
+      "granite",
+      "smol"
+    ],
+    [
+      "smol"
+    ]
+  ],
+  "unmeasured_K": [
+    2,
+    3
+  ],
+  "pilot_worlds": [
+    "TR1-w00",
+    "WS1-w00"
+  ],
+  "formal_worlds": [
+    "TR1-w00",
+    "TR1-w01",
+    "TR2-w00",
+    "TR2-w01",
+    "TR3-w00",
+    "TR3-w01",
+    "TR4-w00",
+    "TR4-w01",
+    "WS1-w00",
+    "WS1-w01",
+    "WS2-w00",
+    "WS2-w01"
+  ],
+  "pilot_bad_counts": [
+    0,
+    1
+  ],
+  "formal_bad_counts": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "alpha_by_policy": {
+    "none": {
+      "slowest_homogeneous_mean": 253.89079688024995,
+      "quartet_mean": 79.616854569,
+      "raw_alpha": 0.836531159831357,
+      "alpha": 0.836531159831357,
+      "interpretation": "Seat-load exponent fitted to the K=1 and K=4 pilot endpoints; K=2/3 are unmeasured extrapolations, not predictions validated on those compositions."
+    },
+    "advice": {
+      "slowest_homogeneous_mean": 209.95603835066663,
+      "quartet_mean": 60.66228346974998,
+      "raw_alpha": 0.8956077851405192,
+      "alpha": 0.8956077851405192,
+      "interpretation": "Seat-load exponent fitted to the K=1 and K=4 pilot endpoints; K=2/3 are unmeasured extrapolations, not predictions validated on those compositions."
+    },
+    "fresh": {
+      "slowest_homogeneous_mean": 245.16489090100004,
+      "quartet_mean": 63.09243578349997,
+      "raw_alpha": 0.9791067183174545,
+      "alpha": 0.9791067183174545,
+      "interpretation": "Seat-load exponent fitted to the K=1 and K=4 pilot endpoints; K=2/3 are unmeasured extrapolations, not predictions validated on those compositions."
+    },
+    "confirm": {
+      "slowest_homogeneous_mean": 203.61951025974997,
+      "quartet_mean": 66.40432695849996,
+      "raw_alpha": 0.8082633230985566,
+      "alpha": 0.8082633230985566,
+      "interpretation": "Seat-load exponent fitted to the K=1 and K=4 pilot endpoints; K=2/3 are unmeasured extrapolations, not predictions validated on those compositions."
+    }
+  },
+  "per_composition_policy_stats": [
+    {
+      "models": [
+        "granite"
+      ],
+      "policy": "advice",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 96.207495445,
+          "mean": 114.07997529175006,
+          "median": 110.91553718000007,
+          "maximum": 138.2813313620001
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.808266276999916,
+          "mean": 2.88043773674994,
+          "median": 2.849041710999927,
+          "maximum": 3.015401247999989
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.724017613483397,
+          "mean": 4.927729795672974,
+          "median": 4.933563933011968,
+          "maximum": 5.119773703184563
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 99.087877757,
+          "mean": 116.9604130285,
+          "median": 113.8253305105,
+          "maximum": 141.103113336
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 103.8118953704834,
+          "mean": 121.88814282417297,
+          "median": 118.75889444351196,
+          "maximum": 146.22288703918457
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 80626482,
+          "mean": 84257151,
+          "median": 84186324.0,
+          "maximum": 88029474
+        }
+      }
+    },
+    {
+      "models": [
+        "granite"
+      ],
+      "policy": "confirm",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 65.46730269299995,
+          "mean": 106.71254526799993,
+          "median": 105.36727977199993,
+          "maximum": 150.64831883499988
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.7796991080000453,
+          "mean": 2.835561470750065,
+          "median": 2.8390851190000603,
+          "maximum": 2.8843765370000938
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.28295411108617,
+          "mean": 5.253131678875434,
+          "median": 5.295726731127694,
+          "maximum": 6.138119142160178
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 68.30717049600001,
+          "mean": 109.54810673875,
+          "median": 108.17628054349998,
+          "maximum": 153.53269537199998
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 72.59012460708618,
+          "mean": 114.80123841762543,
+          "median": 113.47200727462769,
+          "maximum": 159.67081451416016
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 74226470,
+          "mean": 91553570.25,
+          "median": 91983084.5,
+          "maximum": 108021642
+        }
+      }
+    },
+    {
+      "models": [
+        "granite"
+      ],
+      "policy": "fresh",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 81.14714530999997,
+          "mean": 111.71101467800001,
+          "median": 112.81372515900001,
+          "maximum": 140.06946308400003
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8005926040000304,
+          "mean": 2.832984065749997,
+          "median": 2.8342126189999703,
+          "maximum": 2.8629184210000176
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.658833521928344,
+          "mean": 5.334069703363031,
+          "median": 5.417815051282403,
+          "maximum": 5.841815188958975
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 83.947737914,
+          "mean": 114.54399874375001,
+          "median": 115.6737320735,
+          "maximum": 142.880792914
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 88.60657143592834,
+          "mean": 119.87806844711304,
+          "median": 121.1753659248352,
+          "maximum": 148.5549705028534
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 82627003,
+          "mean": 92181983.75,
+          "median": 92950206.5,
+          "maximum": 100200519
+        }
+      }
+    },
+    {
+      "models": [
+        "granite"
+      ],
+      "policy": "none",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 97.60469514800008,
+          "mean": 135.85805294900004,
+          "median": 133.20957384200003,
+          "maximum": 179.40836896400006
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8002777739999374,
+          "mean": 2.905578437249943,
+          "median": 2.872634552999955,
+          "maximum": 3.0767668689999255
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.310924021740604,
+          "mean": 5.036997275859381,
+          "median": 5.115430508669434,
+          "maximum": 5.606204064358053
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 100.681462017,
+          "mean": 138.76363138624998,
+          "median": 136.08220839499998,
+          "maximum": 182.208646738
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 105.69965243339539,
+          "mean": 143.80062866210938,
+          "median": 141.04077243804932,
+          "maximum": 187.42131733894348
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 73176258,
+          "mean": 86062662.25,
+          "median": 87345822.0,
+          "maximum": 96382747
+        }
+      }
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "policy": "advice",
+      "stats": {
+        "active_seconds": {
+          "n": 3,
+          "minimum": 152.320688706,
+          "mean": 209.95603835066663,
+          "median": 207.03930563999998,
+          "maximum": 270.5081207059999
+        },
+        "episode_setup_seconds": {
+          "n": 3,
+          "minimum": 2.315857111000014,
+          "mean": 2.3380114586667182,
+          "median": 2.3308001569999988,
+          "maximum": 2.3673771080001416
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 3,
+          "minimum": 1.8857287540349148,
+          "mean": 2.7378306488626643,
+          "median": 2.759751666266851,
+          "maximum": 3.5680115262862273
+        },
+        "elapsed_seconds": {
+          "n": 3,
+          "minimum": 154.651488863,
+          "mean": 212.29404980933333,
+          "median": 209.355162751,
+          "maximum": 272.875497814
+        },
+        "launch_to_accept_seconds": {
+          "n": 3,
+          "minimum": 156.5372176170349,
+          "mean": 215.031880458196,
+          "median": 212.11491441726685,
+          "maximum": 276.44350934028625
+        },
+        "accepted_evidence_bytes": {
+          "n": 3,
+          "minimum": 40454612,
+          "mean": 57936526.333333336,
+          "median": 59192038,
+          "maximum": 74162929
+        }
+      }
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "policy": "confirm",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 157.61665445499997,
+          "mean": 203.61951025974997,
+          "median": 178.0054274239999,
+          "maximum": 300.85053173600005
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.3158849499999405,
+          "mean": 2.3237160750000214,
+          "median": 2.323257667000064,
+          "maximum": 2.332464016000017
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.3607641573299816,
+          "mean": 2.8089438107616473,
+          "median": 2.8499689899232408,
+          "maximum": 3.1750731058701263
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 159.949118471,
+          "mean": 205.94322633474997,
+          "median": 180.32868509099995,
+          "maximum": 303.166416686
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 162.80175876617432,
+          "mean": 208.75217014551163,
+          "median": 182.93271601200104,
+          "maximum": 306.3414897918701
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 51036004,
+          "mean": 61072157.75,
+          "median": 62494850.5,
+          "maximum": 68262926
+        }
+      }
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "policy": "fresh",
+      "stats": {
+        "active_seconds": {
+          "n": 2,
+          "minimum": 215.90780298200005,
+          "mean": 245.16489090100004,
+          "median": 245.16489090100004,
+          "maximum": 274.42197882
+        },
+        "episode_setup_seconds": {
+          "n": 2,
+          "minimum": 2.3173235839999506,
+          "mean": 2.3219159039999795,
+          "median": 2.3219159039999795,
+          "maximum": 2.3265082240000083
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 2,
+          "minimum": 2.6179403775698233,
+          "mean": 2.879188482895202,
+          "median": 2.879188482895202,
+          "maximum": 3.140436588220581
+        },
+        "elapsed_seconds": {
+          "n": 2,
+          "minimum": 218.225126566,
+          "mean": 247.48680680500001,
+          "median": 247.48680680500001,
+          "maximum": 276.748487044
+        },
+        "launch_to_accept_seconds": {
+          "n": 2,
+          "minimum": 221.36556315422058,
+          "mean": 250.3659952878952,
+          "median": 250.3659952878952,
+          "maximum": 279.3664274215698
+        },
+        "accepted_evidence_bytes": {
+          "n": 2,
+          "minimum": 54388975,
+          "mean": 61581937,
+          "median": 61581937.0,
+          "maximum": 68774899
+        }
+      }
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "policy": "none",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 160.6516009589999,
+          "mean": 253.89079688024995,
+          "median": 241.3404401705,
+          "maximum": 372.23070622099993
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.3156564620001063,
+          "mean": 2.3211954767500345,
+          "median": 2.3172021464999943,
+          "maximum": 2.334721152000043
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 1.6768539738822028,
+          "mean": 2.643572356478103,
+          "median": 2.5967576978773366,
+          "maximum": 3.7039200562755354
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 162.967257421,
+          "mean": 256.211992357,
+          "median": 243.65764231699998,
+          "maximum": 374.565427373
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 164.6441113948822,
+          "mean": 258.8555647134781,
+          "median": 246.25440001487732,
+          "maximum": 378.2693474292755
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 35717326,
+          "mean": 57013084.25,
+          "median": 55164910.0,
+          "maximum": 82005191
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "policy": "advice",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 46.534906578000005,
+          "mean": 73.50459147825,
+          "median": 77.33575505550003,
+          "maximum": 92.81194922399997
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8667293409999957,
+          "mean": 2.884310960499988,
+          "median": 2.884872634999965,
+          "maximum": 2.9007692310000266
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.978877033804565,
+          "mean": 4.554959641824038,
+          "median": 4.674418662840154,
+          "maximum": 5.892124207811278
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 49.401635919,
+          "mean": 76.38890243875,
+          "median": 80.2206276905,
+          "maximum": 95.712718455
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 52.380512952804565,
+          "mean": 80.94386208057404,
+          "median": 84.89504635334015,
+          "maximum": 101.60484266281128
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 50614873,
+          "mean": 77411410.5,
+          "median": 79201089.0,
+          "maximum": 100628591
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "policy": "confirm",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 47.19878445800006,
+          "mean": 75.35986253200002,
+          "median": 73.70042717149998,
+          "maximum": 106.83981132700006
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8948272150000776,
+          "mean": 2.918487544749979,
+          "median": 2.917937408499938,
+          "maximum": 2.943248146999963
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 3.7239009123344715,
+          "mean": 4.938370385095396,
+          "median": 4.729703209710081,
+          "maximum": 6.570174208626952
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 50.139297368,
+          "mean": 78.27835007675,
+          "median": 76.6194648525,
+          "maximum": 109.735173234
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 53.86319828033447,
+          "mean": 83.2167204618454,
+          "median": 81.34916806221008,
+          "maximum": 116.30534744262695
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 62589317,
+          "mean": 86346749.5,
+          "median": 81767314.0,
+          "maximum": 119263053
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "policy": "fresh",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 46.63239022199997,
+          "mean": 62.784861853999985,
+          "median": 64.94750132899995,
+          "maximum": 74.61205453600009
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8892242240000314,
+          "mean": 2.9381327640000166,
+          "median": 2.942743113000006,
+          "maximum": 2.977820606000023
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 3.0979693521522194,
+          "mean": 3.5304480270729357,
+          "median": 3.6131644282139277,
+          "maximum": 3.797493899711668
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 49.521614446,
+          "mean": 65.722994618,
+          "median": 67.91021679650001,
+          "maximum": 77.549930433
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 53.07432985305786,
+          "mean": 69.25344264507294,
+          "median": 71.35794842243195,
+          "maximum": 81.22354388237
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 50592452,
+          "mean": 59919456.75,
+          "median": 60679667.0,
+          "maximum": 67726041
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "policy": "none",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 36.79949903800001,
+          "mean": 66.97195478625005,
+          "median": 68.15837516250008,
+          "maximum": 94.77156978200003
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.789037688999997,
+          "mean": 2.874520855249955,
+          "median": 2.8923842024999544,
+          "maximum": 2.9242773269999134
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.499726069401973,
+          "mean": 3.971785862673272,
+          "median": 4.163492220018547,
+          "maximum": 5.060432941254021
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 39.588536727000005,
+          "mean": 69.8464756415,
+          "median": 71.076786024,
+          "maximum": 97.64379379100001
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 42.08826279640198,
+          "mean": 73.81826150417328,
+          "median": 75.24027824401855,
+          "maximum": 102.70422673225403
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 37414571,
+          "mean": 68390558,
+          "median": 72864774.0,
+          "maximum": 90418113
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "policy": "advice",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 41.120779891999995,
+          "mean": 60.66228346974998,
+          "median": 63.69256808350002,
+          "maximum": 74.14321781999989
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.8405561070001113,
+          "mean": 2.8884882345000165,
+          "median": 2.902959557000031,
+          "maximum": 2.9074777169998924
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.0068708051777335,
+          "mean": 4.33512313074527,
+          "median": 4.306949998138304,
+          "maximum": 4.719721721526739
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 44.021201552,
+          "mean": 63.550771704249996,
+          "median": 66.599055669,
+          "maximum": 76.983773927
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 48.028072357177734,
+          "mean": 67.88589483499527,
+          "median": 71.14136350154877,
+          "maximum": 81.23277997970581
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 63692027,
+          "mean": 72698375,
+          "median": 73758065.5,
+          "maximum": 79585342
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "policy": "confirm",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 46.82045327800003,
+          "mean": 66.40432695849996,
+          "median": 66.40504246449993,
+          "maximum": 85.98676962699997
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.841839605000132,
+          "mean": 2.8879737642500345,
+          "median": 2.8591445480000175,
+          "maximum": 2.991766355999971
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 4.405545995988767,
+          "mean": 4.955214300004668,
+          "median": 4.954175330876893,
+          "maximum": 5.5069605422761185
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 49.812219634,
+          "mean": 69.29230072275,
+          "median": 69.25194513,
+          "maximum": 88.853092997
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 54.2521710395813,
+          "mean": 74.24751502275467,
+          "median": 74.18891775608063,
+          "maximum": 94.36005353927612
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 73550272,
+          "mean": 84128403.75,
+          "median": 83762022.5,
+          "maximum": 95439298
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "policy": "fresh",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 36.595682147999945,
+          "mean": 63.09243578349997,
+          "median": 67.1616374635,
+          "maximum": 81.45078605899994
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.851092992999952,
+          "mean": 2.9000551020000387,
+          "median": 2.8846327260000635,
+          "maximum": 2.9798619630000758
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 3.6207690069886453,
+          "mean": 4.1195126197299405,
+          "median": 4.14527225313347,
+          "maximum": 4.566736965664177
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 39.495222347,
+          "mean": 65.9924908855,
+          "median": 70.07711494150001,
+          "maximum": 84.32051131200001
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 43.11599135398865,
+          "mean": 70.11200350522995,
+          "median": 74.22238719463348,
+          "maximum": 88.88724827766418
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 57748598,
+          "mean": 68450513,
+          "median": 70220662.0,
+          "maximum": 75612130
+        }
+      }
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "policy": "none",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 69.75912025900004,
+          "mean": 79.616854569,
+          "median": 74.1356926885,
+          "maximum": 100.43691263999995
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.822899121999967,
+          "mean": 2.902564022000007,
+          "median": 2.9104176460000417,
+          "maximum": 2.966521673999978
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 3.2475317497270453,
+          "mean": 3.5654504361377484,
+          "median": 3.538623592969536,
+          "maximum": 3.937022808884876
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 72.58201938100001,
+          "mean": 82.519418591,
+          "median": 77.073440694,
+          "maximum": 103.34877359500001
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 75.83991599082947,
+          "mean": 86.08486902713776,
+          "median": 80.60688185691833,
+          "maximum": 107.28579640388489
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 52114242,
+          "mean": 58029803.5,
+          "median": 57169632.5,
+          "maximum": 65665707
+        }
+      }
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "policy": "advice",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 28.585886500999965,
+          "mean": 39.692590613000014,
+          "median": 41.786678055000024,
+          "maximum": 46.61111984100004
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.3167115930000364,
+          "mean": 2.3283813327499843,
+          "median": 2.331958436999969,
+          "maximum": 2.332896863999963
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.044915963159422,
+          "mean": 2.212529607785462,
+          "median": 2.2020745159866344,
+          "maximum": 2.401053436009157
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 30.902598094000002,
+          "mean": 42.02097194575,
+          "median": 44.118688237499995,
+          "maximum": 48.943913214
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 32.947514057159424,
+          "mean": 44.23350155353546,
+          "median": 46.32076275348663,
+          "maximum": 51.344966650009155
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 44073123,
+          "mean": 48996944.75,
+          "median": 49063459.0,
+          "maximum": 53787738
+        }
+      }
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "policy": "confirm",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 32.52112581100012,
+          "mean": 38.51092535175002,
+          "median": 38.88096936249998,
+          "maximum": 43.760636871
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.3196369300000015,
+          "mean": 2.3227755614999808,
+          "median": 2.3202374349999673,
+          "maximum": 2.330990445999987
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.215054835416751,
+          "mean": 2.5634909092788387,
+          "median": 2.612220985310728,
+          "maximum": 2.814466831077148
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 34.840952073,
+          "mean": 40.83370091325,
+          "median": 41.206788889500004,
+          "maximum": 46.080273801000004
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 37.05600690841675,
+          "mean": 43.39719182252884,
+          "median": 43.95237338542938,
+          "maximum": 48.628013610839844
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 49398206,
+          "mean": 58851334,
+          "median": 59633227.0,
+          "maximum": 66740676
+        }
+      }
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "policy": "fresh",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 30.289351970999967,
+          "mean": 44.76412159299998,
+          "median": 39.64934960749995,
+          "maximum": 69.46843518600005
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.3142742040000712,
+          "mean": 2.3377572890000238,
+          "median": 2.3291972570000326,
+          "maximum": 2.3783604379999588
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 2.1302944333364238,
+          "mean": 2.3377410167960786,
+          "median": 2.236145353418884,
+          "maximum": 2.7483789270101227
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 32.608319649,
+          "mean": 47.101878882,
+          "median": 41.9762001275,
+          "maximum": 71.84679562400001
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 34.738614082336426,
+          "mean": 49.43961989879608,
+          "median": 44.212345480918884,
+          "maximum": 74.59517455101013
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 47371880,
+          "mean": 51075533.5,
+          "median": 49917139.0,
+          "maximum": 57095976
+        }
+      }
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "policy": "none",
+      "stats": {
+        "active_seconds": {
+          "n": 4,
+          "minimum": 28.19013672600002,
+          "mean": 40.396653145250006,
+          "median": 40.62736321550004,
+          "maximum": 52.14174942399994
+        },
+        "episode_setup_seconds": {
+          "n": 4,
+          "minimum": 2.323815457999899,
+          "mean": 2.3309594987499906,
+          "median": 2.331782126500002,
+          "maximum": 2.3364582840000594
+        },
+        "external_prepare_metrics_audit_seconds": {
+          "n": 4,
+          "minimum": 1.7995103169118636,
+          "mean": 2.1071853344011853,
+          "median": 2.0931623718677983,
+          "maximum": 2.442906276957281
+        },
+        "elapsed_seconds": {
+          "n": 4,
+          "minimum": 30.525964899,
+          "mean": 42.727612644,
+          "median": 42.9531389845,
+          "maximum": 54.478207708
+        },
+        "launch_to_accept_seconds": {
+          "n": 4,
+          "minimum": 32.325475215911865,
+          "mean": 44.834797978401184,
+          "median": 45.097639322280884,
+          "maximum": 56.8184380531311
+        },
+        "accepted_evidence_bytes": {
+          "n": 4,
+          "minimum": 38004256,
+          "mean": 45940291,
+          "median": 45706426.0,
+          "maximum": 54344056
+        }
+      }
+    }
+  ],
+  "actual_startup_stats": [
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "stats": {
+        "n": 1,
+        "minimum": 40.93476486206055,
+        "mean": 40.93476486206055,
+        "median": 40.93476486206055,
+        "maximum": 40.93476486206055
+      }
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "stats": {
+        "n": 1,
+        "minimum": 29.89125156402588,
+        "mean": 29.89125156402588,
+        "median": 29.89125156402588,
+        "maximum": 29.89125156402588
+      }
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "stats": {
+        "n": 2,
+        "minimum": 36.83794093132019,
+        "mean": 38.343279242515564,
+        "median": 38.343279242515564,
+        "maximum": 39.84861755371094
+      }
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "stats": {
+        "n": 1,
+        "minimum": 27.83967137336731,
+        "mean": 27.83967137336731,
+        "median": 27.83967137336731,
+        "maximum": 27.83967137336731
+      }
+    },
+    {
+      "models": [
+        "granite"
+      ],
+      "stats": {
+        "n": 1,
+        "minimum": 29.030584812164307,
+        "mean": 29.030584812164307,
+        "median": 29.030584812164307,
+        "maximum": 29.030584812164307
+      }
+    }
+  ],
+  "starts_without_ready_at_cutoff": [
+    {
+      "tag": "11324544-472b094008",
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "host": "babel-m5-32",
+      "start": 1795968431.7324173,
+      "ready": null,
+      "startup_seconds": null,
+      "accepted_cases": 0,
+      "status": "no_ready_at_cutoff",
+      "source": "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/pilot/logs/11324544-472b094008/execution.json"
+    },
+    {
+      "tag": "11324542-82257c6453",
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "host": "babel-m5-32",
+      "start": 1795968373.588049,
+      "ready": null,
+      "startup_seconds": null,
+      "accepted_cases": 0,
+      "status": "no_ready_at_cutoff",
+      "source": "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/pilot/logs/11324542-82257c6453/execution.json"
+    }
+  ],
+  "actual_ready_starts_not_producing_accepted_cases": [
+    {
+      "tag": "11324953-998257ce4b",
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "host": "babel-q9-32",
+      "start": 1795970165.6424158,
+      "ready": 1795970202.4803567,
+      "startup_seconds": 36.83794093132019,
+      "accepted_cases": 0,
+      "status": "ready",
+      "source": "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/pilot/logs/11324953-998257ce4b/execution.json"
+    }
+  ],
+  "per_composition": [
+    {
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 804,
+      "gpu_hours_low": 21.90840879300359,
+      "gpu_hours_central": 29.87044064561553,
+      "gpu_hours_high": 38.72469084528657,
+      "accepted_raw_bytes_low": 60772438980,
+      "accepted_raw_bytes_central": 70253290020.0,
+      "accepted_raw_bytes_high": 78258895140,
+      "active_gpu_hours_low": 20.29861765650682,
+      "episode_setup_gpu_hours_low": 0.6250271095366581,
+      "audit_prepare_gpu_hours_low": 0.9847640269603491,
+      "serial_episode_hours_low": 21.90840879300359,
+      "active_gpu_hours_central": 28.089513116999328,
+      "episode_setup_gpu_hours_central": 0.6438799564974937,
+      "audit_prepare_gpu_hours_central": 1.1370475721185898,
+      "serial_episode_hours_central": 29.87044064561553,
+      "active_gpu_hours_high": 36.79108926029639,
+      "episode_setup_gpu_hours_high": 0.6731164687133278,
+      "audit_prepare_gpu_hours_high": 1.2604851162768584,
+      "serial_episode_hours_high": 38.72469084528657
+    },
+    {
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 23.518199929500547,
+      "gpu_hours_central": 34.585422267486166,
+      "gpu_hours_high": 77.44938169057313,
+      "accepted_raw_bytes_low": 47112774216.0,
+      "accepted_raw_bytes_central": 53535743416.2503,
+      "accepted_raw_bytes_high": 63912529636.180145,
+      "active_gpu_hours_low": 20.29861765650682,
+      "episode_setup_gpu_hours_low": 1.2500542190733162,
+      "audit_prepare_gpu_hours_low": 1.9695280539206983,
+      "serial_episode_hours_low": 11.759099964750273,
+      "active_gpu_hours_central": 31.023567210254285,
+      "episode_setup_gpu_hours_central": 1.2877599129949875,
+      "audit_prepare_gpu_hours_central": 2.2740951442371795,
+      "serial_episode_hours_central": 17.292711133743083,
+      "active_gpu_hours_high": 73.58217852059278,
+      "episode_setup_gpu_hours_high": 1.3462329374266555,
+      "audit_prepare_gpu_hours_high": 2.520970232553717,
+      "serial_episode_hours_high": 38.72469084528657
+    },
+    {
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 804,
+      "gpu_hours_low": 38.1423075382923,
+      "gpu_hours_central": 54.73857667187866,
+      "gpu_hours_high": 76.31662804548147,
+      "accepted_raw_bytes_low": 32899312308,
+      "accepted_raw_bytes_central": 46870067517.00003,
+      "accepted_raw_bytes_high": 62172173112,
+      "active_gpu_hours_low": 37.19556784548954,
+      "episode_setup_gpu_hours_low": 0.5172261642833461,
+      "audit_prepare_gpu_hours_low": 0.42951352851899915,
+      "serial_episode_hours_low": 38.1423075382923,
+      "active_gpu_hours_central": 53.61431943604197,
+      "episode_setup_gpu_hours_central": 0.5190020333633366,
+      "audit_prepare_gpu_hours_central": 0.6052552024726644,
+      "serial_episode_hours_central": 54.73857667187866,
+      "active_gpu_hours_high": 75.00417976732629,
+      "episode_setup_gpu_hours_high": 0.5220866340400095,
+      "audit_prepare_gpu_hours_high": 0.7903616441147052,
+      "serial_episode_hours_high": 76.31662804548147
+    },
+    {
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 40.41515011848395,
+      "gpu_hours_central": 62.68585439684113,
+      "gpu_hours_high": 153.87556270463352,
+      "accepted_raw_bytes_low": 46835875644.0,
+      "accepted_raw_bytes_central": 57176994605.42148,
+      "accepted_raw_bytes_high": 72487447060.6087,
+      "active_gpu_hours_low": 37.19556784548954,
+      "episode_setup_gpu_hours_low": 1.2500542190733162,
+      "audit_prepare_gpu_hours_low": 1.9695280539206983,
+      "serial_episode_hours_low": 20.207575059241975,
+      "active_gpu_hours_central": 59.123999339608986,
+      "episode_setup_gpu_hours_central": 1.2877599129949875,
+      "audit_prepare_gpu_hours_central": 2.2740951442371795,
+      "serial_episode_hours_central": 31.342927198420565,
+      "active_gpu_hours_high": 150.00835953465258,
+      "episode_setup_gpu_hours_high": 1.3462329374266555,
+      "audit_prepare_gpu_hours_high": 2.520970232553717,
+      "serial_episode_hours_high": 76.93778135231676
+    },
+    {
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 804,
+      "gpu_hours_low": 42.024941254981314,
+      "gpu_hours_central": 67.97772817548892,
+      "gpu_hours_high": 230.81334405694744,
+      "accepted_raw_bytes_low": 42380993376.625,
+      "accepted_raw_bytes_central": 50958714792.96184,
+      "accepted_raw_bytes_high": 63964821328.75639,
+      "active_gpu_hours_low": 37.19556784548978,
+      "episode_setup_gpu_hours_low": 1.875081328609985,
+      "audit_prepare_gpu_hours_low": 2.9542920808810518,
+      "serial_episode_hours_low": 14.008313751660266,
+      "active_gpu_hours_central": 62.634945589641596,
+      "episode_setup_gpu_hours_central": 1.9316398694924566,
+      "audit_prepare_gpu_hours_central": 3.4111427163557586,
+      "serial_episode_hours_central": 22.659242725162876,
+      "active_gpu_hours_high": 225.01253930198078,
+      "episode_setup_gpu_hours_high": 2.019349406139996,
+      "audit_prepare_gpu_hours_high": 3.7814553488305855,
+      "serial_episode_hours_high": 76.93778135231676
+    },
+    {
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 39.13375894177008,
+      "gpu_hours_central": 61.376068033580715,
+      "gpu_hours_high": 152.6368304590037,
+      "accepted_raw_bytes_low": 33176210880.0,
+      "accepted_raw_bytes_central": 42141349913.66417,
+      "accepted_raw_bytes_high": 55470432676.48011,
+      "active_gpu_hours_low": 37.19556784548954,
+      "episode_setup_gpu_hours_low": 1.0369044485533134,
+      "audit_prepare_gpu_hours_low": 0.9012866477267215,
+      "serial_episode_hours_low": 19.56687947088504,
+      "active_gpu_hours_central": 59.123999339608986,
+      "episode_setup_gpu_hours_central": 1.0415582890266644,
+      "audit_prepare_gpu_hours_central": 1.2105104049453288,
+      "serial_episode_hours_central": 30.688034016790358,
+      "active_gpu_hours_high": 150.00835953465258,
+      "episode_setup_gpu_hours_high": 1.0477476361200284,
+      "audit_prepare_gpu_hours_high": 1.5807232882294104,
+      "serial_episode_hours_high": 76.31841522950185
+    },
+    {
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 804,
+      "gpu_hours_low": 10.376296652942294,
+      "gpu_hours_central": 16.84485562284806,
+      "gpu_hours_high": 22.681200701648503,
+      "accepted_raw_bytes_low": 35649031416,
+      "accepted_raw_bytes_central": 56984650449.0,
+      "accepted_raw_bytes_high": 74463404220,
+      "active_gpu_hours_low": 9.117582309473303,
+      "episode_setup_gpu_hours_low": 0.6313951152666659,
+      "audit_prepare_gpu_hours_low": 0.62731922820233,
+      "serial_episode_hours_low": 10.376296652942294,
+      "active_gpu_hours_central": 15.279073447427647,
+      "episode_setup_gpu_hours_central": 0.6454973854441558,
+      "audit_prepare_gpu_hours_central": 0.9202847899762157,
+      "serial_episode_hours_central": 16.84485562284806,
+      "active_gpu_hours_high": 20.864123756876705,
+      "episode_setup_gpu_hours_high": 0.6545587831199849,
+      "audit_prepare_gpu_hours_high": 1.162518161651696,
+      "serial_episode_hours_high": 22.681200701648503
+    },
+    {
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 23.533933296960594,
+      "gpu_hours_central": 34.59693914724617,
+      "gpu_hours_high": 77.5320724525385,
+      "accepted_raw_bytes_low": 48210735198.0,
+      "accepted_raw_bytes_central": 62227156464.33582,
+      "accepted_raw_bytes_high": 79106970308.24718,
+      "active_gpu_hours_low": 20.29861765650682,
+      "episode_setup_gpu_hours_low": 1.2657875865333188,
+      "audit_prepare_gpu_hours_low": 1.9695280539206983,
+      "serial_episode_hours_low": 11.766966648480297,
+      "active_gpu_hours_central": 31.023567210254285,
+      "episode_setup_gpu_hours_central": 1.2992767927549835,
+      "audit_prepare_gpu_hours_central": 2.2740951442371795,
+      "serial_episode_hours_central": 17.298469573623084,
+      "active_gpu_hours_high": 73.58217852059278,
+      "episode_setup_gpu_hours_high": 1.3566593651266474,
+      "audit_prepare_gpu_hours_high": 2.5932345668193335,
+      "serial_episode_hours_high": 38.76603622626925
+    },
+    {
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 804,
+      "gpu_hours_low": 25.151591117187664,
+      "gpu_hours_central": 38.253518643395076,
+      "gpu_hours_high": 116.29810867880748,
+      "accepted_raw_bytes_low": 43292961205.5625,
+      "accepted_raw_bytes_central": 54322573175.25463,
+      "accepted_raw_bytes_high": 68377384209.64523,
+      "active_gpu_hours_low": 20.298617656506753,
+      "episode_setup_gpu_hours_low": 1.898681379799996,
+      "audit_prepare_gpu_hours_low": 2.9542920808810518,
+      "serial_episode_hours_low": 8.383863705729198,
+      "active_gpu_hours_central": 32.893460737907084,
+      "episode_setup_gpu_hours_central": 1.9489151891324603,
+      "audit_prepare_gpu_hours_central": 3.4111427163557586,
+      "serial_episode_hours_central": 12.751172881131707,
+      "active_gpu_hours_high": 110.37326778089033,
+      "episode_setup_gpu_hours_high": 2.034989047689978,
+      "audit_prepare_gpu_hours_high": 3.8898518502289967,
+      "serial_episode_hours_high": 38.76603622626925
+    },
+    {
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 39.71299653242807,
+      "gpu_hours_central": 62.255563690449534,
+      "gpu_hours_high": 153.64251342419615,
+      "accepted_raw_bytes_low": 34274171862.0,
+      "accepted_raw_bytes_central": 50832762961.74972,
+      "accepted_raw_bytes_high": 70664873348.54689,
+      "active_gpu_hours_low": 37.19556784548954,
+      "episode_setup_gpu_hours_low": 1.2627902305333318,
+      "audit_prepare_gpu_hours_low": 1.25463845640466,
+      "serial_episode_hours_low": 19.856498266214036,
+      "active_gpu_hours_central": 59.123999339608986,
+      "episode_setup_gpu_hours_central": 1.2909947708883116,
+      "audit_prepare_gpu_hours_central": 1.8405695799524313,
+      "serial_episode_hours_central": 31.127781845224767,
+      "active_gpu_hours_high": 150.00835953465258,
+      "episode_setup_gpu_hours_high": 1.3091175662399699,
+      "audit_prepare_gpu_hours_high": 2.325036323303392,
+      "serial_episode_hours_high": 76.82125671209808
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 804,
+      "gpu_hours_low": 42.04854130617124,
+      "gpu_hours_central": 67.9950034951294,
+      "gpu_hours_high": 230.93738019989658,
+      "accepted_raw_bytes_low": 43106927568.0,
+      "accepted_raw_bytes_central": 56745638010.502205,
+      "accepted_raw_bytes_high": 74086430239.13426,
+      "active_gpu_hours_low": 37.19556784548976,
+      "episode_setup_gpu_hours_low": 1.898681379799996,
+      "audit_prepare_gpu_hours_low": 2.9542920808810518,
+      "serial_episode_hours_low": 14.016180435390304,
+      "active_gpu_hours_central": 62.6349455896416,
+      "episode_setup_gpu_hours_central": 1.9489151891324603,
+      "audit_prepare_gpu_hours_central": 3.4111427163557586,
+      "serial_episode_hours_central": 22.665001165042767,
+      "active_gpu_hours_high": 225.01253930198078,
+      "episode_setup_gpu_hours_high": 2.034989047689978,
+      "audit_prepare_gpu_hours_high": 3.8898518502289967,
+      "serial_episode_hours_high": 76.9791267332999
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 804,
+      "gpu_hours_low": 57.8548580494597,
+      "gpu_hours_central": 71.38137975136371,
+      "gpu_hours_high": 89.07863965144846,
+      "accepted_raw_bytes_low": 46073853036,
+      "accepted_raw_bytes_central": 52184253189.0,
+      "accepted_raw_bytes_high": 58588310520,
+      "active_gpu_hours_low": 52.14929397629314,
+      "episode_setup_gpu_hours_low": 2.529564843000029,
+      "audit_prepare_gpu_hours_low": 3.175999230166418,
+      "serial_episode_hours_low": 14.463714512364925,
+      "active_gpu_hours_central": 65.28140798221061,
+      "episode_setup_gpu_hours_central": 2.589216197156684,
+      "audit_prepare_gpu_hours_central": 3.5107555719977204,
+      "serial_episode_hours_central": 17.845344937840927,
+      "active_gpu_hours_high": 82.55604622872004,
+      "episode_setup_gpu_hours_high": 2.647637617119973,
+      "audit_prepare_gpu_hours_high": 3.874955805607995,
+      "serial_episode_hours_high": 22.269659912862114
+    },
+    {
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 804,
+      "gpu_hours_low": 40.94432310786884,
+      "gpu_hours_central": 67.29787838948438,
+      "gpu_hours_high": 230.46377013629345,
+      "accepted_raw_bytes_low": 34003038797.25,
+      "accepted_raw_bytes_central": 46729306001.20693,
+      "accepted_raw_bytes_high": 62754644132.30723,
+      "active_gpu_hours_low": 37.16818007746148,
+      "episode_setup_gpu_hours_low": 1.8941853457999909,
+      "audit_prepare_gpu_hours_low": 1.881957684606987,
+      "serial_episode_hours_low": 13.648107702622898,
+      "active_gpu_hours_central": 62.60053186322441,
+      "episode_setup_gpu_hours_central": 1.936492156332502,
+      "audit_prepare_gpu_hours_central": 2.7608543699286536,
+      "serial_episode_hours_central": 22.43262612982815,
+      "active_gpu_hours_high": 225.01253930198078,
+      "episode_setup_gpu_hours_high": 1.963676349359987,
+      "audit_prepare_gpu_hours_high": 3.4875544849550932,
+      "serial_episode_hours_high": 76.82125671209808
+    },
+    {
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 804,
+      "gpu_hours_low": 11.635010996411454,
+      "gpu_hours_central": 19.99627915390034,
+      "gpu_hours_high": 45.36240140329701,
+      "accepted_raw_bytes_low": 34551070434.0,
+      "accepted_raw_bytes_central": 47191511772.578705,
+      "accepted_raw_bytes_high": 62089955924.11873,
+      "active_gpu_hours_low": 9.117582309473303,
+      "episode_setup_gpu_hours_low": 1.2627902305333318,
+      "audit_prepare_gpu_hours_low": 1.25463845640466,
+      "serial_episode_hours_low": 5.817505498205727,
+      "active_gpu_hours_central": 16.864714803059695,
+      "episode_setup_gpu_hours_central": 1.2909947708883116,
+      "audit_prepare_gpu_hours_central": 1.8405695799524313,
+      "serial_episode_hours_central": 9.99813957695017,
+      "active_gpu_hours_high": 41.72824751375341,
+      "episode_setup_gpu_hours_high": 1.3091175662399699,
+      "audit_prepare_gpu_hours_high": 2.325036323303392,
+      "serial_episode_hours_high": 22.681200701648503
+    },
+    {
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 804,
+      "gpu_hours_low": 7.450579234045565,
+      "gpu_hours_central": 10.090082462032635,
+      "gpu_hours_high": 12.834872029863766,
+      "accepted_raw_bytes_low": 33453109452,
+      "accepted_raw_bytes_central": 39215111403.0,
+      "accepted_raw_bytes_high": 45268581000,
+      "active_gpu_hours_low": 6.500575825290013,
+      "episode_setup_gpu_hours_low": 0.5183607428766596,
+      "audit_prepare_gpu_hours_low": 0.4316426658789628,
+      "serial_episode_hours_low": 7.450579234045565,
+      "active_gpu_hours_central": 9.075249546099194,
+      "episode_setup_gpu_hours_central": 0.5204620253308307,
+      "audit_prepare_gpu_hours_central": 0.4943708906026383,
+      "serial_episode_hours_central": 10.090082462032635,
+      "active_gpu_hours_high": 11.747439013473395,
+      "episode_setup_gpu_hours_high": 0.5227952036400053,
+      "audit_prepare_gpu_hours_high": 0.5646378127505297,
+      "serial_episode_hours_high": 12.834872029863766
+    }
+  ],
+  "by_K": [
+    {
+      "K": 1,
+      "episodes": 3216,
+      "gpu_hours_low": 77.87759221828377,
+      "gpu_hours_central": 111.54395540237562,
+      "gpu_hours_high": 150.55739162228082,
+      "accepted_raw_bytes_low": 162773892156,
+      "accepted_raw_bytes_central": 213323119389.00024,
+      "accepted_raw_bytes_high": 260163053472,
+      "active_gpu_hours_low": 73.1123436367585,
+      "episode_setup_gpu_hours_low": 2.2920091319633196,
+      "audit_prepare_gpu_hours_low": 2.4732394495606904,
+      "serial_episode_hours_low": 77.87759221828377,
+      "active_gpu_hours_central": 106.05815554656704,
+      "episode_setup_gpu_hours_central": 2.32884140063581,
+      "audit_prepare_gpu_hours_central": 3.1569584551700736,
+      "serial_episode_hours_central": 111.54395540237562,
+      "active_gpu_hours_high": 144.4068317979732,
+      "episode_setup_gpu_hours_high": 2.372557089513299,
+      "audit_prepare_gpu_hours_high": 3.7780027347937386,
+      "serial_episode_hours_high": 150.55739162228082
+    },
+    {
+      "K": 2,
+      "episodes": 4824,
+      "gpu_hours_low": 177.9490498155566,
+      "gpu_hours_central": 275.49612668950357,
+      "gpu_hours_high": 660.498762134222,
+      "accepted_raw_bytes_low": 244160838234.0,
+      "accepted_raw_bytes_central": 313105519133.9995,
+      "accepted_raw_bytes_high": 403732208954.182,
+      "active_gpu_hours_low": 161.30152115895638,
+      "episode_setup_gpu_hours_low": 7.3283809342997275,
+      "audit_prepare_gpu_hours_low": 9.319147722298215,
+      "serial_episode_hours_low": 88.9745249077783,
+      "active_gpu_hours_central": 256.28384724239095,
+      "episode_setup_gpu_hours_central": 7.4983444495481,
+      "audit_prepare_gpu_hours_central": 11.713934997561765,
+      "serial_episode_hours_central": 137.74806334475178,
+      "active_gpu_hours_high": 638.9176831589003,
+      "episode_setup_gpu_hours_high": 7.715108008579821,
+      "audit_prepare_gpu_hours_high": 13.865970966762733,
+      "serial_episode_hours_high": 330.249381067111
+    },
+    {
+      "K": 3,
+      "episodes": 3216,
+      "gpu_hours_low": 150.16939678620852,
+      "gpu_hours_central": 241.5241287034991,
+      "gpu_hours_high": 808.5126030719649,
+      "accepted_raw_bytes_low": 162783920947.4375,
+      "accepted_raw_bytes_central": 208756231979.92828,
+      "accepted_raw_bytes_high": 269183279909.84262,
+      "active_gpu_hours_low": 131.85793342494975,
+      "episode_setup_gpu_hours_low": 7.566629434010075,
+      "audit_prepare_gpu_hours_low": 10.744833927250134,
+      "serial_episode_hours_low": 50.05646559540394,
+      "active_gpu_hours_central": 220.76388378040767,
+      "episode_setup_gpu_hours_central": 7.765962404089664,
+      "audit_prepare_gpu_hours_central": 12.994282518995833,
+      "serial_episode_hours_central": 80.50804290116551,
+      "active_gpu_hours_high": 785.4108856868286,
+      "episode_setup_gpu_hours_high": 8.05300385087978,
+      "audit_prepare_gpu_hours_high": 15.048713534243548,
+      "serial_episode_hours_high": 269.5042010239792
+    },
+    {
+      "K": 4,
+      "episodes": 804,
+      "gpu_hours_low": 57.8548580494597,
+      "gpu_hours_central": 71.38137975136371,
+      "gpu_hours_high": 89.07863965144846,
+      "accepted_raw_bytes_low": 46073853036,
+      "accepted_raw_bytes_central": 52184253189.0,
+      "accepted_raw_bytes_high": 58588310520,
+      "active_gpu_hours_low": 52.14929397629314,
+      "episode_setup_gpu_hours_low": 2.529564843000029,
+      "audit_prepare_gpu_hours_low": 3.175999230166418,
+      "serial_episode_hours_low": 14.463714512364925,
+      "active_gpu_hours_central": 65.28140798221061,
+      "episode_setup_gpu_hours_central": 2.589216197156684,
+      "audit_prepare_gpu_hours_central": 3.5107555719977204,
+      "serial_episode_hours_central": 17.845344937840927,
+      "active_gpu_hours_high": 82.55604622872004,
+      "episode_setup_gpu_hours_high": 2.647637617119973,
+      "audit_prepare_gpu_hours_high": 3.874955805607995,
+      "serial_episode_hours_high": 22.269659912862114
+    }
+  ],
+  "totals": {
+    "gpu_hours_low": 463.85089686950715,
+    "gpu_hours_central": 699.9455905467498,
+    "gpu_hours_high": 1708.6473964799256,
+    "accepted_raw_bytes_low": 615792504373.4375,
+    "accepted_raw_bytes_central": 787369123691.9125,
+    "accepted_raw_bytes_high": 991666852856.0168,
+    "active_gpu_hours_low": 418.4210921969852,
+    "episode_setup_gpu_hours_low": 19.7165843432738,
+    "audit_prepare_gpu_hours_low": 25.713220329276037,
+    "serial_episode_hours_low": 231.37229723383024,
+    "active_gpu_hours_central": 648.3872945515798,
+    "episode_setup_gpu_hours_central": 20.182364451430672,
+    "audit_prepare_gpu_hours_central": 31.375931543724345,
+    "serial_episode_hours_central": 347.6454065861475,
+    "active_gpu_hours_high": 1651.2914468723648,
+    "episode_setup_gpu_hours_high": 20.78830656609413,
+    "audit_prepare_gpu_hours_high": 36.567643041408644,
+    "serial_episode_hours_high": 772.5806336262283,
+    "gpu_hours_with_estimated_starts_low": 467.54158871174525,
+    "gpu_hours_with_estimated_starts_central": 704.2828220623958,
+    "gpu_hours_with_estimated_starts_high": 1717.6971437490793
+  },
+  "estimated_startup_gpu_hours": {
+    "low": 3.6906918422381083,
+    "central": 4.337231515645974,
+    "high": 9.049747269153594
+  },
+  "operational_planning": {
+    "central_no_loss_gpu_hours": 704.2828220623958,
+    "central_plus10pct_gpu_hours": 774.7111042686354,
+    "plausible_low_gpu_hours": 467.54158871174525,
+    "plausible_high_plus30pct_gpu_hours": 2233.006286873803,
+    "hard_compute_cap": null,
+    "extra_loss_factors_are_scenarios_not_measured": true
+  },
+  "calendar_scenarios": [
+    {
+      "sustained_gpu_slots": 16,
+      "ideal_central_hours": 44.017676378899736,
+      "central_at70pct_effective_capacity_hours": 69.1706343096996,
+      "broad_low_hours": 29.221349294484078,
+      "broad_high_at70pct_hours": 199.37556132801816
+    },
+    {
+      "sustained_gpu_slots": 24,
+      "ideal_central_hours": 29.345117585933156,
+      "central_at70pct_effective_capacity_hours": 46.1137562064664,
+      "broad_low_hours": 19.480899529656053,
+      "broad_high_at70pct_hours": 132.91704088534544
+    },
+    {
+      "sustained_gpu_slots": 32,
+      "ideal_central_hours": 22.008838189449868,
+      "central_at70pct_effective_capacity_hours": 34.5853171548498,
+      "broad_low_hours": 14.610674647242039,
+      "broad_high_at70pct_hours": 99.68778066400908
+    },
+    {
+      "sustained_gpu_slots": 64,
+      "ideal_central_hours": 11.004419094724934,
+      "central_at70pct_effective_capacity_hours": 17.2926585774249,
+      "broad_low_hours": 7.3053373236210195,
+      "broad_high_at70pct_hours": 49.84389033200454
+    },
+    {
+      "sustained_gpu_slots": 128,
+      "ideal_central_hours": 5.502209547362467,
+      "central_at70pct_effective_capacity_hours": 8.64632928871245,
+      "broad_low_hours": 3.6526686618105098,
+      "broad_high_at70pct_hours": 24.92194516600227
+    }
+  ],
+  "shards": [
+    {
+      "id": 0,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 1,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 2,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3271.706605218993,
+        "central": 5286.870712041855,
+        "high": 7103.7056558816585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 3,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2954.0713865464104,
+        "central": 4820.04266166687,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 4,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 5,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 6,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 7,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3112.8889958827017,
+        "central": 5053.4566868543625,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 8,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3271.706605218993,
+        "central": 5286.870712041855,
+        "high": 7103.7056558816585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 9,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3271.706605218993,
+        "central": 5286.870712041855,
+        "high": 7103.7056558816585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 10,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2954.0713865464104,
+        "central": 4820.04266166687,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 11,
+      "models": [
+        "qwen"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2954.0713865464104,
+        "central": 4820.04266166687,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 27.83967137336731,
+        "central": 27.83967137336731,
+        "high": 27.83967137336731
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 12,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 10903.033616410765,
+        "central": 15747.422955671946,
+        "high": 22032.297911814036
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 13,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 10903.033616410765,
+        "central": 15747.422955671946,
+        "high": 22032.297911814036
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 14,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 10903.033616410765,
+        "central": 15747.422955671946,
+        "high": 22032.297911814036
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 15,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 11982.350906564634,
+        "central": 17095.72304745515,
+        "high": 23757.67891547479
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 16,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 11442.6922614877,
+        "central": 16421.57300156355,
+        "high": 22894.988413644413
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 17,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 76,
+      "work_seconds": {
+        "low": 13061.668196718503,
+        "central": 18444.023139238358,
+        "high": 25483.059919135543
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 18,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 11442.6922614877,
+        "central": 16421.57300156355,
+        "high": 22894.988413644413
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 19,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 11442.6922614877,
+        "central": 16421.57300156355,
+        "high": 22894.988413644413
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 20,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 10903.033616410765,
+        "central": 15747.422955671946,
+        "high": 22032.297911814036
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 21,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 11982.350906564634,
+        "central": 17095.72304745515,
+        "high": 23757.67891547479
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 22,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 10903.033616410765,
+        "central": 15747.422955671946,
+        "high": 22032.297911814036
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 23,
+      "models": [
+        "phi"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 11442.6922614877,
+        "central": 16421.57300156355,
+        "high": 22894.988413644413
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 29.89125156402588,
+        "high": 29.89125156402588
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 2,
+        "high": 2
+      }
+    },
+    {
+      "id": 24,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6837.398944584603,
+        "central": 9317.69964337349,
+        "high": 12072.26877110736
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 25,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6572.522637901106,
+        "central": 8961.132193684578,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 26,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6572.522637901106,
+        "central": 8961.132193684578,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 27,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 7102.275251268101,
+        "central": 9674.2670930624,
+        "high": 12527.130288628663
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 28,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6572.522637901106,
+        "central": 8961.132193684578,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 29,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6572.522637901106,
+        "central": 8961.132193684578,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 30,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6572.522637901106,
+        "central": 8961.132193684578,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 31,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6837.398944584603,
+        "central": 9317.69964337349,
+        "high": 12072.26877110736
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 32,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 6307.646331217607,
+        "central": 8604.564743995667,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 33,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 6307.646331217607,
+        "central": 8604.564743995667,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 34,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 6307.646331217607,
+        "central": 8604.564743995667,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 35,
+      "models": [
+        "granite"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 6307.646331217607,
+        "central": 8604.564743995667,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 29.030584812164307,
+        "high": 29.030584812164307
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 36,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2235.173770213686,
+        "central": 3027.024738609791,
+        "high": 3850.461608959159
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 37,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2130.4365179717734,
+        "central": 2889.9544253349304,
+        "high": 3675.6152701190626
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 38,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2339.911022455599,
+        "central": 3164.095051884651,
+        "high": 4025.3079477992555
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 39,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2235.173770213686,
+        "central": 3027.024738609791,
+        "high": 3850.461608959159
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 40,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2130.4365179717734,
+        "central": 2889.9544253349304,
+        "high": 3675.6152701190626
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 41,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2339.911022455599,
+        "central": 3164.095051884651,
+        "high": 4025.3079477992555
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 42,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2130.4365179717734,
+        "central": 2889.9544253349304,
+        "high": 3675.6152701190626
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 43,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2130.4365179717734,
+        "central": 2889.9544253349304,
+        "high": 3675.6152701190626
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 44,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2235.173770213686,
+        "central": 3027.024738609791,
+        "high": 3850.461608959159
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 45,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2339.911022455599,
+        "central": 3164.095051884651,
+        "high": 4025.3079477992555
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 46,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2235.173770213686,
+        "central": 3027.024738609791,
+        "high": 3850.461608959159
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 47,
+      "models": [
+        "smol"
+      ],
+      "K": 1,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2339.911022455599,
+        "central": 3164.095051884651,
+        "high": 4025.3079477992555
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 38.343279242515564,
+        "high": 39.84861755371094
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 48,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 6519.697682163782,
+        "central": 10088.878168959016,
+        "high": 24788.101536753802
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 49,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5675.575378714408,
+        "central": 8963.062745871555,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 50,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5675.575378714408,
+        "central": 8963.062745871555,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 51,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6238.32358101399,
+        "central": 9713.606361263195,
+        "high": 23917.239275191652
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 52,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5956.949479864199,
+        "central": 9338.334553567376,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 53,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5675.575378714408,
+        "central": 8963.062745871555,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 54,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5675.575378714408,
+        "central": 8963.062745871555,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 55,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6238.32358101399,
+        "central": 9713.606361263195,
+        "high": 23917.239275191652
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 56,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5675.575378714408,
+        "central": 8963.062745871555,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 57,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5956.949479864199,
+        "central": 9338.334553567376,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 58,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6238.32358101399,
+        "central": 9713.606361263195,
+        "high": 23917.239275191652
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 59,
+      "models": [
+        "qwen",
+        "phi"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5956.949479864199,
+        "central": 9338.334553567376,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 60,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3386.3624367936072,
+        "central": 4986.354148612904,
+        "high": 11173.571170993499
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 61,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3673.817552294603,
+        "central": 5392.72759556101,
+        "high": 12086.050564768293
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 62,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 63,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 64,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 65,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 66,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 67,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 68,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3673.817552294603,
+        "central": 5392.72759556101,
+        "high": 12086.050564768293
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 69,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 70,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3530.089994544105,
+        "central": 5189.540872086957,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 71,
+      "models": [
+        "qwen",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3386.3624367936072,
+        "central": 4986.354148612904,
+        "high": 11173.571170993499
+      },
+      "boot_seconds": {
+        "low": 29.030584812164307,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 72,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 73,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 74,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 75,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 76,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 1656.61708075441,
+        "central": 2863.2808842133154,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 77,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 1922.520786876284,
+        "central": 3271.7638508284895,
+        "high": 7403.051101268809
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 78,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 79,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 80,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 1833.8862181689929,
+        "central": 3135.6028619567646,
+        "high": 7103.7056558816585
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 81,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 1745.2516494617014,
+        "central": 2999.4418730850402,
+        "high": 6804.3602104945085
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 82,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 1656.61708075441,
+        "central": 2863.2808842133154,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 83,
+      "models": [
+        "qwen",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 1656.61708075441,
+        "central": 2863.2808842133154,
+        "high": 6505.0147651073585
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 84,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6062.272517772601,
+        "central": 9402.878159526092,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 85,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6347.249454079599,
+        "central": 9780.44917234983,
+        "high": 23952.977441197356
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 86,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5777.2955814656025,
+        "central": 9025.307146702353,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 87,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6062.272517772601,
+        "central": 9402.878159526092,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 88,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5777.2955814656025,
+        "central": 9025.307146702353,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 89,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6062.272517772601,
+        "central": 9402.878159526092,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 90,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 6632.226390386597,
+        "central": 10158.02018517357,
+        "high": 24824.620476699656
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 91,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6062.272517772601,
+        "central": 9402.878159526092,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 92,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5777.2955814656025,
+        "central": 9025.307146702353,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 93,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5777.2955814656025,
+        "central": 9025.307146702353,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 94,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6347.249454079599,
+        "central": 9780.44917234983,
+        "high": 23952.977441197356
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 95,
+      "models": [
+        "phi",
+        "granite"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 6062.272517772601,
+        "central": 9402.878159526092,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 96,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 97,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 98,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 99,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 5593.163975588942,
+        "central": 8837.477658899303,
+        "high": 22032.782214806037
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 100,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 6146.9637069420605,
+        "central": 9575.34275117483,
+        "high": 23758.266922894793
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 101,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 102,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 103,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 104,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 105,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 106,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 107,
+      "models": [
+        "phi",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 5870.063841265502,
+        "central": 9206.410205037066,
+        "high": 22895.524568850415
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 108,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 109,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 110,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 111,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 112,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3384.2646544656063,
+        "central": 4984.818564644905,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 113,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 114,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3671.195324384602,
+        "central": 5390.808115601011,
+        "high": 12072.26877110736
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 115,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 116,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 117,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 3671.195324384602,
+        "central": 5390.808115601011,
+        "high": 12072.26877110736
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 118,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3527.729989425104,
+        "central": 5187.813340122958,
+        "high": 11617.407253586056
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 119,
+      "models": [
+        "granite",
+        "smol"
+      ],
+      "K": 2,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3384.2646544656063,
+        "central": 4984.818564644905,
+        "high": 11162.545736064752
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 120,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4424.664527396819,
+        "central": 7103.060153071446,
+        "high": 23966.759234858288
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 121,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 3972.3818315827903,
+        "central": 6463.241717428198,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 122,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3951.8765312538544,
+        "central": 6448.7461579811725,
+        "high": 22220.716805121494
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 123,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4238.021333200633,
+        "central": 6846.694737486059,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 124,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4238.021333200633,
+        "central": 6846.694737486059,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 125,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4321.090280134258,
+        "central": 6967.62966555524,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 126,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4238.021333200633,
+        "central": 6846.694737486059,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 127,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3951.8765312538544,
+        "central": 6448.7461579811725,
+        "high": 22220.716805121494
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 128,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4138.51972545004,
+        "central": 6705.111573566559,
+        "high": 23093.73801998989
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 129,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4424.664527396819,
+        "central": 7103.060153071446,
+        "high": 23966.759234858288
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 130,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4118.014425121104,
+        "central": 6690.616014119533,
+        "high": 22220.716805121494
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 131,
+      "models": [
+        "qwen",
+        "phi",
+        "granite"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4441.097188213787,
+        "central": 7123.708388921765,
+        "high": 23966.759234858288
+      },
+      "boot_seconds": {
+        "low": 29.89125156402588,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 132,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4113.905629356262,
+        "central": 6759.7753637130245,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 133,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3848.058546174658,
+        "central": 6384.966173182376,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 134,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4047.269343239606,
+        "central": 6659.488671494163,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 135,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4329.549087238179,
+        "central": 7054.94609787513,
+        "high": 23917.239275191652
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 136,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4213.407237106856,
+        "central": 6901.358527632524,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 137,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4030.8366824226373,
+        "central": 6638.840435643844,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 138,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3931.127493108283,
+        "central": 6505.901101251557,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 139,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4130.545871736991,
+        "central": 6771.779770036131,
+        "high": 23917.239275191652
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 140,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4213.407237106856,
+        "central": 6901.358527632524,
+        "high": 23046.377013629502
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 141,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4014.1964400419083,
+        "central": 6626.836029320737,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 142,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3931.127493108283,
+        "central": 6505.901101251557,
+        "high": 22175.514752067353
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 143,
+      "models": [
+        "qwen",
+        "phi",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 4329.756668801939,
+        "central": 7046.302268347918,
+        "high": 24788.101536753802
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 144,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2578.5922918953547,
+        "central": 3913.441230512239,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 145,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2487.2366144968546,
+        "central": 3786.5187691412207,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 146,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2381.4499854101064,
+        "central": 3634.139358381269,
+        "high": 11173.571170993499
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 147,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2532.9144531961047,
+        "central": 3849.97999982673,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 148,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2585.4350578508524,
+        "central": 3928.475004125038,
+        "high": 12086.050564768293
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 149,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2381.4499854101064,
+        "central": 3634.139358381269,
+        "high": 11173.571170993499
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 150,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2479.6484287641047,
+        "central": 3776.0955933650866,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 151,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2487.2366144968546,
+        "central": 3786.5187691412207,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 152,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 2472.805662808607,
+        "central": 3761.061819752288,
+        "high": 11173.571170993499
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 153,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2585.4350578508524,
+        "central": 3928.475004125038,
+        "high": 12086.050564768293
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 154,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 2525.3262674633547,
+        "central": 3839.556824050596,
+        "high": 11629.810867880897
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 155,
+      "models": [
+        "qwen",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 2684.378920982103,
+        "central": 4065.8206412721906,
+        "high": 12086.050564768293
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 156,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4338.973352553193,
+        "central": 6980.205745042265,
+        "high": 23952.977441197356
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 157,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4422.042299486818,
+        "central": 7101.140673111446,
+        "high": 23952.977441197356
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 158,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4235.661328081633,
+        "central": 6844.967205522059,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 159,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3949.7787489258535,
+        "central": 6447.210574013173,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 160,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 3949.7787489258535,
+        "central": 6447.210574013173,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 161,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4338.973352553193,
+        "central": 6980.205745042265,
+        "high": 23952.977441197356
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 162,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4235.661328081633,
+        "central": 6844.967205522059,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 163,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4318.730275015258,
+        "central": 6965.902133591239,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 164,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4235.661328081633,
+        "central": 6844.967205522059,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 165,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4032.8476958594783,
+        "central": 6568.145502082353,
+        "high": 22209.691370192748
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 166,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4235.661328081633,
+        "central": 6844.967205522059,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 167,
+      "models": [
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 3,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4136.159720331039,
+        "central": 6703.38404160256,
+        "high": 23081.334405695052
+      },
+      "boot_seconds": {
+        "low": 36.83794093132019,
+        "central": 40.93476486206055,
+        "high": 61.40214729309082
+      },
+      "boot_basis": "unmeasured_mixed_startup_K4_proxy",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 2
+      }
+    },
+    {
+      "id": 168,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4194.010763878325,
+        "central": 5141.358067989349,
+        "high": 6415.644675087126
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 169,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4339.11435370948,
+        "central": 5353.603481352329,
+        "high": 6680.897973858593
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 170,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4194.010763878325,
+        "central": 5141.358067989349,
+        "high": 6415.644675087126
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 171,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4194.010763878325,
+        "central": 5141.358067989349,
+        "high": 6415.644675087126
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 172,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 4629.321533371791,
+        "central": 5778.094308078289,
+        "high": 7211.4045714015265
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 173,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4339.11435370948,
+        "central": 5353.603481352329,
+        "high": 6680.897973858593
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 174,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4194.010763878325,
+        "central": 5141.358067989349,
+        "high": 6415.644675087126
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 175,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 73,
+      "work_seconds": {
+        "low": 4629.321533371791,
+        "central": 5778.094308078289,
+        "high": 7211.4045714015265
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 176,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4339.11435370948,
+        "central": 5353.603481352329,
+        "high": 6680.897973858593
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 177,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 64,
+      "work_seconds": {
+        "low": 4194.010763878325,
+        "central": 5141.358067989349,
+        "high": 6415.644675087126
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 178,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 67,
+      "work_seconds": {
+        "low": 4339.11435370948,
+        "central": 5353.603481352329,
+        "high": 6680.897973858593
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    },
+    {
+      "id": 179,
+      "models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "K": 4,
+      "episodes": 70,
+      "work_seconds": {
+        "low": 4484.217943540635,
+        "central": 5565.848894715309,
+        "high": 6946.15127263006
+      },
+      "boot_seconds": {
+        "low": 40.93476486206055,
+        "central": 40.93476486206055,
+        "high": 40.93476486206055
+      },
+      "boot_basis": "observed_ready_startup",
+      "estimated_minimum_four_hour_allocations": {
+        "low": 1,
+        "central": 1,
+        "high": 1
+      }
+    }
+  ],
+  "active_900_second_envelope_gpu_hours": 6432.0,
+  "active_900_second_envelope_excludes": "per-episode setup/audit, serving starts, scheduler waiting, failed starts and interrupted/repeated attempts; not an upper bound on total lifetime compute",
+  "storage": {
+    "accepted_evidence_TB": {
+      "low": 0.6157925043734375,
+      "central": 0.7873691236919125,
+      "high": 0.9916668528560169
+    },
+    "high_with30pct_failed_partial_margin_TB": 1.289166908712822,
+    "snapshot_excludes": "model weights, analysis derivative caches, archive duplicates, logs outside accepted evidence and future interrupted/rejected attempts"
+  },
+  "limitations": [
+    "77/80 or other recorded snapshot coverage is provisional; no completion polling was performed after this fixed snapshot.",
+    "Both observed pilot worlds are extrapolated to all formal worlds; pilot m=0/1 is extrapolated to m=2/4/8 and the publication probe.",
+    "K=2/3 have no timing measurements. Their central active time is max over resident families of pure-family policy mean times (seat_share ** alpha_policy). Alpha is fitted from observed K=1/K=4, clipped to[0,1].",
+    "Scenario low uses observed minimum pure-family time with ideal seat-linear scaling; high uses observed maximum with no scaling benefit. These are heuristic planning ranges, not statistical confidence intervals or guaranteed bounds.",
+    "Completed failures are included; no scientific outcome-based filtering was applied.",
+    "GPU hours mean occupancy of the requested resident serving GPUs during measured workflow phases, not GPU utilization or FLOPs.",
+    "Start-to-ready excludes queue time and any pre-execution validation; absent ready markers are retained but not assigned invented duration.",
+    "10%/30% loss margins and70% effective-capacity calendars are explicit assumptions, not measured preemption probabilities. No compute budget is imposed."
+  ],
+  "source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_planning/forecast-20261129T172458Z/pilot_snapshot.json": "6aa417e01d33309390280192e2abc1ea13d97b702ceeac77809d95c35ece7dd6",
+    "/data/group_data/cx_group/tianshim/network_behavior32_planning/forecast-20261129T172458Z/forecast.py": "703ee753b7ef066a63f6a6b7c3cbf2c6d66d1b09c8e0a82c7da7beb4b4f96135",
+    "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/main_manifest.json": "455cc57bf3db701b5b9ac21fab958b2c5d95042690b471975180bc7b15c83211",
+    "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/allocation_plan.json": "e8ed3d7512196f796ddecf6840e24d8811ac9a0e2e418bc926ebd9584c77f37d",
+    "/data/group_data/cx_group/tianshim/network_behavior32_main_v2/freeze.json": "6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc"
+  }
+}

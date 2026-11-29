@@ -1,0 +1,38 @@
+{
+  "label": "large-pilot-v2-c1-phi-closed",
+  "archive_sha256": "c70fb8af52e8cdbfb393fdf45284ac98fa7404c8d3dfbb25a91863a55a88440b",
+  "archive_bytes": 7623711,
+  "member_count": 173,
+  "raw_bytes": 944096600,
+  "accepted_cases": 16,
+  "accepted_evidence_hashes_matched_in_archive": 96,
+  "attempt_directories": 16,
+  "incomplete_attempt_directories": 0,
+  "serving_log_sessions": 2,
+  "all_members_decompressed_verified": true,
+  "source_unchanged_before_after": true,
+  "proof_logical_root": "results/agensh/network_behavior32/analysis-engineering/closed-pilot-backup-proof-c1-20261129/c1-phi",
+  "proof_target": "/data/group_data/cx_group/tianshim/network_behavior32_backup_staging/closed-pilot-proof-c1-20261129/c1-phi",
+  "parts": [
+    {
+      "file": "large-pilot-v2-c1-phi-closed.tar.zst",
+      "bytes": 7623711,
+      "sha256": "c70fb8af52e8cdbfb393fdf45284ac98fa7404c8d3dfbb25a91863a55a88440b"
+    }
+  ],
+  "pilot_certificate_binding": {
+    "certificate_path": "results/agensh/network_behavior32/main-v2/pilot_certificate.json",
+    "certificate_sha256": "457963f95e8a692c4421e5440500b33c5aa91df6623fafc19cb723f0bd7c0414",
+    "passed": true,
+    "implementation_audited": true,
+    "tool_usability_passed": true,
+    "business_success_required": false,
+    "freeze_sha256": "6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc",
+    "main_manifest_sha256": "455cc57bf3db701b5b9ac21fab958b2c5d95042690b471975180bc7b15c83211",
+    "pilot_manifest_sha256": "4d5b370b4b8fc1e9a4de3253dd846f97133b76c155277a9694f666fa3710b230",
+    "runtime_matches_registered_and_frozen": true,
+    "all_80_DONE_marker_hashes_verified": true,
+    "raw_evidence_files_rehashed_in_this_archive": 96,
+    "other_shards_raw_not_rehashed_by_this_packaging_step": true
+  }
+}
