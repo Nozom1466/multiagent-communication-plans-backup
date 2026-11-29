@@ -48,7 +48,7 @@ FOLLOWUP = {
 }
 HANDOFF_SPEC = {
     "out": "handoff32-2026-11-28",
-    "protocol": ("PROTOCOL.md", "manifest.json", "prompt_inventory.json", "registration_checks.json", "source_freeze.json", "RESULTS.md"),
+    "protocol": ("PROTOCOL.md", "manifest.json", "prompt_inventory.json", "registration_checks.json", "source_freeze.json", "AUDIT_PROVENANCE.md", "RESULTS.md"),
     "audit": ("freeze.json", "calibration_certificate.json", "calibration_cost.json", "formal_release.json",
               "audit/calibration/summary.json", "audit/formal/summary.json", "audit/formal/regression_tests.json", "audit/accepted_auditor.json",
               "accounting/summary.json", "accounting/allocations.json", "accounting/controller_cleanup_history.json",
