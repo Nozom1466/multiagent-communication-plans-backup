@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "label": "large-pilot-v3-granite-01",
+  "created_at": 1795981051.1732144,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-granite-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-granite-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326334-6f530ed44a",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326334-f796a0d750",
+    "results/agensh/network_behavior32/main-v3/pilot/shards/2",
+    "results/agensh/network_behavior32/main-v3/slurm/11326334_2.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795977965521518874-d60e167d.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/source/experiments/agensh/network_behavior32/calibration_model_verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/granite-closure-three-checks-20261129T193109Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/cancel-completed-pilot-requeue-20261129T193522Z-plan.json",
+    "results/agensh/network_behavior32/main-v3/operations/cancel-completed-pilot-requeue-20261129T193522Z-execution.json",
+    "results/agensh/network_behavior32/main-v3/operations/granite-terminal-stability-before-20261129T1936Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/granite-terminal-closure-20261129T1936Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/package_closed_pilot_shard-20261129.py",
+    "results/agensh/network_behavior32/main-v3/operations/package_closed_granite_after_requeue-20261129.py",
+    "results/agensh/network_behavior32/main-v3/operations/closed-pilot-v3-granite-01"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 172,
+  "uncompressed_member_bytes": 1461535974,
+  "archive_bytes": 10622232,
+  "archive_sha256": "4d78fb07a4ea7113d27cf872d041bea02e240a9acf7ddb650f25a12eae044df2",
+  "parts": [
+    {
+      "file": "large-pilot-v3-granite-01.tar.zst",
+      "bytes": 10622232,
+      "sha256": "4d78fb07a4ea7113d27cf872d041bea02e240a9acf7ddb650f25a12eae044df2"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-pilot-v3-granite-01.members.json.gz",
+    "sha256": "ce841566eaedc5f154adfceb837553242096cd54b84ed7badb8adedfb5baa886"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
