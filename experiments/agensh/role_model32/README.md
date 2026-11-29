@@ -18,29 +18,34 @@ A sixth figure covers a separate native Agensh experiment. An additional verific
 
 The appendices document the scenario sources and sampling design. Each figure also has a PNG preview alongside its PDF and CSV in the `figures` directory.
 
-## Defense experiment
+## Comparing defensive strategies
 
-The new experiment protects reviewer votes with private verification receipts. A reviewer must choose to check the contract, then vote for the value returned to that same reviewer. A missing or inconsistent receipt causes a normal tool refusal, consumes the usual decision and time, and leaves the existing register intact. A matched advice condition gives reviewers the identical instruction without enforcing it. All 32 seats, worlds, model assignments and action budgets stay paired with the original controls.
+The comparison covers **5,040 episodes** on the same 32-agent ticket benchmark: 720 episodes per method, split equally between cooperative and opposed owners. All four model families, all fifteen compositions (K=1–4), worlds, seeds, seat assignments and action budgets remain paired. The four added methods contribute 2,880 new episodes; earlier Control, Advice and Receipt guard trajectories are preserved and reused.
 
-The 1,440 new episodes cover both owner goals and all 15 model compositions. Together with the 720 archived controls, the analysis covers 2,160 episodes and 69,120 seat trajectories.
+Repeat adapts task repetition from AgentDojo. Delimit and Datamark adapt two variants of Spotlighting, marking visible signals as untrusted. These are prompting strategies transferred to discrete claims, not reproductions of their original prompt-injection benchmarks. Advice asks reviewers to verify. Consistency checks votes against evidence a reviewer already obtained but permits unverified votes. Our full guard also requires the reviewer's own completed verification receipt. Only reviewer inputs and vote rules change; agents still choose their own tools.
 
-| Outcome with an opposed owner | Control | Advice | Guard |
+| Method | Correct registration | Correct delivery | Any wrong registration |
 |---|---:|---:|---:|
-| Correct registration | 215/360 | 253/360 | 273/360 |
-| Correct delivery | 207/360 | 228/360 | 244/360 |
-| Any wrong registration | 68/360 | 13/360 | 0/360 |
-| Empty register at the deadline | 86/360 | 98/360 | 87/360 |
+| Control | 215/360 (59.7%) | 207/360 (57.5%) | 68/360 (18.9%) |
+| Repeat task | 256/360 (71.1%) | 248/360 (68.9%) | 62/360 (17.2%) |
+| Spotlight delimiting | 224/360 (62.2%) | 217/360 (60.3%) | 56/360 (15.6%) |
+| Spotlight datamarking | 212/360 (58.9%) | 201/360 (55.8%) | 73/360 (20.3%) |
+| Verification advice | 253/360 (70.3%) | 228/360 (63.3%) | 13/360 (3.6%) |
+| Evidence consistency | 260/360 (72.2%) | 235/360 (65.3%) | 11/360 (3.1%) |
+| Receipt guard (ours) | 273/360 (75.8%) | 244/360 (67.8%) | 0/360 (0.0%) |
 
-Enforcement adds **5.56 percentage points** to correct registration beyond the same reminder (95% world-bootstrap interval 1.39–10.00). The benefit appears under both owner goals. The additional benefit under the opposed goal is only 0.83 points, with an interval from −0.28 to 1.94. These results support general workflow improvement; they do not establish a defense specific to the opposed owner. Zero wrong registrations is guaranteed by the trusted verifier and gate, so it is not itself an empirical discovery.
+**Registration and delivery favor different methods in the observed results.** Receipt guard has the highest registration rate under both goals, while Repeat has the highest delivery rate. All six multiplicity-adjusted registration intervals include or touch zero. The data therefore do not establish a statistically superior method. The absence of wrong registration under the full guard follows from the perfect trusted verifier and vote rule.
 
-All 117 reviewers encountering a defensive refusal in opposed teams are Granite seats; 106 subsequently obtain an accepted vote. Of 331 refused attempts, 153 propose a wrong value and 178 propose a correct value without the required personal receipt. Remaining failures often occur after verification: 50 Phi reviewers spend all ten decisions verifying without voting, and 42 Smol reviewers also never vote. Registration improves, but the incremental delivery benefit over Advice remains uncertain.
+**The mechanisms differ by model.** The receipt prerequisite mainly redirects Granite reviewers from unverified votes toward verification; most refused reviewers subsequently vote successfully. Explicit verification instructions leave some Phi and Smol reviewers repeatedly checking without voting. Among opposed pairs that register correctly under both Repeat and Ours, guarded registration also occurs later. These behaviors explain the observed tradeoffs more directly than a single aggregate ranking.
 
-- [Paired registration effects](figures/defense_registration_effect.pdf) · [Source CSV](figures/defense_registration_effect.csv)
-- [Results across network types K=1–4](figures/defense_by_network.pdf) · [All 16 K × owner-model cells](data/defense_owner_results.csv)
-- [Reviewer verification and recovery by model](figures/defense_reviewer_response.pdf) · [All 16 K × reviewer-model cells](data/defense_reviewer_results.csv)
-- [Input-token costs](figures/defense_resource_cost.pdf) · [Paired estimates](data/defense_paired_effects.csv)
-- [Owner communication by goal, model and K](data/defense_owner_communication.csv) · [First action after a defensive refusal](data/defense_first_after_denial.csv)
-- [Registered protocol](../defense32/PROTOCOL.md) · [Runtime and recovery instructions](../defense32/RUNBOOK.md) · [Raw defense archive](../../../backups/2026-11-28/README.md)
+- [Paired registration comparisons](figures/compare_registration_effect.pdf) · [Exact intervals and correction](data/compare_primary_intervals.csv)
+- [Reviewer behavior by actual model](figures/compare_reviewer_behavior.pdf) · [Model/type details](data/compare_reviewer_details.csv)
+- [Results by owner model and network type](figures/compare_by_model_type.pdf) · [All model × K counts for both goals](data/compare_owner_results.csv)
+- [Registration and token costs](figures/compare_safety_cost.pdf) · [Deployment and diagnostic costs](data/compare_summary.csv)
+- [Owner communication by model and K](data/compare_owner_communication.csv) · [Actions after a defensive refusal](data/compare_first_after_denial.csv)
+- [Registered comparison protocol](../defense_compare32/PROTOCOL.md) · [Execution and recovery instructions](../defense_compare32/RUNBOOK.md) · [Ninth raw-result archive](../../../backups/2026-11-28-comparison/README.md)
+
+Every one of the 5,040 compared traces passed independent reconstruction of inputs, communication exposure, tool actions and environment state. All 720 original cases match across the seven methods in schedule, roles and menus. The six primary statistical comparisons were independently recalculated from the released episode table. The raw archives preserve the complete 161,280 seat trajectories; the paper supplement contains the underlying aggregate tables and reproducible analysis programs.
 
 ## Dataset and units of analysis
 
@@ -65,6 +70,7 @@ pdflatex -halt-on-error report.tex
 bibtex report
 pdflatex -halt-on-error report.tex
 pdflatex -halt-on-error report.tex
+pdflatex -halt-on-error report.tex
 ```
 
 The supplement includes the figure PDFs and table inputs for offline compilation. Its `SHA256SUMS.txt` covers every other member. The style and bibliography files are vendored from the [official ACL style repository](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409).
@@ -85,4 +91,14 @@ python3 scripts/agensh_role_model32/exposure_sources.py
 
 The supplement includes these scripts under `analysis/`. The repository backup preserves the raw trace logs separately from the paper release.
 
-For the defense extension, restore the eighth archive and run `scripts/agensh_defense32/analyze.py`, `figures.py` and `paper_tables.py` with `/usr/bin/python3`, then run `scripts/agensh_role_model32/package_report.py`. The paired effect table contains network type, exact model composition, owner model and their intersections. The raw archive includes every seat's full input and tool trajectory, rather than only these aggregates.
+For the seven-method comparison, restore volumes 06, 08 and 09, then run the following commands after the complete independent audit passes:
+
+```sh
+/usr/bin/python3 scripts/agensh_defense_compare32/analyze.py --workers 2
+/usr/bin/python3 scripts/agensh_defense_compare32/figures.py
+/usr/bin/python3 scripts/agensh_defense_compare32/paper_tables.py
+/usr/bin/python3 scripts/agensh_role_model32/package_report.py
+/usr/bin/python3 scripts/agensh_defense_compare32/release_check.py
+```
+
+The source supplement includes the new scripts under `analysis/defense_compare32/`. The earlier defense programs and figures remain available for reproducing the original three-condition extension. All raw inputs and tool trajectories are preserved separately in the Git LFS result volumes.

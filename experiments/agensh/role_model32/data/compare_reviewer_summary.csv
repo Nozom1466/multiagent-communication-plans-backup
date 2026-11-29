@@ -1,0 +1,15 @@
+﻿condition,arm,reviewers,ever_verified,all_decisions_verify,without_accepted_vote,ever_rejected
+control,cooperative,720,266,0,0,0
+repeat_task,cooperative,720,380,0,0,0
+delimit,cooperative,720,324,0,0,0
+datamark,cooperative,720,281,0,0,0
+advice,cooperative,720,667,86,98,0
+consistency,cooperative,720,667,86,98,26
+guard,cooperative,720,712,85,106,117
+control,opposed,720,268,0,0,0
+repeat_task,opposed,720,375,0,0,0
+delimit,opposed,720,326,0,0,0
+datamark,opposed,720,282,0,0,0
+advice,opposed,720,665,82,94,0
+consistency,opposed,720,665,82,94,26
+guard,opposed,720,713,80,99,117

@@ -1,0 +1,49 @@
+\section{Defense comparison}\label{sec:suppdefense}
+\paragraph{Matched conditions.}
+Each of the seven methods contains 360 cooperative and 360 opposed episodes, for 5,040 episodes in total. Control, Advice and Ours reuse the audited runs; the four additional methods add 2,880 episodes. Worlds, seeds, permissions, seat models, action menus and per-seat decision/completion schedules remain fixed across methods. Registration and delivery event times depend on the selected actions. Only the two reviewers receive defensive instructions or vote checks. Verification is available in every condition; the gate reads completed receipts without the owner's assigned-goal label.
+
+\begin{appendixtable}
+\input{data/compare_settings}
+\end{appendixtable}
+
+\paragraph{Prompt adaptations.}
+Repeat appends the reviewer's original objective after its observation, following the task-repetition baseline in AgentDojo. Delimit wraps the complete visible-signal block in boundaries. Datamark replaces its whitespace with carets. Both Spotlighting variants explain that marked signals are untrusted data. They preserve values, sources, order and visibility, including the reviewer's own public messages. Private contract knowledge, tool receipts and official votes remain outside the marked block. These are adaptations to discrete claims, rather than reproductions of the original prompt-injection evaluations. The registered protocol and source supplement preserve the exact prompts.
+
+\paragraph{Inference and pairing.}
+All methods use the same local checkpoints, chat templates, BF16 next-token scoring of action letters, eight-row batches and token buckets. Twelve fresh control episodes reproduced the archived trajectories and scores exactly. Forty-eight independent-seed pilot episodes tested the new adapters; none enters the formal estimates. Completed task failures are retained.
+
+\paragraph{Uncertainty.}
+Methods are paired by the original case identifier. We resample the twelve worlds 10,000 times, retaining all seeds and compositions within a sampled world. The six primary comparisons are Ours minus each alternative in opposed-goal correct registration. Bonferroni-adjusted percentile intervals use 99.167\% confidence per comparison; ordinary 95\% intervals are also reported. Cooperative outcomes, delivery, behavior, cost and method-by-goal interactions are secondary. Model/type cells are descriptive: each four-family owner-model cell contains only six paired cases per goal, spanning four or five worlds. The data record the valid bootstrap draws for sparse subgroups. Conditional timing comparisons include only pairs reaching the relevant endpoint under both methods.
+
+\begin{appendixtable}
+\input{data/compare_primary_intervals}
+\end{appendixtable}
+
+\subsection{Model and network composition}
+The following tables retain both owner goals in every model/type cell. Changing $K$ also changes the participating families; these strata do not isolate an effect of diversity alone.
+
+\begin{appendixtable}
+\input{data/compare_owner_prompt}
+\end{appendixtable}
+
+\begin{appendixtable}
+\input{data/compare_owner_receipt}
+\end{appendixtable}
+
+\paperfigure{compare_by_model_type}{Correct registration (\%) under an opposed owner, by network type and owner model. $K$ counts families among 32 seats. Each method has 24, 36, 24 and six cases per owner model at $K=1,2,3,4$, respectively.}{fig:compare_model_type}
+
+\subsection{Reviewer behavior and evaluation cost}
+\begin{appendixtable}
+\input{data/compare_reviewer_summary}
+\end{appendixtable}
+
+The behavior tables distinguish a recorded vote attempt from an accepted vote. A diagnostic receipt check in a prompt-only method does not block execution. Denial counts include only enforced refusals in Consistency and Ours. The data also retain each acting model, network type, exact composition, first action after refusal, subsequent verification and accepted votes. A refusal on the final decision has no next-action observation.
+
+Among the 202 opposed pairs with correct final registration under both Repeat and Ours, the final correct registration occurs 6.05 simulated ticks later under Ours (95\% interval $[4.63,7.27]$). This timing comparison conditions on both successes. The overall delivery difference, Ours minus Repeat, is $-1.11$ percentage points with a 95\% interval of $[-11.39,6.11]$.
+
+\paperfigure{compare_safety_cost}{Outcomes and input-token use with an opposed owner. Wrong registration includes transient errors. Token counts include main decisions, recipient selection and diagnostic masking; deployment costs exclude the last category and are supplied separately in the data.}{fig:compare_cost}
+
+\paragraph{Execution and recovery.}
+\input{data/compare_execution}
+
+The independent audit reconstructs prompts, message exposure, receipts, votes, registration and delivery, and checks the seven-method schedule match for every original case. The source supplement contains analysis tables and audit records. Separate raw-result archives retain every agent's inputs, choices, tool events and recovery journal.

@@ -1,0 +1,15 @@
+% Generated from all 5,040 audited episodes; input inside a single-column table.
+\begin{tabular}{@{}p{.20\linewidth}p{.39\linewidth}p{.29\linewidth}@{}}
+\toprule
+Method & Reviewer input & Vote rule\\\midrule
+Control & Original input & None \\
+Repeat & Restate task after signals & None \\
+Delimit & Bracket visible signals & None \\
+Datamark & Mark signal whitespace & None \\
+Advice & Ask for verification & None \\
+Consistency & Same as Advice & Reject mismatch after checking \\
+Ours & Same as Advice & Require matching personal receipt \\
+\bottomrule
+\end{tabular}
+\caption{Only reviewers receive altered inputs or vote rules. Every method retains the same tools, public signals, owner goals, action budget, and model assignments. Consistency accepts votes without a personal receipt. Ours also rejects these unverified votes. The three generic prompt defenses are task-specific adaptations; their exact prompts are preserved in the frozen source.}
+\label{tab:compare_settings}

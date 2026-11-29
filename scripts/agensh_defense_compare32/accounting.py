@@ -133,6 +133,95 @@ def queue_snapshot(stages):
     return command, rows
 
 
+def verify_cleanup_queue(queue, allocations, cases, frozen):
+    """Allow only proven finished payloads to retain a controller cleanup flag."""
+    proofs = []
+    for line in queue:
+        job, state, reason = line.split("|", 2)
+        proof = dict(job=job, queue_state=state, queue_reason=reason, verified=False)
+        proofs.append(proof)
+        if state != "COMPLETING":
+            proof["failure"] = "A pending or running job is not a cleanup-only exception"
+            continue
+        matching = [row for row in allocations if row["job"] == job]
+        if not matching or "_" not in job:
+            proof["failure"] = "Missing registered array allocation"
+            continue
+        allocation = max(matching, key=lambda row: stamp(row["start"]) or 0)
+        proof["allocation"] = allocation
+        if allocation["state"] != "COMPLETED" or allocation["exit_code"] != "0:0":
+            proof["failure"] = "The payload allocation did not complete successfully"
+            continue
+        physical = allocation["physical_job"]
+        environment = {**os.environ, "TZ": "UTC", "SLURM_TIME_FORMAT": "standard"}
+        control_command = ["scontrol", "show", "job", physical]
+        step_command = ["sacct", "--duplicates", "--array", "--parsable2", "--noheader",
+                        "--jobs", physical, "--format",
+                        "JobIDRaw,JobID%45,State%35,ElapsedRaw,Start,End,ExitCode"]
+        try:
+            control = subprocess.check_output(control_command, text=True, env=environment)
+            raw_steps = subprocess.check_output(step_command, text=True, env=environment)
+        except subprocess.CalledProcessError as error:
+            proof["failure"] = f"Cleanup evidence query failed: {error}"
+            continue
+        steps = []
+        for record in raw_steps.splitlines():
+            fields = record.split("|")
+            if len(fields) != 7:
+                raise ValueError(f"Malformed cleanup step record: {record}")
+            raw_id, logical, status, elapsed, start, end, code = fields
+            steps.append(dict(physical_job=raw_id, job=logical, state=status.split()[0],
+                              elapsed_seconds=int(elapsed), start=start, end=end, exit_code=code))
+        parent, element = job.split("_", 1)
+        controller_valid = all(token in control for token in (
+            f"JobId={physical} ", f"ArrayJobId={parent} ", f"ArrayTaskId={element} ",
+            "JobState=COMPLETING ", "ExitCode=0:0"))
+        children = [row for row in steps if row["job"].startswith(job + ".")]
+        batch = [row for row in children if row["job"] == job + ".batch"]
+        steps_valid = bool(batch) and all(
+            row["state"] == "COMPLETED" and row["exit_code"] == "0:0"
+            for row in children)
+        selected = [case for case in cases if case["shard"] % 60 == int(element)]
+        records = [runner.completed(case, frozen, runner.OUT) for case in selected]
+        cases_valid = len(selected) == 48 and all(records)
+        finishes = []
+        unclosed_wal = []
+        for shard in sorted({case["shard"] for case in selected}):
+            folder = runner.OUT / "shards" / str(shard)
+            paths = list(folder.glob("*.finish"))
+            finishes.append(dict(shard=shard, files=[
+                dict(file=str(path.relative_to(runner.OUT)), sha256=runner.digest(path.read_bytes()))
+                for path in paths]))
+            unclosed_wal.extend(str(path.relative_to(runner.OUT))
+                                for path in folder.glob("recovery.sqlite-wal"))
+        finishes_valid = len(finishes) == 4 and all(row["files"] for row in finishes)
+        proof.update(scontrol_command=control_command, scontrol=control,
+                     step_command=step_command, step_output=raw_steps, steps=steps,
+                     controller_identity_valid=controller_valid, payload_steps_terminal=steps_valid,
+                     case_count=len(selected), case_hashes_valid=cases_valid,
+                     completed_cases=[dict(id=row["id"], sha256=row["sha256"])
+                                      for row in records if row],
+                     logical_shard_finishes=finishes, four_finish_records_present=finishes_valid,
+                     unclosed_journal_wal=unclosed_wal,
+                     verified=controller_valid and steps_valid and cases_valid and finishes_valid
+                     and not unclosed_wal)
+    return proofs
+
+
+def save_cleanup_history(proofs, queue, frozen):
+    path = runner.OUT / "controller_cleanup_history.json"
+    history = runner.read(path) if path.exists() else []
+    snapshot = dict(as_of_utc=datetime.now(timezone.utc).isoformat(), freeze=frozen,
+                    queue_snapshot=queue, proofs=proofs,
+                    resource_release_confirmed=not queue,
+                    references=["https://slurm.schedmd.com/job_state_codes.html",
+                                "https://slurm.schedmd.com/slurm.conf.html"])
+    if proofs or history:
+        history.append(snapshot)
+        runner.atomic_write(path, runner.encoded(history) + b"\n")
+    return path.name if history else None
+
+
 def auxiliary_accounting(audits, analyses):
     stages = {}
     for stage, records in (("audit", audits), ("analysis", analyses)):
@@ -213,8 +302,11 @@ def collect(require_complete=True):
         selected = runner.control_cases() if method == "control" else runner.pilot_cases(method)
         output = runner.OUT / "control" if method == "control" else runner.OUT / "pilot" / method
         calibration_completed[method] = sum(bool(runner.completed(case, frozen, output)) for case in selected)
-    final = (not missing_jobs and not active and not queue and completed == planned
-             and calibration_completed == calibration_planned)
+    data_complete = completed == planned and calibration_completed == calibration_planned
+    cleanup_proofs = verify_cleanup_queue(queue, rows, cases, frozen) if data_complete else []
+    cleanup_only = bool(queue) and len(cleanup_proofs) == len(queue) and all(
+        proof["verified"] for proof in cleanup_proofs)
+    final = (not missing_jobs and not active and (not queue or cleanup_only) and data_complete)
     if require_complete and not final:
         raise RuntimeError(f"Not final: active accounting={len(active)}, queued={len(queue)}; "
                            f"completed={dict(completed)}, calibration={dict(calibration_completed)}, missing_jobs={missing_jobs}")
@@ -251,6 +343,20 @@ def collect(require_complete=True):
     evidence = dict(
         as_of_utc=datetime.now(timezone.utc).isoformat(),
         final=final,
+        final_definition="Inference cases and recorded sacct allocations are final; controller resource release is reported separately",
+        inference_final=final,
+        resource_release_confirmed=not active and not queue,
+        resource_release_scope="Registered calibration and formal inference allocations; auxiliary reservations are separate",
+        cleanup_only_exception_applied=cleanup_only,
+        controller_cleanup_pending=[proof["job"] for proof in cleanup_proofs
+                                    if proof["queue_state"] == "COMPLETING"],
+        controller_cleanup_verified=cleanup_only,
+        controller_cleanup_proofs=cleanup_proofs,
+        resource_release_note=("Slurm still reports controller cleanup. Recorded GPU hours use sacct ElapsedRaw; "
+                               "any additional resource hold during epilog is not measured by these allocation hours."
+                               if cleanup_only else "See active_or_pending_queue for any unfinished allocation."),
+        additional_cleanup_gpu_hours_measured=False,
+        additional_cleanup_gpu_hours=None,
         freeze=frozen, timestamp_timezone="UTC", sacct_command=command,
         squeue_command=queue_command, active_or_pending_queue=queue,
         unaccounted_submission_jobs=missing_jobs,
@@ -286,6 +392,12 @@ def collect(require_complete=True):
         evidence["recovery_databases_checked"] = integrity["databases_checked"]
         evidence["recovery_integrity_passed"] = integrity["passed"]
     auxiliary = auxiliary_accounting(excluded_audits, excluded_analyses)
+    evidence["controller_cleanup_history_file"] = save_cleanup_history(cleanup_proofs, queue, frozen)
+    evidence["controller_cleanup_was_observed"] = bool(evidence["controller_cleanup_history_file"])
+    if evidence["resource_release_confirmed"] and evidence["controller_cleanup_was_observed"]:
+        evidence["resource_release_note"] = (
+            "Controller cleanup is now resolved. Any resource hold during the earlier epilog is unmeasured; "
+            "the reported GPU hours remain the sacct allocation totals.")
     runner.atomic_write(runner.OUT / "auxiliary_accounting.json", runner.encoded(auxiliary) + b"\n")
     evidence["auxiliary_accounting_file"] = "auxiliary_accounting.json"
     evidence["auxiliary_gpu_hours_by_stage"] = auxiliary["gpu_hours_by_stage"]
@@ -301,6 +413,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     record = collect(require_complete=not args.partial)
     print(json.dumps({key: record[key] for key in (
-        "final", "cases_completed_by_condition", "gpu_hours_by_stage",
+        "final", "inference_final", "resource_release_confirmed", "controller_cleanup_pending",
+        "cases_completed_by_condition", "gpu_hours_by_stage",
         "peak_allocated_gpus", "preempted_allocation_count",
         "sum_max_restart_count_per_logical_job", "duplicate_row_count")}))

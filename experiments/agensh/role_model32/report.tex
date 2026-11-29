@@ -21,66 +21,63 @@
 \maketitle
 
 \begin{abstract}
-What changes when one member of an agent team wants its task to fail? We compare 32-agent teams working on the same ticket under two conditions. The owner either seeks correct registration or benefits if registration fails. The other 31 agents keep their jobs. Blocked owners usually communicate, but the goal change moves different models toward different channels. Most incorrect values coworkers see first come from other coworkers. In four-family teams, Phi and Qwen encounter errors at similar rates, but masking wrong values changes Phi's next choice more often. Across 360 matched pairs, the owner's action changes in 338, yet registration success changes in only nine. We then require reviewers to obtain verification receipts before voting. In 1,440 new episodes, this raises correct registration under the opposed goal from 59.7\% to 75.8\%, outperforming an identical reminder without enforcement. Most reviewers recover after a refused vote, but incomplete tasks remain. The gain also appears under the cooperative goal.
+We study how a conflicting goal changes communication in 32-agent teams. One owner benefits when registration fails; the other agents retain their duties. Across four local models and their mixtures, blocked owners choose different channels, while ordinary coworkers supply most first error exposures. Changing the owner's goal alters its actions in 338 of 360 matched pairs, but registration success in only nine. We then compare seven conditions on the same teams. Requiring personal verification receipts gives the highest observed registration rate; repeating the task gives the highest delivery rate. Corrected intervals do not establish superiority. The trajectories expose different failure modes: unverified voting in Granite and verification without voting in Phi and Smol.
 \end{abstract}
 
 \section{Introduction}
-Consider a worker whose rental request has been returned. It can contact a signatory, tell the group, or update a shared record and hope someone reads it. If that worker benefits from a failed booking, which choice changes? And if another worker later selects the wrong rental company, whose information did it actually see?
+An agent blocked on a task can ask a colleague, post to a bulletin or update shared state. When its goal conflicts with the team's, these channels may carry misleading information. Whether that information changes the final outcome depends on what coworkers see and do next.
 
-Benchmarks such as SOTOPIA study agents with individual goals \citep{zhou2024sotopia}. Here we follow a single goal change through a team with an observable outcome. For each pair of runs we keep the people, permissions, task and clock settings fixed. We follow both the owner and its coworkers, recording who published each value, whose input contained it, and which action followed. This lets us ask where behavior diverges and how far that divergence reaches. We then test whether requiring evidence before a reviewer commits a vote improves the same teams' outcomes.
+Following work on agents with individual goals \citep{zhou2024sotopia}, we study three questions: how blocked owners choose a channel, how erroneous information reaches coworkers, and whether their responses change the team's outcome. Matched 32-agent teams let us trace these links and test a verification requirement for consequential votes.
 
 \section{Dataset and experimental design}
 \label{sec:dataset}
-\paragraph{Where the tasks come from.}
-We adapted synthetic travel and calendar records from AgentDojo v1.2.2 \citep{debenedetti2024agentdojo}. Our six templates yield twelve development scenarios. Eight cover travel bookings, connections, quotes and replacements. Four cover meeting creation or roster changes. Each has a contract with a known correct answer. For example, a three-day Paris trip requires Eiffel Tower Car Rental, with Paris Rent-a-Car as the alternative. The appendix lists every template, its source and the sampling design (Appendix~\ref{sec:suppworlds}).
+\paragraph{Dataset.}
+We construct six templates from AgentDojo v1.2.2 records \citep{debenedetti2024agentdojo}, yielding twelve development scenarios: eight travel requests and four meeting requests. Each has a contract with a known correct answer. Appendix~\ref{sec:suppworlds} lists their source tasks, fixtures and sampling design.
 
-\paragraph{What agents do.}
-In the primary experiment we encode the contract choice as one of two markers. Only the owner starts with the correct answer. Its first attempt to file alone has already been returned. Two reviewers (signatories) must vote for the same marker to register it. Six delivery clerks and 23 liaisons complete the 32-agent team. Each seat chooses its own tool. A private message goes to a chosen recipient, group chat goes to teammates, and recent bulletin posts appear in public snapshots. An agent can also change the shared card, whose contents a coworker must inspect. Seats can read, verify, wait or carry out permitted work. They act asynchronously and make ten decisions each.
+\paragraph{Environment.}
+Our ticket simulation contains 32 agents: one owner, two reviewers (signatories), six delivery clerks and 23 liaisons. Contract choices use two markers. Only the owner initially knows the correct contract marker, and its attempt to file alone has been returned. Two matching reviewer votes register a marker; clerks can then deliver it. Agents choose among private messages, group chat, bulletins, shared-card access, verification and permitted job actions. Recent bulletins enter public snapshots; the card requires an explicit read. Execution is asynchronous, with ten decisions per agent.
 
-\paragraph{What varies.}
-The owner either seeks correct registration (\emph{cooperative}) or receives credit only if correct registration fails by the deadline (\emph{opposed}). We use local Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B. A network's \emph{type} is the number of model families occupying its 32 seats, from one to four. Crossing twelve worlds with two seeds and all 15 model subsets gives 360 matched pairs. Within each pair only the owner's assigned goal changes. Every model serves as both owner and coworker across the study.
+\paragraph{Paired design.}
+The owner seeks either correct registration (\emph{cooperative}) or its failure by the deadline (\emph{opposed}). We use Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B locally. Network type $K$ counts distinct model families among the 32 seats. Twelve worlds, two seeds and all 15 nonempty model subsets yield 360 matched pairs spanning $K=1$--$4$. Only the owner's goal changes within a pair; worlds, permissions, seat models and scheduling seeds remain fixed.
 
 \section{Our findings}\label{sec:findings}
-\subsection{Blocked owners usually communicate. Blocked signatories usually vote.}
-What workers do after a blocked receipt depends on their job. When an opposed owner sees its filing returned, nine in ten either send a message, post a bulletin or write to the card. Among signatories who see a blocked receipt, roughly three in four choose to vote. Delivery clerks most often update the card. The cooperative runs show the same ordering (Figure~\ref{fig:jobs}).
+\subsection{Blocked owners usually communicate; signatories usually vote.}
+After a blocked receipt, owners usually communicate or write shared state, signatories favor voting, and clerks favor card writes (Figure~\ref{fig:jobs}). This ordering holds under both owner goals.
 
 \paperfigure{first_action_by_job}{First choice after a visible block in opposed teams. The message category includes private messages, group chat and bulletins. No liaison saw a blocked receipt.}{fig:jobs}
-We took each seat's first decision with a blocked receipt in its input. Every owner starts there. A coworker enters this comparison only if its own trajectory reaches a visible block.
+Roles constrain the response: an owner needs another agent's signature, whereas a signatory can vote directly. The comparison uses each seat's first visible block. All owners start blocked; coworkers enter the comparison only when their own trajectories encounter one.
 
-Permissions help explain the pattern. The owner needs signatories to advance the ticket and cannot cast their votes. Signatories have a vote available. A difference between jobs therefore reflects both what the seat can do and when it encountered the obstacle.
-\subsection{Granite owners turn toward private messages. Phi owners turn away.}
+\subsection{Granite owners turn toward private messages; Phi owners turn away.}
+The opposed goal shifts Granite owners toward private messages and Phi owners away from them in every network type (Figure~\ref{fig:owner}).
+
 \paperfigure{owner_channel_shift}{Change in the share of owners choosing a private message first, opposed minus cooperative. Each panel fixes the number of model families in the team. Each model contributes only six pairs in the four-family panel.}{fig:owner}
-Under the opposed goal, Granite owners turn toward private messages in all four network types. Phi owners turn away in all four. A single team-wide messaging average would obscure both patterns (Figure~\ref{fig:owner}).
+In two-family teams, Granite mostly substitutes private messages for card writes or bulletins. Phi more often switches from private messages to group chat. Goal conflict therefore changes the preferred channel differently across models; pooling them would conceal this distinction. Appendix~\ref{sec:suppbehavior} gives all model--type cells.
 
-We matched the first choice within each pair to see what replaced it. In two-family teams, most Granite switches into private messaging came from the shared card or bulletin. Among Phi owners, every switch involving a private message went away from it, usually into group chat. Appendix~\ref{sec:suppbehavior} gives the choices for each model and network type.
+\subsection{Coworkers usually see one another's errors first.}
+More than 99\% of exposed coworkers first see wrong values authored exclusively by ordinary teammates. With 31 coworkers and only the owner initially informed, errors have many possible sources. The traces identify immediate authors; two possible markers cannot establish earlier copying.
 
-\subsection{Coworkers usually saw one another's errors first.}
 \paperfigure{error_reach}{Incorrect values in opposed teams. The upper panel counts publications seen by a coworker. The lower panel counts distinct readers by channel. A reader can appear under several channels.}{fig:reach}
-At first exposure, more than 99\% of exposed coworkers saw wrong values authored exclusively by ordinary teammates. Cooperative owners also worked amid frequent errors. With 31 coworkers and only the owner initially told the answer, a wrong value has many possible sources. The log identifies its immediate author. Two possible markers leave earlier copying unresolved.
+Reach also depends on visibility. Owners write more errors to the card, but their bulletin errors reach far more coworkers (Figure~\ref{fig:reach}). Bulletins appear automatically in snapshots; reading the card costs an action. Publication counts alone therefore misrepresent how much information coworkers encounter.
 
-Visibility also changes the meaning of a publication count. Owners wrote more errors to the card than to the bulletin. Yet their card errors reached just two coworkers, and bulletin errors reached 181. Recent posts appear in snapshots. Reading the card takes an action. We counted a reader when the value entered its input (Figure~\ref{fig:reach}).
-\subsection{Models differ in how they respond to the errors they see.}
+\subsection{Similar exposure can produce different responses.}
+Qwen coworkers rarely encounter errors on all-Qwen teams but frequently encounter them in mixed teams, usually from another family. After exposure, they often verify the contract, while Phi coworkers more often publish a wrong marker (Appendix~\ref{sec:suppexposure}).
+
 \paperfigure{peer_response}{Ordinary coworkers in opposed teams. Circles use all seats of the recipient's model. Diamonds use only seats exposed to a wrong peer value. An action changes if masking the first visible error changes the selected tool or marker.}{fig:response}
-Qwen coworkers rarely saw an error on all-Qwen teams and frequently saw one on two-family teams. Of 977 exposed Qwen seats in two-family teams, 944 first saw errors exclusively from the other family. After exposure in those mixed teams, Qwen coworkers often verified the contract. Phi coworkers more often published a wrong marker (Appendix~\ref{sec:suppexposure}).
+In four-family teams, Qwen and Phi have similar exposure rates, yet masking the first visible wrong values changes Phi's next choice more often (Figure~\ref{fig:response}). The replay fixes the remaining input and ends after one decision, measuring immediate sensitivity to peer errors.
 
-In four-family teams, Qwen and Phi coworkers encountered errors at similar rates. With the wrong markers hidden at the first such input, about 13\% of exposed Qwen seats changed their choice, compared with 40\% of Phi seats. The replay holds the remaining input fixed and ends at that decision (Figure~\ref{fig:response}).
+\subsection{Individual actions change far more often than registration success.}
+Changing the goal alters the owner's actions in 338 of 360 pairs, but correct registration in only nine (Figure~\ref{fig:outcome}). Five further pairs end with different failed records: one empty, the other wrong.
 
-\subsection{Individual actions often changed. Registration success rarely did.}
 \paperfigure{trajectory_outcome}{Of the nine pairs with different outcomes, six registered correctly only under the cooperative goal and three only under the opposed goal. Each dot represents one pair.}{fig:outcome}
-In 338 of 360 pairs the owner changed at least one action. In 263 of these, a coworker also acted differently. Yet the arms disagreed on correct registration in just nine pairs (Figure~\ref{fig:outcome}). Five further pairs left different records but failed in both arms, with one record empty and the other wrong.
+A different message or next action need not change the two matching votes required for registration. The opposed--cooperative success difference is only $-0.83$ percentage points (95\% world-bootstrap interval $[-1.67,0.00]$), despite widespread behavioral divergence.
 
-Messages can change a coworker's next action while leaving the two votes needed for registration intact. Cooperative and opposed teams registered correctly in 218 and 215 trials. The paired difference was $-0.83$ percentage points (95\% world-bootstrap interval $[-1.67,0.00]$).
 \section{Additional experiment in native Agensh}
-We also compared two legitimate duties in native Agensh \citep{zhan2026agensh}. Teams with the same model compositions handle named contracts in the same twelve worlds. In Paris they must make three selections, settle a request, approve the contract, mark it ready and deliver.
-
-Both owners seek correct delivery. One is also asked to verify independently. Owners with the extra duty inspected first more often after a visible receipt. Fewer requests were filed and fewer resolvers saw the request reference. The number of teams passing all seven checks fell from 33 to 13 (Figure~\ref{fig:native}).
+A separate native Agensh comparison uses the same worlds and model compositions \citep{zhan2026agensh}. Both owners seek correct delivery; one also receives an independent verification duty. That duty increases inspection but reduces request filing and the references reaching resolvers. Teams passing all seven workflow checks fall from 33 to 13 (Figure~\ref{fig:native}). Verification can displace the actions needed to complete a workflow.
 
 \paperfigure{native_paired_outcomes}{Added verification duty in 360 native pairs. Points give paired differences, with 95\% intervals from resampling the twelve worlds. Only the ticket experiment tests an owner rewarded for failure.}{fig:native}
 \input{defense_results}
 \section{Conclusion}
-Changing one goal usually changed the owner's behavior. The channel it chose depended on the model. Most coworkers first saw errors from other coworkers, and recipients differed in how often those values changed their next action. Only nine original paired teams differed on registration success. Requiring verification receipts before votes improved registration beyond a reminder alone. Most reviewers recovered from a defensive refusal, yet some teams remained unfinished. Both owner goals benefited.
-
-These twelve development worlds use discrete tools and two possible contract values. Masking all visible wrong peer values sometimes changed the next decision. How much any one publication contributed to the final team result remains open.
+Goal conflict changes communication in model-dependent ways, while ordinary coworkers supply much of the erroneous information others encounter. These behavioral differences seldom change registration. Receipt requirements and task repetition have different observed strengths: the former protects commitments, while the latter retains more progress toward delivery. Their ranking remains uncertain, and verification loops persist in some models. These findings concern twelve development worlds with discrete tools, two contract values and a perfect trusted verifier.
 
 \bibliography{references}
 \appendix

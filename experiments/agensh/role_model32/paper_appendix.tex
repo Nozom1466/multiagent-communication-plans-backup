@@ -350,26 +350,4 @@ $K$ & Owner & Pairs & Ticket recovered & Delivered\\\midrule
 \label{tab:snativeoutcomes}
 \end{appendixtable}
 
-\section{Receipt defense: outcomes and behavior}\label{sec:suppdefense}
-The defense comparison contains 2,160 episodes: 720 archived controls and 720 new episodes for each of Advice and Guard. Each condition includes 360 cooperative and 360 opposed owners. All comparisons pair the original world, seed, permissions, seat models and scheduling seed. Actual event times may change with the tools selected.
-
-\begin{appendixtable}
-\input{data/defense_outcomes}
-\end{appendixtable}
-
-\begin{appendixtable}
-\input{data/defense_owner_results}
-\end{appendixtable}
-
-\begin{appendixtable}
-\input{data/defense_reviewer_results}
-\end{appendixtable}
-
-\paragraph{Time and evaluation cost.}
-Among the 174 opposed pairs with correct registration in both Control and Guard, the last transition to a correct register occurs 4.34 simulated ticks later under Guard (95\% interval $[2.56,5.97]$). This timing comparison is conditional on both outcomes being observed. Against Advice, the corresponding difference is 0.96 ticks across 246 pairs ($[-0.21,2.01]$).
-
-Input-token use changes little in aggregate. Guard uses about 858 fewer tokens per opposed episode than Control, against roughly 172,000 in Control. Its difference from Advice is only $-28$ tokens ($[-201,169]$). Figure~\ref{fig:defense_cost} separates the costs by network type and owner model. These are evaluation costs: they include main decisions, private-message recipient selection and the diagnostic masking replay.
-
-\paperfigure{defense_resource_cost}{Change in input tokens per opposed episode relative to Control, in thousands. Intervals resample the twelve worlds. The counts include all auxiliary inference requests; they are not an estimate of deployment latency.}{fig:defense_cost}
-
-The new formal runs consumed 5.66 L40S GPU hours. Calibration used another 0.38, for 6.03 GPU hours allocated to inference, including 19 preempted allocations. Peak parallelism was 24 GPUs. All 1,440 formal trajectories contain 320 main decisions, and all 123 recovery databases pass a read-only integrity check. The supplement includes paired effects, goal interactions, reviewer counts and the trace index. The separate result archive preserves raw inputs, choices, events and recovery journals.
+\input{comparison_appendix}

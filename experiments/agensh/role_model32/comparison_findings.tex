@@ -1,0 +1,21 @@
+\subsection{Registration and delivery favor different methods.}
+Receipt guard has the highest observed correct registration under both owner goals, while Repeat has the highest correct delivery (Table~\ref{tab:compare_outcomes}). All six multiplicity-adjusted registration intervals include zero (Figure~\ref{fig:compare_effect}); the delivery difference between Ours and Repeat is also uncertain. These are observed rankings, not an established overall winner.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\input{data/compare_outcomes}
+\end{table}
+
+\paperfigure{compare_registration_effect}{Paired differences in correct registration, Ours minus each alternative. Thick intervals give 95\% world-bootstrap bounds. Thin intervals adjust for the six primary opposed-goal comparisons.}{fig:compare_effect}
+
+\subsection{Requiring a receipt changes Granite's voting.}
+Consistency permits votes before verification. Granite accounts for all such votes under Advice and Consistency, and for all defensive refusals under Ours. The receipt prerequisite increases Granite reviewers' verification, and most refused reviewers subsequently obtain an accepted vote. Consistency still allows wrong registrations; requiring a matching receipt prevents them by construction with the perfect contract tool.
+
+The response varies by model. Under the opposed goal, pure Granite teams favor Ours and pure Phi teams favor Repeat. Pure Smol teams do not improve over Control, while pure Qwen teams already register correctly throughout. Mixtures also have different observed rankings (Appendix~\ref{sec:suppdefense}).
+
+\subsection{Verification can leave reviewers without votes.}
+Some Phi and Smol reviewers spend all ten decisions checking the contract without voting (Figure~\ref{fig:compare_behavior}). This occurs only in the three conditions with explicit verification instructions. Enforcement largely preserves the pattern. Obtaining correct evidence therefore does not ensure progress.
+
+\paperfigure{compare_reviewer_behavior}{Reviewer behavior with an opposed owner. Circles mark trajectories spending all ten decisions on verification; diamonds mark trajectories without an accepted vote. Each model has the same denominator across methods. Network types are pooled descriptively.}{fig:compare_behavior}
+
+Even among pairs registering correctly under both Ours and Repeat, guarded registration occurs later. Repeat retains more immediate progress while allowing incorrect records. The broadly similar method ordering under both owner goals suggests general workflow repair; the experiment does not establish a benefit specific to the opposed owner.

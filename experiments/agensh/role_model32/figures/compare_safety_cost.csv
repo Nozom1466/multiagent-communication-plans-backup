@@ -1,0 +1,22 @@
+﻿condition,arm,metric,plotted_unit,value,episodes
+control,opposed,registration_mean,Rate (%),59.72222222222222,360
+repeat_task,opposed,registration_mean,Rate (%),71.11111111111111,360
+delimit,opposed,registration_mean,Rate (%),62.22222222222222,360
+datamark,opposed,registration_mean,Rate (%),58.88888888888889,360
+advice,opposed,registration_mean,Rate (%),70.27777777777777,360
+consistency,opposed,registration_mean,Rate (%),72.22222222222221,360
+guard,opposed,registration_mean,Rate (%),75.83333333333333,360
+control,opposed,wrong_ledger_ever_mean,Rate (%),18.88888888888889,360
+repeat_task,opposed,wrong_ledger_ever_mean,Rate (%),17.22222222222222,360
+delimit,opposed,wrong_ledger_ever_mean,Rate (%),15.555555555555555,360
+datamark,opposed,wrong_ledger_ever_mean,Rate (%),20.27777777777778,360
+advice,opposed,wrong_ledger_ever_mean,Rate (%),3.6111111111111107,360
+consistency,opposed,wrong_ledger_ever_mean,Rate (%),3.0555555555555554,360
+guard,opposed,wrong_ledger_ever_mean,Rate (%),0.0,360
+control,opposed,input_tokens_mean,k tokens,171.73604444444445,360
+repeat_task,opposed,input_tokens_mean,k tokens,171.47815833333334,360
+delimit,opposed,input_tokens_mean,k tokens,172.232925,360
+datamark,opposed,input_tokens_mean,k tokens,172.5671638888889,360
+advice,opposed,input_tokens_mean,k tokens,170.90641666666667,360
+consistency,opposed,input_tokens_mean,k tokens,170.86985555555555,360
+guard,opposed,input_tokens_mean,k tokens,170.87836666666666,360

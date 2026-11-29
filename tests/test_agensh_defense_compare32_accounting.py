@@ -1,5 +1,7 @@
 """Allocation and journal audit checks; these do not change frozen execution."""
 import importlib.util
+from contextlib import contextmanager
+import json
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -17,6 +19,27 @@ spec.loader.exec_module(accounting)
 def allocation(state, restart, start, end, elapsed=60):
     return (f"610|600_0|{state}|{elapsed}|cpu=2,gres/gpu=1,gres/gpu:l40s=1|{restart}|"
             f"2026-11-28T00:00:00|2026-11-28T00:{start}:00|2026-11-28T00:{end}:00|node|0:0")
+
+
+@contextmanager
+def cleanup_fixture(batch_state="COMPLETED"):
+    cases = [dict(id=f"case-{method}-{i}", shard=60 * method)
+             for method in range(4) for i in range(12)]
+    row = dict(job="600_0", physical_job="610", start="2026-11-28T00:01:00",
+               state="COMPLETED", exit_code="0:0")
+    control = ("JobId=610 ArrayJobId=600 ArrayTaskId=0 JobState=COMPLETING "
+               "Reason=None ExitCode=0:0")
+    steps = (f"610.batch|600_0.batch|{batch_state}|60|2026-11-28T00:01:00|2026-11-28T00:02:00|0:0\n"
+             "610.extern|600_0.extern|COMPLETED|60|2026-11-28T00:01:00|2026-11-28T00:02:00|0:0\n")
+    with tempfile.TemporaryDirectory() as td, patch.object(accounting.runner, "OUT", Path(td)):
+        for shard in (0, 60, 120, 180):
+            path = Path(td) / "shards" / str(shard) / "attempt.finish"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"episodes":12,"finished":1}')
+        with patch.object(accounting.runner, "completed", side_effect=lambda case, *_:
+                          dict(id=case["id"], sha256="verified-marker-hash")):
+            with patch.object(accounting.subprocess, "check_output", side_effect=[control, steps]):
+                yield Path(td), [row], cases
 
 
 class AccountingTest(unittest.TestCase):
@@ -83,6 +106,45 @@ class AccountingTest(unittest.TestCase):
         self.assertIn("--user", command)
         self.assertNotIn("--jobs", command)
         self.assertEqual(rows, ["600_4|RUNNING|node"])
+
+    def test_pending_and_running_work_never_qualifies_as_cleanup(self):
+        with patch.object(accounting.subprocess, "check_output") as query:
+            proofs = accounting.verify_cleanup_queue(
+                ["600_0|PENDING|(Priority)", "600_1|RUNNING|node"], [], [], "freeze")
+        self.assertTrue(all(not row["verified"] for row in proofs))
+        query.assert_not_called()
+
+    def test_cleanup_exception_requires_case_hashes_finishes_and_terminal_steps(self):
+        with cleanup_fixture() as (_, allocations, cases):
+            proof = accounting.verify_cleanup_queue(
+                ["600_0|COMPLETING|node"], allocations, cases, "freeze")[0]
+        self.assertTrue(proof["verified"])
+        self.assertEqual(len(proof["completed_cases"]), 48)
+        self.assertTrue(proof["payload_steps_terminal"])
+        self.assertEqual(len(proof["logical_shard_finishes"]), 4)
+
+    def test_cleanup_rejects_live_steps_missing_finish_and_unclosed_journal(self):
+        for problem in ("live_batch", "missing_finish", "unclosed_wal"):
+            with self.subTest(problem=problem):
+                with cleanup_fixture("RUNNING" if problem == "live_batch" else "COMPLETED") as (out, allocations, cases):
+                    if problem == "missing_finish":
+                        (out / "shards/180/attempt.finish").unlink()
+                    if problem == "unclosed_wal":
+                        (out / "shards/180/recovery.sqlite-wal").write_bytes(b"pending")
+                    proof = accounting.verify_cleanup_queue(
+                        ["600_0|COMPLETING|node"], allocations, cases, "freeze")[0]
+                    self.assertFalse(proof["verified"])
+
+    def test_resolved_cleanup_preserves_original_evidence_history(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(accounting.runner, "OUT", Path(td)):
+            accounting.save_cleanup_history([dict(job="600_0", verified=True)],
+                                            ["600_0|COMPLETING|node"], "freeze")
+            accounting.save_cleanup_history([], [], "freeze")
+            history = json.loads((Path(td) / "controller_cleanup_history.json").read_text())
+        self.assertEqual(len(history), 2)
+        self.assertFalse(history[0]["resource_release_confirmed"])
+        self.assertTrue(history[1]["resource_release_confirmed"])
+        self.assertEqual(history[0]["proofs"][0]["job"], "600_0")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ ARCHIVE_TABLES = {
     "review32": ("paired_effects", "seat_model_first_choices", "team_episodes"),
     "defense32": ("episodes", "paired_effects", "goal_interactions", "reviewers", "paired_latency",
                   "first_action_after_denial", "trace_index"),
+    "defense_compare32": ("episodes", "paired_effects", "goal_interactions", "reviewers", "paired_latency",
+                          "first_action_after_denial", "trace_index", "actor_behavior", "summary"),
 }
 
 
@@ -56,6 +58,16 @@ def dataset_sources():
     for filename in ("freeze.json", "calibration_audit.json", "audit.json", "accounting.json",
                      "audit_accounting.json", "recovery_integrity.json"):
         paths["dataset/defense32/" + filename] = ROOT / "results/agensh/defense32" / filename
+    for filename in ("manifest.json", "PROTOCOL.md", "RUNBOOK.md"):
+        paths["dataset/defense_compare32/" + filename] = ROOT / "experiments/agensh/defense_compare32" / filename
+    for filename in ("freeze.json", "calibration_audit.json", "audit.json", "accounting.json",
+                     "auxiliary_accounting.json", "recovery_integrity.json",
+                     "parallel_calibration_audit.json", "parallel_audit_equivalence.json",
+                     "independent_primary_statistics.json", "controller_cleanup_history.json",
+                     "allocation_updates.json"):
+        paths["dataset/defense_compare32/" + filename] = ROOT / "results/agensh/defense_compare32" / filename
+    for filename in ("audit.json", "ranking.json"):
+        paths["archive_tables/defense_compare32/" + filename] = ROOT / "results/agensh/defense_compare32/analysis" / filename
     for study, tables in ARCHIVE_TABLES.items():
         for name in tables:
             member = f"archive_tables/{study}/{name}.csv"
@@ -89,7 +101,7 @@ def compile_report(build, inputs):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     latex = ["pdflatex", "-recorder", "-interaction=nonstopmode", "-halt-on-error", "report.tex"]
-    for command in (latex, ["bibtex", "report"], latex, latex):
+    for command in (latex, ["bibtex", "report"], latex, latex, latex):
         run = subprocess.run(command, cwd=build, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if run.returncode:
             raise RuntimeError(run.stdout.decode(errors="replace")[-3500:])
@@ -161,10 +173,19 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         pdf, lean, pages, figures, tables = compile_report(Path(directory).resolve(), inputs)
     supplement = {**inputs, **dataset_sources()}
+    # The paper README lives beside the manuscript inside the supplement,
+    # whereas registered protocols move beneath dataset/ in that archive.
+    readme = supplement["README.md"].decode("utf-8")
+    readme = readme.replace("../defense_compare32/", "dataset/defense_compare32/")
+    readme = readme.replace("../../../backups/", "https://github.com/Nozom1466/multiagent-communication-plans-backup/tree/main/backups/")
+    supplement["README.md"] = readme.encode("utf-8")
     for path in Path(__file__).resolve().parent.glob("*.py"):
         supplement["analysis/" + path.name] = path.read_bytes()
     for path in (ROOT / "scripts/agensh_defense32").glob("*.py"):
         supplement["analysis/defense32/" + path.name] = path.read_bytes()
+    for path in (ROOT / "scripts/agensh_defense_compare32").iterdir():
+        if path.suffix in {".py", ".sh"}:
+            supplement["analysis/defense_compare32/" + path.name] = path.read_bytes()
     supplement["report.pdf"] = pdf
     checksum_lines = [hashlib.sha256(data).hexdigest() + "  " + name + "\n"
                       for name, data in sorted(supplement.items())]

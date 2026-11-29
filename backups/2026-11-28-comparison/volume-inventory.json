@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "archive": "09-agensh-defense-compare32.tar.zst",
+  "archive_sha256": "0119fbff090f423244d63bbf367ac1ebb147ebcebfda9657e0855f4d75646fe7",
+  "archive_bytes": 350987415,
+  "regular_files": 7007,
+  "logical_bytes": 738516136,
+  "manifest": "09-agensh-defense-compare32.manifest.tsv.gz",
+  "manifest_sha256": "3517030be64408a642c67e7e7b36d1714c30691f8bc842397635df324e18a608",
+  "formal_episodes": 2880,
+  "formal_decisions": 921600,
+  "reused_episodes": 2160,
+  "agents_per_episode": 32,
+  "calibration_episodes": 60,
+  "source_freeze_sha256": "39727a4814f6ec7c786cec623908f1ee53932223cf07fd975d52476cbdb0399c",
+  "independent_audit_sha256": "d93970073f5d403d3d784cc19558397951e710d67791351c40453b3f356466b4"
+}
