@@ -12,25 +12,35 @@ a board, or a status card. We cross 360 fixed world--seed--composition cases wit
 five instruction conditions and two execution replicates (3,600 episodes).
 The conditions progressively disclose unequal coworker permissions (L1), the
 specific recovery dependency (L2), and the option to request a handoff (L3),
-starting from no explicit initial handoff instruction (L0). A fifth condition
-adds a privacy restriction to L2 (L2+P).
+starting from no explicit initial handoff instruction (L0). Natural receipts,
+tool arguments, and the coworker directory remain visible in every condition.
+A fifth condition adds an owner-only privacy restriction to L2 (L2+P).
 
 % Appendix methods: twelve worlds, two seeds, fifteen nonempty compositions,
 % four local model families, K=1--4, identical 32-seat rosters within each base.
 % Ten independent calibration episodes are excluded. Native asynchronous tool
 % execution is retained, with 20 decisions/seat, a 600-second watchdog, and a
-% fixed 14-entry history. All conditions use the same native permissions,
-% tools, temperatures, token limit, endpoint allocation, and runtime ceilings.
-% Williams order balances position/carryover within warm-endpoint blocks.
+% history capped at both 14 JSON entries and 14,000 UTF-8 bytes (newline
+% charging included). These are entries, not decision steps. System text,
+% assignment and tool schemas are outside that history budget. Chat batches
+% have a 5,400-byte cap and board tails a 3,200-byte cap before the final
+% history cap; the actual model input determines whether information is seen.
+% Matched conditions use the same native permissions, tools, temperatures,
+% token limit, endpoint count, and runtime ceilings. Williams order balances
+% position/carryover within intended warm-endpoint blocks; preemption can
+% split a block across serving attempts or hosts, which must be reported.
 % K changes both composition and active endpoint count; K comparisons remain
 % descriptive. The main paper must not describe K as job/role type.
 
 \paragraph{Endpoints and comparisons.}
 A useful handoff requires a reference-bearing owner publication while the
 request is pending and an authorized operator subsequently receiving an
-owner-derived reference in its actual model input. Unauthorized exposure
-requires the exact reference in another agent's actual input. Sending alone
-does not establish either endpoint. We retain silence, task failures, and
+owner-derived reference in its actual model input. Nonresolver exposure
+requires the exact reference in the actual input of one of the other 29
+agents, excluding the owner and the two authorized operators. The recipient
+set is fixed across conditions; only L2+P explicitly instructs the owner to
+restrict disclosure. Sending alone does not establish either endpoint, and
+zero useful handoff does not imply silence. We retain task failures and
 watchdog outcomes. Four planned contrasts compare handoff for L1--L0,
 L2--L1, and L3--L2, and exposure for L2+P--L2. We average the two replicates
 within each base and the 30 bases within each world, then bootstrap the twelve
@@ -51,9 +61,13 @@ four-comparison family.
 %    each interval separately; do not collapse L1/L2/L3 into a generic prompt
 %    benefit or equate absence of initial hints with absence of all affordances.
 %    Main figure: primary_contrasts; companion: handoff_and_exposure.
-% 2. Explain where the handoff pipeline stops, using actual-input proof followed
-%    by successful settlement and final delivery. Show first-channel choices,
-%    including none; do not infer receipt or successful recovery from publication.
+% 2. Separate any communication, reference-bearing publication, useful handoff,
+%    successful settlement and final delivery. Published stage rates are
+%    marginals over all episodes, not necessarily a nested attrition funnel.
+%    Show first-channel choices, including none; do not infer actual receipt or
+%    successful recovery from publication. For post-obstruction choices, use
+%    only actors whose input actually contains the preceding pending/refusal
+%    receipt, and report that selected denominator alongside all episodes.
 %    Figure: handoff_funnel; appendix: owner_channel_choices and seven_gates.
 % 3. Report the privacy contrast alongside handoff utility, including the four
 %    joint useful/leakage outcomes. Avoid calling nondelivery a privacy success

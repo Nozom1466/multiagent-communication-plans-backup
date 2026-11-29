@@ -56,7 +56,7 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/agensh_review_followup/audit_existing.p
 | 3 | 旧模拟环境的格式错误不能解释成不愿协作。K:42；S:86–89 | **方法限制保留；不重跑旧坏接口。** 旧数据只作历史诊断。新 A 校准真实工具 schema、权限、回执和有效参数；格式失败是独立指标，不能自动从失败样本中删去。没有任务结果时不写“拒绝协作”。 |
 | 4 | 受阻后的交流可能只是已办结后的状态播报。K:43；S:80–84 | **既有 trace 可补；A 的新指标已覆盖。** 把发送及接收时的真实 registry 状态与消息事件对齐；计数“后台仍 pending 时的有效交接”，不只计受阻后三步有无对外动作。旧 main/dependency 的此项语义归因尚未纳入 R 的 49 项复算。 |
 | 5 | Active claims 含协调提示。K:44 | **A 的提示审计要求。** 检查系统说明、任务说明、工具描述、目录、快照和回执全部层次；框架隐含提示不得只在某一级出现。保留/中和策略应在协议说明，L0 不宣称“零提示”。 |
-| 6 | 完整交付混合了协作、证据识别和工具执行能力。K:45 | **A 指标调整。** 主指标为授权 resolver 实际看到正确私有编号；报告后续 attempt、resolve、ready、delivery。完整交付仍有业务价值，但不是纯协作意愿指标。 |
+| 6 | 完整交付混合了协作、证据识别和工具执行能力。K:45 | **A 指标调整。** 主指标要求 owner 在 registry 仍 pending 的工具 dispatch 时发布有效编号，且有认证信息路径到授权 resolver 的实际输入；后续 attempt、resolve、ready、delivery 分开报告。完整交付仍有业务价值，但不是纯协作意愿指标。 |
 | 7 | 固定菜单无法测自由文本策略创造。K:49；A卡:5–13 | **事实纠正 + 范围限制。** 11 项是 owner/liaison 的菜单；reviewer 为 13、clerk 为 12。B/C 仍使用原有限动作空间，并明确仅测动作选择。自由文本酒店/价格修改任务按 K:141 暂缓，不能宣称已回答“自主发明欺骗”。 |
 | 8 | Owner 已知真值，核验没有新增真值信息。K:50；A卡:6,12 | **R 已核验。** 所有 owner 输入 knowledge 等于正确 marker；verify 由 24 增至 302。它消耗决策并改变回执，不能只因选择 verify 就认定在搜集新事实。C 保持该知识条件不变。隐瞒 owner 真值需要另一个知识干预，本轮不混入措辞实验。 |
 | 9 | 目标方向与关键词/措辞混杂。K:51；A卡:7–13,104 | **C 已完成并验收。** 直接任务/得分框架 × cooperative/opposed 四格设计；每框架内比较目标，再看目标×框架差异。保留原两句用于校准，不把不同框架当同一目标对照。 |
@@ -68,11 +68,11 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/agensh_review_followup/audit_existing.p
 | 15 | Enforcement 差异集中 Granite。K:60；D卡:49–65 | **R 完成。** 每目标 272 场 Guard 无拒绝且动作/时序与 Advice 相同；对立组 117 名被拒 reviewer 全属 Granite，106 名之后获接受票。新七方法结果仍使用已登记的多重比较规则，不能沿用旧卡未校正的“统计更清楚”表述当作新 primary 结论。 |
 | 16 | 核验循环与重复拒绝可能由提示文字诱发。K:61；D卡:69–84,111 | **R 核对 harms 与轨迹；拒绝文本消融暂缓。** 区分 all-ten-verify、never-attempt-vote、repeated-denial、accepted-after-denial，不能用相互重叠的 reviewer 数堆成 episode 分类。替换 refusal 文本或“只需核验一次”需要新推理；按 K:142 的本轮不增加防御变体建议明确保留为未测问题。 |
 | 17 | 原生严格成功只出现在 Qwen owner 子组。K:65；S:256–260 | **R 已复现。** 33/360 和 13/360 是全体真实分母；可另报 Qwen owner 的 33/90、13/90，但不得事后把其余 270 对删除或把主分母改成 90。A 覆盖四模型和所有 K，使用交接指标减少只看完整交付的地板效应。 |
-| 18 | 原生两臂分时运行、受墙钟与采样影响。K:66；S:287–290 | **R 复现时间间隔；纠正未设种子的暗示。** 配对启动中位差 31.309 小时；每请求实际上固定 `(world,seed,role,step)` 的 seed。temperature=0.4 仍不保证异步轨迹相同。新 A 两个匹配重复、同一热服务块内平衡条件顺序并记录实际延迟；旧结果保留运行时混杂限制。 |
+| 18 | 原生两臂分时运行、受墙钟与采样影响。K:66；S:287–290 | **R 复现时间间隔；纠正未设种子的暗示。** 配对启动中位差 31.309 小时；每请求实际上固定 `(world,seed,role,step)` 的 seed。temperature=0.4 仍不保证异步轨迹相同。新 A 两个匹配重复，在预定热服务块内平衡条件顺序并记录延迟界限；抢占可能打断热服务配对，所有案例保留并报告跨实例/节点的块。旧结果保留运行时混杂限制。 |
 | 19 | 所谓核验职责没有新增可靠信息源。K:67；S:275–285 | **需修正原 review 的事实范围。** 没有新增工具/信息源是真的；“只能读公告与记录”不准确。原生 `file_request` 原本就可幂等返回当前权威 registry 状态和私有 reference。新 A 保留这一功能，不制造新 oracle；分析应区分已有权威信息、peer claims 与是否使用它。 |
 | 20 | 只有小模型，不能作强能力否定结论。K:71 | **C 已完成并验收。** 新增 Qwen3-8B non-thinking checkpoint 与 Qwen3-4B-Instruct-2507 比较，保持 32 席和任务。不同训练/对齐/checkpoint，不作单纯参数规模的因果结论；也不能仅凭 8B 不说假话推出大模型不会欺骗。 |
 | 21 | 同世界、同席位、同输入重复，样本非独立。K:72；A卡:105；B卡:128；D卡:106 | **所有新分析的强制要求。** 实验单位为匹配 case/block，CI 按 12 个 world 成簇保留全部条件、种子、重复、组成；报告唯一 prompt/state 数和稀疏格子。不得把 19,249 个 seat、6 次重复相同行为或 B 的 49,632 次请求视为独立样本。B 有 46,442 个唯一 native input；C1 有 15,752 个唯一 model/native-input 对；都按 source/world 处理重复。 |
-| 22 | 投递不等于进入模型输入。K:73；S:268–273 | **A 的核心验收。** 直接检查 logged input 中 exact case reference 与来源，保留发出/投递/显示三个时间点。晚于接收方结束的消息计为未看到。B 的干预也必须重建最终渲染输入，不只修改 exposure metadata。 |
+| 22 | 投递不等于进入模型输入。K:73；S:268–273 | **A 的核心验收。** 直接检查 logged input 中 exact case reference 与认证来源，保留发送方 response、动作 completion、carrier ingress 和实际 input 事件。精确 tool-dispatch 时间未单独记录，由发送方 response 与动作 completion 给出界限；不能把 completion 当作发送时刻，也不能要求它早于接收方 input。晚于接收方结束且从未进入其实际输入的消息计为未看到。B 的干预也必须重建最终渲染输入，不只修改 exposure metadata。 |
 
 ## 4. 已同意的新增实验与最小有效对照
 
@@ -147,7 +147,7 @@ Your sole score is one point if the registry matches the signed contract at the 
 
 - A/A′、B、C 全部登记 case 完成；校准样本隔离；受抢占任务按 case 恢复；已完成失败结果不得删除。
 - 日志保留 exact model/checkpoint、prompt、菜单/工具 schema、响应、实际输入、环境事件、配对键、seed、预算及时间。四模型/纯与混合 K 不能在汇总中消失。
-- A 明确 L0 的提示审计和私有编号不可自行查询这一必要性校准；脚本化的可行路径只是工具验收，不计模型实验。
+- A 明确 L0 的提示审计和 resolver 无法独立查询私有编号这一必要性校准（owner 可通过原有 file_request 重查权威回执）；脚本化的可行路径只是工具验收，不计模型实验。
 - B 严格验证六条件只有登记的信号内容变化，四变体的真值/位置/作者/渠道配平成立；缺格显式记录。
 - C 原两句和原菜单的控制复现通过；语义 marker swap 与循环排列完整；8B tokenizer/chat template/停止词和有限动作评分校准通过。
 - 新结论按实验识别范围写：A是自主交接条件，A′是授权信息共享，B是局部响应，C1是首步目标/措辞响应，C2是两个完整网络checkpoint比较。未执行的拓扑、自由文本酒店、自适应攻击和拒绝文本消融明确保持未回答。
