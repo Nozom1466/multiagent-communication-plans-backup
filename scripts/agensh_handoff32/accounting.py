@@ -103,6 +103,79 @@ def recovery_registration(registry, out=OUT):
                 rule="Every observed inference launch belongs to an original/calibration/recovery registry; unresolved submission intents forbid final accounting")
 
 
+def independent_terminal_proof(state, out=OUT):
+    """A failed read-only monitor stays failed; a separately reviewed proof may close its gate."""
+    path = out / "operations/manual_infra_repairs/CG35-terminal-proof.json"
+    if not path.exists():
+        return dict(complete=False, errors=["Independent terminal proof is absent"])
+    errors = []
+    try:
+        proof = read(path)
+        if (proof.get("complete") is not True or proof.get("passed") is not True
+                or proof.get("readonly") is not True or proof.get("inference_mutations") != 0):
+            raise ValueError("Terminal proof is not a completed read-only pass")
+        for key in ("logical_job", "physical_job", "successor", "monitor_job"):
+            if str(proof.get(key)) != str(state.get(key)):
+                raise ValueError("Terminal proof identity differs: " + key)
+        checks = proof["checks"]
+        expected = dict(deep_valid_cases=60, cached_cases_unchanged=54, partial_files_unchanged=4,
+                        partial_bytes_unchanged=1117935, old_job_absent=True,
+                        ops_restored=True, failed_monitor_preserved=True)
+        if any(checks.get(key) != value for key, value in expected.items()):
+            raise ValueError("Terminal proof lacks full cache, partial, absence or restoration checks")
+        bindings = proof["bindings"]
+        required = dict(transaction="operations/manual_infra_repairs/CG35-bounded-exception.json",
+                        baseline="operations/resume_proofs/K2-35-before-1795953523.json",
+                        recovery_registry="formal_recovery_jobs.json", operations_registry="operations_jobs.json",
+                        monitor_status="operations/manual35-monitor/status.json",
+                        monitor_log="slurm/manual35-monitor-11322759.out",
+                        independent_audit="audit/formal/summary.json",
+                        independent_statistics="analysis/independent_statistics.json",
+                        accepted_auditor="audit/accepted_auditor.json")
+        for key, expected_path in required.items():
+            if bindings.get(key, {}).get("path") != expected_path:
+                raise ValueError("Terminal proof binding path differs: " + key)
+        for record in [proof["source"], *bindings.values()]:
+            target = out / record["path"]
+            if not target.resolve().is_relative_to(out.resolve()) or sha(target) != record["sha256"]:
+                raise ValueError("Terminal proof source/evidence hash changed")
+        review_path = out / "operations/manual_infra_repairs/CG35-terminal-proof-review.json"
+        review = read(review_path)
+        if (review.get("passed") is not True or review.get("proof_sha256") != sha(path)
+                or review.get("proof_source_sha256") != proof["source"]["sha256"]):
+            raise ValueError("Terminal proof has no matching independent review")
+        failed = proof["failed_monitor_accounting"]
+        if (str(failed.get("job")) != "11322759" or failed.get("state") != "FAILED"
+                or failed.get("exit_code") != "1:0" or failed.get("gpus") != 0
+                or failed.get("cpus") != 1 or failed.get("elapsed_seconds") != 494):
+            raise ValueError("Original failed CPU monitor cost is not preserved")
+        audit = read(out / required["independent_audit"])
+        stats = read(out / required["independent_statistics"])
+        accepted = read(out / required["accepted_auditor"])
+        accepted_sha = sha(out / required["accepted_auditor"])
+        source = accepted["accepted_audit_source_sha256"]
+        if accepted.get("regressions_passed") is not True or accepted.get("release_blocked"):
+            raise ValueError("Accepted auditor pointer is blocked or lacks passed regressions")
+        if (audit.get("complete") is not True or audit.get("passed") is not True
+                or audit.get("audited_cases") != 3600 or audit.get("expected_cases") != 3600
+                or audit.get("missing") != 0 or audit.get("regression_tests_passed") is not True
+                or audit.get("workers_ended") != 115200
+                or audit.get("final_raw_hash_revalidation") is not True or audit.get("errors")
+                or audit.get("audit_source_sha256") != source):
+            raise ValueError("Full accepted 3600-case audit is not complete")
+        if (stats.get("complete") is not True or stats.get("passed") is not True
+                or stats.get("formal_episodes") != 3600
+                or stats.get("accepted_auditor_pointer_sha256") != accepted_sha
+                or stats.get("accepted_audit_source_sha256") != source
+                or stats.get("independent_audit_sha256") != sha(out / required["independent_audit"])):
+            raise ValueError("Independent full-study statistics are not bound to the final audit")
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        errors.append(str(exc))
+    return dict(complete=not errors, errors=errors, proof_sha256=sha(path),
+                disposition="Failed monitor retained; separate reviewed terminal proof closes completion only",
+                failed_monitor_still_failed=True, auxiliary_resource_release_checked_separately=True)
+
+
 def manual_exception_registration(registry, out=OUT):
     """An unknown auxiliary acknowledgement must not vanish from final costs."""
     path = out / "operations/manual_infra_repairs/CG35-bounded-exception.json"
@@ -143,13 +216,18 @@ def manual_exception_registration(registry, out=OUT):
         errors.append("Read-only CPU monitor acknowledgement/registration is unresolved")
     status_path = out / "operations/manual35-monitor/status.json"
     status = read(status_path) if status_path.exists() else {}
-    if (str(status.get("job")) != monitor or status.get("completed") != 60 or status.get("expected") != 60
+    monitor_complete = not (str(status.get("job")) != monitor or status.get("completed") != 60 or status.get("expected") != 60
             or status.get("complete") is not True or status.get("alerts") or status.get("readonly") is not True
-            or status.get("inference_mutations") != 0 or status.get("helper_sha256") != digest):
-        errors.append("Read-only monitor has not certified all60 deeply valid cases")
+            or status.get("inference_mutations") != 0 or status.get("helper_sha256") != digest)
+    terminal = None
+    if not monitor_complete:
+        terminal = independent_terminal_proof(state, out)
+        if not terminal["complete"]:
+            errors.append("Read-only monitor has not certified all60 deeply valid cases; independent terminal proof is incomplete")
     return dict(used=True, complete=not errors, errors=errors, transaction_sha256=sha(path),
                 helper_sha256=digest, successor=state.get("successor"), monitor_job=monitor,
                 monitor_status_sha256=sha(status_path) if status_path.exists() else None,
+                monitor_completed=monitor_complete, independent_terminal_proof=terminal,
                 auxiliary_resource_release_checked_separately=True)
 
 
