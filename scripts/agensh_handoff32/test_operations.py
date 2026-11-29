@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import tempfile
 import shlex
+import subprocess
 import threading
 import time
 import unittest
@@ -268,6 +269,180 @@ class OperationsTests(unittest.TestCase):
         mismatched = [item.replace(nonce, "b" * 32) if item.startswith("--output=") else item for item in argv]
         with self.assertRaises(ValueError):
             recovery.validate(dict(row, SubmitLine=shlex.join(mismatched)), target, require_terminal=False)
+
+    def held_fixture(self, directory, register=True):
+        nonce = "c" * 32
+        intent = dict(nonce=nonce, prepared_at=1000, logical_job="11317076_4", original_array="11317076",
+            parent_physical_job="11317076_4", shard=4, K=1, freeze="freeze", source="source", initial_hold=True,
+            scheduling_exclusions=["babel-m5-32", "babel-o5-24", "babel-p9-28"],
+            command=recovery.template(self.original_command(), 4, nonce, initial_hold=True))
+        target = dict(array="234", original_array="11317076", shard=4, K=1, logical_job="11317076_4", registered_command=intent["command"])
+        state = dict(JobId="234", ArrayJobId="234", ArrayTaskId="4", JobState="PENDING", Priority="0",
+                     Reason="JobHeldUser", ExcNodeList="babel-o5-24,babel-p9-28", Comment="handoff32-recovery:" + nonce)
+        path = Path(directory) / "operations/submission_intents" / (nonce + ".json")
+        watch.write(path, intent)
+        if register:
+            recovery.register(intent, "234")
+        return intent, target, state, path
+
+    def test_initial_hold_is_the_only_extra_template_flag_and_legacy_is_identical(self):
+        original = self.original_command()
+        old = recovery.template(original, 4, "d" * 32)
+        held = recovery.template(original, 4, "d" * 32, initial_hold=True)
+        self.assertEqual([v for v in held if v != "--hold"], old)
+        self.assertEqual(held.count("--hold"), 1)
+        self.assertNotIn("--hold", old)
+
+    def test_registered_held_job_advances_after_crash_and_preserves_extra_exclusion(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            recovery.register(intent, "234")  # Process died here, before placement.
+            state["ExcNodeList"] += ",babel-z9-24"
+            commands = []
+            def execute(argv):
+                commands.append(argv)
+                if argv[:2] == ["scontrol", "show"]:
+                    return dict(returncode=0, stdout=self.control(**state), stderr="")
+                saved = watch.read(path)
+                if argv[:2] == ["scontrol", "update"]:
+                    self.assertEqual(saved["held_lifecycle"]["phase"], "exclusion_update_prepared")
+                    state["ExcNodeList"] = argv[-1].split("=", 1)[1]
+                elif argv[:2] == ["scontrol", "release"]:
+                    self.assertEqual(saved["held_lifecycle"]["phase"], "release_intent_durable")
+                    self.assertEqual(argv[-1], "234")
+                    self.assertIn("completed_case_hash_proof", saved["held_lifecycle"])
+                    state.update(Priority="100", Reason="Priority")
+                else:
+                    self.fail(argv)
+                return dict(returncode=0, stdout="", stderr="")
+            result = recovery.advance_held(intent, target, execute, watch.identity,
+                lambda target: dict(completed_markers={"kept": "sha"}, missing_cases=["missing"], release_permitted=True))
+            self.assertEqual(result["status"], "release_confirmed")
+            self.assertIn("babel-z9-24", state["ExcNodeList"])
+            self.assertEqual(len([c for c in commands if c[:2] == ["scontrol", "release"]]), 1)
+            self.assertTrue(recovery.ledger()[0]["initial_hold"])
+
+    def test_lost_release_reply_reconciles_same_job_without_second_release(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            recovery.register(intent, "234")
+            state["ExcNodeList"] += ",babel-m5-32"
+            calls = []
+            def execute(argv):
+                calls.append(argv)
+                if argv[:2] == ["scontrol", "release"]:
+                    state.update(JobState="RUNNING", Priority="100", Reason="None")
+                    raise subprocess.TimeoutExpired(argv, 30)
+                return dict(returncode=0, stdout=self.control(**state), stderr="")
+            result = recovery.advance_held(intent, target, execute, watch.identity, lambda target: {})
+            self.assertEqual(result["status"], "release_confirmed")
+            recovered = watch.read(path)
+            recovery.advance_held(recovered, target, execute, watch.identity, lambda target: {})
+            self.assertEqual(len([x for x in calls if x[:2] == ["scontrol", "release"]]), 1)
+
+    def test_crash_after_release_intent_observes_running_instead_of_resubmitting(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            intent["held_lifecycle"] = dict(phase="release_intent_durable", release_attempts=[dict(at=1000)])
+            state.update(JobState="RUNNING", Priority="100", Reason="None", ExcNodeList=",".join(intent["scheduling_exclusions"]))
+            calls = []
+            def execute(argv):
+                calls.append(argv)
+                return dict(returncode=0, stdout=self.control(**state), stderr="")
+            result = recovery.advance_held(intent, target, execute, watch.identity, lambda target: self.fail("No new case gate needed"))
+            self.assertEqual(result["status"], "release_confirmed")
+            self.assertTrue(all(c[:2] == ["scontrol", "show"] for c in calls))
+
+    def test_admin_hold_and_foreign_nonce_never_release(self):
+        for changes in (dict(Reason="JobHeldAdmin"), dict(Comment="handoff32-recovery:" + "f" * 32)):
+            with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+                intent, target, state, path = self.held_fixture(directory)
+                state.update(changes)
+                calls = []
+                def execute(argv):
+                    calls.append(argv)
+                    return dict(returncode=0, stdout=self.control(**state), stderr="")
+                result = recovery.advance_held(intent, target, execute, watch.identity, lambda target: {})
+                self.assertTrue(result["alert"])
+                self.assertTrue(all(c[:2] == ["scontrol", "show"] for c in calls))
+
+    def test_other_physical_allocation_prevents_release(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            state["ExcNodeList"] = ",".join(intent["scheduling_exclusions"])
+            calls = []
+            def execute(argv):
+                calls.append(argv)
+                return dict(returncode=0, stdout=self.control(**state), stderr="")
+            result = recovery.advance_held(intent, target, execute, watch.identity,
+                lambda target: dict(release_permitted=False, other_physical_queue=["11317076_4|RUNNING"]))
+            self.assertEqual(result["status"], "held_other_physical_allocation_present")
+            self.assertFalse(any(c[:2] == ["scontrol", "release"] for c in calls))
+
+    def test_unknown_held_singleton_reply_registers_via_exact_parent_proof(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory, register=False)
+            row = self.accounting_row(target, state="PENDING")
+            row["JobID"] = "234_[4%1]"
+            state["ArrayTaskId"] = "4%1"
+            calls = []
+            def execute(argv):
+                calls.append(argv)
+                if argv[0] == "sacct":
+                    return dict(returncode=0, stdout="|".join(row[k] for k in recovery.FIELDS) + "\n", stderr="")
+                if argv[3] == "234_4":
+                    return dict(returncode=1, stdout="", stderr="Invalid job id")
+                return dict(returncode=0, stdout=self.control(**state) + " SubmitLine=" + shlex.join(intent["command"]) + " WorkDir=" + str(watch.ROOT), stderr="")
+            result = recovery.reconcile(intent, execute)
+            self.assertEqual(result["status"], "reconciled_held_singleton")
+            self.assertEqual(recovery.ledger()[0]["job"], "234")
+            self.assertFalse(any(c[0] == "sbatch" for c in calls))
+            row["JobID"] = "234_[4-5%1]"
+            with patch.object(recovery, "ledger", return_value=[]):
+                invalid = recovery.reconcile(intent, execute)
+            self.assertEqual(invalid["status"], "uncertain_submission_manual_diagnosis")
+
+    def test_unexpanded_parent_held_lifecycle_uses_singleton_parent_commands(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            state["ArrayTaskId"] = "4%1"
+            calls = []
+            def execute(argv):
+                calls.append(argv)
+                if argv[:2] == ["scontrol", "show"]:
+                    if argv[3] == "234_4":
+                        return dict(returncode=1, stdout="", stderr="Invalid job id")
+                    return dict(returncode=0, stdout=self.control(**state), stderr="")
+                if argv[:2] == ["scontrol", "update"]:
+                    self.assertEqual(argv[2], "JobId=234")
+                    state["ExcNodeList"] = argv[-1].split("=", 1)[1]
+                elif argv[:2] == ["scontrol", "release"]:
+                    self.assertEqual(argv[-1], "234")
+                    state.update(Priority="100", Reason="Priority")
+                return dict(returncode=0, stdout="", stderr="")
+            result = recovery.advance_held(intent, target, execute, watch.identity, lambda target: {})
+            self.assertEqual(result["status"], "release_confirmed")
+
+    def test_node_policy_requires_explicit_freeze_bound_approval(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            root = Path(directory)
+            watch.write(root / "freeze.json", {"frozen": True})
+            policy = dict(approved=True, freeze=recovery.sha(root / "freeze.json"), nodes=["babel-p9-28", "babel-o5-24", "babel-m5-32"])
+            watch.write(root / "operations/approved_scheduling_exclusions.json", policy)
+            self.assertIn("babel-m5-32", recovery.exclusion_policy()["nodes"])
+            policy["freeze"] = "wrong"
+            watch.write(root / "operations/approved_scheduling_exclusions.json", policy)
+            with self.assertRaises(ValueError):
+                recovery.exclusion_policy()
+
+    def test_held_intent_cross_binding_rejects_copied_or_corrupt_registration(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(recovery, "OUT", Path(directory)):
+            intent, target, state, path = self.held_fixture(directory)
+            with patch.object(watch, "command") as mutation:
+                for key, value in (("shard", 5), ("source", "different"), ("logical_job", "11317076_5")):
+                    result = recovery.advance_held(dict(intent, **{key: value}), target, mutation, watch.identity, lambda target: {})
+                    self.assertEqual(result["status"], "held_intent_registration_mismatch")
+                mutation.assert_not_called()
 
     def test_deadline_guard_runs_independently_of_main_io(self):
         stop, fired = threading.Event(), threading.Event()

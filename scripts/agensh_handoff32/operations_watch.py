@@ -88,7 +88,9 @@ def registered():
         original = targets.get(row["logical_job"])
         if (original is None or row["original_array"] != original["array"] or row["shard"] != original["shard"]
                 or row["K"] != original["K"] or row["freeze"] != FREEZE or row["source"] != source
-                or row["command"] != recovery.template(original["original_command"], row["shard"], row["nonce"])
+                or type(row.get("initial_hold", False)) is not bool
+                or row["command"] != recovery.template(original["original_command"], row["shard"], row["nonce"],
+                                                       initial_hold=row.get("initial_hold", False))
                 or not re.fullmatch(r"\d+", row["job"])):
             raise ValueError("Recovery ledger differs from the original immutable logical shard")
         physical = f'{row["job"]}_{row["shard"]}'
@@ -317,15 +319,59 @@ def attempt_history(state, logical_job):
     return list(records.values()), unresolved
 
 
-def cycle(targets, source, mutate=False):
+def enforce_pending_exclusions(targets, queued, mutate):
+    policy = recovery.exclusion_policy()
+    rows = []
+    for job, state in queued.items():
+        if state["state"] != "PENDING":
+            continue
+        before = command(["scontrol", "show", "job", job, "--oneliner"])
+        if before["returncode"]:
+            continue  # A scheduler transition is rechecked next cycle.
+        info = identity(before["stdout"], target=targets[job])
+        if info.get("JobState") != "PENDING" or set(policy["nodes"]).issubset(recovery.expanded_exclusions(info, command)):
+            continue
+        exclusions = sorted(set(policy["nodes"]) | recovery.expanded_exclusions(info, command))
+        row = dict(job=job, at=time.time(), before=before, policy=policy,
+                   command=["scontrol", "update", "JobId=" + job, "ExcNodeList=" + ",".join(exclusions)])
+        rows.append(row)
+        if not mutate:
+            row["dry_run"] = True
+            continue
+        path = HOME / "node_exclusions" / f'pending-{time.time_ns()}.json'
+        write(path, row)
+        row["receipt"] = command(row["command"])
+        row["after"] = command(["scontrol", "show", "job", job, "--oneliner"])
+        row["confirmed"] = (not row["after"]["returncode"] and set(policy["nodes"]).issubset(
+            recovery.expanded_exclusions(fields(row["after"]["stdout"]), command)))
+        row["limitation"] = "Slurm rejects running-job exclusions; an automatic preempt/reschedule may beat the polling interval"
+        write(path, row)
+    return rows
+
+
+def release_case_gate(target, source, targets):
+    proof = case_evidence(target, source, deep=True)
+    current_source, files = fingerprint()
+    if current_source != source or files != read(OUT / "freeze.json")["files"]:
+        raise ValueError("Scientific source changed before held recovery release")
+    physical = {job for job, row in targets.items() if row["logical_job"] == target["logical_job"]}
+    own = f'{target["array"]}_{target["shard"]}'
+    reply = checked(["squeue", "-r", "-h", "-j", ",".join(sorted(physical)), "-o", "%i|%T"])
+    others = [line for line in reply["stdout"].splitlines() if line.split("|", 1)[0] != own]
+    return dict(proof, source=source, release_queue_receipt=reply, other_physical_queue=others,
+                release_permitted=not others)
+
+
+def cycle(targets, source, mutate=False, placement_alerts=None):
     now = time.time()
     state_path = HOME / "recovery_state.json"
     state = read(state_path) if state_path.exists() else dict(failures={}, actions=[])
     snap = snapshot(targets)
+    placement_updates = enforce_pending_exclusions(targets, snap["queued"], mutate)
     logical = {target.get("logical_job", job): target for job, target in targets.items()}
     evidence = {key: case_evidence(target, source) for key, target in logical.items()}
     complete = sum(len(item["completed_markers"]) for item in evidence.values())
-    alerts, actions = [], []
+    alerts, actions = list(placement_alerts or []), []
     for key, logical_target in logical.items():
         physical = {job for job, target in targets.items() if target.get("logical_job", job) == key}
         rows = [row for row in snap["allocations"] if row["JobID"] in physical]
@@ -398,9 +444,11 @@ def cycle(targets, source, mutate=False):
                       policy="Frozen recover skips valid completed cases and preserves every incomplete attempt")
         if aged:
             nonce = uuid.uuid4().hex
+            placement = recovery.exclusion_policy()
             action.update(prepared_at=time.time(), status="prepared", nonce=nonce, original_array=target["original_array"],
                           shard=target["shard"], K=target["K"], parent_physical_job=job, accounting_identity=full_proof,
-                          command=recovery.template(target["original_command"], target["shard"], nonce))
+                          initial_hold=True, scheduling_exclusions=placement["nodes"], exclusion_policy_sha256=placement["policy_sha256"],
+                          command=recovery.template(target["original_command"], target["shard"], nonce, initial_hold=True))
             action_path = HOME / "submission_intents" / (nonce + ".json")
         else:
             action_path = HOME / "requeues" / f'{time.time_ns()}-{job}.json'
@@ -450,6 +498,7 @@ def cycle(targets, source, mutate=False):
     active = {job: info for job, info in snap["queued"].items() if info["state"] != "COMPLETING"}
     report = dict(at=now, complete_cases=complete, expected_cases=3600, completed_shards=sum(not row["missing_cases"] for row in evidence.values()),
                   queue=snap["queued"], alerts=alerts, actions=actions, mutation_enabled=mutate,
+                  scheduling_exclusion_updates=placement_updates,
                   payload_complete=complete == 3600 and not active,
                   resource_release_confirmed=not snap["queued"], freeze=FREEZE,
                   scientific_outcomes_not_consulted=True)
@@ -501,7 +550,22 @@ def main():
                         intent["status"] = intent["reconciliation"]["status"]
                         write(path, intent)
                 targets, source = registered()
-                report = cycle(targets, source, mutate=not args.once)
+                placement_alerts = []
+                if not args.once:
+                    for path in (HOME / "submission_intents").glob("*.json"):
+                        intent = read(path)
+                        if not intent.get("initial_hold"):
+                            continue
+                        rows = [row for row in recovery.ledger() if row["nonce"] == intent["nonce"]]
+                        if not rows:
+                            continue  # Unknown sbatch reply remains reserved, never resubmitted.
+                        physical = f'{rows[0]["job"]}_{rows[0]["shard"]}'
+                        with MUTATION:
+                            result = recovery.advance_held(intent, targets[physical], command, identity,
+                                lambda target: release_case_gate(target, source, targets))
+                        if result.get("alert"):
+                            placement_alerts.append(dict(job=physical, logical_job=intent["logical_job"], decision=result["status"]))
+                report = cycle(targets, source, mutate=not args.once, placement_alerts=placement_alerts)
                 health = auxiliary_health()
                 write(HOME / "auxiliary_health.json", dict(at=time.time(), **health))
                 scheduler_failures = 0
