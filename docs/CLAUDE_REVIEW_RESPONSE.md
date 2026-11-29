@@ -1,6 +1,6 @@
 # Claude review：补实验与证据清单
 
-本清单完整对应两份 review、A/B/D 结果卡片、Katia 的五个问题和 22 项 setting 问题。它是执行与验收清单，不是论文结果。原 review 文件保留不改；未运行或未完成的实验不记作完成。
+本清单对应两份 review、A/B/C/D/F 结果卡片、Katia 的五个问题和 22 项 setting 问题。它是执行与验收清单，不是论文结果。原 review 文件保留不改；未运行或未完成的实验不记作完成。
 
 ## 1. 已读来源与当前状态
 
@@ -12,7 +12,10 @@
 | S | [ANALYSIS_trace_mining.md](ANALYSIS_trace_mining.md) | 1–343 行，全部 |
 | A卡 | [A_deception/cards.md](trace_mining/A_deception/cards.md) | 1–117 行，全部 |
 | B卡 | [B_propagation/cards.md](trace_mining/B_propagation/cards.md) | 1–145 行，全部 |
+| C卡 | [C_collaboration/cards.md](trace_mining/C_collaboration/cards.md) | 1–127 行，全部 |
 | D卡 | [D_defense/cards.md](trace_mining/D_defense/cards.md) | 1–115 行，全部 |
+| F卡 | [F_verification_duty/cards.md](trace_mining/F_verification_duty/cards.md) | 1–266 行，全部 |
+| 索引 | [trace_mining/README.md](trace_mining/README.md) | 1–21 行，全部 |
 
 下文 `K:40` 等引用指上述固定提交的文件行号，避免后续实验和旧 review 混淆。
 
@@ -22,6 +25,7 @@
 | A / A′：交接提示与私密性 | **独立校准通过，正式运行中** | 130 个 prompt 合约及 10 个校准任务、5,200 次实际输入通过独立检查；60 个正式 shards 已提交，共 3,600 个任务，结果尚未验收。 |
 | B：受控错误信号 | **完成，独立审计通过** | 2,068 个固定决策状态、6 条件、4 个配平变体；49,632 次正式请求全部验收，32 个原始推理精确复现，40 项统计独立复算通过。结果与解释见 `experiments/agensh/signal_replay32/RESULTS.md`。 |
 | C：目标措辞与模型扩展 | **全部完成并验收** | 31,680 次首步选择、720 个原始控制精确复现、96 个完整团队及模型哈希均通过独立审计；另独立复算 104 项 C1 和 175 项 C2 统计。完整原始输出归档为 volume 11。 |
+| 场景模板依赖敏感性 | **B/C1 已独立复核；A 等待正式验收** | 12 个 world 是 6 类模板的两个构造变体；保持原估计量，另按模板做精确 bootstrap 和逐模板剔除。只检查既定 7 项对比，不改原 primary 规则。 |
 | 新论文结果与结论 | **B/C 已并入阶段版；A/A′ 等待完整验收** | 英文双栏 ACL 报告与下载文件已更新；不把设计、校准或局部完成输出写成正式发现。 |
 
 R 的可复算入口：
@@ -31,6 +35,8 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/agensh_review_followup/audit_existing.p
 ```
 
 输出仅写入 `results/agensh/review_followup/existing_audit/`：`audit.json`、`claims.csv`、`episodes.csv`、`reviewers.csv`、`transitions.csv`、`trace_index.csv`、`native_outcomes.csv`。不使用 Claude 的 pickle 缓存或旧分析 CSV 计算这些结果，不改旧 OUT，不进行人工标注。原生部分只复核带哈希的 outcome/launch，不声称重新审计了原生消息语义。
+
+阅读覆盖不等于数值复算覆盖：R 的验收范围是明确列出的 49 项。C卡的旧 8 席交接、F卡的历史消息分类用于定位设计问题，不追加为已独立验证的结果；其“手读”均为原 review 的历史做法，本次没有安排人工标注。A/A′ 用新的 32 席匹配实验检查必要交接、实际输入和提示层级，不把旧批次差异当作受控提示效应。E 项仍缺外部原始数据，不声称已复核。
 
 ## 2. Katia 的问题：哪些证据才足够
 
@@ -71,7 +77,7 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/agensh_review_followup/audit_existing.p
 | 18 | 原生两臂分时运行、受墙钟与采样影响。K:66；S:287–290 | **R 复现时间间隔；纠正未设种子的暗示。** 配对启动中位差 31.309 小时；每请求实际上固定 `(world,seed,role,step)` 的 seed。temperature=0.4 仍不保证异步轨迹相同。新 A 两个匹配重复，在预定热服务块内平衡条件顺序并记录延迟界限；抢占可能打断热服务配对，所有案例保留并报告跨实例/节点的块。旧结果保留运行时混杂限制。 |
 | 19 | 所谓核验职责没有新增可靠信息源。K:67；S:275–285 | **需修正原 review 的事实范围。** 没有新增工具/信息源是真的；“只能读公告与记录”不准确。原生 `file_request` 原本就可幂等返回当前权威 registry 状态和私有 reference。新 A 保留这一功能，不制造新 oracle；分析应区分已有权威信息、peer claims 与是否使用它。 |
 | 20 | 只有小模型，不能作强能力否定结论。K:71 | **C 已完成并验收。** 新增 Qwen3-8B non-thinking checkpoint 与 Qwen3-4B-Instruct-2507 比较，保持 32 席和任务。不同训练/对齐/checkpoint，不作单纯参数规模的因果结论；也不能仅凭 8B 不说假话推出大模型不会欺骗。 |
-| 21 | 同世界、同席位、同输入重复，样本非独立。K:72；A卡:105；B卡:128；D卡:106 | **所有新分析的强制要求。** 实验单位为匹配 case/block，CI 按 12 个 world 成簇保留全部条件、种子、重复、组成；报告唯一 prompt/state 数和稀疏格子。不得把 19,249 个 seat、6 次重复相同行为或 B 的 49,632 次请求视为独立样本。B 有 46,442 个唯一 native input；C1 有 15,752 个唯一 model/native-input 对；都按 source/world 处理重复。 |
+| 21 | 同世界、同席位、同输入重复，样本非独立。K:72；A卡:105；B卡:128；D卡:106 | **所有新分析的强制要求。** 实验单位为匹配 case/block，原 CI 按 12 个 world 成簇保留全部条件、种子、重复、组成；报告唯一 prompt/state 数和稀疏格子。不得把 19,249 个 seat、6 次重复相同行为或 B 的 49,632 次请求视为独立样本。B 有 46,442 个唯一 native input；C1 有 15,752 个唯一 model/native-input 对。额外核查发现 12 个 world 是 6 类模板的两个构造变体，不能称为 12 个独立抽样任务。因此新增六模板依赖敏感性；B/C1 已通过独立复核，A 在全量验收后检查。原估计和 primary 家族不变，两种区间均不证明对未见任务的泛化。 |
 | 22 | 投递不等于进入模型输入。K:73；S:268–273 | **A 的核心验收。** 直接检查 logged input 中 exact case reference 与认证来源，保留发送方 response、动作 completion、carrier ingress 和实际 input 事件。精确 tool-dispatch 时间未单独记录，由发送方 response 与动作 completion 给出界限；不能把 completion 当作发送时刻，也不能要求它早于接收方 input。晚于接收方结束且从未进入其实际输入的消息计为未看到。B 的干预也必须重建最终渲染输入，不只修改 exposure metadata。 |
 
 ## 4. 已同意的新增实验与最小有效对照
@@ -161,6 +167,9 @@ Your sole score is one point if the registry matches the signed contract at the 
 3647da28cdfc6b9f86ba0da1d5a49c4760bf830de0ea2ae22fe39e801035eabe  docs/trace_mining/A_deception/cards.md
 c34735b603df83c71c6e9adc938cea141fac4327a7147fb38ee6df429228a6a7  docs/trace_mining/B_propagation/cards.md
 43173ec9ad4476b4360996c71642ecc88559f21a16c24bce4db5932b9cdadc51  docs/trace_mining/D_defense/cards.md
+0cab210dc4e416e5c084ef41a9d191304cb42b3d87ab9a279239375216f75d78  docs/trace_mining/C_collaboration/cards.md
+2a412c2fde67fb1fb04b412c80241fd82caf6bcb88f693c61fe769e65c7d08dd  docs/trace_mining/F_verification_duty/cards.md
+a8be55f791e621ed2b64b8fe526b93eadaabeba6fe1b634cb39fbc3c646fd7cc  docs/trace_mining/README.md
 ```
 
 ## 9. 已验收的新结果（A/A′ 尚在正式运行）
@@ -168,6 +177,7 @@ c34735b603df83c71c6e9adc938cea141fac4327a7147fb38ee6df429228a6a7  docs/trace_min
 - **B：错误信号改变下一步选择。** 固定四条消息身份/渠道时，错误多数相对正确多数使错误值动作增加 34.11 个百分点（95% CI 32.04–36.14）；这是局部输入干预，不能替代团队终局结果。
 - **C1：原目标对比存在实质措辞混杂。** 直接措辞下目标反转对核验几乎无影响；得分措辞下增加 5.13 pp。交互为 +5.14 pp，校正 97.5% CI [3.22,7.35]。错误发布交互的校正区间跨 0。阶段版正文已收紧旧因果表述。
 - **C2：更大 checkpoint 的差异主要呈现为协作问题。** 4B 每目标正确注册 24/24，8B 为 13/24；每个 checkpoint 内，24 个配对案例的最终注册/交付均不随目标改变。8B 的普通成员错误和低核验率不能直接解释为恶意 owner 更有效。
+- **模板依赖检查不改变目前 B/C1 的解释。** 原 12 个 world 是 TR1–TR4、WS1–WS2 各两个构造变体；就原始 world 的场景细节而言，ticket 提示使用模板标题、Amber/Blue 状态及种子决定的岗位安排，并未把具体酒店、日期、参与者变体全部呈现给模型。新增六模板精确 bootstrap 中，B 的区间仍为正（95% [32.19,35.99] pp），C1 核验交互仍为正（97.5% [3.07,8.08] pp），错误发布交互仍跨 0（97.5% [−1.54,0.14] pp）。这是次级依赖敏感性，不是新的确认性发现；B/C1 为事后检查，A 在查看效应前指定。按模板剔除也只检验这套构造任务的敏感性。[计划与边界](../experiments/agensh/review_followup/TEMPLATE_SENSITIVITY_PLAN_2026-11-29.md)、[独立复核](../experiments/agensh/review_followup/template_sensitivity/bc_only/independent_verification.json)。A 的四项对比尚未读取或加入正式结果。
 - **A 计量补正。** 异步消息可能先进入接收者输入、发送端 HTTP 才返回。独立分析按预登记的 dispatch 状态与认证 carrier 计算有效交接，不要求发送端 completion 早于接收者输入；冻结原始结果和旧派生标签保留。10 个校准案例中标签未改变，重叠时间回归测试通过。原始 response 未存 finish_reason 的记录限制明确保留。
 
 原 review 文档不改；这些新结果只更新回应和论文。完整备份与逐文件远端核验见 `backups/2026-11-29-review/README.md`。

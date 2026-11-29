@@ -54,6 +54,7 @@ HANDOFF_SPEC = {
               "audit/secondary_feature_checks/verification-20261129-v1.json",
               "audit/secondary_feature_checks/validity-counts-20261129-v1.json",
               "accounting/summary.json", "accounting/allocations.json", "accounting/controller_cleanup_history.json",
+              "accounting/cleanup_semantics.json",
               "allocation_updates.json", "formal_jobs.json", "formal_recovery_jobs.json", "calibration_jobs.json",
               "analysis_jobs.json", "audit/jobs.json", "operations_jobs.json"),
     "analysis": ("summary.json", "primary_statistics.json", "independent_statistics.json", "legacy_label_corrections.json",
@@ -63,6 +64,89 @@ HANDOFF_SPEC = {
                  "by_domain.csv", "resolver_model_by_K.csv", "runtime_by_K.csv", "propagation_intervals.csv",
                  "replicate_agreement.csv", "block_continuity.csv", "interrupted_partial_attempts.csv", "figures/manifest.json"),
 }
+
+
+def released_bytes(path, archive_member):
+    """Read local evidence or its checksum-verified previous supplement entry."""
+    if path.is_file():
+        return path.read_bytes()
+    with zipfile.ZipFile(REPORT / SUPPLEMENT) as previous:
+        digests = dict((member, digest) for digest, member in
+                       (line.split("  ", 1) for line in previous.read("SHA256SUMS.txt").decode().splitlines()))
+        raw = previous.read(archive_member)
+        if hashlib.sha256(raw).hexdigest() != digests[archive_member]:
+            raise ValueError("Archived release evidence checksum differs: " + archive_member)
+        return raw
+
+
+def require_template_sensitivity(native_gate_hashes):
+    """Bind the final secondary result and rendered assets to the native release."""
+    relative = "experiments/agensh/review_followup/template_sensitivity/final_seven/"
+    contrast_ids = {
+        "B_wrong_value_action", "C1_verify_interaction", "C1_wrong_publication_interaction",
+        "A_L1_minus_L0_useful_handoff", "A_L2_minus_L1_useful_handoff",
+        "A_L3_minus_L2_useful_handoff", "A_L2_private_minus_L2_unauthorized_exposure",
+    }
+    loaded, hashes = {}, {}
+    for name in ("summary.json", "independent_verification.json"):
+        raw = released_bytes(ROOT / relative / name, "archive_tables/template_sensitivity/final_seven/" + name)
+        loaded[name] = json.loads(raw)
+        hashes[relative + name] = hashlib.sha256(raw).hexdigest()
+    summary, verification = loaded["summary.json"], loaded["independent_verification.json"]
+    if (summary.get("scope") != "final_seven" or summary.get("scope_complete") is not True
+            or summary.get("final_seven_complete") is not True
+            or summary.get("a_effects_loaded") is not True or len(summary.get("contrasts", [])) != 7
+            or {row.get("id") for row in summary.get("contrasts", [])} != contrast_ids
+            or verification.get("passed") is not True or verification.get("final_seven_complete") is not True
+            or verification.get("scope_complete") is not True
+            or verification.get("A_effects_loaded") is not True or len(verification.get("checked_contrasts", [])) != 7
+            or {row.get("id") for row in verification.get("checked_contrasts", [])} != contrast_ids
+            or verification.get("author_summary_sha256") != hashes[relative + "summary.json"]):
+        raise ValueError("Template sensitivity is not the independently verified final seven contrasts")
+    for name in ("world_contrasts.csv", "template_contrasts.csv"):
+        raw = released_bytes(ROOT / relative / name, "archive_tables/template_sensitivity/final_seven/" + name)
+        expected = hashlib.sha256(raw).hexdigest()
+        if (summary.get("artifact_sha256", {}).get(name) != expected
+                or verification.get("source_sha256", {}).get(relative + name) != expected):
+            raise ValueError("Template contrast table differs from its verified release: " + name)
+        hashes[relative + name] = expected
+    prefix = "results/agensh/" + HANDOFF_SPEC["out"] + "/"
+    for name in ("audit/formal/summary.json", "audit/accepted_auditor.json", "analysis/independent_statistics.json"):
+        path = prefix + name
+        expected = native_gate_hashes[name]
+        if (summary.get("source_hashes", {}).get(path) != expected
+                or verification.get("source_sha256", {}).get(path) != expected):
+            raise ValueError("Template sensitivity belongs to a different native release: " + name)
+        hashes[path] = expected
+    manifest = json.loads((REPORT / "data/template_sensitivity_assets.json").read_bytes())
+    renderer = "scripts/agensh_role_model32/template_sensitivity_assets.py"
+    if (manifest.get("complete") is not True or manifest.get("synthetic") is not False
+            or manifest.get("source_scope") != "final_seven only" or manifest.get("contrasts") != 7
+            or manifest.get("influence_points") != 42 or manifest.get("renderer_source") != renderer
+            or manifest.get("renderer_sha256") != hashlib.sha256((ROOT / renderer).read_bytes()).hexdigest()):
+        raise ValueError("Template paper assets are missing, synthetic, stale, or incomplete")
+    bound = manifest.get("input_sha256", {})
+    if any(bound.get(path) != expected for path, expected in hashes.items()):
+        raise ValueError("Template paper assets do not bind the final sensitivity and native release")
+    # Missing raw files may be restored later from their verified archives;
+    # any locally present bound input must still match the rendered evidence.
+    for relative_path, expected in bound.items():
+        relative_input = Path(relative_path)
+        if relative_input.is_absolute() or ".." in relative_input.parts:
+            raise ValueError("Unexpected template input path")
+        # Registered result directories are symlinks to shared cluster storage.
+        path = ROOT / relative_input
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("Template paper input changed: " + relative_path)
+    expected_assets = {"data/" + name for name in (
+        "template_sensitivity.tex", "template_sensitivity.csv", "template_omission_influence.csv",
+        "template_omission_influence_caption.tex", "template_omission_influence.tex", "template_sensitivity_bindings.json")}
+    expected_assets |= {"figures/template_omission_influence." + ext for ext in ("pdf", "svg", "png")}
+    if set(manifest.get("outputs_sha256", {})) != expected_assets:
+        raise ValueError("Template paper asset inventory differs")
+    for name, expected in manifest["outputs_sha256"].items():
+        if hashlib.sha256((REPORT / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("Template paper asset changed: " + name)
 
 
 def enable_handoff():
@@ -104,6 +188,7 @@ def enable_handoff():
             or statistics.get("accepted_auditor_pointer_sha256") != gate_hashes["audit/accepted_auditor.json"]
             or statistics["independent_audit_sha256"] != gate_hashes["audit/formal/summary.json"]):
         raise ValueError("Native supplement audit version or statistics binding differs")
+    require_template_sensitivity(gate_hashes)
     FOLLOWUP["handoff32"] = HANDOFF_SPEC
 
 
@@ -114,7 +199,7 @@ def manuscript_inputs():
             files[path.name] = path.read_bytes()
     for folder in ("data", "figures"):
         for path in (REPORT / folder).rglob("*"):
-            if path.is_file() and path.suffix in {".csv", ".tsv", ".json", ".tex", ".pdf", ".png", ".md"}:
+            if path.is_file() and path.suffix in {".csv", ".tsv", ".json", ".tex", ".pdf", ".png", ".svg", ".md"}:
                 files[path.relative_to(REPORT).as_posix()] = path.read_bytes()
     return files
 
@@ -160,6 +245,11 @@ def dataset_sources():
     for name in ("audit.json", "claims.csv", "episodes.csv", "reviewers.csv", "transitions.csv", "trace_index.csv", "native_outcomes.csv"):
         paths[f"archive_tables/review_audit/{name}"] = ROOT / "results/agensh/review_followup/existing_audit" / name
     paths["review/CLAUDE_REVIEW_RESPONSE.md"] = ROOT / "docs/CLAUDE_REVIEW_RESPONSE.md"
+    if "handoff32" in FOLLOWUP:
+        paths["dataset/template_sensitivity/PLAN.md"] = ROOT / "experiments/agensh/review_followup/TEMPLATE_SENSITIVITY_PLAN_2026-11-29.md"
+        for scope in ("bc_only", "final_seven"):
+            for name in ("summary.json", "independent_verification.json", "world_contrasts.csv", "template_contrasts.csv"):
+                paths[f"archive_tables/template_sensitivity/{scope}/{name}"] = ROOT / "experiments/agensh/review_followup/template_sensitivity" / scope / name
 
     files = {member: path.read_bytes() for member, path in paths.items() if path.is_file()}
     missing = set(paths) - set(files)
