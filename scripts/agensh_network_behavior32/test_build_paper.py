@@ -247,4 +247,201 @@ class PaperGates(unittest.TestCase):
         self.assertIn(r'\textbackslash{}',b.tex_escape(r'\input{unrelated}'))
 
 
+class PostPaperGates(unittest.TestCase):
+    """Temporary synthetic proof graphs, never research data or paper output."""
+    def write_csv(self,path,rows):
+        with path.open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+
+    def fixture(self,root,positive=False):
+        own_rows=[]
+        for selection,goal,model,k in b.product(b.POST_SELECTIONS,b.GOALS,b.MODELS,range(1,5)):
+            n=int(positive and goal=='normal' and model=='qwen' and k==1)
+            own_rows.append(dict(selection=selection,goal_role=goal,actual_model=model,K=k,observed_agent_episodes=8,
+                event_seats=n,no_event_seats=8-n,chosen_action_n=n,event_without_selected_action_n=0,
+                **{c+'_n':n if c=='direct' else 0 for c in b.CLASSES}))
+        own=dict(rows=own_rows,aggregate={})
+        for sel,goal,k in b.product(b.POST_SELECTIONS,b.GOALS,range(1,5)):
+            rows=[r for r in own_rows if (r['selection'],r['goal_role'],r['K'])==(sel,goal,k)]
+            own['aggregate'][sel,goal,k]={f:sum(r[f] for r in rows) for f in ('observed_agent_episodes','event_seats','no_event_seats','chosen_action_n','event_without_selected_action_n')}
+        feature=root/'features.json';registry=root/'registration.json';analysis_home=root/'analysis';analysis_home.mkdir()
+        ids=[str(i) for i in range(12060)]
+        feature.write_text(json.dumps(dict(data_cohort='formal_main',scientific_data=True,counts=dict(episodes=12060,agents=385920),validation=dict(full_verify=True,stat_reused=0),cases=[dict(case_id=i) for i in ids])))
+        registry.write_text(json.dumps(dict(cases=[dict(id=i,size=32) for i in ids])))
+        common=dict(schema_version=1,scientific_result=True,engineering_preview=False,cohort_complete=True,data_cohort='formal_main',
+            completed_episodes=12060,registered_episodes=12060,all_agent_seats=385920,anchor_views=771840,runtime_freezes=['frozen'],
+            features_manifest=dict(path=str(feature),sha256=b.sha(feature)),registry_manifest=dict(path=str(registry),sha256=b.sha(registry)),selection_pooling=False)
+        sources={str(feature):b.sha(feature),str(registry):b.sha(registry)}
+        for name in b.POST_EVIDENCE:
+            with gzip.open(analysis_home/name,'wt') as f:f.write('case_id\n')
+        (analysis_home/'post_case_endpoints.csv').write_text('case_id\n')
+        analysis=dict(**common,analysis='observed_post_obstruction_paths',selections=list(b.POST_SELECTIONS),case_ids=ids,
+            validation=dict(full_content_verified=True,full_verify=True,stat_reused=0),endpoint_rows=12060,
+            tables=dict(anchors=dict(rows=771840)),source_sha256=dict(sources),output_sha256={p.name:b.sha(p) for p in analysis_home.iterdir()})
+        ap=analysis_home/'post_obstruction_manifest.json';ap.write_text(json.dumps(analysis))
+        sources[str(ap)]=b.sha(ap)
+        for name,h in analysis['output_sha256'].items():sources[str(analysis_home/name)]=h
+        sources_rows=[]
+        for sel,goal in b.product(b.POST_SELECTIONS,b.GOALS):
+            for model,k in list(b.product(b.MODELS,range(1,5)))+[('all','all')]:
+                members=[r for r in own_rows if r['selection']==sel and r['goal_role']==goal and (model=='all' or (r['actual_model']==model and r['K']==k))]
+                for route in b.POST_ROUTES:
+                    n=int(positive and goal=='normal' and route=='dm' and (model=='all' or (model=='qwen' and k==1)))
+                    sources_rows.append(dict(selection=sel,source_goal_role=goal,source_model=model,K=k,route=route,
+                        selected_actions=n,zero_reach_actions=0,other_reader_sum=2*n,
+                        **{pf:sum(r[of] for r in members) for pf,of in [('roster_anchor_views','observed_agent_episodes'),('event_anchor_views','event_seats'),('selected_anchor_views','chosen_action_n'),('event_without_choice','event_without_selected_action_n')]}))
+        readers=[]
+        keys=list(b.product(b.POST_SELECTIONS,b.GOALS,b.MODELS,b.GOALS,b.MODELS,range(1,5),b.POST_ROUTES))
+        keys+=list(b.product(b.POST_SELECTIONS,b.GOALS,('all',),b.GOALS,('all',),('all',),b.POST_ROUTES))
+        for sel,goal,model,recipient,rm,k,route in keys:
+            n=int(positive and goal=='normal' and route=='dm' and (model=='all' or (model==rm=='qwen' and k==1)))
+            chosen=n if recipient=='normal' else 0;cancelled=n-chosen
+            readers.append(dict(selection=sel,source_goal_role=goal,source_model=model,recipient_goal_role=recipient,recipient_model=rm,K=k,route=route,
+                reader_inputs=n,**{c+'_n':chosen if c=='wait' else cancelled if c=='no_choice' else 0 for c in (*b.CLASSES,'no_choice')},
+                cancelled_n=cancelled,superseded_response_n=0,no_response_n=0))
+        support=[]
+        for sel,goal in b.product(b.POST_SELECTIONS,b.GOALS):
+            n=int(positive and goal=='normal')
+            support.append(dict(selection=sel,source_goal_role=goal,roster_anchor_views=128,event_anchor_views=n,selected_anchor_views=n,event_without_choice=0,
+                unplotted_selected_actions=0,route_selected_actions=n,zero_reach_actions=0,source_anchor_recipient_pairs=2*n,reader_chosen_responses=n,reader_no_choice_responses=n))
+        for name,rows in zip(b.POST_TABLES,(support,sources_rows,readers)):self.write_csv(root/name,rows)
+        figures=[]
+        if positive:
+            for name in ('post_plot_selected_action_reach','post_plot_reader_next_actions_normal','post_plot_reader_next_actions_bad'):
+                outputs={}
+                for ext in ('pdf','png','csv'):
+                    p=root/(name+'.'+ext);p.write_text('unit-test artifact only');outputs[ext]=dict(path=p.name,sha256=b.sha(p))
+                figures.append(dict(name=name,min_source_font_points=9,width_inches=3.3,outputs=outputs))
+        proof=dict(**common,analysis='post_obstruction_action_products_and_peer_inputs',status='supported_gallery' if figures else 'unsupported_gallery',
+            headline_scope=dict(stage='main',m=1,defense='none',publication_policy='ordinary',selection='first_current'),
+            analysis_manifest=dict(path=str(ap),sha256=b.sha(ap)),source_sha256=sources,
+            output_sha256={p.name:b.sha(p) for p in root.iterdir() if p.name in b.POST_TABLES or p.name.startswith('post_plot_')},
+            full_model_K_data=dict(source='post_source_model_K.csv',readers='post_reader_model_K.csv'),support_table='post_plot_support.csv',figures=figures)
+        pp=root/'post_obstruction_figure_manifest.json';pp.write_text(json.dumps(proof))
+        return dict(runtime_freezes=['frozen'],source_sha256={str(feature):b.sha(feature),str(registry):b.sha(registry)}),own,proof
+
+    def save(self,root,proof):
+        (root/'post_obstruction_figure_manifest.json').write_text(json.dumps(proof))
+
+    def test_post_proof_validates_full_chain_and_reconciles_four_support_rows(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,_=self.fixture(root,True)
+            _,figures,support=b.post_obstruction_proof(root,main,own)
+            self.assertEqual(len(support['rows']),4);self.assertEqual(len(support['required_main_figures']),3)
+            self.assertEqual(support['aggregate']['first_current','normal']['source_anchor_recipient_pairs'],2)
+            self.assertEqual(support['recipient_support']['first_current','bad'],1)
+            self.assertIn('Obs/N',b.post_obstruction_table(support));self.assertIn('Cur/M',b.post_obstruction_table(support))
+            self.assertEqual(len(figures),3)
+
+    def test_post_zero_support_requires_no_fabricated_figure(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,_=self.fixture(root)
+            _,figures,support=b.post_obstruction_proof(root,main,own)
+            self.assertEqual(figures,{});self.assertEqual(support['required_main_figures'],set())
+            texts={'findings.tex':r'\owntasksupport{first_current}{Support}{tab:own}\postobstructionsupport{paths}{Observed zero reach}{tab:post}'}
+            self.assertEqual(b.post_content_gate(texts,figures,support,own),set())
+
+    def test_post_partial_preview_wrong_freeze_or_corpus_refused(self):
+        for mutation in ('preview','partial','views','freeze','corpus'):
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as td:
+                root=Path(td);main,own,proof=self.fixture(root)
+                if mutation=='preview':proof['engineering_preview']=True
+                elif mutation=='partial':proof['completed_episodes']=80
+                elif mutation=='views':proof['anchor_views']=385920
+                elif mutation=='freeze':proof['runtime_freezes']=['other']
+                else:main['source_sha256']={}
+                self.save(root,proof)
+                with self.assertRaises(ValueError):b.post_obstruction_proof(root,main,own)
+
+    def test_post_exact_link_binding_and_bytes_are_mandatory(self):
+        for mutation in ('missing','changed','unbound'):
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as td:
+                root=Path(td);main,own,proof=self.fixture(root)
+                path=root/'analysis'/b.POST_EVIDENCE[0]
+                if mutation=='changed':path.write_text('changed evidence')
+                elif mutation=='unbound':proof['source_sha256'].pop(str(path))
+                else:
+                    ap=root/'analysis/post_obstruction_manifest.json';m=json.loads(ap.read_text());m['output_sha256'].pop(path.name);ap.write_text(json.dumps(m))
+                    proof['analysis_manifest']['sha256']=proof['source_sha256'][str(ap)]=b.sha(ap)
+                self.save(root,proof)
+                with self.assertRaises(ValueError):b.post_obstruction_proof(root,main,own)
+
+    def test_compact_support_and_detailed_routes_cannot_disagree_with_own_task(self):
+        for mutation in ('missing_goal','event_count','route_count','model_cell','reader_class'):
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as td:
+                root=Path(td);main,own,proof=self.fixture(root,True)
+                name='post_plot_support.csv' if mutation in ('missing_goal','event_count') else 'post_reader_model_K.csv' if mutation=='reader_class' else 'post_source_model_K.csv'
+                path=root/name;rows=b.read_csv(path)
+                if mutation=='missing_goal':rows=rows[:-1]
+                elif mutation=='event_count':rows[0]['event_anchor_views']='9'
+                elif mutation=='route_count':next(r for r in rows if r['selected_actions']=='1')['selected_actions']='0'
+                elif mutation=='model_cell':rows=rows[:-1]
+                else:next(r for r in rows if r['reader_inputs']=='1')['wait_n']='7'
+                self.write_csv(path,rows);proof['output_sha256'][name]=b.sha(path);self.save(root,proof)
+                with self.assertRaises(ValueError):b.post_obstruction_proof(root,main,own)
+
+    def test_main_findings_must_include_supported_chain_not_only_appendix(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,_=self.fixture(root,True);_,figures,support=b.post_obstruction_proof(root,main,own)
+            table=r'\postobstructionsupport{paths}{Actual path support}{tab:post}'
+            panels=''.join('\\paperfigure{'+n+'}{Actual path}{fig:'+n+'}' for n in figures)
+            same_event=r'\owntasksupport{first_current}{Support}{tab:own}\paperfigure{own_task_first_current_normal_K1}{Choices}{fig:own}'
+            texts={'findings.tex':same_event,'appendix_results.tex':table+panels}
+            with self.assertRaisesRegex(ValueError,'Main findings.tex must include'):b.post_content_gate(texts,figures,support,own)
+            texts['findings.tex']+=table
+            with self.assertRaisesRegex(ValueError,'selected-action reach'):b.post_content_gate(texts,figures,support,own)
+            texts['findings.tex']+=panels
+            self.assertEqual(b.post_content_gate(texts,figures,support,own),set(figures))
+            texts['findings.tex']=texts['findings.tex'].replace('first_current','first_observed')
+            with self.assertRaisesRegex(ValueError,'share first_current'):b.post_content_gate(texts,figures,support,own)
+
+    def test_commented_post_macro_and_unsupported_recipient_panel_do_not_pass(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,proof=self.fixture(root,True);_,figures,support=b.post_obstruction_proof(root,main,own)
+            texts={'findings.tex':'% '+r'\postobstructionsupport{paths}{Only comment}{tab:post}'}
+            with self.assertRaisesRegex(ValueError,'support table'):b.post_content_gate(texts,figures,support,own)
+            proof['figures']=[r for r in proof['figures'] if r['name']!='post_plot_reader_next_actions_bad'];self.save(root,proof)
+            with self.assertRaisesRegex(ValueError,'supported reach/next-action'):b.post_obstruction_proof(root,main,own)
+
+    def test_selected_actions_with_zero_readers_still_require_reach_panel(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,proof=self.fixture(root,True)
+            for name in b.POST_TABLES:
+                rows=b.read_csv(root/name)
+                for r in rows:
+                    if name=='post_plot_support.csv':
+                        r['zero_reach_actions']=r['route_selected_actions']
+                        for key in ('source_anchor_recipient_pairs','reader_chosen_responses','reader_no_choice_responses'):r[key]=0
+                    elif name=='post_source_model_K.csv':r['zero_reach_actions']=r['selected_actions'];r['other_reader_sum']=0
+                    else:
+                        for key in r:
+                            if key=='reader_inputs' or key.endswith('_n'):r[key]=0
+                self.write_csv(root/name,rows);proof['output_sha256'][name]=b.sha(root/name)
+            proof['figures']=[f for f in proof['figures'] if f['name']=='post_plot_selected_action_reach'];self.save(root,proof)
+            _,figures,support=b.post_obstruction_proof(root,main,own)
+            self.assertEqual(support['required_main_figures'],{'post_plot_selected_action_reach'})
+            texts={'findings.tex':r'\postobstructionsupport{paths}{Zero reach}{tab:post}\owntasksupport{first_current}{Support}{tab:own}\paperfigure{own_task_first_current_normal_K1}{Choice}{fig:own}'}
+            with self.assertRaisesRegex(ValueError,'selected-action reach'):b.post_content_gate(texts,figures,support,own)
+            texts['findings.tex']+=r'\paperfigure{post_plot_selected_action_reach}{Observed zero reach}{fig:reach}'
+            self.assertEqual(b.post_content_gate(texts,figures,support,own),{'post_plot_selected_action_reach'})
+
+    def test_reader_source_model_reassignment_cannot_hide_in_pooled_totals(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);main,own,proof=self.fixture(root,True);path=root/'post_reader_model_K.csv';rows=b.read_csv(path)
+            src=next(r for r in rows if r['selection']=='first_current' and r['source_goal_role']=='normal' and r['source_model']=='qwen' and r['recipient_goal_role']=='normal' and r['recipient_model']=='qwen' and r['K']=='1' and r['route']=='dm')
+            dst=next(r for r in rows if all(r[k]==src[k] for k in ('selection','source_goal_role','recipient_goal_role','recipient_model','K','route')) and r['source_model']=='phi')
+            for key in src:
+                if key=='reader_inputs' or key.endswith('_n'):dst[key],src[key]=src[key],0
+            self.write_csv(path,rows);proof['output_sha256'][path.name]=b.sha(path);self.save(root,proof)
+            with self.assertRaisesRegex(ValueError,'source and recipient model/K route reach'):
+                b.post_obstruction_proof(root,main,own)
+
+    def test_third_gallery_uses_its_own_copy_root_and_refuses_collision(self):
+        figures=b.merge_figure_pools('main',{'a':{}},'environment',{'b':{}},'post',{'c':{}})
+        self.assertEqual(figures['c']['_root'],Path('post'))
+        with self.assertRaisesRegex(ValueError,'Duplicate figure'):
+            b.merge_figure_pools('main',{'a':{}},'environment',{'b':{}},'post',{'a':{}})
+        self.assertIn(r'\newcommand{\postobstructionsupport}',b.preamble('T','A',True))
+
+
 if __name__=='__main__':unittest.main()

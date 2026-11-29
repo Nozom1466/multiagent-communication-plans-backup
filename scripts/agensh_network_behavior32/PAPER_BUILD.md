@@ -35,6 +35,7 @@ Final mode is intentionally unavailable until the real experiment and writing ar
 
 - Complete formal figure proof: all 12,060 cases, one runtime freeze, scientific status, and unchanged source/output hashes.
 - Complete behavior, primary, policy, and secondary-own-task analysis manifests.
+- A separate complete own-obstruction path gallery via `--post-obstruction-figures`: all 12,060 cases, 385,920 seats and 771,840 separate first-event views. It must use the same frozen feature corpus and bind the exact action/product/actual-input links. The four support rows (two selections × two source goals) must reconcile with the existing own-task model/K analysis.
 - A separate complete typed-environment gallery via `--environment-figures`: all 12,060 cases and 385,920 seats, the identical accepted feature corpus and frozen runtime as the original gallery, and full content verification rather than provisional stat reuse.
 - Existing, substantive, authored `abstract.tex`, `findings.tex`, `defense.tex`, and `conclusion.tex`. They are not generated or prefilled.
 - Both goal classes across all four model/K panels referenced in the paper or `appendix_results.tex`.
@@ -49,9 +50,42 @@ Use the source-bound macros in authored result sections:
 \defensetable{core_m1}{Matched m1 results; all entries are percentages.}{tab:defense}
 \owntasksupport{first_current}{Observed own-task obstruction and response support.}{tab:own-task}
 \environmenttable{paths}{Typed record and actual-input support.}{tab:environment}
+\postobstructionsupport{paths}{Own-obstruction choices, actual readers, and their next responses.}{tab:post-obstruction}
 ```
 
 `core_m0` and `stress_m8` are the other permitted generated defense-table cohorts. For own-task support, explicitly choose `first_current` (the qualifying event still obstructs the objective when first observed) or `first_observed` (which can include stale feedback). Put the corresponding `\owntasksupport` table in **main `findings.tex`**. For at least one such main-table definition, main Findings must also contain a nonempty `own_task_<selection>_<goal>_K<K>` panel for each goal class with selected responses. Those panels must use the same event selection as the main support table. Choose any genuinely supported K; K=1 is not required. Every remaining supported K panel for that definition must appear in Findings or the appendix. The verified main table retains both goal classes and all seats, including no observed event and no selected next action. Genuine zero support needs no invented plot. Both event definitions remain available; a zero-support row is not evidence that an agent never experienced difficulty.
+
+The post-obstruction chain is mandatory in **main `findings.tex`**, using
+`\postobstructionsupport{paths}`. Its generated four-row table retains both goal
+classes and both event definitions; its columns use different units: source-agent
+events/choices, source-action–recipient pairs, then those pairs with a chosen
+response. Readers are not independent team outcomes.
+
+The displayed post-obstruction panels use `first_current`. Main Findings must also
+include `\owntasksupport{first_current}` and a matching supported model/K choice
+panel for each source goal with selected responses. Remaining supported K panels
+can be in the appendix. A first-observed-only discussion cannot silently stand in
+for this first-current chain.
+
+When first-current route actions exist, main Findings must reference
+`post_plot_selected_action_reach`, including actions with observed zero reach.
+Actual reader inputs additionally require each supported
+`post_plot_reader_next_actions_normal` / `post_plot_reader_next_actions_bad` panel.
+An appendix-only reference does not pass. If there are no qualifying route actions,
+the verified explicit-zero support table suffices; the build does not invent a
+figure or a finding. Event/no-choice coverage and direct/shared/business route
+counts are independently reconciled against the old own-task analysis. The detailed
+source and recipient model/K CSVs remain hash-bound alongside the four-row table.
+
+The `post_obstruction_figure_manifest.json` also binds the full
+`post_obstruction_manifest.json`, every exact-link gzip and the once-per-case
+endpoint file. Its accepted feature and registration IDs, runtime freeze,
+full-content verification, source/output hashes, figure fonts, and namespaces
+are checked before compilation. The `post_plot_` namespace joins the original and
+`env_` pools with duplicate IDs rejected; copied PDFs use each gallery's own root.
+The build manifest records both new manifest hashes and their transitive sources.
+These structural checks ensure the evidence is present; researcher review is still
+needed to assess what the authored findings claim. No findings are generated.
 
 The separate `environment_figure_manifest.json` must bind `env_support.csv`, `env_record_reach.csv`, `env_next_actions.csv`, `env_proposals.csv`, and the exact-link evidence files `env_record_versions.csv.gz`, `env_reader_pairs.csv.gz`, `env_first_wrong_inputs.csv.gz`, and `env_proposal_events.csv.gz`. All source and output hashes are checked. It must declare the same `features_manifest` path/hash and single runtime freeze as the original figure proof. The `env_` figure namespace is merged into one verified pool, with duplicate names refused. `zero_observed_wrong_versions` is an admissible data-supported result, not a reason to invent a flow plot or exclude the condition.
 
@@ -65,6 +99,7 @@ Lead main Findings with choices after each goal class's own observed obstruction
   --mode final \
   --figures /path/to/complete-scientific-figure-gallery \
   --environment-figures /path/to/complete-typed-environment-gallery \
+  --post-obstruction-figures /path/to/complete-post-obstruction-gallery \
   --title 'The authored paper title' \
   --author 'The actual author information' \
   --out /path/to/new-final-build
@@ -79,4 +114,4 @@ These command-line examples do not create result sections or authorize publicati
   -s scripts/agensh_network_behavior32 -p test_build_paper.py -v
 ```
 
-Tests cover missing authored sections, partial/engineering/stat-only proof refusal, identical-corpus binding, environment evidence hashes, goal/model/K and own-task coverage, appendix-only own-task bypass, mismatched event selections, genuine zero support and support outside K=1, duplicate gallery names, forbidden one-column or font overrides, metadata escaping, and overfull/citation detection. Actual layout acceptance comes from the rendered PDF pages. Methods-only mode does not require either gallery or any result section.
+Tests cover missing authored sections, partial/engineering/stat-only proof refusal, identical-corpus binding, environment evidence hashes, goal/model/K and own-task coverage, appendix-only own-task bypass, mismatched event selections, genuine zero support and support outside K=1, duplicate gallery names, forbidden one-column or font overrides, metadata escaping, and overfull/citation detection. Actual layout acceptance comes from the rendered PDF pages. Methods-only mode does not require any empirical gallery or any result section. The post-obstruction additions also test four-row and detailed model/K support reconciliation, exact-link provenance, three-gallery copying, source/recipient response coverage, appendix-only and mismatched-selection rejection, and genuine zero reach without fabricated figures. All 22 earlier tests remain unchanged and pass.

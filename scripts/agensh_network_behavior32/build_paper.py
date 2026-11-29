@@ -9,6 +9,7 @@ import argparse
 import csv
 import hashlib
 import json
+from itertools import product
 import os
 from pathlib import Path
 import re
@@ -28,6 +29,11 @@ MODELS=('qwen','phi','granite','smol')
 CLASSES=('direct','shared','business','observation','wait','end','invalid')
 ENV_TABLES=('env_support.csv','env_record_reach.csv','env_next_actions.csv','env_proposals.csv')
 ENV_EVIDENCE=('env_record_versions.csv.gz','env_reader_pairs.csv.gz','env_first_wrong_inputs.csv.gz','env_proposal_events.csv.gz')
+POST_SELECTIONS=('first_observed','first_current')
+POST_ROUTES=('dm','group','board','card','task')
+POST_TABLES=('post_plot_support.csv','post_source_model_K.csv','post_reader_model_K.csv')
+POST_EVIDENCE=tuple('post_'+name+'.csv.gz' for name in ('anchors','publications','publication_inputs','records',
+    'record_inputs','proposals','proposal_inputs','proposal_commits','anchor_readers','target_lifespans'))
 
 
 def require(ok,message):
@@ -209,10 +215,206 @@ def environment_proof(root,main_proof):
     return proof,figures,dict(rows=rows,aggregate=aggregate,path=root/'env_support.csv',manifest=path)
 
 
-def merge_figure_pools(main_root,main_figures,environment_root,environment_figures):
-    require(not(set(main_figures)&set(environment_figures)),'Duplicate figure name across main and environment galleries')
-    return {**{name:dict(item,_root=Path(main_root)) for name,item in main_figures.items()},
-            **{name:dict(item,_root=Path(environment_root)) for name,item in environment_figures.items()}}
+def post_obstruction_proof(root,main_proof,own_task):
+    """Check the complete event/action/product/input chain and its denominators."""
+    root=Path(root);path=root/'post_obstruction_figure_manifest.json';proof=json_read(path)
+    require(proof.get('schema_version')==1 and proof.get('analysis')=='post_obstruction_action_products_and_peer_inputs',
+            'Unknown post-obstruction figure schema')
+    require(proof.get('scientific_result') is True and proof.get('engineering_preview') is False,
+            'Final paper requires scientific post-obstruction figures, not engineering previews')
+    def full(meta):
+        require(meta.get('data_cohort')=='formal_main' and meta.get('cohort_complete') is True
+                and meta.get('completed_episodes')==meta.get('registered_episodes')==12060
+                and meta.get('all_agent_seats')==385920 and meta.get('anchor_views')==771840,
+                'Post-obstruction evidence requires all 12,060 cases, 32 seats and both event selections')
+        require(meta.get('runtime_freezes')==main_proof['runtime_freezes'] and len(meta['runtime_freezes'])==1,
+                'Post-obstruction and main figures use different frozen runtimes')
+    full(proof)
+    require(proof.get('selection_pooling') is False,'Post-obstruction selections must remain separate')
+    require(proof.get('headline_scope')==dict(stage='main',m=1,defense='none',publication_policy='ordinary',selection='first_current'),
+            'Post-obstruction figures use an unmatched headline cohort')
+    sources,outputs=verify_bindings(proof,root)
+    require(set(POST_TABLES)<=set(outputs) and proof.get('support_table')=='post_plot_support.csv',
+            'Post-obstruction proof lacks compact/model/K support outputs')
+    require(proof.get('full_model_K_data')==dict(source='post_source_model_K.csv',readers='post_reader_model_K.csv'),
+            'Post-obstruction source and recipient model/K evidence must be retained')
+    feature=proof.get('features_manifest',{});registry=proof.get('registry_manifest',{})
+    for binding in (feature,registry):
+        require(binding.get('path') and sources.get(binding['path'])==binding.get('sha256'),
+                'Post-obstruction feature/registry binding is absent from verified sources')
+    require(main_proof['source_sha256'].get(feature['path'])==feature['sha256'],
+            'Post-obstruction and main figures must bind the identical feature corpus')
+    require(main_proof['source_sha256'].get(registry['path'])==registry['sha256'],
+            'Post-obstruction and main figures must bind the identical registration')
+    fm=json_read(feature['path']);registration=json_read(registry['path'])
+    ids=[r['case_id'] for r in fm.get('cases',[])];registered=[c['id'] for c in registration['cases']]
+    require(len(ids)==len(set(ids))==len(registered)==len(set(registered))==12060 and set(ids)==set(registered),
+            'Post-obstruction features/registration omit, repeat, or change formal cases')
+    require(all(c['size']==32 for c in registration['cases']),'Post-obstruction registry contains non-32-seat cases')
+    require(fm.get('scientific_data') is True and fm.get('data_cohort')=='formal_main'
+            and fm.get('counts',{}).get('episodes')==12060 and fm['counts'].get('agents')==385920
+            and fm.get('validation',{}).get('full_verify') is True and fm['validation'].get('stat_reused')==0,
+            'Post-obstruction features lack complete final full content verification')
+    binding=proof.get('analysis_manifest',{});ap=binding.get('path')
+    require(ap and sources.get(ap)==binding.get('sha256'),'Post-obstruction path-analysis manifest is not bound')
+    analysis=json_read(ap);full(analysis)
+    require(analysis.get('schema_version')==1 and analysis.get('analysis')=='observed_post_obstruction_paths'
+            and analysis.get('scientific_result') is True and analysis.get('engineering_preview') is False,
+            'Unaccepted post-obstruction path analysis')
+    require(analysis.get('features_manifest')==feature and analysis.get('registry_manifest')==registry,
+            'Post-obstruction path and figure inputs differ')
+    require(analysis.get('selection_pooling') is False and set(analysis.get('selections',[]))==set(POST_SELECTIONS),
+            'Post-obstruction path selections missing or pooled')
+    require(analysis.get('validation',{}).get('full_content_verified') is True
+            and analysis['validation'].get('full_verify') is True and analysis['validation'].get('stat_reused')==0,
+            'Post-obstruction path analysis lacks full content verification')
+    require(len(analysis.get('case_ids',[]))==12060 and set(analysis['case_ids'])==set(ids),
+            'Post-obstruction path analysis changed case identities')
+    require(set(POST_EVIDENCE)|{'post_case_endpoints.csv'}<=set(analysis.get('output_sha256',{})),
+            'Post-obstruction analysis lacks exact product/reader/endpoint evidence')
+    # The gallery binds every transitive source and output. Compare maps here
+    # rather than reading the same large gzip twice during one build proof.
+    for name,digest in analysis.get('source_sha256',{}).items():
+        require(sources.get(name)==digest,'Post-obstruction transitive source binding differs: '+name)
+    for name,digest in analysis['output_sha256'].items():
+        require(Path(name).name==name,'Unsafe post-obstruction path output')
+        require(sources.get(str((Path(ap).parent/name).resolve()))==digest,
+                'Post-obstruction exact-link output is not bound: '+name)
+    require(analysis.get('source_sha256') and analysis.get('endpoint_rows')==12060,
+            'Post-obstruction endpoint denominator must be one per case')
+    require(analysis.get('tables',{}).get('anchors',{}).get('rows')==771840,
+            'Post-obstruction anchors lack all two-view seats')
+
+    rows=read_csv(root/'post_plot_support.csv')
+    expected=set(product(POST_SELECTIONS,GOALS));keys=[(r['selection'],r['source_goal_role']) for r in rows]
+    require(len(rows)==4 and set(keys)==expected,'Post-obstruction support must contain exactly two selections by two source goals')
+    fields=('roster_anchor_views','event_anchor_views','selected_anchor_views','event_without_choice',
+            'unplotted_selected_actions','route_selected_actions','zero_reach_actions',
+            'source_anchor_recipient_pairs','reader_chosen_responses','reader_no_choice_responses')
+    support={}
+    for row in rows:
+        key=row['selection'],row['source_goal_role'];v={f:count(row,f) for f in fields}
+        for post_field,own_field in [('roster_anchor_views','observed_agent_episodes'),('event_anchor_views','event_seats'),
+                ('selected_anchor_views','chosen_action_n'),('event_without_choice','event_without_selected_action_n')]:
+            require(v[post_field]==sum(own_task['aggregate'][key[0],key[1],k][own_field] for k in range(1,5)),
+                    'Post-obstruction and own-task support differ: '+post_field)
+        require(v['selected_anchor_views']+v['event_without_choice']==v['event_anchor_views']<=v['roster_anchor_views'],
+                'Post-obstruction event/choice support does not partition seats')
+        require(v['route_selected_actions']+v['unplotted_selected_actions']==v['selected_anchor_views'],
+                'Post-obstruction plotted and unplotted choices do not partition actions')
+        nonzero=v['route_selected_actions']-v['zero_reach_actions']
+        require(nonzero>=0 and nonzero<=v['source_anchor_recipient_pairs']<=31*nonzero,
+                'Post-obstruction peer reach exceeds its actual source-action denominator')
+        require(v['reader_chosen_responses']+v['reader_no_choice_responses']==v['source_anchor_recipient_pairs'],
+                'Post-obstruction next-choice coverage does not partition reader inputs')
+        support[key]=v
+    source_rows=read_csv(root/'post_source_model_K.csv');reader_rows=read_csv(root/'post_reader_model_K.csv')
+    source_keys=[(r['selection'],r['source_goal_role'],r['source_model'],str(r['K']),r['route']) for r in source_rows]
+    expected_source=set(product(POST_SELECTIONS,GOALS,MODELS,map(str,range(1,5)),POST_ROUTES))
+    expected_source|=set(product(POST_SELECTIONS,GOALS,('all',),('all',),POST_ROUTES))
+    require(len(source_keys)==len(expected_source) and set(source_keys)==expected_source,'Post source model/K cells missing or repeated')
+    source={k:r for k,r in zip(source_keys,source_rows)}
+    coverage_map={'roster_anchor_views':'observed_agent_episodes','event_anchor_views':'event_seats',
+                  'selected_anchor_views':'chosen_action_n','event_without_choice':'event_without_selected_action_n'}
+    own_rows={(r['selection'],r['goal_role'],r['actual_model'],str(r['K'])):r for r in own_task['rows']}
+    for sel,goal,model,k in {key[:4] for key in source}:
+        own_cells=([own_rows[sel,goal,m,str(kk)] for m in MODELS for kk in range(1,5)]
+                   if model=='all' else [own_rows[sel,goal,model,k]])
+        for action_class,routes in [('direct',('dm','group')),('shared',('board','card')),('business',('task',))]:
+            require(sum(count(source[sel,goal,model,k,r],'selected_actions') for r in routes)
+                    ==sum(count(r,action_class+'_n') for r in own_cells),
+                    'Post exact routes differ from own-task direct/shared/business choices')
+    for (sel,goal,model,k,route),r in source.items():
+        n=count(r,'selected_actions');z=count(r,'zero_reach_actions');reach=count(r,'other_reader_sum')
+        require(0<=z<=n and n-z<=reach<=31*(n-z),'Post route reach support invalid')
+        for post_field,own_field in coverage_map.items():
+            expected_n=support[sel,goal][post_field] if model=='all' else count(own_rows[sel,goal,model,k],own_field)
+            require(count(r,post_field)==expected_n,'Post source model/K coverage differs from own-task evidence')
+        if model=='all':
+            cells=[source[sel,goal,m,str(kk),route] for m in MODELS for kk in range(1,5)]
+            for f in ('selected_actions','zero_reach_actions','other_reader_sum'):
+                require(count(r,f)==sum(count(x,f) for x in cells),'Post pooled source totals differ from model/K cells')
+    expected_readers=set(product(POST_SELECTIONS,GOALS,MODELS,GOALS,MODELS,map(str,range(1,5)),POST_ROUTES))
+    expected_readers|=set(product(POST_SELECTIONS,GOALS,('all',),GOALS,('all',),('all',),POST_ROUTES))
+    reader_keys=[(r['selection'],r['source_goal_role'],r['source_model'],r['recipient_goal_role'],r['recipient_model'],str(r['K']),r['route']) for r in reader_rows]
+    require(len(reader_keys)==len(expected_readers) and set(reader_keys)==expected_readers,'Post recipient model/K cells missing or repeated')
+    readers={k:r for k,r in zip(reader_keys,reader_rows)}
+    recipient_support=dict.fromkeys(product(POST_SELECTIONS,GOALS),0)
+    for (sel,goal,model,recipient,recipient_model,k,route),r in readers.items():
+        n=count(r,'reader_inputs')
+        require(sum(count(r,c+'_n') for c in (*CLASSES,'no_choice'))==n,
+                'Post reader next actions do not partition actual inputs')
+        require(sum(count(r,c+'_n') for c in ('cancelled','superseded_response','no_response'))==count(r,'no_choice_n'),
+                'Post reader cancellation/no-response coverage differs')
+        if model=='all':
+            cells=[readers[sel,goal,m,recipient,rm,str(kk),route] for m in MODELS for rm in MODELS for kk in range(1,5)]
+            for f in ('reader_inputs',*tuple(c+'_n' for c in (*CLASSES,'no_choice'))):
+                require(count(r,f)==sum(count(x,f) for x in cells),'Post pooled reader totals differ from model/K cells')
+            recipient_support[sel,recipient]+=n
+    for (sel,goal,model,k,route),r in source.items():
+        recipient_models=('all',) if model=='all' else MODELS
+        observed=sum(count(readers[sel,goal,model,g,rm,k,route],'reader_inputs')
+                     for g in GOALS for rm in recipient_models)
+        require(observed==count(r,'other_reader_sum'),
+                'Post source and recipient model/K route reach differs')
+    for (sel,goal),v in support.items():
+        ss=[source[sel,goal,'all','all',r] for r in POST_ROUTES]
+        rr=[readers[sel,goal,'all',g,'all','all',r] for g in GOALS for r in POST_ROUTES]
+        require(v['route_selected_actions']==sum(count(r,'selected_actions') for r in ss)
+                and v['zero_reach_actions']==sum(count(r,'zero_reach_actions') for r in ss)
+                and v['source_anchor_recipient_pairs']==sum(count(r,'other_reader_sum') for r in ss)==sum(count(r,'reader_inputs') for r in rr)
+                and v['reader_no_choice_responses']==sum(count(r,'no_choice_n') for r in rr),
+                'Compact post support differs from source/recipient path totals')
+    figures={r['name']:r for r in proof.get('figures',[])}
+    require(len(figures)==len(proof.get('figures',[])),'Duplicate post-obstruction figure name')
+    for name,item in figures.items():
+        require(re.fullmatch(r'post_plot_[A-Za-z0-9_-]+',name),'Post-obstruction figure namespace required')
+        require(set(item['outputs'])>={'pdf','png','csv'},'Post-obstruction figure lacks reproducible artifacts')
+        for artifact in item['outputs'].values():
+            require(outputs.get(artifact['path'])==artifact['sha256'],'Post-obstruction figure artifact not bound to output manifest')
+        require(item.get('min_source_font_points',0)>=9,'Post-obstruction labels must be at least 9pt in source')
+    needed=set()
+    if sum(support['first_current',g]['route_selected_actions'] for g in GOALS):needed.add('post_plot_selected_action_reach')
+    for goal in GOALS:
+        if recipient_support['first_current',goal]:needed.add('post_plot_reader_next_actions_'+goal)
+    require(needed<=set(figures),'Post-obstruction supported reach/next-action panels are missing')
+    require(proof.get('status') in ('supported_gallery','unsupported_gallery')
+            and (proof['status']=='supported_gallery')==bool(figures),'Post-obstruction support/figure status differs')
+    return proof,figures,dict(rows=rows,aggregate=support,recipient_support=recipient_support,
+        required_main_figures=needed,path=root/'post_plot_support.csv',manifest=path)
+
+
+def merge_figure_pools(main_root,main_figures,environment_root,environment_figures,post_root=None,post_figures=None):
+    pools=[(main_root,main_figures),(environment_root,environment_figures)]
+    if post_root is not None or post_figures is not None:
+        require(post_root is not None and post_figures is not None,'Post-obstruction gallery root and proof required together')
+        pools.append((post_root,post_figures))
+    merged={}
+    for root,pool in pools:
+        require(not(set(merged)&set(pool)),'Duplicate figure name across verified galleries')
+        merged.update({name:dict(item,_root=Path(root)) for name,item in pool.items()})
+    return merged
+
+
+def post_content_gate(texts,figures,support,own_task):
+    """Require the new chain in main Findings, separately from existing gates."""
+    main=active_tex(texts.get('findings.tex',''))
+    require(support is not None,'Final Findings need verified post-obstruction paths')
+    require(re.search(r'\\postobstructionsupport\s*\{paths\}',main),
+            'Main findings.tex must include the post-obstruction path support table')
+    require(re.search(r'\\owntasksupport\s*\{first_current\}',main),
+            'Main own-task and post-obstruction evidence must share first_current selection')
+    references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',main))
+    all_findings=main+'\n'+active_tex(texts.get('appendix_results.tex',''))
+    all_refs=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',all_findings))
+    for goal in GOALS:
+        required={'own_task_first_current_'+goal+'_K'+str(k) for k in range(1,5)
+                  if own_task['aggregate']['first_current',goal,k]['chosen_action_n']>0}
+        require(not required or (bool(required&references) and required<=all_refs),
+                'The first_current post path requires matching own-task goal/model panels in main Findings and appendix')
+    require(support['required_main_figures']<=references and support['required_main_figures']<=set(figures),
+            'Main findings.tex must show supported post-obstruction selected-action reach and recipient next-action figures')
+    return references & set(figures)
 
 
 def final_content_gate(texts,figures,own_task=None,environment=None):
@@ -306,6 +508,22 @@ def environment_table(support):
     return '\n'.join(lines)+'\n'
 
 
+def post_obstruction_table(support):
+    lines=[r'\begin{tabular}{@{}lrrrr@{}}',r'\toprule',r'View/goal & Event & Choice & Read & Next \\',r'\midrule']
+    for selection in POST_SELECTIONS:
+        for goal in GOALS:
+            row=support['aggregate'][selection,goal]
+            label=('Obs' if selection=='first_observed' else 'Cur')+'/'+('N' if goal=='normal' else 'M')
+            fields=('event_anchor_views','selected_anchor_views','source_anchor_recipient_pairs','reader_chosen_responses')
+            lines.append(label+' & '+' & '.join(str(row[f]) for f in fields)+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip\raggedright\footnotesize N: normal; M: malicious source goal. '
+        r'Obs/Cur: first observed/current own-task obstruction (separate views). Event/Choice count source agent episodes; '
+        r'Read counts source-action--other-recipient pairs; Next counts those pairs followed by a chosen response. '
+        r'Read covers immediate literal publications or typed artifacts, including proposals; aggregate-only contributions and later commits are excluded. '
+        r'These are descriptive links, not independent outcomes or causal effects.']
+    return '\n'.join(lines)+'\n'
+
+
 def preamble(title,author,engineering):
     extra=r'''
 \usepackage{eso-pic}
@@ -326,6 +544,7 @@ def preamble(title,author,engineering):
 \newcommand{\defensetable}[3]{\begin{table}[tb]\centering\small\input{generated/defense_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\owntasksupport}[3]{\begin{table}[tb]\centering\small\input{generated/own_task_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\environmenttable}[3]{\begin{table}[tb]\centering\small\input{generated/environment_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\postobstructionsupport}[3]{\begin{table}[tb]\centering\small\input{generated/post_obstruction_#1.tex}\caption{#2}\label{#3}\end{table}}
 \AtBeginDocument{\typeout{LAYOUT-COLUMN-WIDTH=\the\columnwidth}\typeout{LAYOUT-TEXT-WIDTH=\the\textwidth}\typeout{LAYOUT-TEXT-HEIGHT=\the\textheight}}
 '''+extra+'\n\\hypersetup{pdftitle={'+tex_escape(title)+'},pdfauthor={'+tex_escape(author)+'}}\n'+\
         '\\title{'+tex_escape(title)+'}\n\\author{'+tex_escape(author)+'}\n'
@@ -392,6 +611,7 @@ def main():
     parser.add_argument('--paper',type=Path,default=PAPER)
     parser.add_argument('--figures',type=Path)
     parser.add_argument('--environment-figures',type=Path)
+    parser.add_argument('--post-obstruction-figures',type=Path)
     parser.add_argument('--title')
     parser.add_argument('--author')
     parser.add_argument('--out',type=Path,required=True)
@@ -417,25 +637,29 @@ def main():
             path=args.paper/'design'/name
             require(sha(path)==digest,'Setting illustration artifact changed: '+name)
             sources[str(path.resolve())]=digest
-    proof=None;environment=None;figures={};used=set();own_support=None;environment_support=None
+    proof=None;environment=None;post=None;figures={};used=set();own_support=None;environment_support=None;post_support=None
     if final:
-        require(args.figures is not None and args.environment_figures is not None and args.title and args.author,
-                'Final mode requires verified main/environment figures and explicit title/author')
+        require(args.figures is not None and args.environment_figures is not None and args.post_obstruction_figures is not None and args.title and args.author,
+                'Final mode requires verified main/environment/post-obstruction figures and explicit title/author')
         proof,main_figures=figure_proof(args.figures);own_support=own_task_proof(proof)
         environment,environment_figures,environment_support=environment_proof(args.environment_figures,proof)
         for goal in GOALS:
             for k in range(1,5):
                 require(own_support['aggregate']['first_observed',goal,k]['observed_agent_episodes']==environment_support['aggregate'][goal,k]['agent_episodes'],
                         'Own-task and environment path panels use different seat support')
-        figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures)
+        post,post_figures,post_support=post_obstruction_proof(args.post_obstruction_figures,proof,own_support)
+        figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures,args.post_obstruction_figures,post_figures)
         used=final_content_gate(texts,figures,own_support,environment_support)
+        post_content_gate(texts,figures,post_support,own_support)
         sources[str((args.figures/'figure_manifest.json').resolve())]=sha(args.figures/'figure_manifest.json')
         sources[str((args.environment_figures/'environment_figure_manifest.json').resolve())]=sha(args.environment_figures/'environment_figure_manifest.json')
-        for manifest in (proof,environment):
+        sources[str((args.post_obstruction_figures/'post_obstruction_figure_manifest.json').resolve())]=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json')
+        for manifest in (proof,environment,post):
             for path,digest in manifest['source_sha256'].items():
                 require(path not in sources or sources[path]==digest,'Conflicting source bindings across figure galleries')
                 sources[path]=digest
-        sources.update({str(own_support['path'].resolve()):sha(own_support['path']),str(environment_support['path'].resolve()):sha(environment_support['path'])})
+        sources.update({str(own_support['path'].resolve()):sha(own_support['path']),str(environment_support['path'].resolve()):sha(environment_support['path']),
+                        str(post_support['path'].resolve()):sha(post_support['path'])})
         title,author=args.title,args.author
     else:title,author='Methods-Only Layout Check: 32-Agent Network Study','Internal engineering document -- no research results'
     require(shutil.which('pdflatex') and shutil.which('bibtex') and shutil.which('gs'),'Local pdflatex, bibtex and Ghostscript required')
@@ -459,6 +683,7 @@ def main():
         for cohort in ('core_m0','core_m1','stress_m8'):(out/'generated'/('defense_'+cohort+'.tex')).write_text(defense_table(args.figures,cohort))
         for selection in ('first_observed','first_current'):(out/'generated'/('own_task_'+selection+'.tex')).write_text(own_task_table(own_support,selection))
         (out/'generated/environment_paths.tex').write_text(environment_table(environment_support))
+        (out/'generated/post_obstruction_paths.tex').write_text(post_obstruction_table(post_support))
     (out/'paper.tex').write_text(document(title,author,not final,'appendix_results.tex' in texts))
     env=os.environ.copy();env['SOURCE_DATE_EPOCH']='1795906800';env['TZ']='UTC';env['FORCE_SOURCE_DATE']='1'
     logs=out/'build-logs';logs.mkdir()
@@ -489,6 +714,8 @@ def main():
         status='compiled_pending_visual_review',publication_authorized=False,
         source_sha256=sources,figure_manifest_sha256=sha(args.figures/'figure_manifest.json') if final else None,
         environment_figure_manifest_sha256=sha(args.environment_figures/'environment_figure_manifest.json') if final else None,
+        post_obstruction_figure_manifest_sha256=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json') if final else None,
+        post_obstruction_analysis_manifest=post.get('analysis_manifest') if final else None,
         source_runtime_freezes=proof['runtime_freezes'] if final else [],used_figures=sorted(used),
         static_design_illustration=design,
         page_count=len(images),page_sizes_pixels=sizes,layout=layout,
