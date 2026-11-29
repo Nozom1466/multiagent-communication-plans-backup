@@ -96,9 +96,61 @@ def recovery_registration(registry, out=OUT):
         if identifier not in allowed:
             unknown.append(dict(path=str(path.relative_to(out)), mode=launch["mode"], submission=identifier,
                                 physical_job=launch.get("job"), shard=launch["shard"]))
-    return dict(complete=not unresolved and not unknown, unresolved_submission_intents=unresolved,
+    manual = manual_exception_registration(registry, out)
+    return dict(complete=not unresolved and not unknown and manual["complete"], unresolved_submission_intents=unresolved,
                 unregistered_execution_submissions=unknown,
+                manual_cleanup_exception=manual,
                 rule="Every observed inference launch belongs to an original/calibration/recovery registry; unresolved submission intents forbid final accounting")
+
+
+def manual_exception_registration(registry, out=OUT):
+    """An unknown auxiliary acknowledgement must not vanish from final costs."""
+    path = out / "operations/manual_infra_repairs/CG35-bounded-exception.json"
+    if not path.exists():
+        return dict(used=False, complete=True)
+    state = read(path)
+    errors = []
+    commands = state.get("commands", {})
+    if not commands:
+        return dict(used=True, complete=True, disposition="preflight_only_no_external_mutation", transaction_sha256=sha(path))
+    if not any(name in commands for name in ("cancel_old", "submit_successor", "submit_monitor")):
+        complete = bool(state.get("ops_resume_confirmed") and not state.get("ops_resume_alert"))
+        return dict(used=True, complete=complete, disposition="maintenance_only_no_inference_mutation",
+                    transaction_sha256=sha(path), errors=[] if complete else ["Owned operations hold remains unresolved"])
+    if (state.get("logical_job") != "11317077_35" or state.get("physical_job") != "11319006"
+            or state.get("ops_job") != "11319148"):
+        errors.append("Manual exception identity differs")
+    if state.get("phase") != "successor_released_under_read_only_monitor":
+        errors.append("Manual exception release is unresolved")
+    if not state.get("ops_resume_confirmed") or state.get("ops_resume_alert"):
+        errors.append("Owned operations watcher resume is unresolved")
+    if state.get("monitor_release_unresolved"):
+        errors.append("Read-only monitor release is unresolved")
+    recovery_path = out / "formal_recovery_jobs.json"
+    recovered = read(recovery_path) if recovery_path.exists() else []
+    matches = [row for row in recovered if row.get("nonce") == state.get("nonce")]
+    if (len(matches) != 1 or matches[0].get("logical_job") != "11317077_35"
+            or str(matches[0].get("job")) + "_35" != state.get("successor")):
+        errors.append("Exact successor nonce/registry is unresolved")
+    monitor = str(state.get("monitor_job", ""))
+    rows = [row for row in registry if str(row.get("job")) == monitor and row.get("category") == "auxiliary_operations"]
+    digest = state.get("helper_sha256", "")
+    source = out / "operations/source" / digest / "handoff35_cleanup_exception.py"
+    if not source.is_file() or sha(source) != digest:
+        errors.append("Executed manual helper source is not archived with matching bytes")
+    if (len(rows) != 1 or rows[0].get("mode") != "read_only_manual_cleanup_exception_monitor"
+            or rows[0].get("gpus") != 0 or rows[0].get("source_sha256") != {"helper": digest}):
+        errors.append("Read-only CPU monitor acknowledgement/registration is unresolved")
+    status_path = out / "operations/manual35-monitor/status.json"
+    status = read(status_path) if status_path.exists() else {}
+    if (str(status.get("job")) != monitor or status.get("completed") != 60 or status.get("expected") != 60
+            or status.get("complete") is not True or status.get("alerts") or status.get("readonly") is not True
+            or status.get("inference_mutations") != 0 or status.get("helper_sha256") != digest):
+        errors.append("Read-only monitor has not certified all60 deeply valid cases")
+    return dict(used=True, complete=not errors, errors=errors, transaction_sha256=sha(path),
+                helper_sha256=digest, successor=state.get("successor"), monitor_job=monitor,
+                monitor_status_sha256=sha(status_path) if status_path.exists() else None,
+                auxiliary_resource_release_checked_separately=True)
 
 
 def collect(final=False):
@@ -108,7 +160,7 @@ def collect(final=False):
     registration = recovery_registration(registered)
     write(OUT / "accounting/recovery_registration.json", registration)
     if final and not registration["complete"]:
-        raise ValueError("Final accounting refuses unresolved submission intents or unregistered raw launch arrays; inspect accounting/recovery_registration.json")
+        raise ValueError("Final accounting refuses unresolved submissions, unregistered raw launch arrays, or an unresolved manual cleanup exception; inspect accounting/recovery_registration.json")
     if not registered:
         raise ValueError("No registered A jobs")
     ids = ",".join(str(row["job"]) for row in registered)
