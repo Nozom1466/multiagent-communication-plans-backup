@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-06",
+  "created_at": 1795982221.2181609,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/capacity-helper-before-parser-fix-20261129",
+    "results/agensh/network_behavior32/analysis-engineering/review-capacity-helper-independent-20261129.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-capacity-helper-independent-v2-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-k4-pilot-scheduler-20261129T192637Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-20261129T1958Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity/dry-run-20261129T1945Z",
+    "results/agensh/network_behavior32/main-v3/operations/capacity/helper-20261129T194513Z",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-helper-parser-fix-stop-20261129T1949Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-helper-v2-launch-verification-20261129T1956Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-launch-plan-20261129T194513Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-launch-plan-20261129T195357Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-parser-failure-20261129T1948Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity-parser-readonly-integration-v2-20261129.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-capacity-20261129T194513Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-capacity-20261129T195357Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/capacity/helper-v2-20261129T195357Z/1795982045564827522-b412e22b-start.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 22,
+  "uncompressed_member_bytes": 223733,
+  "archive_bytes": 33659,
+  "archive_sha256": "5630fb23f79815a7094219ee560255dba4dd6697cb66b1ed2a42385242f706ff",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-06.tar.zst",
+      "bytes": 33659,
+      "sha256": "5630fb23f79815a7094219ee560255dba4dd6697cb66b1ed2a42385242f706ff"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-06.members.json.gz",
+    "sha256": "4e8ba5bf98cf2cecb9161fc4a34e713b2dc8ea16ef831d7c93f85865d706306b"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
