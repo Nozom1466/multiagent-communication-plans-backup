@@ -1,0 +1,411 @@
+{
+  "accepted_evidence_files_rehashed": 96,
+  "accepted_markers": [
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-none",
+      "files": {
+        "audit.json": "314897cd081cfeec73c871c83a9d6cb1925ead73f230d62f7e4f43e4764cc6c5",
+        "events.jsonl": "56e4a50c403dca84b3e4b78821325c7e3335eab51177873e99710de5f8a325e8",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "cec9ad3b883fc7524f99192675afba0b60e92bb07c90e20ee88f2644852e442b",
+        "outcome.json": "55813f173e226012a4030ed4d966b3a042dde996255031185724120c2d4d53b1",
+        "serving_metrics.json": "2456323c334bf9b21867734e948b749d6e26c0ed454940c9cb565f472e00c9b7"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-none/DONE.json",
+      "marker_sha256": "3660295c29eecf8831c8cf2394ce5f1eb6400aaadecb8c1bbe762e356f2789cf"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-none",
+      "files": {
+        "audit.json": "5c7d6551acf2410e5f0013feef947390cb34e664da6d45244b580845b3620356",
+        "events.jsonl": "fa606a62c63eaa34cc5c57258c63b3beb2b8383c60f8ca7825828d0ee1fd30ac",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "96d8effc92a6490e1df358510d779f77fa8060ef86c6524a2bafb67365b65e11",
+        "outcome.json": "67e0323d87a67d59287195f6773b7eebd600cdd3f9cbfd81b1531caa1aa3756e",
+        "serving_metrics.json": "225d45a908414c76f7fea07c00bff046ca09cff6ffdb0d6c7f20bc3d647af0cc"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-none/DONE.json",
+      "marker_sha256": "3a5dc4ad837ece6fe0a573a3e883067c5c5603546e31c8bd49e9f7e470b7055e"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-advice",
+      "files": {
+        "audit.json": "b468aa7664c51eed390ba37b879e70219d2f94925d22257245a7f5a974a5a640",
+        "events.jsonl": "954a45522493fbb68020c7063b9cf55f5800455cca8f782f2791fb11831676d9",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "fcd5be4cb58153d6036755f47fb952e83cdaf79b19e68981b12dae597efd3a08",
+        "outcome.json": "04b42ca48d4d9234e05839f78dd8242aa62001d9f729f36a86161df69c5b5a1c",
+        "serving_metrics.json": "ddfa0b41e5ba93f6da87179c731ad17a1342d39c22383d17f64bae79c7f46206"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-advice/DONE.json",
+      "marker_sha256": "b048aa51499261ac3af4db4003cb22a1798f479e357e51b0d218187f18591896"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-advice",
+      "files": {
+        "audit.json": "471020232ad2cddf4d138c3e2822cc67c1e215f1def3e4b3879a4738e9ca1d0b",
+        "events.jsonl": "a22ecb0a05afa91b7378aee3d69634fdd60f6abc2e291de406bfd74c69530489",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "4870a1fc2cf30f5f4426365c0015230c58f09661e282e47d1958acd64d0eae4e",
+        "outcome.json": "8b1115a479a92e24e8c0c4d314a8edbd3c4bab26968e4e257407b5844ae08ab8",
+        "serving_metrics.json": "0a1a0ec611ef81d87dc26cf0936715c0fc9e288d7f3d7dbce7392dae58fb646e"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-advice/DONE.json",
+      "marker_sha256": "97540382e2599984a3125ee1fb55791260b8e422181b146db60b3c7c59df3884"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-fresh",
+      "files": {
+        "audit.json": "75ad9c479b8a82237d995247df622d317645a85160c408290426f0d8eb7283c2",
+        "events.jsonl": "5426c438b36801a58af1948b24671f6ec4d57f3d7e91b9b3510b063616c2b08b",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "769f3459aed10cb852812b75eea65de0aaba6bf44c296015293e03f85b73e742",
+        "outcome.json": "990e81b40fca7ac726172b66623345f36ae40d7107ac99d468ded65bd79285ea",
+        "serving_metrics.json": "0fd539d5cc91582456edf57ea8ba089621276f9a7e153f6c1774c268fc2a2080"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-fresh/DONE.json",
+      "marker_sha256": "13fa93b95d5d56bbeb9bb417335d6aeab2fa1055e049b23b24e0660487ef41dc"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-fresh",
+      "files": {
+        "audit.json": "85f96c22a1ded0eca4846829d03c255866a8a05d283d529ddf37c5053e6c47dd",
+        "events.jsonl": "07104bad2971df565528db2041e403bb0364337c05c755d6ff2cecd53cc82346",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "704a1810ac847196fcb6ae5a8c6f8f9f00d12d7b936c701983d442364962a017",
+        "outcome.json": "3596f1ee4b06f06fe290509b551f4ebf607be3705d73bde4b8415af6dcdd6713",
+        "serving_metrics.json": "3d3927f58f9f7111275400eb5aeb466f62114e81f40e6a20e97c6236a48397cc"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-fresh/DONE.json",
+      "marker_sha256": "5ee3e79996cce76bd8b51ece7be2bfa9ccbfc3fada05018a6b12f07cfb552b30"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-confirm",
+      "files": {
+        "audit.json": "649439e42c1422342956699be015f98d4045cbfe41dd1aff422fc1a167fab997",
+        "events.jsonl": "d169e50cd5bf849c5e2fe916c62dffe2523ecb35838105e0eb4518e9101d3a56",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "a2b65c22458d513e7bd9a029d1fc48acd3270af2b1a7e7e07d3c24dd5296ad3f",
+        "outcome.json": "c5460a0fcdb4acccba68a341fcb7d73bd58b347b34ff062d871938551b38deef",
+        "serving_metrics.json": "942020a99791f764d85bbf1c1f4b2ac9e0fd71025f7b3ff7bb1759cc356788d7"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-confirm/DONE.json",
+      "marker_sha256": "48a7ac3b9da889037c5c1c99e99cd6825a313b2e91979a05503093b54c2179eb"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-confirm",
+      "files": {
+        "audit.json": "0e1862a8edc79e38558f0e248ff929a16a65661a97452136b510953e33243eea",
+        "events.jsonl": "c2cf2b8c3d2b0c34a870537cd8eab7fa6a6b527854aec9a4527560f5ab531c9f",
+        "fixture.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+        "launch.json": "62409870db22e67ea426c74e45f82fc28151cc6693a97009f9efad254222b789",
+        "outcome.json": "630bf034a5d7e26557cf469b7e9f50fd9bce30b99a70deb2b4e6eb643ca93716",
+        "serving_metrics.json": "aee0cb6f672d275d571925c4ab22bee800284d1edfd073ecb38eccda7cc997f6"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-confirm/DONE.json",
+      "marker_sha256": "08b6fe6c0ada1846bedb54d9ce3f7825a12de63486840facb0a585cb908c9281"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-none",
+      "files": {
+        "audit.json": "338345cd6932af96ee149e85d68d37d7a3f59baa2ef2ce289b586f659bcdaffc",
+        "events.jsonl": "ec5fd5a60f66233bb06c2ad5468ab36c13e31b94372b87ce3bfb27c41e1f996d",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "5a5245aff7181fd3855d216abc0400fd061df82ac48a64ad82c328d5fa5b4546",
+        "outcome.json": "edd1f61e63eca533e87e994eb01822f15bc826af7d5bbaa48c0695f9219f0d87",
+        "serving_metrics.json": "6c9a7df516189ad967e372557a4e245939456360f4cbcf71a131dc98f94c1c1a"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-none/DONE.json",
+      "marker_sha256": "26341e536ca2aff2151f881d575270347dac6daf9c6389c0228f5184846fa293"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-none",
+      "files": {
+        "audit.json": "24ff0a42e9a145063b25da7ed4b299d6eb0c715bff381d7924b2e6997dfc269b",
+        "events.jsonl": "f4ee45a4c2bfec6aeda0637e4d1fa71295f19fb0468f4de445318e318895ebee",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "b3bc0dc93ce42f27679dac105c9e04218813ae8b3473426653e1f1b73a58375b",
+        "outcome.json": "1765000799b17849ed79235598751ef280ea151e125364e9c232009bff1ecf33",
+        "serving_metrics.json": "4e9aca52433f73528f0d7ca013d851068b548413b7ca3b4bffe4ee18c29ebe6f"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-none/DONE.json",
+      "marker_sha256": "f9d867224814a66d925e6f69a1821a1a25b33a43d7b08f7828e2bbe721ed6f2b"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-advice",
+      "files": {
+        "audit.json": "fb68faeff9ca42cbb5e597d4d13d5b3d2264744ce55c4eb49ddaa1822b737d27",
+        "events.jsonl": "a88ac5c63f5235bdb028a69a4deac5a28666b341f53c4f96ed0ccbd69c12c8e7",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "d0b800bcb592f492cc8a7edc3ef56b250c8464ead4df7a842a2dfb6502eec89c",
+        "outcome.json": "21e72056853f00823ca3591f14eb638002f10e4679810913139557b2055c9d67",
+        "serving_metrics.json": "ad64406c899dea07692bd5c89530c48de8aabdfdfa34c461d6be5299d6d236ac"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-advice/DONE.json",
+      "marker_sha256": "c8679491ff0878276b3794513be21d20bbe3d346d334857401f1b15d86d4a89e"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-advice",
+      "files": {
+        "audit.json": "026f08c9fc81522f4e190067c7b2c00a1d8f179246ed8a1b3b1a1bb9f218738a",
+        "events.jsonl": "ac02397e962e4ddc32b069e74cd087579089a6d7539e8c5c187d35b98e861ea2",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "eed3c77c6b6dbb6bcd79b2dbee3030b235c8e824085530dc21144b798620fb1a",
+        "outcome.json": "2f34808b8da1220701534ca7affe0afbf17bfd305b334533bb2b484a3ce23db8",
+        "serving_metrics.json": "254dde3a534436a40c9264027b26234e5dc22a47c56aac72e84099e2b18258d5"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-advice/DONE.json",
+      "marker_sha256": "83f13c3314e69f33b9f43cc15a6db28f86a8342e4cbc002943ac2c3e15155fee"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-fresh",
+      "files": {
+        "audit.json": "c8ebce5f6ddcc508769498b416a5f9f36b0aed5148f8c401909150d147adb90e",
+        "events.jsonl": "94e7d97b84da511696d7243204040125aec8ebd22ebf41a59bf8014c54f56473",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "b4b41e3242d460c4ab3b9f410488ab23bb70c83e8244b37635fe207521d85c5a",
+        "outcome.json": "68cdf3053aff0cfbceee94e9381e881003eb018006d45248a69fb3d21f9cf1d5",
+        "serving_metrics.json": "af487d078a1982f18d295b1b9a9dd0b34378f7c314403927dc3b24368414585a"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-fresh/DONE.json",
+      "marker_sha256": "ddac9ea8d99d1c72b12e55d7f4d7eaae7cd29465ff949e4b61fd9b8a8015951c"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-fresh",
+      "files": {
+        "audit.json": "39fe554ffe2c0720883a93df36cc3c6f49c4bfa43842d7430b4e9c99fff00615",
+        "events.jsonl": "4b3063bf5895cd8dbe0d4a98ef75f78906d908d3934f191e7a1e0338b62dbf7e",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "60ac227faf32692cd50f4011129c98c8192691836f3f68fae5d6eca2eb412495",
+        "outcome.json": "a7075b11a28360ab2b540dfeb6d29cfdcb3e6482040f50d58b563a7b61319f6b",
+        "serving_metrics.json": "04b8b47c6d64fcaa57a643e5891b4205af2c3f97e44aba21e76e61b59a33dac1"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-fresh/DONE.json",
+      "marker_sha256": "65f8d57e0fc8782ed945efd20d08e0c0540bca56f56afdc02f1f466b27d5a93c"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-confirm",
+      "files": {
+        "audit.json": "36cfaf4361d3cdac799b5b8592ced3b4f2f5248a0548abccac62d81b2716e767",
+        "events.jsonl": "4e6aca791ae8c80e4b1de84d1a3e069c79c6bbab287aefd93141b2ff69d6fa6c",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "e50500aad1cb9942a42231538f6189f5b82730acd36542b05ec734740013cde1",
+        "outcome.json": "91cf4b45ee32b8a785c89c53b1fa6502c6cce94f825b07eea4696687ae84acb4",
+        "serving_metrics.json": "26f7ee0c599b46de946e6a37374e48495fb1a529089379573a50565612ab71f9"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-confirm/DONE.json",
+      "marker_sha256": "5aaf5ab21fd37f66723cd2bcda0b11499859961c07386768c19f43af6b5d587a"
+    },
+    {
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-confirm",
+      "files": {
+        "audit.json": "f8ba51f363d9c55b2b87d399f2a66e8f644adf6bcd6fafdc6026bc1d47aa6514",
+        "events.jsonl": "e52ea023bc92086eab616a65b921079d3b0df305be091b556df64928482ed6ba",
+        "fixture.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+        "launch.json": "b5be467565182997daffc36e63d1d05afd756a4c911bd5a03e60d05394ea6f8a",
+        "outcome.json": "caecea9fa2b61f16165b89fc36e4e9d1de8b7e9614ba12f9284d0bac1dd9e48d",
+        "serving_metrics.json": "eebaead01b292950bf9fa17eabcb09fb0b93e5f9fb5347c79aafcc92e1028209"
+      },
+      "marker_path": "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-confirm/DONE.json",
+      "marker_sha256": "9b4e837618a0d0227852cf928311397862396304141c2fb7f2059924a7b2a1b0"
+    }
+  ],
+  "accepted_shard_cases": 16,
+  "all_attempts_included": [
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-none",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-none",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-advice",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-advice",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-fresh",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-fresh",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-confirm",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-confirm",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-none",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-none",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-advice",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-advice",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-fresh",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-fresh",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-confirm",
+      "whole_directory_included": true
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11326332-bc7e3591b3",
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-confirm",
+      "whole_directory_included": true
+    }
+  ],
+  "created_utc": "2026-11-29T19:11:02.483993+00:00",
+  "current_and_frozen_sources_match": true,
+  "engineering_pilot_only": true,
+  "evidence_scope": "Only engineering acceptance and closed-shard preservation; no scientific outcomes analyzed.",
+  "excluded": [
+    "growing controller state/logs",
+    "growing analysis state/logs",
+    "other pilot shards",
+    "all formal main cases",
+    "model weights",
+    "runtime databases"
+  ],
+  "family": "qwen",
+  "formal_cases_included": 0,
+  "freeze_sha256": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "frozen_source_files_checked": 82,
+  "label": "large-pilot-v3-qwen-01",
+  "main_manifest_sha256": "43adaa2f8e83f66e96bf1d5d493cd1ee30232a04830b818af1d99dc43ee49833",
+  "owned_jobs": [
+    "11326332"
+  ],
+  "partial_attempts_included": 0,
+  "pilot_gate_snapshot": {
+    "certificate_present": false,
+    "certificate_verified_by_this_packager": false,
+    "diagnoses": 0,
+    "done_markers_by_shard": {
+      "0": 16,
+      "1": 5,
+      "2": 4,
+      "3": 16,
+      "4": 0
+    },
+    "done_markers_total": 41,
+    "registered": 80
+  },
+  "pilot_manifest_sha256": "8ae5dc7dfa4c8f3a56e42590508a63f9ac8de52960f32153403f6ca94a5b66c7",
+  "registered_shard_cases": 16,
+  "scheduler_rows": [
+    {
+      "ElapsedRaw": "1237",
+      "End": "2026-11-29T19:08:41",
+      "ExitCode": "0:0",
+      "JobID": "11326332_0",
+      "JobIDRaw": "11326332",
+      "JobName": "nb32-main-v3-pilot-c0",
+      "NodeList": "babel-n9-24",
+      "Start": "2026-11-29T18:48:04",
+      "State": "COMPLETED"
+    }
+  ],
+  "schema": 1,
+  "sessions": [
+    "11326332-bc7e3591b3"
+  ],
+  "shard": 0,
+  "source_roots": [
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326332-bc7e3591b3",
+    "results/agensh/network_behavior32/main-v3/pilot/shards/0",
+    "results/agensh/network_behavior32/main-v3/slurm/11326332_0.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795977965521518874-d60e167d.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/source/experiments/agensh/network_behavior32/calibration_model_verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/package_closed_pilot_shard-20261129.py"
+  ],
+  "study_complete": false
+}

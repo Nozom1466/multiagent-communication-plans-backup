@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "label": "large-pilot-v3-qwen-01",
+  "created_at": 1795979472.917265,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-TR1-w00-s7351-qwen-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-none",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-advice",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-fresh",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m0-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/episodes/nb32-pilot-WS1-w00-s7357-qwen-m1-confirm",
+    "results/agensh/network_behavior32/main-v3/pilot/logs/11326332-bc7e3591b3",
+    "results/agensh/network_behavior32/main-v3/pilot/shards/0",
+    "results/agensh/network_behavior32/main-v3/slurm/11326332_0.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795977965521518874-d60e167d.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/source/experiments/agensh/network_behavior32/calibration_model_verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/package_closed_pilot_shard-20261129.py",
+    "results/agensh/network_behavior32/main-v3/operations/closed-pilot-v3-qwen-01"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 151,
+  "uncompressed_member_bytes": 1158771007,
+  "archive_bytes": 6572282,
+  "archive_sha256": "5f36ff9a3b0443fc2a78fba2a46ca66e2cbcaa5ea1447167cb9177899d0c5fd9",
+  "parts": [
+    {
+      "file": "large-pilot-v3-qwen-01.tar.zst",
+      "bytes": 6572282,
+      "sha256": "5f36ff9a3b0443fc2a78fba2a46ca66e2cbcaa5ea1447167cb9177899d0c5fd9"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-pilot-v3-qwen-01.members.json.gz",
+    "sha256": "7cc8fd2a14f2d89d4516ab06fc002cdad8017ff7cd6a139cd4d53508c1b708c3"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
