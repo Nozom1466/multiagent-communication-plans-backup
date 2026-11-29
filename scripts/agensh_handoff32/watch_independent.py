@@ -59,11 +59,46 @@ def registered_watcher(environ,once,records):
     return identity
 
 
-def requeue_decision(identity,description,threshold=120):
+def memory_mib(value):
+    match=re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)([KMGT]?)",str(value))
+    if not match:raise ValueError("Unrecognized registered/controller memory")
+    return float(match[1])*{"K":1/1024,"":1,"M":1,"G":1024,"T":1024*1024}[match[2]]
+
+
+def registered_contracts(identity,records):
+    rows=[row for row in records if str(row.get("job"))==identity and row.get("mode")=="formal_incremental_and_final_watcher"]
+    if len(rows)!=1:raise ValueError("Watcher must have one registered allocation")
+    row=rows[0];contracts=row.get("controller_contracts",[]);resources=row["resources"]
+    keys={"partition","qos","user_id","account","command","cpus","memory_mib","gpus"}
+    if not 1<=len(contracts)<=2:raise ValueError("Missing or excessive watcher controller contracts")
+    for contract in contracts:
+        if set(contract)!=keys:raise ValueError("Incomplete watcher controller contract")
+        if (contract["partition"],contract["qos"]) not in (("preempt","preempt_cpu_qos"),("brisket","brisket_qos")):
+            raise ValueError("Unapproved CPU watcher queue")
+        if (contract["cpus"]!=resources["cpus"] or contract["memory_mib"]!=memory_mib(resources["memory"]) or
+                contract["gpus"]!=resources["gpus"] or contract["gpus"]!=0):raise ValueError("Watcher resource contract differs")
+    return contracts
+
+
+def controller_matches(fields,contract):
+    if any(fields.get(key)!=contract[name] for key,name in (("Partition","partition"),("QOS","qos"),
+            ("UserId","user_id"),("Account","account"),("Command","command"))):return False
+    try:
+        requested=dict(item.split("=",1) for item in fields.get("ReqTRES","").split(",") if "=" in item)
+        allocated=dict(item.split("=",1) for item in fields.get("AllocTRES","").split(",") if "=" in item)
+        return (int(fields.get("NumCPUs",-1))==contract["cpus"]==int(requested.get("cpu",-1)) and
+                memory_mib(requested.get("mem","missing"))==contract["memory_mib"] and
+                all(int(value)==0 for tres in (requested,allocated) for key,value in tres.items() if key.startswith("gres/gpu")))
+    except (TypeError,ValueError):return False
+
+
+def requeue_decision(identity,description,threshold=120,contracts=None):
     """Check controller identity and actual allocated time before any command."""
     fields=dict(part.split("=",1) for part in description.split() if "=" in part)
     valid=fields.get("JobId")==identity and fields.get("JobName")==WATCHER_NAME and fields.get("JobState")=="RUNNING"
     if not valid:return dict(command=None,reason="controller_identity_or_state_mismatch")
+    if contracts is not None and not any(controller_matches(fields,contract) for contract in contracts):
+        return dict(command=None,reason="controller_registration_mismatch")
     limit,runtime=slurm_seconds(fields.get("TimeLimit")),slurm_seconds(fields.get("RunTime"))
     if limit is None or runtime is None:return dict(command=None,reason="no_finite_controller_deadline")
     remaining=max(0,limit-runtime)
@@ -120,7 +155,7 @@ def guard_receipt(identity,token,phase,value):
     return dict(local=str(local),shared=str(shared),shared_published=published)
 
 
-def deadline_monitor(identity,stop,health=None):
+def deadline_monitor(identity,stop,health=None,contracts=None):
     """Requeue this registered batch job before timeout, preserving dependencies."""
     if health is None:health={}
     health.update(enabled=True,job=identity,state="polling")
@@ -129,7 +164,7 @@ def deadline_monitor(identity,stop,health=None):
         try:
             query=["scontrol","show","job",identity,"-o"]
             result=subprocess.run(query,capture_output=True,text=True,check=True,timeout=15)
-            decision=requeue_decision(identity,result.stdout)
+            decision=requeue_decision(identity,result.stdout,contracts=contracts)
             health.update(last_successful_controller_query=time.time(),last_decision=decision["reason"])
             status=dict(job=identity,observed_at=time.time(),query=query,**decision)
             guard_status(OUT/"audit/deadline_guard_status.json",dict(status,health=dict(health)),identity)
@@ -226,9 +261,10 @@ def main():
     args=parser.parse_args()
     records=json.loads((OUT/"audit/jobs.json").read_bytes()) if (OUT/"audit/jobs.json").exists() else []
     identity=registered_watcher(os.environ,args.once,records)
+    contracts=registered_contracts(identity,records) if identity else None
     stop=threading.Event();monitor=None;health=dict(enabled=False)
     if identity:
-        monitor=threading.Thread(target=deadline_monitor,args=(identity,stop,health),daemon=True);monitor.start()
+        monitor=threading.Thread(target=deadline_monitor,args=(identity,stop,health,contracts),daemon=True);monitor.start()
     try:run_watcher(args,monitor,health)
     finally:
         stop.set()

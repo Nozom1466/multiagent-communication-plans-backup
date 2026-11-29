@@ -105,6 +105,23 @@ def test():
             assert watcher.requeue_decision("999",text)["command"] is None
         assert watcher.requeue_decision("999",prefix+"TimeLimit=UNLIMITED RunTime=00:00:00")["command"] is None
         assert watcher.slurm_seconds("1-01:02:03")==90123
+        base_contract=dict(partition="preempt",qos="preempt_cpu_qos",user_id="testuser(123)",account="cx",
+                           command="/project/watch_independent_worker.sh",cpus=4,memory_mib=16384,gpus=0)
+        fallback_contract=dict(base_contract,partition="brisket",qos="brisket_qos")
+        registered=dict(ledger[0],resources=dict(cpus=4,memory="16G",gpus=0),controller_contracts=[base_contract,fallback_contract])
+        contracts=watcher.registered_contracts("999",[registered]);assert len(contracts)==2
+        for contract in contracts:
+            controller=ready+f" Partition={contract['partition']} QOS={contract['qos']} UserId=testuser(123) Account=cx Command=/project/watch_independent_worker.sh NumCPUs=4 ReqTRES=cpu=4,mem=16G,node=1 AllocTRES=cpu=4,mem=16G,node=1"
+            assert watcher.requeue_decision("999",controller,contracts=contracts)["command"]==["scontrol","requeue","999"]
+            for before,after in (("testuser(123)","other(124)"),("Account=cx","Account=other"),("/project/watch_independent_worker.sh","/project/other.sh"),
+                                 ("NumCPUs=4","NumCPUs=8"),("cpu=4","cpu=8"),("mem=16G","mem=32G"),("node=1","node=1,gres/gpu=1"),
+                                 ("QOS="+contract['qos'],"QOS=other"),("Partition="+contract['partition'],"Partition=other")):
+                assert watcher.requeue_decision("999",controller.replace(before,after),contracts=contracts)["command"] is None
+        for malformed in (dict(registered,controller_contracts=[]),dict(registered,controller_contracts=[dict(base_contract,cpus=8)]),
+                          dict(registered,controller_contracts=[dict(base_contract,gpus=1)]),dict(registered,controller_contracts=[dict(base_contract,qos='other')])):
+            try:watcher.registered_contracts("999",[malformed])
+            except ValueError:pass
+            else:raise AssertionError("Invalid controller contract accepted")
         mocked_commands=[]
         def fake_run(cmd,**kwargs):
             mocked_commands.append(cmd)
@@ -207,6 +224,7 @@ def test():
                         "stalled_shared_filesystem_preserves_local_intent_without_blocking_requeue",
                         "separate_intent_result_files_prevent_delayed_shared_overwrite",
                         "blocked_stderr_cannot_delay_requeue_and_warning_queue_thread_counts_are_bounded"],busy_skip_seconds=elapsed,
+                controller_contract_checks=["both_explicit_CPU_queue_contracts_accepted","user_account_command_CPU_memory_GPU_queue_mismatches_rejected","missing_and_malformed_registration_rejected"],
                 actual_slurm_requeue_commands=0,wrapper_source_sha256=hashlib.sha256((HERE/"watch_independent.py").read_bytes()).hexdigest(),
                 test_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
