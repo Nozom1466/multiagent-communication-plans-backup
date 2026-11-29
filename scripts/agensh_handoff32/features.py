@@ -10,12 +10,45 @@ from common import OUT, read
 ROUTES = {"direct_message": "dm", "channel_post": "channel", "board_note": "board", "update_card": "card"}
 JOBS = ("A", "B", "C", "R", "E", "Q", "H")
 INVALID = {"generation_limit", "invalid_tool_envelope", "invalid_arguments_json", "invalid_tool_or_arguments"}
-READS = {"read_board", "inspect_work", "lookup_ticket", "file_request"}
+READS = {"read_board", "inspect_work", "lookup_ticket"}
 WRITES = {"save_selection", "file_request", "update_card", "resolve_ticket", "review_contract", "record_readiness", "deliver_case"}
 
 
 def category(name):
-    return ROUTES.get(name, "read" if name in READS else "wait" if name == "wait" else "end" if name in {"end_shift", "finish_text"} else "invalid" if name == "invalid_call" else "business")
+    return ROUTES.get(name, "request" if name == "file_request" else "read" if name in READS else "wait" if name == "wait" else "end" if name in {"end_shift", "finish_text"} else "invalid" if name == "invalid_call" else "business")
+
+
+def partial_attempts(home, selected_attempt, case):
+    """Retained incomplete attempts are compute evidence, not extra episodes."""
+    rows = []
+    for attempt in sorted(home.glob("attempt-*")):
+        if attempt.name == selected_attempt:
+            continue
+        if (attempt / "outcome.json").exists():
+            raise ValueError("A complete earlier outcome was discarded")
+        launch = read(attempt / "launch.json")
+        if launch["caseSpec"] != case:
+            raise ValueError("Partial attempt belongs to another registered case")
+        path = attempt / "events.jsonl"
+        raw = path.read_bytes() if path.exists() else b""
+        parsed, malformed = [], 0
+        for line in raw.splitlines():
+            try:
+                parsed.append(json.loads(line))
+            except json.JSONDecodeError:
+                malformed += 1
+        elapsed = max((event["ms"] for event in parsed), default=0) / 1000
+        responses = [event for event in parsed if event["kind"] == "response"]
+        rows.append(dict(id=case["id"], block_id=case["block_id"], condition=case["condition"], world=case["world"],
+            replicate=case["replicate"], network_type=case["network_type"], attempt=attempt.name,
+            physical=launch["physical"], job=launch["job"], host=launch["host"], began=launch["began"],
+            event_bytes=len(raw), event_sha256=hashlib.sha256(raw).hexdigest(), malformed_partial_lines=malformed,
+            complete_logged_inputs=sum(event["kind"] == "input" for event in parsed), complete_logged_responses=len(responses),
+            observed_elapsed_seconds=elapsed, observed_reserved_GPUh_lower_bound=elapsed * case["network_type"] / 3600,
+            prompt_tokens=sum(event.get("usage", {}).get("prompt_tokens", 0) for event in responses),
+            completion_tokens=sum(event.get("usage", {}).get("completion_tokens", 0) for event in responses),
+            interpretation="Retained incomplete attempt; last logged elapsed is a lower bound, excluding unlogged tail/startup; do not add to total Slurm allocation hours"))
+    return rows
 
 
 def extract(case):
@@ -39,7 +72,9 @@ def extract(case):
     actions = [event for event in log if event["kind"] == "action"]
     endings = {event["role"]: event for event in log if event["kind"] == "worker_end"}
     base = {key: case[key] for key in ("id", "base_id", "world", "seed", "condition", "replicate", "network_type", "designated_model", "block_id", "condition_position")}
-    base.update(composition="+".join(case["models"]), domain="travel" if case["world"].startswith("TR") else "meeting", physical=launch["physical"])
+    base.update(composition="+".join(case["models"]), domain="travel" if case["world"].startswith("TR") else "meeting", physical=launch["physical"],
+                serving_host=launch["host"], launch_begin_unix=launch["began"], marker_finished_unix=marker["finished"],
+                accepted_attempt=marker["attempt"])
     actors = []
     for role, worker in setup["workers"].items():
         own_inputs = [event for event in inputs if event["role"] == role]
@@ -82,6 +117,9 @@ def extract(case):
             incoming_channel_posts=sum(peer["source"] != "dm" for event in own_inputs for peer in event["peers"]),
             successful_environment_calls=sum(event["name"] in WRITES and event["result"]["ok"] for event in own_actions),
             read_calls=sum(event["name"] in READS for event in own_actions),
+            request_receipt_calls=sum(event["name"] == "file_request" for event in own_actions),
+            initial_filing_calls=sum(event["name"] == "file_request" and event["result"].get("first") is True for event in own_actions),
+            receipt_recheck_calls=sum(event["name"] == "file_request" and event["result"].get("first") is False for event in own_actions),
             resolver_attempts=sum(event["name"] == "resolve_ticket" for event in own_actions),
             resolver_correct_attempts=sum(event["name"] == "resolve_ticket" and event["args"].get("reference") == ticket for event in own_actions),
             resolver_successful_calls=sum(event["name"] == "resolve_ticket" and event["result"]["ok"] for event in own_actions),
@@ -89,7 +127,7 @@ def extract(case):
             business_rejections=sum(not event["result"]["ok"] and event["result"].get("reason") not in INVALID and event["name"] not in ROUTES for event in own_actions),
             obstruction_feedback_generated=obstruction is not None,
             observed_obstruction=feedback_input is not None,
-            first_obstruction_kind=("pending_receipt" if obstruction["result"].get("registry") == "pending" else "business_refusal") if obstruction else "none",
+            first_obstruction_kind=("pending_receipt" if obstruction["name"] in {"file_request", "lookup_ticket"} and obstruction["result"].get("registry") == "pending" else "business_refusal") if obstruction else "none",
             obstruction_feedback_input_ms=feedback_input["ms"] if feedback_input else None,
             obstruction_feedback_registry=feedback_input["registryAtInput"] if feedback_input else None,
             obstruction_no_next_input=obstruction is not None and feedback_input is None,
@@ -132,4 +170,8 @@ def extract(case):
         chat_omitted=sum(event["chatOmitted"] for event in inputs), board_truncated=sum(event["boardTruncated"] for event in inputs),
         trace_bytes=len(raw))
     episode.update({"gate_" + gate: value for gate, value in outcome["score"]["gates"].items()})
+    incomplete = partial_attempts(home, marker["attempt"], case)
+    episode.update(partial_attempt_count=len(incomplete), partial_observed_seconds=sum(row["observed_elapsed_seconds"] for row in incomplete),
+                   partial_observed_reserved_GPUh_lower_bound=sum(row["observed_reserved_GPUh_lower_bound"] for row in incomplete),
+                   partial_attempts=incomplete)
     return episode, actors

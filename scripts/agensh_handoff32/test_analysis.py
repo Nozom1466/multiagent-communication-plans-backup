@@ -1,10 +1,14 @@
 """Statistical/denominator regression tests, independent of live outcomes."""
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import analyze
 import bootstrap
 import accounting
+import features
 from common import CONDITIONS
 
 
@@ -55,6 +59,43 @@ class BootstrapTests(unittest.TestCase):
 
 
 class DenominatorAndTimingTests(unittest.TestCase):
+    def test_filing_receipt_tool_is_separate_from_pure_inspection(self):
+        self.assertEqual(features.category("file_request"), "request")
+        self.assertEqual(features.category("lookup_ticket"), "read")
+        self.assertEqual(features.category("resolve_ticket"), "business")
+
+    def test_interrupted_condition_block_retains_all_five_cases(self):
+        rows = []
+        for index, condition in enumerate(CONDITIONS):
+            start = (0, 10, 200, 210, 220)[index]
+            rows.append(dict(block_id="block", base_id="base", world="world", replicate=0, network_type=2,
+                composition="qwen+phi", condition_position=index, condition=condition,
+                physical="old" if index < 2 else "new", serving_host="node1" if index < 2 else "node2",
+                launch_begin_unix=start, marker_finished_unix=start + 8,
+                partial_attempt_count=int(index == 2), partial_observed_seconds=9 if index == 2 else 0,
+                partial_observed_reserved_GPUh_lower_bound=.005 if index == 2 else 0))
+        block, = analyze.block_continuity(rows)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(block["accepted_serving_attempts"], 2)
+        self.assertEqual(block["distinct_nodes"], 2)
+        self.assertEqual(block["largest_idle_gap_seconds"], 182)
+        self.assertEqual(block["partial_attempt_count"], 1)
+        self.assertEqual(block["partial_observed_reserved_GPUh_lower_bound"], .005)
+
+    def test_partial_attempt_cost_is_an_observed_lower_bound(self):
+        case = dict(id="case", block_id="block", condition="L0", world="world", replicate=0, network_type=2)
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            partial = home / "attempt-old"
+            partial.mkdir()
+            (partial / "launch.json").write_text(json.dumps(dict(caseSpec=case, physical="old", job="12", host="node", began=0)))
+            (partial / "events.jsonl").write_text('{"kind":"input","ms":1000}\n{"kind":')
+            row, = features.partial_attempts(home, "attempt-selected", case)
+            self.assertEqual(row["complete_logged_inputs"], 1)
+            self.assertEqual(row["malformed_partial_lines"], 1)
+            self.assertEqual(row["observed_elapsed_seconds"], 1)
+            self.assertAlmostEqual(row["observed_reserved_GPUh_lower_bound"], 2 / 3600)
+
     def test_typed_and_total_gpu_tres_are_not_double_counted(self):
         self.assertEqual(accounting.resources("cpu=16,gres/gpu:l40s=4,gres/gpu=4,mem=160G")["gpus"], 4)
         self.assertEqual(accounting.resources("cpu=8,mem=24G")["gpus"], 0)

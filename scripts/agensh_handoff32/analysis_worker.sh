@@ -11,4 +11,5 @@ export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python_bin=/home/tianshim/.venvs/kvpacket-paper/bin/python
 "$python_bin" scripts/agensh_handoff32/analyze.py --workers 8
-exec "$python_bin" scripts/agensh_handoff32/figures.py
+"$python_bin" scripts/agensh_handoff32/figures.py
+exec "$python_bin" scripts/agensh_handoff32/verify_statistics.py

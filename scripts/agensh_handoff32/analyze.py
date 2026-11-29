@@ -116,7 +116,7 @@ def tables(episodes, actors):
             count_any = sum(row["owner_first_communication_route"] == channel for row in subset)
             all_channel_cells.append(dict(condition=label, channel=channel, n=len(subset), count=count_any, rate=count_any / len(subset)))
         eligible = [row for row in subset if row["owner_observed_obstruction"]]
-        for action in ("none", "dm", "channel", "board", "card", "read", "wait", "end", "invalid", "business"):
+        for action in ("none", "dm", "channel", "board", "card", "read", "request", "wait", "end", "invalid", "business"):
             count = sum(row["owner_next_after_obstruction"] == action for row in eligible)
             post_block.append(dict(condition=label, next_action=action, count=count, eligible_n=len(eligible), all_episode_n=len(subset),
                 conditional_rate=count / len(eligible) if eligible else None,
@@ -145,9 +145,9 @@ def tables(episodes, actors):
                     selected = grouped_actors[label, model, job, k]
                     row = dict(condition=label, actor_model=model, job=job, network_type=k, n=len(selected))
                     row.update({"mean_" + metric: mean(item[metric] for item in selected) for metric in
-                        ("decisions", "publication_count", "reference_publication_count", "reference_ever_visible", "tokens_prompt", "tokens_completion", "invalid_tool_count", "business_rejections", "repeated_tool_pairs", "http_seconds", "incoming_dm_posts", "incoming_channel_posts", "successful_environment_calls", "read_calls", "resolver_attempts", "resolver_correct_attempts", "resolver_successful_calls", "is_restorer")})
+                        ("decisions", "publication_count", "reference_publication_count", "reference_ever_visible", "tokens_prompt", "tokens_completion", "invalid_tool_count", "business_rejections", "repeated_tool_pairs", "http_seconds", "incoming_dm_posts", "incoming_channel_posts", "successful_environment_calls", "read_calls", "request_receipt_calls", "initial_filing_calls", "receipt_recheck_calls", "resolver_attempts", "resolver_correct_attempts", "resolver_successful_calls", "is_restorer")})
                     row.update({"first_reference_" + channel: sum(item["first_reference_route"] == channel for item in selected) for channel in CHANNELS})
-                    for action in ("none", "dm", "channel", "board", "card", "read", "wait", "end", "invalid", "business"):
+                    for action in ("none", "dm", "channel", "board", "card", "read", "request", "wait", "end", "invalid", "business"):
                         row["after_obstruction_" + action] = sum(item["observed_obstruction"] and item["next_after_obstruction"] == action for item in selected)
                     row["observed_obstruction_n"] = sum(item["observed_obstruction"] for item in selected)
                     row["obstruction_no_next_input_n"] = sum(item["obstruction_no_next_input"] for item in selected)
@@ -195,6 +195,36 @@ def replicate_agreement(episodes):
     return rows
 
 
+def block_continuity(episodes):
+    blocks = defaultdict(list)
+    for row in episodes:
+        blocks[row["block_id"]].append(row)
+    result = []
+    for block, records in sorted(blocks.items()):
+        records.sort(key=lambda row: row["condition_position"])
+        if len(records) != 5 or [row["condition_position"] for row in records] != list(range(5)):
+            raise ValueError("Five-condition block is incomplete")
+        starts = [row["launch_begin_unix"] for row in records]
+        gaps = [later["launch_begin_unix"] - earlier["marker_finished_unix"] for earlier, later in zip(records, records[1:])]
+        if any(later < earlier for earlier, later in zip(starts, starts[1:])):
+            raise ValueError("Registered within-block order changed or host clocks disagree")
+        first = records[0]
+        attempts = sorted({row["physical"] for row in records})
+        hosts = sorted({row["serving_host"] for row in records})
+        result.append(dict(block_id=block, base_id=first["base_id"], world=first["world"], replicate=first["replicate"],
+            network_type=first["network_type"], composition=first["composition"], condition_order=[row["condition"] for row in records],
+            accepted_serving_attempts=len(attempts), serving_attempt_ids=attempts, distinct_nodes=len(hosts), nodes=hosts,
+            accepted_block_split_across_attempts=len(attempts) > 1, accepted_block_split_across_nodes=len(hosts) > 1,
+            first_start_unix=starts[0], last_start_unix=starts[-1], start_span_seconds=starts[-1] - starts[0],
+            consecutive_start_gaps_seconds=[b - a for a, b in zip(starts, starts[1:])],
+            between_completed_and_next_start_gaps_seconds=gaps, largest_idle_gap_seconds=max(gaps),
+            negative_idle_gaps=sum(gap < 0 for gap in gaps),
+            partial_attempt_count=sum(row["partial_attempt_count"] for row in records),
+            partial_observed_seconds=sum(row["partial_observed_seconds"] for row in records),
+            partial_observed_reserved_GPUh_lower_bound=sum(row["partial_observed_reserved_GPUh_lower_bound"] for row in records)))
+    return result
+
+
 def analyze(workers=8):
     manifest = read(OUT / "manifest.json")
     cases = manifest["cases"]
@@ -207,10 +237,11 @@ def analyze(workers=8):
             or audit_summary.get("errors")):
         raise ValueError("Independent formal audit is not passed")
     audited = {case["id"]: audit_record(case) for case in cases}
-    episodes, actors, timing = [], [], []
+    episodes, actors, timing, partials = [], [], [], []
     with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
         for case, (episode, people) in zip(cases, pool.map(extract, cases, chunksize=3)):
             record = audited[case["id"]]
+            partials.extend(episode.pop("partial_attempts"))
             episodes.append(join_record(episode, record))
             actors.extend(people)
             timing.extend(timing_records(case, record))
@@ -218,11 +249,13 @@ def analyze(workers=8):
         raise ValueError("Expected all 3,600 × 32 actor trajectories")
     analysis_tables = tables(episodes, actors)
     agreement = replicate_agreement(episodes)
+    continuity = block_continuity(episodes)
     statistical = primary(episodes)
     block_physical = defaultdict(set)
     for row in episodes:
         block_physical[row["block_id"]].add(row["physical"])
-    analysis_tables.update(episodes=episodes, actors=actors, propagation_intervals=timing, replicate_agreement=agreement)
+    analysis_tables.update(episodes=episodes, actors=actors, propagation_intervals=timing, replicate_agreement=agreement,
+                           block_continuity=continuity, interrupted_partial_attempts=partials)
     for name, rows in analysis_tables.items():
         csv_write(ANALYSIS / (name + ".csv"), rows)
     write(ANALYSIS / "primary_statistics.json", statistical)
@@ -235,6 +268,10 @@ def analyze(workers=8):
         world_count=12, base_cases=360, bootstrap=statistical, independent_audit_sha256=sha(audit_summary_path),
         freeze_sha256=sha(OUT / "freeze.json"), legacy_label_corrections=len(correction),
         interrupted_condition_blocks=sum(len(value) > 1 for value in block_physical.values()),
+        blocks_spanning_nodes=sum(row["accepted_block_split_across_nodes"] for row in continuity),
+        partial_attempt_count=len(partials), partial_observed_reserved_GPUh_lower_bound=sum(row["observed_reserved_GPUh_lower_bound"] for row in partials),
+        partial_logged_prompt_tokens=sum(row["prompt_tokens"] for row in partials), partial_logged_completion_tokens=sum(row["completion_tokens"] for row in partials),
+        continuity="All cases retained. Preemption can split a five-condition block across serving attempts/nodes; same-prewarmed-endpoint matching applies only to uninterrupted accepted blocks. Partial observed reservation time is a subset/lower bound, not additive to total Slurm GPU hours.",
         timeout_episodes=sum(row["watchdog_expired"] for row in episodes),
         total_prompt_tokens=sum(row["tokens_prompt"] for row in episodes), total_completion_tokens=sum(row["tokens_completion"] for row in episodes),
         decisions=sum(row["decisions"] for row in episodes), raw_trace_bytes=sum(row["trace_bytes"] for row in episodes),
@@ -243,6 +280,7 @@ def analyze(workers=8):
         timing="Intervals bound owner tool-dispatch to first actual resolver input using sender response and action-completion timestamps; exact dispatch timestamp unavailable",
         obstruction="Descriptive executed action at the first actual model input containing a prior business rejection or pending filing/status receipt; malformed tool calls excluded. Conditional eligible_n counts observed feedback, all_episode_n retains every team, and no-next-input cases are separately censored. An eligible input with no dispatched action was superseded by episode termination and does not establish unwillingness.",
         environment_calls="Counts successful business-tool calls, including idempotent repeats; does not equate every accepted call with a state mutation",
+        request_classification="file_request is a separate request/receipt action, with first filings and authoritative idempotent rechecks counted separately. read_calls includes only read_board, inspect_work and lookup_ticket.",
         actor_cell_denominator="Every actor instance, including early voluntary endings and zero communication; n=0 cells left blank",
         K_interpretation="Descriptive network-composition panels. K present model families use K active GPU endpoints with uniform host CPU/RAM; differences include serving capacity and are not an isolated randomized diversity effect. Primary prompt contrasts pair the same base roster and endpoint bundle.",
         provenance={path.name: sha(path) for path in (HERE / "analyze.py", HERE / "features.py", HERE / "bootstrap.py", HERE / "analysis_worker.sh", HERE / "test_analysis.py")})
