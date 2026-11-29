@@ -55,6 +55,9 @@ operator; do not stage unrelated work or force-push.
    archive, group LFS object, remote proof and index pointer against the same SHA
    and size. Refuse to overwrite unrecognized local content. Write the pointer
    atomically and require `git diff --exit-code -- <exact-path>` to remain clean.
+   Refresh that exact path with the group-cache `git add`, require the staged
+   diff to remain empty, and check `git status`; this refreshes stale size metadata
+   without changing the committed pointer.
 
 The initial exact-path `checkout-index` attempt left an already-current payload
 materialized, so it is not treated as proof of space reclamation. The verified
