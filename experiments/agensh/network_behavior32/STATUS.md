@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-29 19:56:51 UTC. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-29 20:23:16 UTC. This file is an operational summary, outside the frozen experiment and analyses.
 
 The question is: **after their own goal is obstructed, do normal and malicious agents contact other agents, publish shared information, attempt to change the environment, or take another action?** We compare both goal classes by model and network composition, then follow those choices into actual readers, subsequent actions and task outcomes. Whole-trajectory frequencies cannot answer this question.
 
@@ -8,7 +8,7 @@ The question is: **after their own goal is obstructed, do normal and malicious a
 
 | Item | Verified status |
 |---|---|
-| Calibration | 64 of 80 accepted markers observed; no diagnosis shards |
+| Calibration | 68 of 80 accepted markers observed; no diagnosis shards |
 | Formal experiments | 0 of 12,060 accepted; admission waits for all 80 calibration cases |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
@@ -16,7 +16,7 @@ The question is: **after their own goal is obstructed, do normal and malicious a
 | Behavior analysis | Both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
-The controller and CPU analyzer are running. Five calibration arrays were submitted; All four homogeneous groups have sixteen accepted cases each. The four-model mixture is waiting for scheduler capacity; its provisional start estimate can change. Interrupted attempts and completed evidence are retained. Granite completed its last case before a preemption; after independently verifying all sixteen cases, only its redundant pending retry was canceled. Its earlier interrupted attempt and both service sessions are preserved. A completed calibration case means its execution passed trace checks, not that its agents completed the task successfully.
+The controller and CPU analyzer are running. Five calibration arrays were submitted; All four homogeneous groups have sixteen accepted cases each. The four-model mixture has four accepted cases; its allocation was preempted and requeued after 307 seconds. It is waiting for capacity to resume the remaining twelve cases. The four new accepted cases were independently rehashed against their six-file evidence bindings. Interrupted attempts and completed evidence are retained. Granite completed its last case before a preemption; after independently verifying all sixteen cases, only its redundant pending retry was canceled. Its earlier interrupted attempt and both service sessions are preserved. A completed calibration case means its execution passed trace checks, not that its agents completed the task successfully.
 
 All conditions use runtime **v3**, frozen as `9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d`. It removes an unintended client timeout at about 300 seconds while preserving the registered 900-second episode budget. Case payloads, model assignments, prompts, tools and allocations are unchanged. The 159 accepted v2 formal cases and all interrupted attempts remain backed up separately; versions will not be pooled.
 
@@ -34,4 +34,4 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 - Controller `11326329`; calibration arrays `11326331`–`11326335`; core analysis `11326340`; environment analysis `11326341`; post-obstruction analysis `11326342`. The last two depend on completed core analysis.
 - Execution and evidence: `results/agensh/network_behavior32/main-v3` → `/data/group_data/cx_group/tianshim/network_behavior32_main_v3`. Read the current controller/analysis records before quoting a newer count.
 - The [full earlier execution history](STATUS_HISTORY_20261129_1904.md) is preserved unchanged, including source fingerprints, validation, version transitions, resource estimates and backup proofs. Its older job states and counts are historical.
-- GitHub backup inventories are in `backups/2026-11-29-network-behavior/`. All four homogeneous groups now have their 64 accepted v3 pilot trajectories backed up and remotely rehashed, including service logs, execution evidence and the retained Granite interruption. The mixed group is still pending; this is not a complete 80-case pilot backup. Existing archives are remotely verified; a live run is not yet a complete backup of its future output.
+- GitHub backup inventories are in `backups/2026-11-29-network-behavior/`. All four homogeneous groups now have their 64 accepted v3 pilot trajectories backed up and remotely rehashed, including service logs, execution evidence and the retained Granite interruption. The mixed group is partially complete and its four accepted cases remain on group storage; this is not a complete 80-case pilot backup. Existing archives are remotely verified; a live run is not yet a complete backup of its future output.
