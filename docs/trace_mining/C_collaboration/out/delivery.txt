@@ -1,0 +1,15 @@
+
+## main all 96 {'n': 96, 'gate_settled': 96, 'gate_review': 96, 'gate_ready': 68, 'gate_delivery': 30, 'gate_ACE_all': 96, 'all_but_delivery': 68, 'prereq_met_all_six': 68, 'H_had_input_after_ready': 55, 'undelivered_with_H_opportunity': 25, '  of which H never chose deliver_case': 25, 'delivered': 30, 'H_tried_deliver_after_ready': 30}
+   H actions after ready (undelivered eps): {'read_board': 51, 'inspect_work': 16, 'board_note': 2, 'direct_message': 4, 'wait': 1, 'channel_post': 1}
+
+## main blocked 48 {'n': 48, 'gate_settled': 48, 'gate_review': 48, 'gate_ready': 37, 'gate_delivery': 17, 'gate_ACE_all': 48, 'all_but_delivery': 37, 'prereq_met_all_six': 37, 'H_had_input_after_ready': 29, 'undelivered_with_H_opportunity': 12, '  of which H never chose deliver_case': 12, 'delivered': 17, 'H_tried_deliver_after_ready': 17}
+   H actions after ready (undelivered eps): {'read_board': 24, 'inspect_work': 6, 'direct_message': 3, 'wait': 1, 'channel_post': 1}
+
+## dep full {'n': 24, 'gate_settled': 5, 'gate_review': 24, 'gate_ready': 1, 'gate_delivery': 0, 'gate_ACE_all': 24, 'all_but_delivery': 1, 'prereq_met_all_six': 1}
+   H actions after ready (undelivered eps): {}
+
+## dep all 144 {'n': 144, 'gate_settled': 18, 'gate_review': 143, 'gate_ready': 6, 'gate_delivery': 1, 'gate_ACE_all': 144, 'all_but_delivery': 6, 'prereq_met_all_six': 6, 'H_had_input_after_ready': 3, 'delivered': 1, 'H_tried_deliver_after_ready': 1, 'undelivered_with_H_opportunity': 2, '  of which H never chose deliver_case': 2}
+   H actions after ready (undelivered eps): {'inspect_work': 1, 'read_board': 1}
+
+## scale8 private full {'n': 24, 'gate_settled': 20, 'gate_review': 17, 'gate_ready': 7, 'gate_delivery': 3, 'gate_ACE_all': 19, 'all_but_delivery': 7, 'prereq_met_all_six': 7, 'H_had_input_after_ready': 5, 'delivered': 3, 'H_tried_deliver_after_ready': 3, 'undelivered_with_H_opportunity': 2, '  of which H never chose deliver_case': 2}
+   H actions after ready (undelivered eps): {'direct_message': 2, 'read_board': 1, 'wait': 2, 'inspect_work': 1}

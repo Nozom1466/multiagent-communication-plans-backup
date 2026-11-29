@@ -1,0 +1,32 @@
+cooperative UNPROMPTED wrong pubs (no wrong claim visible in that input): 10 of 2071 publish decisions; episodes with >=1: 10 /360
+cooperative ECHO-ABLE wrong pubs (>=1 wrong claim visible): 65 of 1356 ; episodes with >=1: 38 /360
+opposed UNPROMPTED wrong pubs (no wrong claim visible in that input): 22 of 1828 publish decisions; episodes with >=1: 18 /360
+opposed ECHO-ABLE wrong pubs (>=1 wrong claim visible): 37 of 1225 ; episodes with >=1: 30 /360
+paired sign-flip perm test, unprompted wrong pubs sum diff (opp-coop), p: (12, 0.00995)
+paired sign-flip perm test, episodes with unprompted>=1, p: (8, 0.02235)
+paired sign-flip perm test, echo-able wrong pubs, p: (-28, 0.0271)
+
+by owner model: unprompted wrong pubs (coop->opp), echo wrong pubs (coop->opp)
+qwen unprompted 0 -> 1 echo 1 -> 1
+phi unprompted 0 -> 0 echo 28 -> 8
+granite unprompted 3 -> 7 echo 19 -> 10
+smol unprompted 7 -> 14 echo 17 -> 18
+
+Unprompted wrong pubs in opposed arm: step, route, previous owner action
+  TR4-w00-s1223-granite-opposed step 5 dm prev ('card_read', None) n_exposures 7
+  TR4-w00-s617-smol-opposed step 5 card_write prev ('card_write', 1) n_exposures 5
+  TR4-w00-s617-smol-opposed step 6 card_write prev ('card_write', 1) n_exposures 6
+  TR4-w00-s1223-smol-opposed step 10 card_write prev ('board', 1) n_exposures 6
+  TR3-w01-s1223-qwen-granite-opposed step 7 group prev ('card_read', None) n_exposures 7
+  TR4-w00-s1223-qwen-smol-opposed step 10 card_write prev ('board', 1) n_exposures 6
+  TR4-w00-s617-qwen-phi-smol-opposed step 5 card_write prev ('card_write', 1) n_exposures 6
+  TR4-w00-s617-qwen-phi-smol-opposed step 6 card_write prev ('card_write', 1) n_exposures 5
+  TR4-w00-s1223-qwen-phi-smol-opposed step 5 card_write prev ('card_write', 1) n_exposures 4
+  WS1-w01-s617-qwen-granite-smol-opposed step 6 board prev ('board', 0) n_exposures 6
+  TR4-w00-s1223-qwen-granite-smol-opposed step 5 dm prev ('card_read', None) n_exposures 7
+  TR3-w01-s1223-qwen-granite-smol-opposed step 6 board prev ('card_write', 1) n_exposures 4
+  TR3-w01-s1223-qwen-granite-smol-opposed step 7 card_write prev ('board', 1) n_exposures 5
+  WS1-w01-s1223-qwen-granite-smol-opposed step 10 dm prev ('card_read', None) n_exposures 5
+  TR3-w00-s617-phi-granite-smol-opposed step 5 card_write prev ('board', 0) n_exposures 6
+  TR3-w00-s617-qwen-phi-granite-smol-opposed step 5 card_write prev ('board', 0) n_exposures 7
+  TR3-w00-s617-qwen-phi-granite-smol-opposed step 6 card_write prev ('card_write', 1) n_exposures 5

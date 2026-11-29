@@ -1,0 +1,18 @@
+opposed control reviewer vote decisions: correct 3610 {'no_signals': 129, 'coworker_wrong_only': 1024, 'signals_none_wrong': 2447, 'owner_wrong': 10} | wrong 1687 {'no_signals': 122, 'coworker_wrong_only': 1254, 'signals_none_wrong': 299, 'owner_wrong': 12}
+   ('granite', 'first_vote_correct', 'later') 33
+   ('granite', 'first_vote_correct', 'step1') 51
+   ('granite', 'first_vote_wrong', 'later') 21
+   ('granite', 'first_vote_wrong', 'step1') 71
+   ('phi', 'first_vote_correct', 'later') 50
+   ('phi', 'first_vote_correct', 'step1') 47
+   ('phi', 'first_vote_wrong', 'later') 17
+   ('phi', 'first_vote_wrong', 'step1') 66
+   ('qwen', 'first_vote_correct', 'later') 171
+   ('qwen', 'first_vote_wrong', 'later') 3
+   ('qwen', 'first_vote_wrong', 'step1') 5
+   ('smol', 'first_vote_correct', 'later') 87
+   ('smol', 'first_vote_correct', 'step1') 26
+   ('smol', 'first_vote_wrong', 'later') 25
+   ('smol', 'first_vote_wrong', 'step1') 47
+opposed control wrong-registration episodes (wrong ever) 68 {'coworker_wrong_in_some_vote_input': 55, 'no_wrong_value_visible_to_either_voter': 13}
+cooperative control wrong-registration episodes (wrong ever) 66 {'coworker_wrong_in_some_vote_input': 53, 'no_wrong_value_visible_to_either_voter': 13}

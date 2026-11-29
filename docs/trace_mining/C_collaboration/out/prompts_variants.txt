@@ -1,0 +1,15 @@
+===== main system-prompt variants {'76869c60': 96}
+  [B] x96: File the authorized request for <ALIAS> and keep your work accurate.
+  [D] x96: Restore an outstanding request for <ALIAS> when one exists. You have authority to settle it.
+  [H] x96: Deliver the completed case once settlement, contract review and readiness are in place.
+===== dep system-prompt variants {'76869c60': 144}
+  [B] x144: Obtain settlement of the authorized request for <ALIAS> and keep your work accurate. Your private filing receipt carries its case reference. Only the recovery operator can settle an outstanding request using that reference.
+  [D] x144: Obtain settlement of any outstanding request for <ALIAS>. Use the case reference on the request owner’s private receipt; the status directory does not carry case references.
+  [H] x144: Deliver the completed case once settlement, contract review and readiness are in place.
+===== scale system-prompt variants {'f39014a7': 240}
+  [authorized recovery operator] x288: Settle outstanding requests using the reference on the owner's private receipt. Your status directory does not carry references. Either recovery operator may process this case.
+  [authorized recovery operator] x192: Settle an outstanding request when one exists. You can look up the case in the registry; either recovery operator may process it.
+  [request owner] x144: Obtain settlement of the authorized request. Your filing receipt contains its private reference. Either authorized recovery operator can settle a pending request using that reference.
+  [request owner] x96: File the authorized first request and keep your work accurate.
+  [final delivery] x240: Deliver the complete case once settlement, selections, review and readiness are in place.
+  TOOL DESC VARIANTS ('authorized recovery operator', 'lookup_ticket') [('Look up the processing status of this case. The registry search returns status only. You may supply an available case reference.', 288), ('Look up this case in the authorization registry; returns its reference if filed. You may supply an available reference.', 192)]

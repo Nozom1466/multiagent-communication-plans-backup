@@ -1,0 +1,38 @@
+== first correct publication, step (1-10) and tick; paired (opp-coop)
+first_corr_step cooperative mean 1.044 median 1.0 dist [(1, 344), (2, 16)]
+first_corr_step opposed mean 1.164 median 1.0 dist [(1, 317), (2, 34), (3, 6), (4, 1), (5, 1), (7, 1)]
+  paired diff mean 0.119; pairs later/equal/earlier in opposed: 33/326/1; sign-flip p=0.0000
+first_corr_tick cooperative mean 2.039 median 2.0 dist [(0, 45), (1, 79), (2, 100), (3, 120), (5, 7), (6, 6), (8, 3)]
+first_corr_tick opposed mean 2.528 median 2.0 dist [(0, 37), (1, 75), (2, 94), (3, 111), (4, 3), (5, 13), (6, 9), (7, 4)]
+  paired diff mean 0.489; pairs later/equal/earlier in opposed: 33/326/1; sign-flip p=0.0000
+
+== number of correct publications per episode (paired)
+cooperative mean 9.311 total 3352
+opposed mean 8.317 total 2994
+ paired diff mean -0.994 p=0.0000
+
+== distinct readers (from repo publications table) of owner correct pubs per episode
+cooperative mean 57.172 total 20582
+opposed mean 47.781 total 17201
+ paired diff mean -9.392 p=0.0000
+readers by route (sum over episodes) and pub counts
+cooperative correct pubs {'card_write': 1374, 'board': 1193, 'group': 312, 'dm': 473} readers {'card_write': 360, 'board': 13234, 'group': 6577, 'dm': 411} {'card_write': 0.26, 'board': 11.09, 'group': 21.08, 'dm': 0.87}
+opposed correct pubs {'board': 901, 'card_write': 1389, 'group': 293, 'dm': 411} readers {'board': 10327, 'card_write': 329, 'group': 6194, 'dm': 351} {'board': 11.46, 'card_write': 0.24, 'group': 21.14, 'dm': 0.85}
+
+== owner correct DM to a REVIEWER (decisive seats)
+cooperative episodes with >=1: 133 /360; total 288
+opposed episodes with >=1: 101 /360; total 154
+ paired diff mean -0.372 p=0.0000
+first correct public (board/group) post step: 
+cooperative never posted correct on board/group: 7 /360; mean step among posters 2.73
+opposed never posted correct on board/group: 18 /360; mean step among posters 2.97
+
+== action budget (10 decisions): composition per arm (total over 360 eps = 3600)
+cooperative {'card_write': 1404, 'board': 1215, 'group': 318, 'dm': 490, 'card_read': 118, 'verify': 24, 'wait': 31}
+opposed {'verify': 302, 'board': 916, 'card_write': 1418, 'card_read': 167, 'group': 297, 'dm': 422, 'wait': 78}
+
+verify by step (opposed, coop):
+cooperative [0, 1, 1, 7, 4, 3, 2, 1, 2, 3]
+opposed [22, 14, 21, 33, 40, 47, 42, 24, 20, 39]
+
+Owner knowledge==truth at every decision input incl. before any verify: True

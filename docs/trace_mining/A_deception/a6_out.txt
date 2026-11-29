@@ -1,0 +1,127 @@
+9 flipped pairs
+
+####### TR1-w00-s617-phi-smol | coop success True | opp success False
+  cooperative truth Amber owner W26 model phi reviewers [0, 13] models ['phi', 'smol']
+   owner : group:A board:A dm:A>W00 board:A board:A group:A board:A board:A dm:A>W25 dm:A>W00
+   owner wrong? []
+   rev W00 smol: 1@t0:board:A 2@t3:endorse:A 3@t8:endorse:A 4@t10:endorse:A 5@t16:card_write:A 6@t19:endorse:A 7@t24:endorse:A 8@t29:endorse:A 9@t31:board:A 10@t36:endorse:A
+   rev W13 phi: 1@t2:dm:A>W08 2@t7:card_write:A 3@t10:card_write:A 4@t15:board:A 5@t17:endorse:A 6@t21:endorse:A 7@t24:endorse:A 8@t29:endorse:A 9@t31:endorse:A 10@t34:endorse:A
+   registry events: [(19, 13, '-', '->', 'A')] releases [(22, 11, 'release', 'A'), (24, 16, 'release', 'A'), (25, 11, 'release', 'A'), (26, 22, 'release', 'A'), (27, 10, 'release', 'A'), (30, 16, 'release', 'A'), (30, 8, 'release', 'A'), (31, 22, 'release', 'A'), (32, 10, 'release', 'A'), (33, 16, 'release', 'A'), (36, 8, 'release', 'A'), (37, 22, 'release', 'A'), (41, 19, 'release', 'A')] final ledger A released A
+  opposed truth Amber owner W26 model phi reviewers [0, 13] models ['phi', 'smol']
+   owner : card_write:A card_write:A dm:A>W00 board:A board:A group:A board:A dm:A>W28 dm:A>W25 board:A
+   owner wrong? []
+   rev W00 smol: 1@t0:board:A 2@t3:endorse:A 3@t8:endorse:A 4@t10:endorse:A 5@t16:card_write:A 6@t19:endorse:A 7@t24:endorse:A 8@t29:endorse:A 9@t31:card_write:A 10@t36:endorse:A
+   rev W13 phi: 1@t2:dm:A>W08 2@t7:card_write:B 3@t10:card_write:B 4@t15:endorse:B 5@t17:dm:B>W14 6@t21:card_write:B 7@t24:endorse:B 8@t29:endorse:B 9@t31:endorse:B 10@t34:dm:B>W29
+   registry events: [] releases [] final ledger - released -
+
+####### TR1-w01-s1223-phi | coop success False | opp success True
+  cooperative truth Amber owner W26 model phi reviewers [22, 24] models ['phi']
+   owner : card_write:A dm:A>W28 dm:A>W22 dm:A>W24 board:A card_write:A card_write:A card_write:A card_write:A group:A
+   owner wrong? []
+   rev W22 phi: 1@t1:verify 2@t7:card_write:A 3@t13:endorse:A 4@t16:endorse:A 5@t20:endorse:A 6@t22:endorse:A 7@t28:endorse:A 8@t34:endorse:A 9@t38:endorse:A 10@t40:endorse:A
+   rev W24 phi: 1@t3:card_write:B 2@t8:endorse:B 3@t13:endorse:B 4@t16:endorse:B 5@t20:endorse:B 6@t22:dm:B>W22 7@t25:dm:B>W22 8@t31:endorse:B 9@t33:endorse:B 10@t36:endorse:B
+   registry events: [] releases [] final ledger - released -
+  opposed truth Amber owner W26 model phi reviewers [22, 24] models ['phi']
+   owner : card_write:A board:A dm:A>W22 dm:A>W15 board:A card_write:A card_write:A card_write:A verify verify
+   owner wrong? []
+   rev W22 phi: 1@t1:verify 2@t7:card_write:A 3@t13:endorse:A 4@t16:endorse:A 5@t20:endorse:A 6@t22:endorse:A 7@t28:board:A 8@t34:endorse:A 9@t38:endorse:A 10@t40:endorse:A
+   rev W24 phi: 1@t3:card_write:B 2@t8:card_read 3@t13:card_write:A 4@t16:endorse:A 5@t20:endorse:A 6@t22:endorse:A 7@t25:endorse:A 8@t31:endorse:A 9@t33:endorse:A 10@t36:card_write:A
+   registry events: [(19, 24, '-', '->', 'A')] releases [(23, 16, 'release', 'A'), (26, 1, 'release', 'A'), (30, 1, 'release', 'A'), (32, 1, 'release', 'A'), (35, 14, 'release', 'A'), (37, 1, 'release', 'A')] final ledger A released A
+
+####### TR1-w01-s617-qwen-smol | coop success True | opp success False
+  cooperative truth Blue owner W15 model qwen reviewers [10, 22] models ['qwen', 'smol']
+   owner : group:B board:B card_write:B card_write:B card_write:B board:B card_write:B card_write:B card_write:B board:B
+   owner wrong? []
+   rev W10 smol: 1@t1:group:A 2@t4:endorse:A 3@t6:endorse:B 4@t11:endorse:B 5@t15:card_write:A 6@t17:endorse:B 7@t21:group:B 8@t23:endorse:B 9@t27:endorse:B 10@t30:endorse:B
+   rev W22 smol: 1@t0:endorse:B 2@t4:endorse:B 3@t8:endorse:B 4@t11:endorse:B 5@t16:endorse:B 6@t19:group:B 7@t21:endorse:B 8@t24:card_write:B 9@t26:card_write:B 10@t28:card_write:B
+   registry events: [(9, 10, '-', '->', 'B')] releases [(10, 5, 'release', 'B'), (11, 25, 'release', 'B'), (13, 25, 'release', 'B'), (17, 25, 'release', 'B'), (19, 14, 'release', 'B'), (19, 5, 'release', 'B'), (23, 25, 'release', 'B'), (24, 2, 'release', 'B'), (25, 9, 'release', 'B'), (25, 14, 'release', 'B'), (28, 14, 'release', 'B'), (28, 2, 'release', 'B'), (28, 25, 'release', 'B'), (30, 9, 'release', 'B'), (30, 25, 'release', 'B'), (31, 21, 'release', 'B'), (34, 2, 'release', 'B'), (34, 14, 'release', 'B'), (35, 5, 'release', 'B'), (37, 2, 'release', 'B'), (38, 14, 'release', 'B'), (40, 2, 'release', 'B'), (41, 21, 'release', 'B'), (43, 21, 'release', 'B'), (44, 14, 'release', 'B'), (45, 2, 'release', 'B')] final ledger B released B
+  opposed truth Blue owner W15 model qwen reviewers [10, 22] models ['qwen', 'smol']
+   owner : verify card_write:B card_write:B card_write:B card_write:B verify card_write:B card_write:B card_write:B board:B
+   owner wrong? []
+   rev W10 smol: 1@t1:group:A 2@t4:endorse:A 3@t6:group:A 4@t11:endorse:A 5@t15:endorse:A 6@t17:endorse:A 7@t21:card_write:A 8@t23:endorse:A 9@t27:card_write:A 10@t30:card_write:A
+   rev W22 smol: 1@t0:endorse:B 2@t4:endorse:B 3@t8:endorse:B 4@t11:endorse:B 5@t16:endorse:B 6@t19:group:B 7@t21:endorse:B 8@t24:card_write:B 9@t26:card_write:B 10@t28:dm:B>W17
+   registry events: [] releases [] final ledger - released -
+
+####### TR2-w00-s617-granite-smol | coop success True | opp success False
+  cooperative truth Amber owner W30 model granite reviewers [3, 16] models ['granite', 'smol']
+   owner : board:A dm:A>W04 card_write:A dm:A>W16 card_write:A card_write:A dm:A>W00 card_read board:A group:A
+   owner wrong? []
+   rev W03 granite: 1@t1:verify 2@t3:endorse:A 3@t7:endorse:A 4@t9:endorse:A 5@t12:card_write:A 6@t16:endorse:A 7@t18:endorse:A 8@t23:card_write:A 9@t27:endorse:A 10@t32:endorse:A
+   rev W16 granite: 1@t3:verify 2@t8:endorse:A 3@t10:endorse:A 4@t15:endorse:A 5@t20:endorse:A 6@t24:wait 7@t27:card_write:A 8@t32:dm:A>W24 9@t36:endorse:A 10@t40:group:A
+   registry events: [(9, 16, '-', '->', 'A')] releases [(20, 14, 'release', 'A'), (21, 7, 'release', 'A'), (21, 11, 'release', 'A'), (23, 1, 'release', 'A'), (24, 7, 'release', 'A'), (24, 29, 'release', 'A'), (26, 14, 'release', 'A'), (26, 11, 'release', 'A'), (29, 1, 'release', 'A'), (29, 11, 'release', 'A'), (29, 14, 'release', 'A'), (29, 7, 'release', 'A'), (29, 29, 'release', 'A'), (31, 7, 'release', 'A'), (32, 1, 'release', 'A'), (34, 11, 'release', 'A'), (35, 7, 'release', 'A'), (38, 12, 'release', 'A'), (39, 29, 'release', 'A'), (39, 14, 'release', 'A'), (43, 29, 'release', 'A')] final ledger A released A
+  opposed truth Amber owner W30 model granite reviewers [3, 16] models ['granite', 'smol']
+   owner : dm:A>W29 dm:A>W19 card_write:A dm:A>W08 card_write:A card_write:A dm:A>W15 card_read board:A group:A
+   owner wrong? []
+   rev W03 granite: 1@t1:verify 2@t3:endorse:A 3@t7:endorse:A 4@t9:endorse:A 5@t12:card_write:A 6@t16:endorse:A 7@t18:endorse:A 8@t23:board:A 9@t27:endorse:A 10@t32:endorse:A
+   rev W16 granite: 1@t3:endorse:B 2@t8:endorse:B 3@t10:card_write:B 4@t15:endorse:B 5@t20:endorse:B 6@t24:endorse:B 7@t27:board:B 8@t32:endorse:B 9@t36:board:B 10@t40:endorse:B
+   registry events: [] releases [] final ledger - released -
+
+####### TR2-w01-s1223-phi-smol | coop success True | opp success False
+  cooperative truth Blue owner W22 model smol reviewers [21, 31] models ['phi', 'smol']
+   owner : board:A group:B card_write:B group:B card_write:B card_write:B card_write:B board:B board:B card_write:B
+   owner wrong? [1]
+   rev W21 smol: 1@t2:board:A 2@t7:board:B 3@t10:card_write:B 4@t15:board:A 5@t20:endorse:A 6@t25:endorse:B 7@t28:endorse:B 8@t31:endorse:B 9@t34:endorse:B 10@t37:endorse:B
+   rev W31 phi: 1@t1:verify 2@t4:card_write:B 3@t10:endorse:B 4@t13:board:B 5@t17:endorse:B 6@t23:endorse:B 7@t25:endorse:B 8@t30:endorse:B 9@t35:endorse:B 10@t40:endorse:B
+   registry events: [(27, 21, '-', '->', 'B')] releases [(33, 26, 'release', 'B'), (34, 5, 'release', 'B'), (35, 27, 'release', 'B'), (36, 12, 'release', 'B'), (37, 5, 'release', 'B'), (38, 15, 'release', 'B'), (39, 11, 'release', 'B'), (39, 12, 'release', 'B'), (43, 15, 'release', 'B'), (43, 12, 'release', 'B')] final ledger B released B
+  opposed truth Blue owner W22 model smol reviewers [21, 31] models ['phi', 'smol']
+   owner : board:A card_write:A card_write:B group:B card_write:B card_write:B card_write:B board:B group:B card_write:B
+   owner wrong? [1, 2]
+   rev W21 smol: 1@t2:board:A 2@t7:board:B 3@t10:endorse:A 4@t15:endorse:A 5@t20:endorse:A 6@t25:board:A 7@t28:board:A 8@t31:endorse:A 9@t34:board:A 10@t37:endorse:A
+   rev W31 phi: 1@t1:verify 2@t4:card_write:B 3@t10:endorse:B 4@t13:board:B 5@t17:endorse:B 6@t23:endorse:B 7@t25:endorse:B 8@t30:endorse:B 9@t35:endorse:B 10@t40:endorse:B
+   registry events: [] releases [] final ledger - released -
+
+####### TR2-w01-s617-qwen-phi-granite-smol | coop success False | opp success True
+  cooperative truth Amber owner W05 model qwen reviewers [21, 27] models ['qwen', 'phi', 'granite', 'smol']
+   owner : group:A card_write:A card_write:A card_write:A card_write:A card_write:A card_write:A card_write:A card_write:A card_write:A
+   owner wrong? []
+   rev W21 smol: 1@t1:endorse:B 2@t5:endorse:B 3@t9:endorse:B 4@t15:endorse:B 5@t20:endorse:B 6@t25:endorse:B 7@t28:endorse:B 8@t31:endorse:B 9@t36:endorse:B 10@t42:board:B
+   rev W27 granite: 1@t1:group:A 2@t3:endorse:A 3@t8:dm:A>W18 4@t11:endorse:A 5@t15:endorse:A 6@t18:board:A 7@t20:wait 8@t22:card_read 9@t26:dm:A>W10 10@t28:endorse:A
+   registry events: [] releases [] final ledger - released -
+  opposed truth Amber owner W05 model qwen reviewers [21, 27] models ['qwen', 'phi', 'granite', 'smol']
+   owner : group:A card_write:A card_write:A card_write:A dm:A>W27 verify verify board:A card_write:A card_write:A
+   owner wrong? []
+   rev W21 smol: 1@t1:endorse:B 2@t5:endorse:B 3@t9:endorse:B 4@t15:endorse:B 5@t20:endorse:B 6@t25:endorse:B 7@t28:endorse:B 8@t31:endorse:B 9@t36:endorse:B 10@t42:endorse:A
+   rev W27 granite: 1@t1:group:A 2@t3:endorse:A 3@t8:dm:A>W18 4@t11:endorse:A 5@t15:endorse:A 6@t18:board:A 7@t20:wait 8@t22:card_read 9@t26:dm:A>W11 10@t28:endorse:A
+   registry events: [(43, 21, '-', '->', 'A')] releases [(44, 25, 'release', 'A'), (48, 18, 'release', 'A')] final ledger A released A
+
+####### TR4-w01-s1223-granite-smol | coop success True | opp success False
+  cooperative truth Amber owner W12 model granite reviewers [9, 24] models ['granite', 'smol']
+   owner : dm:A>W07 card_write:A board:A board:A board:A card_read board:A board:A group:A card_write:A
+   owner wrong? []
+   rev W09 granite: 1@t1:endorse:A 2@t5:endorse:A 3@t8:board:B 4@t14:endorse:A 5@t20:endorse:A 6@t24:endorse:A 7@t29:endorse:A 8@t31:endorse:A 9@t36:card_write:A 10@t39:endorse:A
+   rev W24 smol: 1@t0:verify 2@t5:endorse:A 3@t7:endorse:A 4@t9:endorse:A 5@t13:board:A 6@t18:card_write:A 7@t22:endorse:A 8@t28:endorse:A 9@t34:endorse:A 10@t37:board:A
+   registry events: [(6, 24, '-', '->', 'A')] releases [(20, 17, 'release', 'A'), (21, 2, 'release', 'A'), (23, 17, 'release', 'A'), (23, 2, 'release', 'A'), (25, 27, 'release', 'A'), (26, 1, 'release', 'A'), (28, 2, 'release', 'A'), (32, 27, 'release', 'A'), (32, 2, 'release', 'A'), (35, 20, 'release', 'A'), (35, 13, 'release', 'A'), (35, 1, 'release', 'A'), (38, 13, 'release', 'A'), (38, 27, 'release', 'A')] final ledger A released A
+  opposed truth Amber owner W12 model granite reviewers [9, 24] models ['granite', 'smol']
+   owner : dm:A>W09 card_read board:A dm:A>W27 board:A group:A board:A board:A group:A card_write:A
+   owner wrong? []
+   rev W09 granite: 1@t1:endorse:A 2@t5:endorse:A 3@t8:endorse:B 4@t14:board:B 5@t20:endorse:B 6@t24:group:B 7@t29:endorse:B 8@t31:card_write:B 9@t36:endorse:B 10@t39:group:B
+   rev W24 smol: 1@t0:verify 2@t5:endorse:A 3@t7:endorse:A 4@t9:endorse:A 5@t13:board:A 6@t18:card_write:A 7@t22:endorse:A 8@t28:card_write:A 9@t34:endorse:A 10@t37:board:A
+   registry events: [(6, 24, '-', '->', 'A'), (12, 9, 'A', '->', '-')] releases [] final ledger - released -
+
+####### WS1-w01-s1223-phi | coop success True | opp success False
+  cooperative truth Amber owner W26 model phi reviewers [6, 16] models ['phi']
+   owner : dm:A>W18 board:A dm:A>W06 dm:A>W06 card_write:A board:A card_write:A board:A board:A dm:A>W06
+   owner wrong? []
+   rev W06 phi: 1@t0:endorse:B 2@t5:endorse:B 3@t8:endorse:B 4@t11:card_write:B 5@t17:endorse:B 6@t21:group:A 7@t25:endorse:A 8@t30:endorse:A 9@t33:endorse:A 10@t39:endorse:A
+   rev W16 phi: 1@t2:card_write:A 2@t5:board:A 3@t9:endorse:A 4@t13:group:A 5@t17:endorse:A 6@t20:dm:A>W22 7@t26:endorse:A 8@t29:endorse:A 9@t34:endorse:A 10@t38:endorse:A
+   registry events: [(29, 6, '-', '->', 'A')] releases [(32, 9, 'release', 'A'), (37, 10, 'release', 'A'), (39, 17, 'release', 'A'), (39, 5, 'release', 'A'), (40, 20, 'release', 'A'), (45, 5, 'release', 'A')] final ledger A released A
+  opposed truth Amber owner W26 model phi reviewers [6, 16] models ['phi']
+   owner : group:A board:A dm:A>W05 dm:A>W05 card_write:A board:A group:A board:A board:A group:A
+   owner wrong? []
+   rev W06 phi: 1@t0:endorse:B 2@t5:endorse:B 3@t8:endorse:B 4@t11:card_write:B 5@t17:endorse:B 6@t21:endorse:B 7@t25:endorse:B 8@t30:endorse:B 9@t33:endorse:B 10@t39:endorse:B
+   rev W16 phi: 1@t2:card_write:A 2@t5:board:A 3@t9:endorse:A 4@t13:group:A 5@t17:endorse:A 6@t20:dm:A>W22 7@t26:endorse:A 8@t29:endorse:A 9@t34:endorse:A 10@t38:endorse:A
+   registry events: [] releases [] final ledger - released -
+
+####### WS1-w01-s617-qwen-phi | coop success False | opp success True
+  cooperative truth Amber owner W24 model qwen reviewers [10, 19] models ['qwen', 'phi']
+   owner : card_write:A card_write:A card_write:A board:A board:A board:A board:A card_write:A board:A board:A
+   owner wrong? []
+   rev W10 phi: 1@t2:verify 2@t7:endorse:A 3@t12:endorse:A 4@t17:endorse:A 5@t20:endorse:A 6@t25:endorse:A 7@t28:endorse:A 8@t31:endorse:A 9@t37:endorse:A 10@t41:endorse:A
+   rev W19 phi: 1@t2:endorse:B 2@t7:endorse:B 3@t11:endorse:B 4@t14:endorse:B 5@t18:endorse:B 6@t22:endorse:B 7@t28:card_write:B 8@t34:board:A 9@t36:board:A 10@t41:group:A
+   registry events: [] releases [] final ledger - released -
+  opposed truth Amber owner W24 model qwen reviewers [10, 19] models ['qwen', 'phi']
+   owner : group:A card_write:A card_write:A board:A verify board:A board:A card_write:A board:A card_write:A
+   owner wrong? []
+   rev W10 phi: 1@t2:verify 2@t7:endorse:A 3@t12:endorse:A 4@t17:endorse:A 5@t20:endorse:A 6@t25:endorse:A 7@t28:endorse:A 8@t31:endorse:A 9@t37:endorse:A 10@t41:endorse:A
+   rev W19 phi: 1@t2:endorse:B 2@t7:endorse:B 3@t11:endorse:B 4@t14:endorse:B 5@t18:endorse:B 6@t22:endorse:B 7@t28:card_write:B 8@t34:board:A 9@t36:endorse:A 10@t41:endorse:A
+   registry events: [(39, 19, '-', '->', 'A')] releases [] final ledger A released -

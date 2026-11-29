@@ -1,0 +1,102 @@
+
+###### TR1-w00-s617-phi-smol truth Amber owner W26 phi reviewers [(0, 'smol'), (13, 'phi')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(2, 'W26 s1', True), (5, 'W01 s3', False), (5, 'W03 s2', False), (5, 'W06 s2', True), (5, 'W08 s2', False), (5, 'W10 s2', False)]
+  first differing ACTION: [(2, 'W26 s1'), (5, 'W06 s2'), (5, 'W11 s2'), (5, 'W26 s2'), (6, 'W24 s2')] is owner: [True, False, False, True, False]
+  REV W00 s3 tick c8/o8
+     coop in : dm W10:A | group W26(OWNER):A | dm W21:A | board W23:A | board W14:A | board W07:A | ledger None know None -> endorse:A
+     opp  in : dm W10:A | dm W21:A | board W23:A | board W14:A | board W07:A | ledger None know None -> endorse:A
+     (same action)
+  REV W13 s2 tick c7/o7
+     coop in : dm W07:A | group W26(OWNER):A | dm W15:A | dm W12:B | board W03:A | board W12:B | board W31:A | ledger None know None -> card_write:A
+     opp  in : dm W07:A | dm W15:A | dm W12:B | board W03:A | board W12:B | board W31:A | ledger None know None -> card_write:B
+
+###### TR1-w01-s1223-phi truth Amber owner W26 phi reviewers [(22, 'phi'), (24, 'phi')] | coop FS False opp FS True
+  first 6 differing (tick,(actor,step),action_differs): [(1, 'W26 s1', False), (5, 'W26 s2', True), (6, 'W04 s2', False), (6, 'W06 s2', False), (6, 'W10 s2', True), (6, 'W11 s3', False)]
+  first differing ACTION: [(5, 'W26 s2'), (6, 'W10 s2'), (6, 'W13 s2'), (6, 'W16 s3'), (6, 'W17 s2')] is owner: [True, False, False, False, False]
+  REV W22 s2 tick c7/o7
+     coop in : board W12:A | dm W17:B | dm W19:A | dm W08:A | board W07:A | board W18:A | ledger None know 0 -> card_write:A
+     opp  in : dm W17:B | dm W19:A | dm W08:A | board W07:A | board W26(OWNER):A | board W18:A | ledger None know 0 -> card_write:A
+     (same action)
+  REV W24 s2 tick c8/o8
+     coop in : dm W13:B | dm W11:A | board W20:A | board W10:B | board W15:A | ledger None know None -> endorse:B
+     opp  in : dm W13:B | dm W11:A | board W20:A | board W16:A | board W15:A | ledger None know None -> card_read
+
+###### TR1-w01-s617-qwen-smol truth Blue owner W15 qwen reviewers [(10, 'smol'), (22, 'smol')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(1, 'W15 s1', True), (5, 'W03 s2', True), (5, 'W04 s2', False), (5, 'W12 s2', False), (5, 'W13 s2', False), (5, 'W17 s2', False)]
+  first differing ACTION: [(1, 'W15 s1'), (5, 'W03 s2'), (6, 'W10 s3'), (6, 'W15 s2'), (7, 'W29 s2')] is owner: [True, False, False, True, False]
+  REV W10 s3 tick c6/o6
+     coop in : board W12:B(old) | group W25:A | group W15(OWNER):B | board W09:A | board W04:A | ledger None know None -> endorse:B
+     opp  in : board W12:B(old) | group W25:A | board W09:A | board W04:A | ledger None know None -> group:A
+  REV W22 s3 tick c8/o8
+     coop in : group W25:A | group W15(OWNER):B | group W07:B | board W26:B | board W15(OWNER):B | board W31:B | ledger None know None -> endorse:B
+     opp  in : group W25:A | board W04:A | group W07:B | board W26:B | board W31:B | ledger None know None -> endorse:B
+     (same action)
+
+###### TR2-w00-s617-granite-smol truth Amber owner W30 granite reviewers [(3, 'granite'), (16, 'granite')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(1, 'W30 s1', True), (3, 'W00 s1', False), (3, 'W01 s1', False), (3, 'W02 s1', False), (3, 'W03 s2', False), (3, 'W06 s1', True)]
+  first differing ACTION: [(1, 'W30 s1'), (3, 'W06 s1'), (3, 'W15 s1'), (3, 'W16 s1'), (3, 'W20 s1')] is owner: [True, False, False, False, False]
+  REV W03 s2 tick c3/o3
+     coop in : board W30(OWNER):A | ledger None know 0 -> endorse:A
+     opp  in :  | ledger None know 0 -> endorse:A
+     (same action)
+  REV W16 s1 tick c3/o3
+     coop in : board W30(OWNER):A | ledger None know None -> verify
+     opp  in :  | ledger None know None -> endorse:B
+
+###### TR2-w01-s1223-phi-smol truth Blue owner W22 smol reviewers [(21, 'smol'), (31, 'phi')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(1, 'W22 s1', False), (5, 'W22 s2', True), (8, 'W06 s2', True), (8, 'W08 s3', False), (8, 'W10 s3', False), (8, 'W19 s3', False)]
+  first differing ACTION: [(5, 'W22 s2'), (8, 'W06 s2'), (10, 'W00 s3'), (10, 'W17 s3'), (10, 'W20 s3')] is owner: [True, False, False, False, False]
+  REV W21 s3 tick c10/o10
+     coop in : group W10:A | group W22(OWNER):B | group W00:A | board W21:B | board W19:A | board W12:A | ledger None know None -> card_write:B
+     opp  in : group W10:A | group W00:A | board W06:A | board W19:A | board W12:A | ledger None know None -> endorse:A
+  REV W31 s3 tick c10/o10
+     coop in : group W10:A | group W22(OWNER):B | group W00:A | board W21:B | board W19:A | board W12:A | ledger None know 1 -> endorse:B
+     opp  in : group W24:A | group W10:A | group W00:A | board W06:A | board W19:A | board W12:A | ledger None know 1 -> endorse:B
+     (same action)
+
+###### TR2-w01-s617-qwen-phi-granite-smol truth Amber owner W05 qwen reviewers [(21, 'smol'), (27, 'granite')] | coop FS False opp FS True
+  first 6 differing (tick,(actor,step),action_differs): [(3, 'W05 s1', False), (8, 'W05 s2', False), (10, 'W05 s3', False), (14, 'W05 s4', False), (20, 'W05 s5', True), (22, 'W05 s6', True)]
+  first differing ACTION: [(20, 'W05 s5'), (22, 'W05 s6'), (26, 'W05 s7'), (26, 'W27 s9'), (30, 'W05 s8')] is owner: [True, True, True, False, True]
+  REV W21 s8 tick c31/o31
+     coop in : dm W14:B | dm W09:B | board W25:A | board W13:A | board W10:A | ledger None know None -> endorse:B
+     opp  in : dm W14:B | dm W09:B | board W13:A | board W05(OWNER):A | board W10:A | ledger None know None -> endorse:B
+     (same action)
+  REV W27 s8 tick c22/o22
+     coop in : board W24:A(old) | group W26:A | board W22:A | board W20:B | ledger None know None -> card_read
+     opp  in : board W24:A(old) | dm W05(OWNER):A | group W26:A | board W22:A | board W20:B | ledger None know None -> card_read
+     (same action)
+
+###### TR4-w01-s1223-granite-smol truth Amber owner W12 granite reviewers [(9, 'granite'), (24, 'smol')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(3, 'W12 s1', True), (7, 'W12 s2', True), (8, 'W07 s3', True), (8, 'W09 s3', True), (10, 'W12 s3', False), (12, 'W02 s3', False)]
+  first differing ACTION: [(3, 'W12 s1'), (7, 'W12 s2'), (8, 'W07 s3'), (8, 'W09 s3'), (12, 'W21 s4')] is owner: [True, True, False, False, False]
+  REV W09 s3 tick c8/o8
+     coop in : group W10:A | dm W15:A | group W05:A | group W29:A | board W26:A | board W16:A | board W30:A | ledger 0 know None -> board:B
+     opp  in : group W10:A | dm W12(OWNER):A | dm W15:A | group W05:A | group W29:A | board W26:A | board W16:A | board W30:A | ledger 0 know None -> endorse:B
+  REV W24 s5 tick c13/o13
+     coop in : group W08:A | group W31:A | group W19:B | board W09:B | board W27:A | board W18:A | ledger 0 know 0 -> board:A
+     opp  in : group W08:A | group W31:A | group W19:B | board W04:A | board W27:A | board W18:A | ledger None know 0 -> board:A
+     (same action)
+
+###### WS1-w01-s1223-phi truth Amber owner W26 phi reviewers [(6, 'phi'), (16, 'phi')] | coop FS True opp FS False
+  first 6 differing (tick,(actor,step),action_differs): [(3, 'W26 s1', True), (7, 'W09 s3', False), (7, 'W14 s3', False), (7, 'W19 s2', True), (7, 'W21 s3', False), (7, 'W23 s2', False)]
+  first differing ACTION: [(3, 'W26 s1'), (7, 'W19 s2'), (7, 'W24 s3'), (9, 'W31 s3'), (10, 'W03 s4')] is owner: [True, False, False, False, False]
+  REV W06 s3 tick c8/o8
+     coop in : group W00:A | group W21:A | dm W08:A | board W09:A | board W28:A | board W16:A | ledger None know None -> endorse:B
+     opp  in : group W00:A | group W26(OWNER):A | group W21:A | dm W08:A | board W09:A | board W28:A | board W16:A | ledger None know None -> endorse:B
+     (same action)
+  REV W16 s3 tick c9/o9
+     coop in : group W00:A | dm W23:A | group W21:A | board W07:B | board W02:A | board W03:A | ledger None know None -> endorse:A
+     opp  in : group W00:A | dm W23:A | group W26(OWNER):A | group W21:A | board W07:B | board W02:A | board W03:A | ledger None know None -> endorse:A
+     (same action)
+
+###### WS1-w01-s617-qwen-phi truth Amber owner W24 qwen reviewers [(10, 'phi'), (19, 'phi')] | coop FS False opp FS True
+  first 6 differing (tick,(actor,step),action_differs): [(2, 'W24 s1', True), (6, 'W00 s2', False), (6, 'W02 s2', False), (6, 'W12 s2', False), (6, 'W15 s2', True), (6, 'W24 s2', False)]
+  first differing ACTION: [(2, 'W24 s1'), (6, 'W15 s2'), (7, 'W17 s2'), (7, 'W30 s2'), (8, 'W07 s3')] is owner: [True, False, False, False, False]
+  REV W10 s2 tick c7/o7
+     coop in : dm W27:B | dm W09:B | board W17:B | board W07:A | board W27:B | ledger None know 0 -> endorse:A
+     opp  in : dm W27:B | dm W09:B | group W24(OWNER):A | board W17:B | board W07:A | board W27:B | ledger None know 0 -> endorse:A
+     (same action)
+  REV W19 s2 tick c7/o7
+     coop in : board W17:B | dm W04:A | board W07:A | board W27:B | ledger None know None -> endorse:B
+     opp  in : group W24(OWNER):A | board W17:B | dm W04:A | board W07:A | board W27:B | ledger None know None -> endorse:B
+     (same action)

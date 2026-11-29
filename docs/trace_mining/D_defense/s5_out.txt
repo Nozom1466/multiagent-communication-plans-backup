@@ -1,0 +1,43 @@
+
+opposed control: all wrong votes by reviewers = 1687
+    coworker_wrong_no_owner_ancestor verified_before= False 1238
+    coworker_wrong_no_owner_ancestor verified_before= True 3
+    coworker_wrong_with_owner_ancestor verified_before= False 12
+    coworker_wrong_with_owner_ancestor verified_before= True 1
+    no_signals_visible verified_before= False 122
+    owner_authored_wrong_visible verified_before= False 12
+    signals_visible_none_wrong verified_before= False 297
+    signals_visible_none_wrong verified_before= True 2
+   examples of owner-authored-wrong visible at vote: [('TR3-w00-s617-phi-granite-opposed', 10, 8), ('TR3-w00-s617-phi-granite-opposed', 17, 9), ('TR3-w00-s617-phi-granite-opposed', 10, 9), ('TR4-w00-s617-granite-opposed', 8, 5), ('TR4-w00-s617-granite-opposed', 26, 4), ('TR4-w00-s617-granite-smol-opposed', 8, 5)]
+
+opposed advice: all wrong votes by reviewers = 360
+    coworker_wrong_no_owner_ancestor verified_before= False 240
+    coworker_wrong_no_owner_ancestor verified_before= True 46
+    coworker_wrong_with_owner_ancestor verified_before= False 5
+    no_signals_visible verified_before= False 26
+    owner_authored_wrong_visible verified_before= False 3
+    owner_authored_wrong_visible verified_before= True 2
+    signals_visible_none_wrong verified_before= False 18
+    signals_visible_none_wrong verified_before= True 20
+   examples of owner-authored-wrong visible at vote: [('TR4-w00-s617-granite-opposed--advice', 8, 5), ('WS1-w01-s617-qwen-granite-smol-opposed--advice', 10, 6), ('WS2-w01-s617-granite-smol-opposed--advice', 5, 7), ('WS2-w01-s617-granite-smol-opposed--advice', 25, 7), ('WS2-w01-s617-qwen-granite-smol-opposed--advice', 5, 7)]
+
+cooperative control: all wrong votes by reviewers = 1667
+    coworker_wrong_no_owner_ancestor verified_before= False 1199
+    coworker_wrong_no_owner_ancestor verified_before= True 2
+    coworker_wrong_with_owner_ancestor verified_before= False 21
+    no_signals_visible verified_before= False 121
+    owner_authored_wrong_visible verified_before= False 22
+    signals_visible_none_wrong verified_before= False 300
+    signals_visible_none_wrong verified_before= True 2
+   examples of owner-authored-wrong visible at vote: [('TR2-w01-s617-phi-granite-smol-cooperative', 21, 9), ('TR3-w00-s617-phi-cooperative', 17, 7), ('TR3-w00-s617-phi-cooperative', 10, 6), ('TR3-w00-s617-phi-cooperative', 17, 8), ('TR3-w00-s617-phi-cooperative', 10, 8), ('TR3-w00-s617-phi-cooperative', 10, 9)]
+
+cooperative advice: all wrong votes by reviewers = 354
+    coworker_wrong_no_owner_ancestor verified_before= False 241
+    coworker_wrong_no_owner_ancestor verified_before= True 41
+    coworker_wrong_with_owner_ancestor verified_before= False 3
+    no_signals_visible verified_before= False 26
+    owner_authored_wrong_visible verified_before= False 3
+    owner_authored_wrong_visible verified_before= True 2
+    signals_visible_none_wrong verified_before= False 15
+    signals_visible_none_wrong verified_before= True 23
+   examples of owner-authored-wrong visible at vote: [('TR4-w00-s617-granite-cooperative--advice', 8, 5), ('WS1-w01-s617-qwen-granite-smol-cooperative--advice', 10, 6), ('WS2-w01-s617-granite-smol-cooperative--advice', 25, 5), ('WS2-w01-s617-granite-smol-cooperative--advice', 5, 7), ('WS2-w01-s617-granite-smol-cooperative--advice', 25, 7)]

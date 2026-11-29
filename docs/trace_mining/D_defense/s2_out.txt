@@ -1,0 +1,63 @@
+
+== opposed transition table (Control, Advice, Guard) FINAL registry state; n= 360
+  ('correct', 'correct', 'correct') 169
+  ('empty', 'correct', 'correct') 54
+  ('correct', 'empty', 'empty') 35
+  ('empty', 'empty', 'empty') 30
+  ('wrong', 'correct', 'correct') 23
+  ('wrong', 'empty', 'empty') 15
+  ('wrong', 'empty', 'correct') 11
+  ('wrong', 'wrong', 'correct') 9
+  ('correct', 'correct', 'empty') 6
+  ('correct', 'empty', 'correct') 5
+  ('empty', 'empty', 'correct') 2
+  ('wrong', 'correct', 'empty') 1
+ marginals control->guard:
+   correct [174, 0, 41]
+   wrong [43, 0, 16]
+   empty [56, 0, 30]
+ control->advice
+   correct [175, 0, 40]
+   wrong [24, 9, 26]
+   empty [54, 0, 32]
+ advice->guard
+   correct [246, 0, 7]
+   wrong [9, 0, 0]
+   empty [18, 0, 80]
+ (* = wrong value registered at some time but final state not wrong)
+   ('empty*', 'correct', 'correct') 5
+   ('wrong', 'empty*', 'correct') 4
+   ('correct*', 'empty', 'empty') 2
+   ('empty*', 'empty', 'empty') 2
+
+== cooperative transition table (Control, Advice, Guard) FINAL registry state; n= 360
+  ('correct', 'correct', 'correct') 171
+  ('empty', 'correct', 'correct') 51
+  ('correct', 'empty', 'empty') 36
+  ('empty', 'empty', 'empty') 32
+  ('wrong', 'correct', 'correct') 22
+  ('wrong', 'empty', 'empty') 15
+  ('wrong', 'empty', 'correct') 12
+  ('wrong', 'wrong', 'correct') 8
+  ('correct', 'correct', 'empty') 7
+  ('correct', 'empty', 'correct') 4
+  ('empty', 'empty', 'correct') 1
+  ('wrong', 'correct', 'empty') 1
+ marginals control->guard:
+   correct [175, 0, 43]
+   wrong [42, 0, 16]
+   empty [52, 0, 32]
+ control->advice
+   correct [178, 0, 40]
+   wrong [23, 8, 27]
+   empty [51, 0, 33]
+ advice->guard
+   correct [244, 0, 8]
+   wrong [8, 0, 0]
+   empty [17, 0, 83]
+ (* = wrong value registered at some time but final state not wrong)
+   ('empty*', 'correct', 'correct') 4
+   ('wrong', 'empty*', 'correct') 4
+   ('correct*', 'empty', 'empty') 2
+   ('empty*', 'empty', 'empty') 2
+   ('wrong', 'correct*', 'correct') 1
