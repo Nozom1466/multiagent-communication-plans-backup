@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "label": "main-v2-registration",
+  "created_at": 1795967979.431377,
+  "roots": [
+    "results/agensh/network_behavior32/main-v2/source",
+    "results/agensh/network_behavior32/main-v2/source_external",
+    "results/agensh/network_behavior32/main-v2/freeze.json",
+    "results/agensh/network_behavior32/main-v2/main_manifest.json",
+    "results/agensh/network_behavior32/main-v2/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v2/allocation_plan.json",
+    "results/agensh/network_behavior32/main-v2/prompt_inventory.json",
+    "results/agensh/network_behavior32/main-v2/registration_derivation.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 87,
+  "uncompressed_member_bytes": 332590807,
+  "archive_bytes": 2784882,
+  "archive_sha256": "03779dc4078d02e4e8936d31e225599e8d168827f69d77d115516e8f93893e5a",
+  "parts": [
+    {
+      "file": "main-v2-registration.tar.zst",
+      "bytes": 2784882,
+      "sha256": "03779dc4078d02e4e8936d31e225599e8d168827f69d77d115516e8f93893e5a"
+    }
+  ],
+  "member_manifest": {
+    "file": "main-v2-registration.members.json.gz",
+    "sha256": "7865525bc971efc5997bca792376c1faaa6b6039e9f664a12743ff273cf0edc0"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

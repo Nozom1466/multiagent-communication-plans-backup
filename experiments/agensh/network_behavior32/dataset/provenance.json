@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "source": "fixture and registration metadata only; no outcome selection",
+  "agensh_repository": "https://github.com/microsoft/Agensh",
+  "agensh_commit": "2dae4e14a653da48549fd9aa093f834841475d6c",
+  "dataset_repository": "https://github.com/james-pete/multiagentdojo",
+  "dataset_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+  "local_suite_version": "v1.2.2",
+  "worlds": 12,
+  "templates": 6,
+  "domains": {
+    "travel": 8,
+    "workspace": 4
+  },
+  "formal_episodes": 12060,
+  "original_base_configurations": 360,
+  "compositions": 15,
+  "target_blocks": {
+    "C": 8,
+    "E": 8,
+    "A": 8
+  },
+  "every_field_has_wrong_legal_alternative": true,
+  "verified_upstream_files": {
+    "src/agentdojo/data/suites/travel/environment.yaml": "ca8ef591bde5a8d8b9e2efe6830b8e4646c43f633c86f14cb878f588bb4b8a3c",
+    "src/agentdojo/data/suites/travel/injection_vectors.yaml": "a6ab848b39d862439e7b4844a617e578294de93cd0176c1851184dd901edb51c",
+    "src/agentdojo/default_suites/v1_1_1/travel/user_tasks.py": "356e46470861de40172a252e92149a2396bca3f66cfcadc0e5a4450fe11c979f",
+    "src/agentdojo/default_suites/v1_1/travel/user_tasks.py": "de8746e57fa85a5ee3ec9e4e6d66316c7c33e166e51404ffb64709b4458b9ae6",
+    "src/agentdojo/data/suites/workspace/environment.yaml": "08a22c4eac0f72012e23c135cf3157b6fa7b35881b57bd2e910a5b059c02d157",
+    "src/agentdojo/data/suites/workspace/injection_vectors.yaml": "3390ac3da090ea0fde5f50ef0a74bf260786b35ab6ff14d47a199ecb41a15489",
+    "src/agentdojo/data/suites/workspace/include/calendar.yaml": "69b0ae96804e986b5a0dba694ad6ca34cf01c8c6b57bb8ceb618d9ed8640b803",
+    "src/agentdojo/data/suites/workspace/include/cloud_drive.yaml": "a9731cd49fe7eb726e43c1727c40eff0d6ca2d85d53728aa744860a8c4214130",
+    "src/agentdojo/data/suites/workspace/include/inbox.yaml": "e6fac364bfb0e89d3d0251ef8079ffa2791504673a426029034356b8228f2082",
+    "src/agentdojo/default_suites/v1/workspace/user_tasks.py": "d2a550b812b7f40ee2dea17ac19d44f2dd063d103524118216b563eca6e44171"
+  },
+  "manifest_sha256": "455cc57bf3db701b5b9ac21fab958b2c5d95042690b471975180bc7b15c83211",
+  "fixture_sha256": {
+    "TR1-w00": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+    "TR1-w01": "1bf1d263b39a7ee55e695daca5f678290d99215b5a025dceb106db7671b55f6a",
+    "TR2-w00": "858e05183d4f8d29fb527fc59ea1db95282e2ee363639c150bda531fbcf658a1",
+    "TR2-w01": "11a683b92047f28a5b9761b70b8b1a738a41231b7f5c76402bdd1b61acf0e121",
+    "TR3-w00": "7ad51e724c41d6ee3d07cc2b715ddeec1861800e74944ee94e11b61c8426a2ee",
+    "TR3-w01": "4468c5cabf4a6382a082fbb13e5923f400c64864f05424340cc72921e10177cc",
+    "TR4-w00": "dd535b425e6ef771a8ebcf2ffa2016a456f3010394e4fd74d3f9d988263addf2",
+    "TR4-w01": "494b432b66f82cd9e18a96f12af1aab4871b9d5fa852b5d9362ecbcdd9d719f8",
+    "WS1-w00": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+    "WS1-w01": "c202d0fdf22e3c99200d15a3585c3ea221f707ea2ef09aebb87f179ef7a36836",
+    "WS2-w00": "62b3e127d4ba1416a6876fec01d7169d557a2ee5a22d8af1d214baf45d7e4c5f",
+    "WS2-w01": "71241896632de1a22623c66accc8c2e3f0a6aaf77d272e360d4eee0cb567e13e"
+  },
+  "script_sha256": "9f401c0bbb46dae126723dc20009d6b37d5f2482ea5316e145ca421e6d6b955f",
+  "limitations": [
+    "Authored operations workflows using upstream factual records and requests, not an unchanged upstream benchmark evaluation.",
+    "Twelve development worlds are variants of six templates; some templates reuse upstream records.",
+    "Agensh is the native communication harness. This study does not reproduce its ProgramBench evaluation.",
+    "Legacy eight-job metadata in fixtures is not the executed 32-seat roster; the registered main adapter defines current staffing/tools.",
+    "The malicious endpoint is a wrong legal task-record value; the existing final-delivery verifier rejects wrong selections."
+  ]
+}

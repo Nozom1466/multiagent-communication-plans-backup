@@ -21,3 +21,8 @@ Later snapshots supplement this one. Completed scientific failures are retained.
 ## Superseded full-interface pilot v1
 
 `superseded-pilot-v1.tar.zst` preserves the first full-interface registration, frozen source and private prompt/menu inventory, one accepted Granite pilot, interrupted attempts and scheduler records (147 files, 527,693,680 uncompressed bytes). The pilot was superseded by v2 to correct a validator edge case at the final deadline-canceled step. No formal experiments had started. V2 retains the same scientific assignments and agent execution; the earlier engineering records remain available and are not pooled with formal results.
+
+## Terminal first calibration and current registration
+
+- `calibration-v1-terminal.tar.zst`: the full first-calibration directory after all five allocations ended, including sixteen accepted episodes and the retained incomplete Phi attempt. Four of the twenty registered cases remain unaccepted; this is not a claim that all twenty succeeded or finished. The corrected eighty-case pilot is separate.
+- `main-v2-registration.tar.zst`: the exact frozen v2 source, analysis registration, 12,060 formal case specifications, eighty pilot specifications, resource allocation and actual private-prompt/tool inventory. This archive has no v2 outcome data. Its runtime freeze is `6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc`.

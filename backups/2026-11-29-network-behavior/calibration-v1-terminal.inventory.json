@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "label": "calibration-v1-terminal",
+  "created_at": 1795967652.2233107,
+  "roots": [
+    "results/agensh/network_behavior32/calibration-v1"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 272,
+  "uncompressed_member_bytes": 320907864,
+  "archive_bytes": 3491963,
+  "archive_sha256": "8942ce8b10ef864982430b1ea7c28153b27ff9d56024baa3b2ca6759e666aa44",
+  "parts": [
+    {
+      "file": "calibration-v1-terminal.tar.zst",
+      "bytes": 3491963,
+      "sha256": "8942ce8b10ef864982430b1ea7c28153b27ff9d56024baa3b2ca6759e666aa44"
+    }
+  ],
+  "member_manifest": {
+    "file": "calibration-v1-terminal.members.json.gz",
+    "sha256": "6edc392f1c2d2bebcdbf13b4b87b4d0861527146dc5359d2f7ad3c2652e24a66"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
