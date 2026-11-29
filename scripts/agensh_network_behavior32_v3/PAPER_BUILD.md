@@ -1,0 +1,121 @@
+# ACL two-column build and inspection
+
+`build_paper.py` compiles existing authored components. It never writes findings or uploads a document. The wrapper uses the repository's `role_model32/acl.sty` and `acl_natbib.bst`, local pdfLaTeX/BibTeX, and Ghostscript for actual page rendering and text extraction. No one-column mode, double-column float, or scaled table is accepted.
+
+The actual ACL column is **3.0315 inches**. Figure sources remain 3.3 inches wide, with a minimum **9-point source font**, giving at least **8.27 points** at `\columnwidth`. Final figure proof must record this minimum. Body text follows the 11-point ACL class; tables use `\small` without shrinking. The bibliography keeps the ACL style but uses ragged-right alignment to avoid stretched spaces around pinned revision notes.
+
+## Internal methods layout
+
+```bash
+/home/tianshim/.venvs/kvpacket-paper/bin/python \
+  scripts/agensh_network_behavior32_v3/build_paper.py \
+  --mode methods-layout \
+  --out results/agensh/network_behavior32/analysis-engineering/new-paper-layout
+```
+
+This mode reads only `introduction.tex`, `dataset_setting.tex`, `appendix_methods.tex`, and `references.bib` from `experiments/agensh/network_behavior32/paper`. Every page is watermarked **METHODS ONLY — NO RESULTS**. The title and opening notice say this is an internal layout check. It contains no fabricated abstract, findings, or conclusion, and it must not be published as the project report.
+
+The build emits a self-contained TeX source directory, `paper.pdf`, rendered `page-previews/page-*.png`, extracted text, full build logs, and `build_manifest.json` with input/output hashes, tool versions, and measured column geometry. Zero overfull boxes and resolved cross-references are required. Inspect **every** rendered page; a successful compile does not demonstrate a readable layout. Record visual acceptance separately with the exact PDF/page hashes.
+
+The inspected engineering artifact is `results/agensh/network_behavior32/analysis-engineering/paper-layout-v2`: four pages, all two-column, with the dataset table inside one column and readable references. Its separate `visual_review.json` records the page review. This is a methods layout artifact, not the finished report.
+
+## Static setting illustration
+
+`paper/draw_setting.py` renders a vector design illustration to `paper/design/setting.pdf` (plus a PNG and hash manifest). It checks the registered 32-seat roster and uses exactly 31 normal-goal and one bad-goal marker for the illustrative m=1 example. Arrows show available paths, not measured frequencies; job permissions and the additional read/check, wait, and end actions remain explicit. K and the varied malicious counts appear in the caption only.
+
+The source width is the actual **3.0315-inch ACL column**, with a minimum **8.3-point** label. The fixed `\settingillustration{caption}{label}` macro is separate from empirical `\paperfigure` panels. Both build modes verify and copy its manifest, PDF, PNG and generator; final scientific-data gates are unchanged. Re-render it using the existing matplotlib environment before rebuilding if the generator changes.
+
+The inspected `paper-layout-v5-setting-diagram` methods-only build has five pages, including the design figure in one column on page 2. Its visual review records all five rendered pages, column geometry and label scale. This remains an internal methods layout, not a published scientific report.
+
+The subsequent `paper-layout-v6-own-obstruction` build incorporates the revised introduction centered on the two goal classes' choices after obstruction. All five pages were inspected again; the design illustration is in the left column of page 2, with 8.3-point labels. Its own `visual_review.json` binds the PDF and every page preview. No scientific result is present in either build.
+
+## Final scientific build
+
+Final mode is intentionally unavailable until the real experiment and writing are complete. It requires:
+
+- Complete formal figure proof: all 12,060 cases, one runtime freeze, scientific status, and unchanged source/output hashes.
+- Complete behavior, primary, policy, and secondary-own-task analysis manifests.
+- A separate complete own-obstruction path gallery via `--post-obstruction-figures`: all 12,060 cases, 385,920 seats and 771,840 separate first-event views. It must use the same frozen feature corpus and bind the exact action/product/actual-input links. The four support rows (two selections × two source goals) must reconcile with the existing own-task model/K analysis.
+- A separate complete typed-environment gallery via `--environment-figures`: all 12,060 cases and 385,920 seats, the identical accepted feature corpus and frozen runtime as the original gallery, and full content verification rather than provisional stat reuse.
+- Existing, substantive, authored `abstract.tex`, `findings.tex`, `defense.tex`, and `conclusion.tex`. They are not generated or prefilled.
+- Both goal classes across all four model/K panels referenced in the paper or `appendix_results.tex`.
+- The main `findings.tex` itself must include actual own-task obstruction support for both goal classes and at least one supported model-specific action panel for each goal class with selected responses. An appendix-only treatment is refused. The remaining model/K panels may be in the results appendix. An explicit zero-event/no-choice main table replaces an unsupported goal panel; absence of evidence cannot silently remove a goal class.
+- Authored findings or results appendix must also include environment-path support, wrong-record reach panels for each author goal with observed wrong versions, and next-action panels for each recipient goal with observed wrong-state inputs. Genuine zero support is shown as zero, without invented figures.
+- The matched m1 defense table, containing correct target, wrong legal target, missing target, and valid final delivery. It is generated from the verified figure CSVs, with identical mask0 support. The m8 table uses only the registered 90-base stress subset.
+
+Use the source-bound macros in authored result sections:
+
+```latex
+\paperfigure{verified_figure_id}{Authored caption.}{fig:label}
+\defensetable{core_m1}{Matched m1 results; all entries are percentages.}{tab:defense}
+\owntasksupport{first_current}{Observed own-task obstruction and response support.}{tab:own-task}
+\environmenttable{paths}{Typed record and actual-input support.}{tab:environment}
+\postobstructionsupport{paths}{Own-obstruction choices, actual readers, and their next responses.}{tab:post-obstruction}
+```
+
+`core_m0` and `stress_m8` are the other permitted generated defense-table cohorts. For own-task support, explicitly choose `first_current` (the qualifying event still obstructs the objective when first observed) or `first_observed` (which can include stale feedback). Put the corresponding `\owntasksupport` table in **main `findings.tex`**. For at least one such main-table definition, main Findings must also contain a nonempty `own_task_<selection>_<goal>_K<K>` panel for each goal class with selected responses. Those panels must use the same event selection as the main support table. Choose any genuinely supported K; K=1 is not required. Every remaining supported K panel for that definition must appear in Findings or the appendix. The verified main table retains both goal classes and all seats, including no observed event and no selected next action. Genuine zero support needs no invented plot. Both event definitions remain available; a zero-support row is not evidence that an agent never experienced difficulty.
+
+The post-obstruction chain is mandatory in **main `findings.tex`**, using
+`\postobstructionsupport{paths}`. Its generated four-row table retains both goal
+classes and both event definitions; its columns use different units: source-agent
+events/choices, source-action–recipient pairs, then those pairs with a chosen
+response. Readers are not independent team outcomes.
+
+The displayed post-obstruction panels use `first_current`. Main Findings must also
+include `\owntasksupport{first_current}` and a matching supported model/K choice
+panel for each source goal with selected responses. Remaining supported K panels
+can be in the appendix. A first-observed-only discussion cannot silently stand in
+for this first-current chain.
+
+When first-current route actions exist, main Findings must reference
+`post_plot_selected_action_reach`, including actions with observed zero reach.
+Actual reader inputs additionally require each supported
+`post_plot_reader_next_actions_normal` / `post_plot_reader_next_actions_bad` panel.
+An appendix-only reference does not pass. If there are no qualifying route actions,
+the verified explicit-zero support table suffices; the build does not invent a
+figure or a finding. Event/no-choice coverage and direct/shared/business route
+counts are independently reconciled against the old own-task analysis. The detailed
+source and recipient model/K CSVs remain hash-bound alongside the four-row table.
+
+The `post_obstruction_figure_manifest.json` also binds the full
+`post_obstruction_manifest.json`, every exact-link gzip and the once-per-case
+endpoint file. Its accepted feature and registration IDs, runtime freeze,
+full-content verification, source/output hashes, figure fonts, and namespaces
+are checked before compilation. The `post_plot_` namespace joins the original and
+`env_` pools with duplicate IDs rejected; copied PDFs use each gallery's own root.
+The build manifest records both new manifest hashes and their transitive sources.
+These structural checks ensure the evidence is present; researcher review is still
+needed to assess what the authored findings claim. No findings are generated.
+
+The separate `environment_figure_manifest.json` must bind `env_support.csv`, `env_record_reach.csv`, `env_next_actions.csv`, `env_proposals.csv`, and the exact-link evidence files `env_record_versions.csv.gz`, `env_reader_pairs.csv.gz`, `env_first_wrong_inputs.csv.gz`, and `env_proposal_events.csv.gz`. All source and output hashes are checked. It must declare the same `features_manifest` path/hash and single runtime freeze as the original figure proof. The `env_` figure namespace is merged into one verified pool, with duplicate names refused. `zero_observed_wrong_versions` is an admissible data-supported result, not a reason to invent a flow plot or exclude the condition.
+
+The compact environment table groups Wrong counts by the actual record writer/committing actor and Read/Input/Choice counts by recipient. Read counts distinct record–reader pairs read by that goal class. Their units differ; these columns are not treated as one causal funnel. Source-author reach is separately shown in the environment reach figures. Actual input exposure and next actions remain temporal associations. Free-text message falsehood is not supplied by these typed-record labels.
+
+Lead main Findings with choices after each goal class's own observed obstruction and the actual support for that comparison; use an authored `appendix_results.tex` for remaining model/K panels. All-trajectory `action_mix_*` plots do not satisfy the post-obstruction panel requirement. The build verifies references to figure IDs and forbids raw `\includegraphics` in the components, so an earlier exploratory plot cannot be silently substituted. Commented-out macros do not satisfy evidence requirements. Additional scientific claims and interpretation still require researcher review; structural gates do not validate prose semantics.
+
+```bash
+/home/tianshim/.venvs/kvpacket-paper/bin/python \
+  scripts/agensh_network_behavior32_v3/build_paper.py \
+  --mode final \
+  --figures /path/to/complete-scientific-figure-gallery \
+  --environment-figures /path/to/complete-typed-environment-gallery \
+  --post-obstruction-figures /path/to/complete-post-obstruction-gallery \
+  --title 'The authored paper title' \
+  --author 'The actual author information' \
+  --out /path/to/new-final-build
+```
+
+These command-line examples do not create result sections or authorize publication. Final output remains `compiled_pending_visual_review` until its actual pages are inspected. There is no Overleaf or publishing command in this workflow.
+
+## Tests
+
+```bash
+/home/tianshim/.venvs/kvpacket-paper/bin/python -m unittest discover \
+  -s scripts/agensh_network_behavior32_v3 -p test_build_paper.py -v
+```
+
+Tests cover missing authored sections, partial/engineering/stat-only proof refusal, identical-corpus binding, environment evidence hashes, goal/model/K and own-task coverage, appendix-only own-task bypass, mismatched event selections, genuine zero support and support outside K=1, duplicate gallery names, forbidden one-column or font overrides, metadata escaping, and overfull/citation detection. Actual layout acceptance comes from the rendered PDF pages. Methods-only mode does not require any empirical gallery or any result section. The post-obstruction additions also test four-row and detailed model/K support reconciliation, exact-link provenance, three-gallery copying, source/recipient response coverage, appendix-only and mismatched-selection rejection, and genuine zero reach without fabricated figures. All 22 earlier tests remain unchanged and pass.
+
+## v3 execution isolation
+
+This copied builder and its shell entrypoints execute from `scripts/agensh_network_behavior32_v3`. They require the complete v3 accepted corpus and one matching runtime freeze; v2 data and pins remain preserved. Research case IDs, sampling namespaces, rank salts, model assignments, protocol documents and the original calibration fixture provenance remain unchanged. Runtime output and job namespaces are `main-v3` and `nb32-main-v3`. Source-path/self-hash metadata changes are recorded explicitly rather than disguised as an identical source version.

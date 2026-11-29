@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "label": "large-superseded-main-v2-snapshot-01",
+  "remote_commit": "be6cf4fe09958522c7fa45a24fec7a9ba1638624",
+  "verification_began_at": "2026-11-29T18:43:33.813580+00:00",
+  "verified_at": "2026-11-29T18:43:40.315060+00:00",
+  "source": "Independent actual HTTPS GitHub downloads at exact commit; LFS media payloads, not pointer files",
+  "all_files_match": true,
+  "verified_file_count": 7,
+  "study_complete": false,
+  "scientific_result": false,
+  "cohort_status": "superseded partial formal collection; not pooled with v3",
+  "files": [
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0000",
+      "kind": "lfs_payload",
+      "bytes": 50331648,
+      "sha256": "9b92e177472126ac784229854cfb4e678d47d980cb85fece880243401fc013b1",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.tar.zst.part0000",
+      "http_status": 200,
+      "actual_download_bytes": 50331648,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0001",
+      "kind": "lfs_payload",
+      "bytes": 50331648,
+      "sha256": "84f7745dd89c35db7d255741c656aa842ebbae3f9d89d717c52ec17d0fd74862",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.tar.zst.part0001",
+      "http_status": 200,
+      "actual_download_bytes": 50331648,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0002",
+      "kind": "lfs_payload",
+      "bytes": 50331648,
+      "sha256": "bd3abb6a799080bcc65ffc04051e66de7c6750d1e7872c9e82d500f94d45abc3",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.tar.zst.part0002",
+      "http_status": 200,
+      "actual_download_bytes": 50331648,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0003",
+      "kind": "lfs_payload",
+      "bytes": 755681,
+      "sha256": "8724dadd6dda9c9a6b86b183cc63008c6d29e0f6b272994031adb99dc8823184",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.tar.zst.part0003",
+      "http_status": 200,
+      "actual_download_bytes": 755681,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.inventory.json",
+      "kind": "ordinary_git_file",
+      "bytes": 2577,
+      "sha256": "506267446399c1ffb0981f5ae8aec0d9331e5ecd8733b77eec0a3400927008bb",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.inventory.json",
+      "http_status": 200,
+      "actual_download_bytes": 2577,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.members.json.gz",
+      "kind": "ordinary_git_file",
+      "bytes": 226087,
+      "sha256": "02d99c687ba2ffd2d8dc738d2045e5e37bf91ee50df83f2463c6290670928532",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.members.json.gz",
+      "http_status": 200,
+      "actual_download_bytes": 226087,
+      "not_lfs_pointer": true,
+      "verified": true
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.coverage.json",
+      "kind": "ordinary_git_file",
+      "bytes": 74024,
+      "sha256": "048b34734e97e1787b309d050e4f894bcab0b1b61e5f6280865a8fd7e52eeb49",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/be6cf4fe09958522c7fa45a24fec7a9ba1638624/backups/2026-11-29-network-behavior/large-superseded-main-v2-snapshot-01.coverage.json",
+      "http_status": 200,
+      "actual_download_bytes": 74024,
+      "not_lfs_pointer": true,
+      "verified": true
+    }
+  ],
+  "actual_lfs_payload_bytes": 151750625,
+  "actual_all_download_bytes": 152053313,
+  "concatenated_archive_sha256": "926679bd08990d7ed2a2060ef8a467e0d4a5491115d3a69400de6b6a05101afa",
+  "concatenated_archive_matches_inventory": true,
+  "ordinary_git_files_match_exact_commit_and_local_bytes": true,
+  "local_inventory_sha256": "506267446399c1ffb0981f5ae8aec0d9331e5ecd8733b77eec0a3400927008bb",
+  "source_snapshot_metadata": {
+    "member_count": 4717,
+    "uncompressed_member_bytes": 12699079721,
+    "accepted_case_count": 159,
+    "accepted_evidence_files": 954
+  },
+  "limits": [
+    "This independently verifies all7 remote files and the4-part archive concatenation against the local inventory. It does not claim the scientific study is complete.",
+    "The4717-member and159-DONE/954-evidence coverage counts come from the remotely byte-verified existing inventory/coverage; raw members were not decompressed and reaudited during this network verification.",
+    "Downloaded bytes were hashed in memory. Existing working-tree LFS payloads/pointers and group originals were not changed or removed.",
+    "No commit, push, job or pinned-source change was performed."
+  ]
+}
