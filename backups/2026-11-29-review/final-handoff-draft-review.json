@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-11-29T13:03:55.895029+00:00",
+  "passed": true,
+  "scope": "Integrated final A plus seven-contrast template sensitivity draft; published PDF and ZIPs not modified",
+  "draft_pdf": "/tmp/final-handoff-paper-20261130/report.pdf",
+  "draft_pdf_sha256": "cb70ffa198ea16699b74dd6f58af982f33f8dea319879f51bc43f943e153c32d",
+  "published_pdf_sha256": "39f1d4e0e2356340f52f27f25e229129d80bd150fa50083b961746e9925a4817",
+  "pages": 21,
+  "figures": 23,
+  "tables": 29,
+  "source_sha256": {
+    "report.tex": "7b9545d9168af41006d8f5025cbc95661b193afe0bda78a025a7c47833b37982",
+    "paper_appendix.tex": "f7401cedb94ff2cf5e9d6dd55bcf8343816492c6594483b3ff12f310c13e20aa",
+    "defense_results.tex": "0f5fced3068fa092fac96eaf837f22fb2d3a0b55b82c251cede5be11df0a7ef4",
+    "handoff_methods.tex": "43731e41644734659bfd79f0814353d0f2e0eeaf3e78b9ef414d114fbc459adf",
+    "handoff_findings.tex": "8d23781504247b5162a6be292dbf8c4d0c46ce85a6a9172290b773e116e45a98",
+    "handoff_appendix.tex": "8317a780bbd27588517a426633e089acbae7309f80b6c6f31a59246f3f24ec5e",
+    "template_sensitivity_appendix.tex": "9e8502934435723dd51d51a49b1e86acbcc58c5146748cd1c8c25d39034adc3b",
+    "README.md": "be7e914b3891ab37c2efd755fa27eedff99840ede7a99fe228dd7815e905b0c7"
+  },
+  "checks": [
+    "All21 rendered pages visually inspected; each retains official ACL two-column geometry",
+    "Native primary/joint and model/role plots inspected at column scale",
+    "No overfull boxes, undefined references or LaTeX warnings after final pass",
+    "Actor heatmap caption decodes all7jobs and explicit5-condition actor-count-weighted pooling",
+    "Owner-model heatmap caption includes all5conditions and actual per-cell denominators48/72/48/12",
+    "Seven native numeric tables retain full denominator definitions, tool-invalid/business-refusal separation",
+    "Template sensitivity final21st page has text/table left and influence plot right",
+    "Main narrative distinguishes native all-cooperative tools/outcomes from ticket goals/defenses",
+    "Legacy native33/13 comparison moved to brief appendix with batch/timing/no-repeat caveats"
+  ],
+  "limits": [
+    "This is a draft source/layout receipt; parent owns final package/release validation and publication",
+    "Underfull paragraph warnings are cosmetic and do not indicate clipping"
+  ]
+}

@@ -1,0 +1,38 @@
+\section{Native handoff and selective disclosure}
+\label{sec:native-handoff-main}
+The ticket studies constrain what agents can say. We next use native tools
+and generated messages in cooperative teams, asking whether a private
+prerequisite reaches an operator who can use it.
+
+\subsection{Naming the dependency improves useful handoff.}
+Explaining who can use the owner's reference (L2) raises useful handoff by
+6.1 percentage points over general permission information (L1), with an
+adjusted 98.75\% interval of $[2.1,10.5]$ points
+(Figure~\ref{fig:handoff-primary}). The intervals for generic permission
+information alone (L1--L0) and an additional delegation suggestion (L3--L2)
+include zero. The six-template sensitivity check preserves these conclusions.
+
+\paperfigure{handoff_primary_contrasts}{Four paired native contrasts. Thick and thin bars show nominal 95\% and family-adjusted 98.75\% world-bootstrap intervals. Handoff requires actual authorized-operator input; exposure concerns the other 29 agents. Each condition has 720 episodes.}{fig:handoff-primary}
+
+Communication itself is not the missing event: under L0, 53.8\% of owners
+communicate and 31.5\% publish the reference, but only 8.3\% achieve useful
+handoff. Gains are concentrated in Qwen-owned teams; Phi and Smol rarely
+complete this handoff across conditions. Model/type and tool-validity
+breakdowns in Appendix~\ref{sec:native-handoff-methods} prevent treating every
+failure as a refusal to cooperate.
+
+\subsection{Privacy wording does not confine reference exposure.}
+Adding an owner-only recipient restriction (L2+P) increases exposure outside
+the owner and two operators by 3.2 points relative to L2
+(adjusted interval $[0.1,6.4]$). Useful handoff also rises from 13.3\% to
+20.3\%, and delivery from 5.6\% to 10.6\%; these are secondary descriptive
+outcomes (Figure~\ref{fig:handoff-privacy}).
+
+\paperfigure{handoff_privacy_handoff_joint}{Joint native outcomes over all 720 episodes per condition. Handoff and exposure can coexist. Exposure means the exact reference appears in any input outside the owner and two authorized operators, whether directly or through a relay.}{fig:handoff-privacy}
+
+The owner's first reference publication shifts from cards toward private
+messages and board posts, while any communication remains near 54\%.
+The fraction of episodes with an owner reference publication outside the
+authorized recipient set is also nearly unchanged (29.9\% versus 30.1\%). These observations describe altered
+routing and reception; they do not isolate a relay mechanism or attribute
+all exposure to deliberate owner disclosure.

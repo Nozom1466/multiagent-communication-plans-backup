@@ -1,0 +1,17 @@
+{
+  "accepted_at": 1795930481.2883294,
+  "accepted_audit_source_sha256": "2632df103f5617ef0b5db3fcff987cee6e2a375cfd36ad17f34d3dc90a06fb9a",
+  "candidate_validation": "audit/candidate-parser-validation-2632df103f5617ef0b5db3fcff987cee6e2a375cfd36ad17f34d3dc90a06fb9a.json",
+  "candidate_validation_sha256": "61084c4afcb90c1be4a8c29e2ff614530e0e601ee63f58fb7e2efde1dcbc1738",
+  "formal_results_released_at_acceptance": false,
+  "independent_review": "report_research_style: source/tests passed, 20 regressions plus independent ambiguity fixture and Granite raw case",
+  "previous_accepted_pointer_sha256": "bca2ab4534dfe617785013e2e327b2f83fe170413be59222f9e3858efe511d30",
+  "previous_audit_source_sha256": "b99377128fdbe4ac807bacebbab2c9dfff279725887a9f66bb762fed07849ea1",
+  "reason": "Authenticate fixed native chat framing against origin peers and exact board suffix; replay positional history origins; consume full board bodies and conservatively exclude ambiguous segmentations",
+  "regression_checks": 20,
+  "regressions_passed": true,
+  "release_blocked": false,
+  "schema_version": 1,
+  "scope": "Audit implementation only; preregistered primary definition and scientific runtime unchanged",
+  "version_acceptance_is_not_a_result_release": true
+}

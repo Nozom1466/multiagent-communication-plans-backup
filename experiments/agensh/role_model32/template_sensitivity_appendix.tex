@@ -1,0 +1,25 @@
+\section{Sensitivity to shared templates}
+\label{sec:template-sensitivity}
+The primary analyses resample twelve worlds. As a secondary dependence check,
+we keep each template's two variants together and resample the six templates.
+We retain the original within-world weights, point estimates and comparison
+families for seven registered contrasts: one peer-signal effect, two
+framing-by-goal interactions and four native-handoff/exposure effects. The
+check was post hoc for the peer-signal and framing studies and specified
+before inspecting native-handoff effects.
+
+We enumerate all $6^6=46{,}656$ ordered samples and use percentile intervals.
+An independent calculation weights 462 template-count vectors by their
+multinomial frequencies and verifies the complete distribution.
+Table~\ref{tab:template-sensitivity} compares the original and secondary
+intervals. The native dependency effect and exposure increase retain
+positive adjusted lower bounds; the other two native contrasts still span
+zero. Figure~\ref{fig:template-omission-influence} shows each
+leave-one-template-out estimate minus its full estimate. These are
+descriptive influence values, not intervals. Both analyses remain
+conditional on the constructed suite.
+
+\begin{appendixtable}
+\input{data/template_sensitivity.tex}
+\end{appendixtable}
+\input{data/template_omission_influence.tex}

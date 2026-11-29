@@ -389,15 +389,19 @@ def main():
     omitted = {"archive_tables/signal_replay32/decisions.csv", "archive_tables/goal_wording32/c1_decisions.csv"}
     if args.include_handoff:
         omitted |= {"archive_tables/handoff32/actors.csv", "archive_tables/handoff32/propagation_intervals.csv"}
+        # The print figures are PDFs; their raster previews duplicate them and
+        # need not consume the Page attachment budget. The full ZIP retains both.
+        omitted |= {name for name in supplement if name.startswith("figures/") and name.endswith(".png")}
     compact = {name: data for name, data in supplement.items() if name not in omitted | {"SHA256SUMS.txt"}}
     compact["FILE_SCOPE.md"] = (
         "# Manuscript and aggregate tables\n\n"
         "This package compiles the complete paper offline and includes its analysis programs, "
         "protocols, audits and aggregate tables. To fit the attachment limit it omits "
-        "the following detailed CSVs from the otherwise complete source supplement:\n\n"
+        "the following detailed CSVs and raster previews from the full source supplement. "
+        "All publication-quality figure PDFs remain included:\n\n"
         + "".join("- `" + name + "`\n" for name in sorted(omitted))
-        + "\nThese CSVs remain in `acl_report_source_and_data.zip` in the GitHub report directory "
-        "and in the corresponding review-follow-up raw-result volumes. Raw prompts, choices and full team trajectories "
+        + "\nAll omitted files remain in `acl_report_source_and_data.zip` in the GitHub report directory. "
+        "The detailed CSVs also remain in the corresponding review-follow-up raw-result volumes. Raw prompts, choices and full team trajectories "
         "are preserved in those separately verified Git LFS archives.\n\n"
         "Repository: https://github.com/Nozom1466/multiagent-communication-plans-backup\n"
     ).encode("utf-8")

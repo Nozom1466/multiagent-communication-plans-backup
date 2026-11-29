@@ -1,0 +1,29 @@
+% Generated numeric fragment; include inside one single-column table or appendixtable.
+\begingroup\fontsize{9}{10.5}\selectfont
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}clrrrrrr@{}}
+\toprule
+$K$ & Owner & $n$ & L0 & L1 & L2 & L3 & L2+P\\\midrule
+1 & Qwen & 48 & 31.2 & 25.0 & 52.1 & 56.2 & 72.9 \\
+1 & Phi & 48 & 0.0 & 2.1 & 2.1 & 0.0 & 0.0 \\
+1 & Granite & 48 & 4.2 & 0.0 & 6.2 & 14.6 & 16.7 \\
+1 & Smol & 48 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+2 & Qwen & 72 & 23.6 & 23.6 & 36.1 & 44.4 & 69.4 \\
+2 & Phi & 72 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+2 & Granite & 72 & 4.2 & 2.8 & 5.6 & 12.5 & 4.2 \\
+2 & Smol & 72 & 1.4 & 1.4 & 0.0 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+3 & Qwen & 48 & 25.0 & 33.3 & 43.8 & 39.6 & 62.5 \\
+3 & Phi & 48 & 0.0 & 0.0 & 0.0 & 2.1 & 4.2 \\
+3 & Granite & 48 & 8.3 & 0.0 & 12.5 & 16.7 & 16.7 \\
+3 & Smol & 48 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+4 & Qwen & 12 & 41.7 & 16.7 & 75.0 & 33.3 & 83.3 \\
+4 & Phi & 12 & 8.3 & 0.0 & 0.0 & 8.3 & 0.0 \\
+4 & Granite & 12 & 0.0 & 0.0 & 8.3 & 8.3 & 0.0 \\
+4 & Smol & 12 & 0.0 & 8.3 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}\endgroup
+\caption{Useful handoff (\%) by owner model and network type $K$. Each condition has $n$ episodes in a row, including two matched replicates per base. All 16 model--type cells are shown; companion data give base/world support. These are descriptive subgroups: $K$ changes composition and active endpoint count.}
+\label{tab:handoff-owner-type}

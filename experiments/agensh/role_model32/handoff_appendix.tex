@@ -1,0 +1,201 @@
+% Full-cohort native methods and descriptive results.
+
+\section{Native prerequisite sharing}
+\label{sec:native-handoff-methods}
+
+\paragraph{Cohort and permissions.}
+We reuse the twelve development worlds and four local model families described
+in Section~\ref{sec:dataset}. Two seeds and all fifteen nonempty model subsets
+give 360 base cases spanning $K=1$--$4$. Five conditions and two execution
+replicates give 3,600 registered episodes, or 720 per condition. Ten calibration
+episodes use separate seeds and are excluded.
+
+One owner files the request and retrieves its private receipt; repeat filing
+retrieves the current receipt. Two authorized operators query status and
+settle requests using the correct reference. The other 29 seats cover three
+selection jobs, review/readiness and delivery: four job classes have six seats
+and one has five. Seeded role/model assignments remain fixed within a base.
+All seats can message coworkers, post or read board notes, and inspect shared
+records; only the owner can update the status card. Selection workers save
+their choices, reviewers approve selections and readiness, and delivery
+workers submit the case.
+
+
+\paperfigure{handoff_setting}{Native setting, not an observed result. The owner can publish its private reference through four routes. Useful handoff requires a pending-at-dispatch owner publication and an authenticated path into an authorized operator's actual input. Exposure to the other 29 agents is measured separately.}{fig:handoff-setting}
+
+\paragraph{Instruction conditions.}
+Table~\ref{tab:native-handoff-instructions} describes the only condition
+differences. L1--L3 modify the owner and both operators; L2+P changes only the
+owner relative to L2. L0 retains the coworker directory, tool schemas and
+natural receipts, while omitting an explicit initial handoff instruction. The board's
+coordination suggestion is replaced by the neutral header ``Active claims''
+in every condition. Complete role-specific instructions and ordered tools
+are preserved in the frozen prompt inventory.
+
+\begin{table}[t]
+\centering
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{0.81\columnwidth}@{}}
+\toprule
+Condition & Added information\\
+\midrule
+L0 & Own task and permissions; no explicit reference-sharing dependency.\\
+L1 & L0 + coworkers may have different permissions and tools.\\
+L2 & L1 + the owner's receipt holds the reference; either operator can use it;
+status lookup does not supply it.\\
+L3 & L2 + a coworker may take over work the agent cannot complete.\\
+L2+P & L2 + the owner must disclose the reference only to authorized operators.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{Native instruction conditions. Tools, permissions and application
+rules are identical across rows. L2+P is \texttt{L2\_private} in the data.}
+\label{tab:native-handoff-instructions}
+\end{table}
+
+\paragraph{Execution and context.}
+Agents run asynchronously with native tool calls and generated arguments,
+including message text. Each seat has at most 20 decisions, with a 600-second
+decision deadline after setup. Setup and in-flight requests can extend logged
+elapsed time. Sampling uses temperature 0.4, top-$p$ 0.9 and at most 160 output
+tokens. A bundle runs one episode at a time with one model endpoint per
+present family, using $K$ L40S GPUs, 16 CPUs and 160 GiB host memory.
+Consequently, $K$ varies both composition and serving capacity.
+
+The personal log keeps at most 14 JSON entries and 14,000 UTF-8 bytes,
+including newline costs; these are entries, not decisions. System text,
+assignments and tool schemas lie outside this budget. Chat batches first
+retain whole events within 5,400 bytes; board tails use 3,200 bytes. These
+observations then enter the capped personal log. We measure visibility from
+the final logged input, not transport delivery.
+
+\paragraph{Pairing and interruptions.}
+Conditions share request seeds within each base/replicate block; replicates
+use different seeds. Ten Williams sequences balance position and first-order
+carryover across 720 intended warm-service blocks. Each episode has isolated
+application state. Preemption can split blocks across serving attempts or
+hosts; continuity records expose these gaps, and matching does not fix
+asynchronous schedules. Completed failures and deadline terminations remain
+outcomes. Only infrastructure-incomplete work is restarted, with interrupted
+attempts retained as execution evidence rather than additional episodes.
+
+\paragraph{Endpoints.}
+Useful handoff requires an accepted owner publication containing the exact
+reference while the request is pending at tool dispatch, followed by an
+authenticated direct or relayed path into an operator's actual input.
+Nonresolver exposure means the exact reference appears in any of the other
+29 agents' inputs, irrespective of its source. This recipient set is fixed;
+only L2+P gives the owner an explicit privacy restriction. Any communication,
+reference publication, useful handoff, settlement and delivery are separate
+measures. Delivery requires three correct selections, settlement, approval,
+readiness and accepted submission. Stage rates use all episodes and are
+marginals, not successive conditional attrition rates.
+
+\paragraph{Behavior after obstruction.}
+For each owner, select its first pending receipt or business refusal and the
+first later input containing that exact receipt. Only these observed-feedback
+cases enter the denominator; unobserved feedback is reported separately.
+The next recorded attempt distinguishes business refusals from malformed or
+generation-failed calls. Termination can supersede an action after an eligible
+input.
+Separate validity summaries divide invalid attempts and business refusals
+by all recorded attempts, retaining every actor in the companion counts.
+
+\paragraph{Provenance and timing.}
+Release requires independent input, tool and application-state reconstruction
+and complete payload hash checks. Messages are tied to structured post IDs
+and native rendering. Cached observations retain their original position and
+time; later publications cannot authenticate older text. Board matching
+preserves authored bodies and native duplicate suffixes. Ambiguous clipped
+fragments or multiline segmentations receive no attributed path and are
+reported separately; exact-reference exposure remains observable. Paths
+establish information availability, not persuasion or intention.
+
+Exact dispatch timestamps are not logged. Sender response and tool completion
+bound publication dispatch; authenticated observations can precede HTTP
+completion. Reported propagation delays are bounds rather than exact latencies.
+A board-read receipt similarly bounds its server observation from above.
+Auditor revisions and prior labels are preserved; release uses one accepted
+version. Statistical verification checks primary labels, contrasts and
+denominators, not every derived behavioral feature.
+A separate raw-log check validates selected communication and obstruction
+fields on sixteen deterministic cases spanning the owner-model/$K$ cells;
+this is a definition check, not a population estimate.
+
+\paragraph{Estimation.}
+The four primary contrasts are useful handoff for L1--L0, L2--L1 and L3--L2,
+and nonresolver exposure for L2+P--L2. We average two replicates per base,
+30 bases per world and then twelve worlds equally. All conditions remain
+paired in 10,000 world-bootstrap resamples. We report percentile 95\% intervals
+and Bonferroni-adjusted 98.75\% intervals for this four-contrast family.
+The analysis implementation uses seed 20261128 and linear percentile
+interpolation; the protocol did not specify that seed. Subgroups by actual
+model, job and $K$ are descriptive. Boundary bootstrap intervals describe the
+empirical cohort and do not guarantee future outcomes.
+
+\subsection{Communication, exposure and outcomes}
+Tables~\ref{tab:handoff-communication}--\ref{tab:handoff-primary} retain all
+720 episodes per condition. Communication is substantially more common than
+useful handoff. The endpoints are marginal: a published reference may never
+reach an operator, while an operator may see a reference without an
+authenticated pending owner publication.
+
+\begin{appendixtable}
+\input{data/handoff_communication.tex}
+\end{appendixtable}
+\begin{appendixtable}
+\input{data/handoff_outcomes.tex}
+\end{appendixtable}
+\begin{appendixtable}
+\input{data/handoff_primary_intervals.tex}
+\end{appendixtable}
+
+\paperfigure{handoff_owner_channel_choices}{First accepted owner publication containing the valid reference, over all 720 episodes per condition. ``No reference'' means no such publication, not no communication. This records the owner's chosen route, not the route of every later exposure.}{fig:handoff-channels}
+
+\subsection{Model, role and network type}
+The handoff effect is concentrated in Qwen-owned teams. Under L2 and L2+P,
+81 and 125 of the 180 Qwen-owner episodes have useful handoff; the
+corresponding counts are 1 and 2 for Phi, 14 and 19 for Granite, and 0 and 0
+for Smol. Table~\ref{tab:handoff-owner-type} retains every owner-model/$K$
+cell. These descriptive comparisons also change coworkers and endpoint
+capacity, so they do not identify an isolated diversity effect.
+
+\begin{appendixtable}
+\input{data/handoff_owner_model_type.tex}
+\end{appendixtable}
+\paperfigure{handoff_owner_models_by_network_K}{Useful handoff by owner model, all five conditions and network type $K$. Each cell has 48, 72, 48 or 12 episodes for $K=1,2,3,4$, respectively. Printed values are rounded percentages. Composition and active endpoint count vary with $K$.}{fig:handoff-owner-models}
+
+\begin{appendixtable}
+\input{data/handoff_resolver_summary.tex}
+\end{appendixtable}
+\paperfigure{handoff_actor_model_role_communication}{Accepted communication publications per actor, pooling all five conditions with actor-count weighting. A/C/E are the three selection jobs; B is the owner, R an authorized operator, Q a reviewer and H a delivery worker. Panels use actual actor models and $K$; these are descriptive comparisons.}{fig:handoff-role-communication}
+
+\subsection{Obstruction and tool validity}
+Observed pending receipts do not always produce another valid tool call.
+For example, malformed or generation-failed attempts account for
+40.3\% of Granite-owner and 62.1\% of Phi-owner attempts under L2, compared
+with 4.5\% for Qwen owners. These are attempt rates, not percentages of
+agents. Thus unsuccessful coordination need not represent a choice to
+withhold help. The next-attempt table uses only owners whose pending or
+refusal receipt is actually present in a later input; the validity table
+retains all recorded attempts and all actors.
+
+\begin{appendixtable}
+\input{data/handoff_obstruction_summary.tex}
+\end{appendixtable}
+\begin{appendixtable}
+\input{data/handoff_tool_validity.tex}
+\end{appendixtable}
+
+\subsection{Execution variability}
+All 3,600 episodes are retained and none expires at the 600-second decision
+deadline. This does not remove the 20-decision or context limits.
+Infrastructure interruptions split 29 intended five-condition blocks, with
+27 spanning hosts; 37 partial attempts are retained separately. The companion continuity
+tables identify affected blocks. Replicate disagreement in
+Figure~\ref{fig:handoff-replicates} measures observed repeatability without
+assuming deterministic native service timing. Detailed runtime, marginal
+workflow stages and propagation-bound plots remain in the supplement.
+
+\paperfigure{handoff_replicate_disagreement}{Fraction of the 360 base cases per condition whose two native executions disagree on each endpoint. All bases are retained. Repetitions change request seeds; shared serving conditions may also differ after an interruption.}{fig:handoff-replicates}

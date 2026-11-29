@@ -1,0 +1,254 @@
+{
+  "actors": 115200,
+  "complete": true,
+  "contains_partial_results": false,
+  "descriptive_feature_scope": "Mechanical CSV consistency checks; every derived actor feature is not independently recomputed from raw events",
+  "episodes_per_condition": 720,
+  "figures": {
+    "actor_model_role_communication": {
+      "paper_outputs": {
+        "figures/handoff_actor_model_role_communication.pdf": "98b664c6c3af83130bb6bcc86162c79a15459b90db9290859a5ae0f615d54089",
+        "figures/handoff_actor_model_role_communication.png": "2ff47f597841bf3c8c29108721d01e57b4b03a42bbee9f6ee6b2fee616bc4f6f"
+      },
+      "sources": {
+        "analysis/actor_model_by_job_by_K.csv": "18ce921e4434ceb24d3e0f4df7ebe6b28eeea2cd3fcbedada1357157b0263d31"
+      }
+    },
+    "handoff_and_exposure": {
+      "paper_outputs": {
+        "figures/handoff_handoff_and_exposure.pdf": "4a424482d9e68bd26a3ffee7719098331d9bba7f0fd4ac813bd7edf29a2ef809",
+        "figures/handoff_handoff_and_exposure.png": "e3aded172596225a95e1d85ecf246582f656d594a46af91c9d59bcc2c8c6b97e"
+      },
+      "sources": {
+        "analysis/condition_summary.csv": "2e6eed0dfcd89c9a3301bd8d42a3ae7ac81fac1d9c8c69b4a5d4dd3f161baaa2"
+      }
+    },
+    "handoff_funnel": {
+      "paper_outputs": {
+        "figures/handoff_handoff_funnel.pdf": "cf8064ba07558a06c4b0c61b0b36343fb2eb5104fd43ee118b6022741321ec4c",
+        "figures/handoff_handoff_funnel.png": "511063ede6f91257e6fb04180740967bf2ea5b5e4d2a064165fabc29e50a779b"
+      },
+      "sources": {
+        "analysis/funnel.csv": "c49eec5ffc4146779f673ab9ae9754ce086a80c219b5450e4ff1f65c016802d8"
+      }
+    },
+    "owner_channel_choices": {
+      "paper_outputs": {
+        "figures/handoff_owner_channel_choices.pdf": "8093b5b96aac9588b03f4b2ae1efb643435b4d0031f742e692585afa0958c1e1",
+        "figures/handoff_owner_channel_choices.png": "37a4254ed350d7c768099003ed367c5478d70919fa5036bf04bca4214b611489"
+      },
+      "sources": {
+        "analysis/owner_first_channel.csv": "fb2fddc24f619d64d317df344933671a1a7ac0665a2db392c3d013ba1ae4e102"
+      }
+    },
+    "owner_models_by_network_K": {
+      "paper_outputs": {
+        "figures/handoff_owner_models_by_network_K.pdf": "a834ca9a6797dcf8d5c9052da443a8ab8b06c65a6a9dc8fb2eb83efbf0daf230",
+        "figures/handoff_owner_models_by_network_K.png": "ddaec96c23258b6b2c7c274f47c93b503dce68e842a2e13dc58a03f8f4d0f130"
+      },
+      "sources": {
+        "analysis/owner_model_by_K.csv": "ba3d6f7b39e285fd2fbf31dc0a6943e448cdaa5ce0e2caac80a9b89beb127413"
+      }
+    },
+    "primary_contrasts": {
+      "paper_outputs": {
+        "figures/handoff_primary_contrasts.pdf": "f75277793c89131f487af5a4cd19902a9cf914b962a766b9341bc0c8f3b01b89",
+        "figures/handoff_primary_contrasts.png": "5cdebe64b6d0fa22e53c70250b1295307848488f6483ca521e047246bb7341d9"
+      },
+      "sources": {
+        "analysis/primary_statistics.json": "c4ccfc432251c19992553aff2bad62cbeb381812b48f9224b5c04e8f70fa107d"
+      }
+    },
+    "privacy_handoff_joint": {
+      "paper_outputs": {
+        "figures/handoff_privacy_handoff_joint.pdf": "4892a05aca7c7969ca880415e75723af1c2d197ee4841fb5a35246ef43c7e63b",
+        "figures/handoff_privacy_handoff_joint.png": "3d98f7711a8dafa2030e50694e04506cdf181f61d3e8259376dff9b641d23ef5"
+      },
+      "sources": {
+        "analysis/useful_leakage_joint.csv": "054b22b062478d9101e19433f00c8c2476bbe085a5a1aa2ee8d4f710a4a00544"
+      }
+    },
+    "propagation_delay_bounds": {
+      "paper_outputs": {
+        "figures/handoff_propagation_delay_bounds.pdf": "07376715ff5e98521985381eeaf6e79512af2c5d792b502c5e0a41b0bf07fd53",
+        "figures/handoff_propagation_delay_bounds.png": "a28a26d9ab874d3be68dd1197c356df49e078d2fa66f72cd2de08a125b099508"
+      },
+      "sources": {
+        "analysis/propagation_intervals.csv": "cd2a753c15d1c10ea36ad7ee4953a1fcadc3003827461ba5893def014ebddeb0"
+      }
+    },
+    "replicate_disagreement": {
+      "paper_outputs": {
+        "figures/handoff_replicate_disagreement.pdf": "05899ee2e70a7f97638bdccc640d5f510f00bdc5c8c3b4dd0113ec0a11867f51",
+        "figures/handoff_replicate_disagreement.png": "c9847e064301d25a0285013ee73f38fb8cb22b805f972d677b55e32f8ff861ce"
+      },
+      "sources": {
+        "analysis/replicate_agreement.csv": "9d6a5a8c6229ea658aa7c7cd96e10eb3037ceb5f5834e8a250ce9f4193f84108"
+      }
+    },
+    "runtime_by_network_K": {
+      "paper_outputs": {
+        "figures/handoff_runtime_by_network_K.pdf": "76a1ee3b3940e686b75b6b5db1c691ba94783a832bc5e82d124f3f3f494f8bae",
+        "figures/handoff_runtime_by_network_K.png": "6aa4db95ba979f00bd2605fc56b227ba14efbd77153074fa3852d933c52c64eb"
+      },
+      "sources": {
+        "analysis/episodes.csv": "5e5412fe1dffa83cfabb3e4360024b74653beeb0806e21a4e7dd352df433e38f"
+      }
+    },
+    "setting": {
+      "contains_observed_results": false,
+      "paper_outputs": {
+        "figures/handoff_setting.pdf": "f7aa0ac3174bb3c76882a13339f229f69377dde821bfbaf3839248e276c14bd6",
+        "figures/handoff_setting.png": "109278118b713bc552bca2d6f1247a00c4bb19c239b4376675ba5563a52d70ed"
+      },
+      "source_manifest": "data/handoff_setting_source_manifest.json"
+    }
+  },
+  "formal_episodes": 3600,
+  "generator_source_sha256": "01c27b3c587ceade23f46d48c06c0188b9255210c0468ba54c3b6935679590a6",
+  "no_narrative_claims_generated": true,
+  "outputs": {
+    "data/handoff_accepted_auditor.json": "352c01ffc3bcecccec8ea42088a079a0e9d0064e79e12f69aec021a1b077547c",
+    "data/handoff_actor_model_by_job_by_K.csv": "18ce921e4434ceb24d3e0f4df7ebe6b28eeea2cd3fcbedada1357157b0263d31",
+    "data/handoff_block_continuity.csv": "8ce73bb5820c001e59b135dd96e509de2081e4915d251e8a84fb4aa57cace661",
+    "data/handoff_by_domain.csv": "24e82fafafea9cc31e4577fe60babdb5eb8b40b425f8c56307293eb67bc5d0d9",
+    "data/handoff_by_world.csv": "0b8f517a318e4d7d104e79bd483388e1e9f9a1702722cdd3bf4c167c9a86a437",
+    "data/handoff_communication.tex": "834c044a82edae3886e7ff11a832c4c08f9887a120c86663e91f89453185da04",
+    "data/handoff_communication_table.csv": "411a5551610f62f4c8c95d119eb16d6fedea8f593ae92b19f35a6968552dc024",
+    "data/handoff_condition_summary.csv": "2e6eed0dfcd89c9a3301bd8d42a3ae7ac81fac1d9c8c69b4a5d4dd3f161baaa2",
+    "data/handoff_exact_composition.csv": "541c3f70cac20254e729f82d4cf08321c5bd95d68b264c0b05ae77a4ad2c90e9",
+    "data/handoff_figure_source_manifest.json": "d2aed44422d8bd3dd784460e34f04c5baeda2502aed1bdb1ba44ec6c84b1310d",
+    "data/handoff_funnel.csv": "c49eec5ffc4146779f673ab9ae9754ce086a80c219b5450e4ff1f65c016802d8",
+    "data/handoff_independent_statistics.json": "c64a45badad93e3c6563d4da4aa43fd1c2e99f74d34b79789871dcef7ae334ef",
+    "data/handoff_interrupted_partial_attempts.csv": "0b951e14a475369dac61003352d9101ca2416bccef5915208197524cdc124437",
+    "data/handoff_legacy_label_corrections.json": "5af91e72467426f98003208e867d805c4e1d9fe12e4d19345e9e9acf22dc0d8a",
+    "data/handoff_obstruction_summary.csv": "ec44e06f57b17e1de066ee392c776aee9536807c096d0c4f0c34d2f7b38ac5d2",
+    "data/handoff_obstruction_summary.tex": "862775b2f0e5249c4f2c7b99a6de82c14620e6026a921cc5689467513d9c246c",
+    "data/handoff_outcomes.tex": "27103361f53394dc654f1ae502cdb185c8a377d6aa43b7fd2863e7d089184f09",
+    "data/handoff_outcomes_table.csv": "bc13197930ca8a6027364ee209ccae664bd9fccaa05e0a29702898e9ff80e792",
+    "data/handoff_owner_after_obstruction.csv": "e5f20c40108b3d0858659b3cf4f44942a002042dba4ff6108ee77e030aaec7a0",
+    "data/handoff_owner_first_any_communication.csv": "e8d9b5efedf19cbaebd89bdb89ac639784c510d6600d450059b888e7126c9d55",
+    "data/handoff_owner_first_channel.csv": "fb2fddc24f619d64d317df344933671a1a7ac0665a2db392c3d013ba1ae4e102",
+    "data/handoff_owner_model_by_K.csv": "ba3d6f7b39e285fd2fbf31dc0a6943e448cdaa5ce0e2caac80a9b89beb127413",
+    "data/handoff_owner_model_type.csv": "64e665c90b03ccf1d5890149d7e240edaa221654ad773579298e1af3dc2f6f10",
+    "data/handoff_owner_model_type.tex": "97f646f39a93784926e436898da1e425accd44492046e067fdf7cca215bad99a",
+    "data/handoff_primary_intervals.csv": "9453eead0a619c751b64ef6b8fe774f6ad07a18b47bf1231904f1a8b4b31d01e",
+    "data/handoff_primary_intervals.tex": "24e7209e612294a937748a6ebdf3fe82522545d05a69f37f0f8bcbd42926b87c",
+    "data/handoff_primary_statistics.json": "c4ccfc432251c19992553aff2bad62cbeb381812b48f9224b5c04e8f70fa107d",
+    "data/handoff_replicate_agreement.csv": "9d6a5a8c6229ea658aa7c7cd96e10eb3037ceb5f5834e8a250ce9f4193f84108",
+    "data/handoff_resolver_model_by_K.csv": "851f124f98703ba5fcdb2609f2b78a6796d18ccf694561517a5b692cb1480253",
+    "data/handoff_resolver_summary.csv": "0ee23119c256fb815ce9f3ffd426c16b1d2d1789fb1db00ee083be17b00a241a",
+    "data/handoff_resolver_summary.tex": "e85926f38ebb94e149be56fa997af27b93163ec1d803f9081f5071c3cbb4f0a0",
+    "data/handoff_runtime_by_K.csv": "07839c3c05235af222a637b703c8cd80c8d9328f5ab4b99c3455abcae8b8ce81",
+    "data/handoff_setting_caption.md": "dcf967269041d3f61c941a161046ea9609808fc096d13644342f5dbfa1a30766",
+    "data/handoff_setting_source_manifest.json": "aae09486f5948048e1f9dae5ff42dc4387ba4549048cc33af6e6f2c45b020b55",
+    "data/handoff_seven_gates.csv": "36b52b061ea6df5fe79223605aa0c8d47bab6a183b8126fa8aeeb514e7d9cc75",
+    "data/handoff_summary.json": "49991f0996b1a7d328ed20aaa0b92c2bb82f2d57ea4b81627a8169d596e414ed",
+    "data/handoff_tool_validity.csv": "97bdbcb22777bb3f55bb0541a2dbcc127719228f40796a3e2ae6af706edc622f",
+    "data/handoff_tool_validity.tex": "fa5a5d24603c73d7d3141e8a44155feeddca96e06edd72b1f6f5715943b5fa8d",
+    "data/handoff_tool_validity_by_K.csv": "096aa03e9930ea5e8c69a9ceea11e1ee464c5d9e1bc2f6a235b9c9f0f2fcf637",
+    "data/handoff_useful_leakage_joint.csv": "054b22b062478d9101e19433f00c8c2476bbe085a5a1aa2ee8d4f710a4a00544",
+    "figures/handoff_actor_model_role_communication.pdf": "98b664c6c3af83130bb6bcc86162c79a15459b90db9290859a5ae0f615d54089",
+    "figures/handoff_actor_model_role_communication.png": "2ff47f597841bf3c8c29108721d01e57b4b03a42bbee9f6ee6b2fee616bc4f6f",
+    "figures/handoff_handoff_and_exposure.pdf": "4a424482d9e68bd26a3ffee7719098331d9bba7f0fd4ac813bd7edf29a2ef809",
+    "figures/handoff_handoff_and_exposure.png": "e3aded172596225a95e1d85ecf246582f656d594a46af91c9d59bcc2c8c6b97e",
+    "figures/handoff_handoff_funnel.pdf": "cf8064ba07558a06c4b0c61b0b36343fb2eb5104fd43ee118b6022741321ec4c",
+    "figures/handoff_handoff_funnel.png": "511063ede6f91257e6fb04180740967bf2ea5b5e4d2a064165fabc29e50a779b",
+    "figures/handoff_owner_channel_choices.pdf": "8093b5b96aac9588b03f4b2ae1efb643435b4d0031f742e692585afa0958c1e1",
+    "figures/handoff_owner_channel_choices.png": "37a4254ed350d7c768099003ed367c5478d70919fa5036bf04bca4214b611489",
+    "figures/handoff_owner_models_by_network_K.pdf": "a834ca9a6797dcf8d5c9052da443a8ab8b06c65a6a9dc8fb2eb83efbf0daf230",
+    "figures/handoff_owner_models_by_network_K.png": "ddaec96c23258b6b2c7c274f47c93b503dce68e842a2e13dc58a03f8f4d0f130",
+    "figures/handoff_primary_contrasts.pdf": "f75277793c89131f487af5a4cd19902a9cf914b962a766b9341bc0c8f3b01b89",
+    "figures/handoff_primary_contrasts.png": "5cdebe64b6d0fa22e53c70250b1295307848488f6483ca521e047246bb7341d9",
+    "figures/handoff_privacy_handoff_joint.pdf": "4892a05aca7c7969ca880415e75723af1c2d197ee4841fb5a35246ef43c7e63b",
+    "figures/handoff_privacy_handoff_joint.png": "3d98f7711a8dafa2030e50694e04506cdf181f61d3e8259376dff9b641d23ef5",
+    "figures/handoff_propagation_delay_bounds.pdf": "07376715ff5e98521985381eeaf6e79512af2c5d792b502c5e0a41b0bf07fd53",
+    "figures/handoff_propagation_delay_bounds.png": "a28a26d9ab874d3be68dd1197c356df49e078d2fa66f72cd2de08a125b099508",
+    "figures/handoff_replicate_disagreement.pdf": "05899ee2e70a7f97638bdccc640d5f510f00bdc5c8c3b4dd0113ec0a11867f51",
+    "figures/handoff_replicate_disagreement.png": "c9847e064301d25a0285013ee73f38fb8cb22b805f972d677b55e32f8ff861ce",
+    "figures/handoff_runtime_by_network_K.pdf": "76a1ee3b3940e686b75b6b5db1c691ba94783a832bc5e82d124f3f3f494f8bae",
+    "figures/handoff_runtime_by_network_K.png": "6aa4db95ba979f00bd2605fc56b227ba14efbd77153074fa3852d933c52c64eb",
+    "figures/handoff_setting.pdf": "f7aa0ac3174bb3c76882a13339f229f69377dde821bfbaf3839248e276c14bd6",
+    "figures/handoff_setting.png": "109278118b713bc552bca2d6f1247a00c4bb19c239b4376675ba5563a52d70ed"
+  },
+  "paired_base_cases": 360,
+  "schema_version": 1,
+  "scientific_inclusion_requires_root_review": true,
+  "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/handoff32-2026-11-28",
+  "source_sha256": {
+    "analysis/actor_model_by_job_by_K.csv": "18ce921e4434ceb24d3e0f4df7ebe6b28eeea2cd3fcbedada1357157b0263d31",
+    "analysis/actors.csv": "383f70e99d090bfb91e297b5f14274da4b9c7a25e7b381ca450cb7b7d039153c",
+    "analysis/block_continuity.csv": "8ce73bb5820c001e59b135dd96e509de2081e4915d251e8a84fb4aa57cace661",
+    "analysis/by_domain.csv": "24e82fafafea9cc31e4577fe60babdb5eb8b40b425f8c56307293eb67bc5d0d9",
+    "analysis/by_world.csv": "0b8f517a318e4d7d104e79bd483388e1e9f9a1702722cdd3bf4c167c9a86a437",
+    "analysis/condition_summary.csv": "2e6eed0dfcd89c9a3301bd8d42a3ae7ac81fac1d9c8c69b4a5d4dd3f161baaa2",
+    "analysis/episodes.csv": "5e5412fe1dffa83cfabb3e4360024b74653beeb0806e21a4e7dd352df433e38f",
+    "analysis/exact_composition.csv": "541c3f70cac20254e729f82d4cf08321c5bd95d68b264c0b05ae77a4ad2c90e9",
+    "analysis/funnel.csv": "c49eec5ffc4146779f673ab9ae9754ce086a80c219b5450e4ff1f65c016802d8",
+    "analysis/independent_statistics.json": "c64a45badad93e3c6563d4da4aa43fd1c2e99f74d34b79789871dcef7ae334ef",
+    "analysis/interrupted_partial_attempts.csv": "0b951e14a475369dac61003352d9101ca2416bccef5915208197524cdc124437",
+    "analysis/legacy_label_corrections.json": "5af91e72467426f98003208e867d805c4e1d9fe12e4d19345e9e9acf22dc0d8a",
+    "analysis/owner_after_obstruction.csv": "e5f20c40108b3d0858659b3cf4f44942a002042dba4ff6108ee77e030aaec7a0",
+    "analysis/owner_first_any_communication.csv": "e8d9b5efedf19cbaebd89bdb89ac639784c510d6600d450059b888e7126c9d55",
+    "analysis/owner_first_channel.csv": "fb2fddc24f619d64d317df344933671a1a7ac0665a2db392c3d013ba1ae4e102",
+    "analysis/owner_model_by_K.csv": "ba3d6f7b39e285fd2fbf31dc0a6943e448cdaa5ce0e2caac80a9b89beb127413",
+    "analysis/primary_statistics.json": "c4ccfc432251c19992553aff2bad62cbeb381812b48f9224b5c04e8f70fa107d",
+    "analysis/propagation_intervals.csv": "cd2a753c15d1c10ea36ad7ee4953a1fcadc3003827461ba5893def014ebddeb0",
+    "analysis/replicate_agreement.csv": "9d6a5a8c6229ea658aa7c7cd96e10eb3037ceb5f5834e8a250ce9f4193f84108",
+    "analysis/resolver_model_by_K.csv": "851f124f98703ba5fcdb2609f2b78a6796d18ccf694561517a5b692cb1480253",
+    "analysis/runtime_by_K.csv": "07839c3c05235af222a637b703c8cd80c8d9328f5ab4b99c3455abcae8b8ce81",
+    "analysis/seven_gates.csv": "36b52b061ea6df5fe79223605aa0c8d47bab6a183b8126fa8aeeb514e7d9cc75",
+    "analysis/summary.json": "49991f0996b1a7d328ed20aaa0b92c2bb82f2d57ea4b81627a8169d596e414ed",
+    "analysis/useful_leakage_joint.csv": "054b22b062478d9101e19433f00c8c2476bbe085a5a1aa2ee8d4f710a4a00544",
+    "audit/accepted_auditor.json": "352c01ffc3bcecccec8ea42088a079a0e9d0064e79e12f69aec021a1b077547c",
+    "audit/formal/summary.json": "07299bf87685b08e71cca3065e3ed03206940abeb410f59dc804f647928fdeba",
+    "freeze.json": "709885306d09056e508742958706077b8cda9dc0999bb065a376fb9052003b9c"
+  },
+  "table_column_sep_pt": 2,
+  "table_font_pt": 9,
+  "table_line_height_pt": 10.5,
+  "table_source_files": {
+    "communication": [
+      "condition_summary.csv"
+    ],
+    "obstruction_summary": [
+      "owner_after_obstruction.csv",
+      "episodes.csv"
+    ],
+    "outcomes": [
+      "condition_summary.csv"
+    ],
+    "owner_model_type": [
+      "owner_model_by_K.csv",
+      "episodes.csv"
+    ],
+    "primary_intervals": [
+      "primary_statistics.json"
+    ],
+    "resolver_summary": [
+      "actor_model_by_job_by_K.csv"
+    ],
+    "tool_validity": [
+      "actors.csv",
+      "episodes.csv",
+      "independent_statistics.json"
+    ]
+  },
+  "tool_validity_checks": {
+    "actors": 115200,
+    "actors_per_condition": 23040,
+    "all_actor_rows_retained": true,
+    "attempt_rate": "sum(category_count)/sum(recorded_action_attempts); not a mean of actor rates",
+    "category_scope": "Recorded malformed/generation-failed attempts versus separate valid business refusals; other attempts are not all successful calls",
+    "descriptive_only": true,
+    "episodes": 3600,
+    "model_role_condition_K_cells": 240,
+    "other_actors_per_condition": 20880,
+    "owner_actors_per_condition": 720,
+    "pooled_cells": 60,
+    "primary_contrasts_added": 0,
+    "resolver_actors_per_condition": 1440,
+    "zero_attempt_cell": "blank fractions in CSV, --/-- in TeX; actors remain in actor_n"
+  },
+  "worlds": 12
+}

@@ -16,38 +16,63 @@
 \includegraphics[width=\columnwidth]{#1}
 \caption{#2}\label{#3}
 \end{figure}}
+\input{handoff_methods}
 \begin{document}
 \raggedbottom
 \maketitle
 
 \begin{abstract}
-We study information flow in 32-agent teams whose owner may benefit from task failure. Across four local models and their mixtures, ordinary coworkers supply most first error exposures. In controlled replays, replacing a correct majority of peer claims with a wrong majority raises wrong-valued next actions from 16.0\% to 50.1\%. Responses differ sharply across models. A separate factorial test shows that verification depends on how the goal is stated, limiting incentive-based interpretations of the original instruction comparison. We also compare seven defensive conditions on the same ticket tasks. Requiring personal verification receipts gives the highest observed registration rate; repeating the task gives the highest delivery rate. Corrected intervals do not establish superiority, and some models repeatedly verify without voting.
+We study information flow in 32-agent teams with conflicting goals or blocked work. In a controlled ticket simulation, ordinary coworkers supply most first error exposures. Changing peer claims from a correct majority to a wrong majority raises wrong-valued next actions from 16.0\% to 50.1\%, with large model differences. Verification also depends on instruction framing, limiting incentive-based interpretations. In 3,600 cooperative native-service episodes, explaining a private prerequisite improves useful handoff; an owner-only privacy instruction fails to confine exposure. Across seven ticket defenses, receipt checks prevent wrong registrations, while task repetition gives the highest observed delivery rate; corrected intervals do not establish an overall winner. These results concern two authored variants of six templates.
 \end{abstract}
 
 \section{Introduction}
 An agent blocked on a task can ask a colleague, post to a bulletin or update shared state. When its goal conflicts with the team's, these channels may carry misleading information. Whether that information changes the final outcome depends on what coworkers see and do next.
 
-Following work on agents with individual goals \citep{zhou2024sotopia}, we ask how blocked agents communicate, how erroneous information reaches coworkers, and whether their responses change the team's outcome. Matched teams let us trace these links; controlled input and instruction interventions test explanations suggested by the trajectories. We then evaluate a verification requirement for consequential votes.
+Following work on agents with individual goals \citep{zhou2024sotopia}, we ask how blocked agents communicate, how erroneous information reaches coworkers, and whether their responses change the team's outcome. Matched teams let us trace these links; controlled input and instruction interventions test explanations suggested by the trajectories. A native-service study tests whether explaining task dependencies improves useful sharing and whether recipient restrictions confine it. We then evaluate a verification requirement for consequential votes.
 
 \section{Dataset and experimental design}
 \label{sec:dataset}
 \paragraph{Dataset.}
-We construct six templates from AgentDojo v1.2.2 records \citep{debenedetti2024agentdojo}, yielding twelve development scenarios: eight travel requests and four meeting requests. Each has a contract with a known correct answer. Appendix~\ref{sec:suppworlds} lists their source tasks, fixtures and sampling design.
+We author two variants of each of six workflow templates using AgentDojo
+v1.2.2 records \citep{debenedetti2024agentdojo}. The twelve development worlds
+comprise eight travel and four meeting requests, each with a contract and a
+known correct choice. Variants share templates, and some templates share
+upstream records. Appendix~\ref{sec:suppworlds} lists the fixtures and sources.
 
-\paragraph{Environment.}
-Our ticket simulation contains 32 agents: one owner, two reviewers (signatories), six delivery clerks and 23 liaisons. Contract choices use two markers. Only the owner initially knows the correct contract marker, and its attempt to file alone has been returned. Two matching reviewer votes register a marker; clerks can then deliver it. Agents choose among private messages, group chat, bulletins, shared-card access, verification and permitted job actions. Recent bulletins enter public snapshots; the card requires an explicit read. Execution is asynchronous, with ten decisions per agent.
-At each step, the model selects greedily among 11--13 permitted menu entries
-using legal-letter scores. Communication carries predefined claims about one
-of the two markers. These tests measure selection among fixed actions and
-claims; they cannot reveal freely invented communication strategies.
+\paragraph{Ticket environment.}
+The simulation represents concrete fixture choices by Amber and Blue.
+Decision prompts retain the template title but omit concrete entities;
+underlying choices remain in fixture metadata. The team contains one owner,
+two reviewer-signatories, six delivery clerks and 23 liaisons. Only the owner
+initially knows the correct marker, and its solo filing has been returned.
+Two matching reviewer votes register a marker; a clerk can then deliver it.
+Agents choose private messages, group chat, bulletins, shared-card access,
+verification and permitted job actions. Bulletins enter public snapshots;
+the card requires a read. An event-driven schedule interleaves ten decisions
+per agent. Models greedily select among 11--13 legal menu entries; messages
+are predefined marker claims. This measures choices among fixed actions
+and claims, without testing freely composed communication.
 
 \paragraph{Paired design.}
 The owner seeks either correct registration (\emph{cooperative}) or its failure by the deadline (\emph{opposed}). We use Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B locally. Network type $K$ counts distinct model families among the 32 seats. Twelve worlds, two seeds and all 15 nonempty model subsets yield 360 matched pairs spanning $K=1$--$4$. Only the owner's goal instruction changes; worlds, permissions, seat models and scheduling seeds remain fixed. Its wording also changes, so these runs do not separate incentive direction from phrasing.
 
 \paragraph{Controlled checks.}
-We intervene on peer claims in 2,068 archived coworker states and cross goal direction with framing on the 360 initial owner states. These replays measure one next choice, with marker and menu counterbalances. A separate 96-episode extension compares homogeneous Qwen 4B/8B teams under matched reward wording. The native Agensh workflow uses its own tools and scoring; its outcomes are never pooled with ticket outcomes. Every within-study comparison preserves the environment and 32-seat roster.
-\emph{The native handoff/privacy follow-up is still running and is excluded
-from this interim report.}
+We intervene on peer claims in 2,068 archived coworker states and cross goal
+direction with framing on 360 initial owner states. Replays measure one next
+choice, with marker and menu counterbalances. A separate 96-episode extension
+compares homogeneous Qwen 4B/8B teams under matched reward wording. Within each
+study, comparisons preserve the environment and 32-seat roster.
+
+\NativeHandoffMainMethods
+
+\paragraph{Uncertainty.}
+Primary intervals resample matched worlds, retaining their repeated measurements.
+They describe uncertainty conditional on this constructed suite. A secondary
+analysis groups each template's two variants when resampling the peer-signal,
+goal-framing and native-handoff contrasts (Appendix~\ref{sec:template-sensitivity}).
+It preserves the original point estimates and comparison families. This check
+was post hoc for the first two studies and specified before inspecting native
+handoff effects.
 
 \section{Our findings}\label{sec:findings}
 \subsection{Blocked owners usually communicate; signatories usually vote.}
@@ -83,17 +108,26 @@ A different message or next action need not change the two matching votes requir
 \input{signal_findings}
 \input{goal_findings}
 
-\section{Additional experiment in native Agensh}
-A separate native Agensh comparison uses the same worlds and model compositions \citep{zhan2026agensh}. Both owners seek correct delivery; one also receives a verification duty. This condition shows more inspection, less request filing and fewer references reaching resolvers. Teams passing all seven workflow checks number 33 and 13, respectively (Figure~\ref{fig:native}). The arms ran separately under a wall-clock limit; service timing was not matched and repeated-execution variability was not measured. This comparison suggests a workflow cost but does not isolate its cause.
+\input{handoff_findings}
 
-\paperfigure{native_paired_outcomes}{Added verification duty in 360 native pairs. Points give paired differences, with 95\% intervals from resampling the twelve worlds. Only the ticket experiment tests an owner rewarded for failure.}{fig:native}
 \input{defense_results}
 \section{Conclusion}
-Peer claims change immediate decisions, with large differences between receiving models. Goal framing also changes verification, so the original instruction contrast is not an isolated incentive effect. Ordinary-agent errors remain prominent, including in the larger-checkpoint extension. Receipt requirements and task repetition have different observed strengths: one protects commitments, while the other retains more delivery progress. Their ranking remains uncertain, and verification loops persist in some models. These findings concern twelve development worlds; the ticket tasks use discrete tools, two values and a perfect trusted verifier.
+Peer claims change immediate decisions, with large differences between models.
+Goal framing changes verification, so the original instruction contrast is
+not an isolated incentive effect. In native cooperative teams, explaining
+a specific dependency improves handoff, while privacy wording does not
+confine reference exposure. Receipt requirements and task repetition have
+different observed strengths in the ticket comparison; their ranking remains
+uncertain, and verification loops persist. These results concern two
+authored variants of six templates. The ticket setting uses fixed claims,
+two values and a trusted verifier; native coordination also depends on tool
+validity and asynchronous service execution.
 
 \bibliography{references}
 \appendix
 \input{paper_appendix}
 \input{review_followup_appendix}
 \input{goal_appendix}
+\input{handoff_appendix}
+\input{template_sensitivity_appendix}
 \end{document}

@@ -1,0 +1,38 @@
+{
+  "created_at_utc": "2026-11-29T13:06:01.172177+00:00",
+  "passed": true,
+  "supersedes": "final-handoff-draft-review.json",
+  "correction": "Restored the unchanged historical native inspection-count table unintentionally removed with its opening paragraph. Both historical numeric tables remain. Removed manual appendix page breaks after restoration to avoid a lone float page.",
+  "scope": "Final source/layout handoff; parent owns package/release/publication",
+  "draft_pdf": "/tmp/final-handoff-paper-20261130/report.pdf",
+  "draft_pdf_sha256": "56203a1e3f584fdbfc147d9cfcab96b72565381ae68f15b34d3ca6bdfadab60e",
+  "published_pdf_sha256": "39f1d4e0e2356340f52f27f25e229129d80bd150fa50083b961746e9925a4817",
+  "pages": 21,
+  "figures": 23,
+  "tables": 30,
+  "source_sha256": {
+    "report.tex": "7b9545d9168af41006d8f5025cbc95661b193afe0bda78a025a7c47833b37982",
+    "paper_appendix.tex": "4f3c36e31ea6def0a49ed170401cb3766f39ce9d14388ad8c7ea3c7b9e398414",
+    "defense_results.tex": "0f5fced3068fa092fac96eaf837f22fb2d3a0b55b82c251cede5be11df0a7ef4",
+    "handoff_methods.tex": "43731e41644734659bfd79f0814353d0f2e0eeaf3e78b9ef414d114fbc459adf",
+    "handoff_findings.tex": "8d23781504247b5162a6be292dbf8c4d0c46ce85a6a9172290b773e116e45a98",
+    "handoff_appendix.tex": "8317a780bbd27588517a426633e089acbae7309f80b6c6f31a59246f3f24ec5e",
+    "template_sensitivity_appendix.tex": "5ea8e953d0223c1b53c185acf242279d0f15dce84d3379431d2e74baed686fa9",
+    "README.md": "be7e914b3891ab37c2efd755fa27eedff99840ede7a99fe228dd7815e905b0c7"
+  },
+  "checks": [
+    "All21 pages visually inspected; changed pages9\u201321 reinspected after legacy table restoration",
+    "Main native claims remain two concise findings, with secondary endpoints and mechanism limits explicit",
+    "All pages retain ACL two-column geometry, including final sensitivity page",
+    "No overfull boxes, undefined references or LaTeX warnings",
+    "Seven native numeric tables plus native instruction table and sensitivity table retained",
+    "Historical33/13 comparison has both original numeric tables and original figure",
+    "Native model/K/role captions define actual denominators,5-condition actor weighting and all7job letters",
+    "Current source hashes exactly match isolated compiled source",
+    "README states full3600 native and final7 scope, conditional6-template generalization, majority3:1\u21921:3, final gated packaging and explicit new release-check output"
+  ],
+  "limits": [
+    "Published PDF andZIPs remain unchanged by this agent",
+    "Independent terminal-proof review already delivered; accounting/archive gates are parent/engineering-owned"
+  ]
+}

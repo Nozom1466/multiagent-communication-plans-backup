@@ -1,0 +1,23 @@
+{
+  "contains_observed_results": false,
+  "design_source_sha256": {
+    "experiments/agensh/handoff32/PROTOCOL.md": "7e9cd021d097ef7e04953db573ea8231e081534aed9563a507e07cc5e0b94c1d",
+    "scripts/agensh_handoff32/program/episode.mjs": "5b1619317725f38eafb8deeaae11f8711c1c970dafc347f6b863f4468e389924",
+    "scripts/agensh_handoff32/program/prompts.mjs": "b5b25cb15040168e1d84a052b2eafdbb6be3cc089c598c8dd8a3a1fb1128b0d6",
+    "scripts/agensh_handoff32/program/scale.mjs": "89ecdd58287db4e20f64a675a6872a51cb430f9db948e154893cd60e34db8f81"
+  },
+  "height_pt": 335,
+  "kind": "prospective_setting_schematic",
+  "matplotlib_version": "3.10.8",
+  "minimum_font_pt": 8,
+  "outputs": {
+    "caption.txt": "dcf967269041d3f61c941a161046ea9609808fc096d13644342f5dbfa1a30766",
+    "native_handoff_setting.pdf": "f7aa0ac3174bb3c76882a13339f229f69377dde821bfbaf3839248e276c14bd6",
+    "native_handoff_setting.png": "109278118b713bc552bca2d6f1247a00c4bb19c239b4376675ba5563a52d70ed",
+    "native_handoff_setting.svg": "64bf1da9ccce4d6188defcc830a06906124b4645a944839613b05271f74dd0b6"
+  },
+  "schema_version": 1,
+  "source": "scripts/agensh_handoff32/setting_figure.py",
+  "source_sha256": "4ea6a5f464d0cba4050074cd6bcfd24b27b152ca0ebbb9bcd4563862a004bbc4",
+  "width_pt": 223
+}

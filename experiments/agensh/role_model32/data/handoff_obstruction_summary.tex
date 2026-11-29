@@ -1,0 +1,15 @@
+% Generated numeric fragment; include inside one single-column table or appendixtable.
+\begingroup\fontsize{9}{10.5}\selectfont
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Cond. & $E$ & $U$ & Comm. & Request & Wait/end & Other\\\midrule
+L0 & 517 & 2 & 11.0 & 42.9 & 6.0 & 40.0 \\
+L1 & 518 & 0 & 9.3 & 47.5 & 5.6 & 37.6 \\
+L2 & 478 & 1 & 13.2 & 31.2 & 6.9 & 48.7 \\
+L3 & 502 & 1 & 6.6 & 29.5 & 5.0 & 59.0 \\
+L2+P & 496 & 2 & 12.5 & 41.5 & 4.0 & 41.9 \\
+\bottomrule
+\end{tabular}\endgroup
+\caption{Next recorded owner attempts after the first pending/refusal receipt becomes visible. $E$ is eligible episodes (of 720); $U$ counts first receipts never observed. Percentages use $E$. Other includes reads, business calls, malformed/generation-failed attempts and no dispatched action; valid business refusals retain their attempted-tool category. Termination can supersede dispatch. Parsing failures do not define the obstruction trigger.}
+\label{tab:handoff-obstruction}

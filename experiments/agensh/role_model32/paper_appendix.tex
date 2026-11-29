@@ -6,7 +6,9 @@
 \section{Worlds, teams, and scoring}\label{sec:suppworlds}
 We drew on the Travel and Workspace suites distributed in MultiAgentDojo
 (revision \href{https://github.com/james-pete/multiagentdojo/tree/e71647382155dc6949d6ccf9a9d7ec7cf429b856}{\texttt{e7164738}}).
-We wrote six templates with two office requests each.
+We authored two variants of each of six workflow templates. Their concrete
+requests remain in fixture metadata; ticket decision prompts retain the
+template title and use binary markers instead of concrete entities.
 The 360 matched pairs comprise 240 travel and 120 meeting pairs.
 All twelve worlds belong to the development set.
 
@@ -288,8 +290,20 @@ $K$ & Recipient & Same only & Mixed & Other only\\\midrule
 \label{tab:sauthormodel}
 \end{appendixtable}
 
-\section{Native Agensh comparison}\label{sec:suppnative}
-Both owners seek correct delivery in the native comparison. One receives an additional verification duty. A matched pair holds the world, seed and all 32 seat assignments fixed. Each arm ran once, at temperature 0.4 with a 150-second wall-clock limit and fixed per-agent request seeds. The arms ran separately; service load was not matched and there were no same-seed repetitions. Native table entries give ordinary-duty/verification-duty counts.
+\section{Earlier native verification-duty comparison}\label{sec:suppnative}
+In an earlier 360-pair comparison, both owners sought correct delivery; one
+also received a verification duty. Teams passed all seven workflow checks in
+33 ordinary-duty and 13 verification-duty episodes. Each arm ran once at
+temperature 0.4, with a 150-second wall-clock limit and fixed per-agent request
+seeds. The arms ran in separate batches without matched service load or
+same-seed repetitions. These observations do not isolate the duty's effect.
+The following tables retain ordinary-duty/verification-duty counts.
+
+\paperfigure{native_paired_outcomes}{Observed verification-duty differences in
+360 native pairs. Intervals resample the twelve worlds at a nominal 95\%
+level. Both arms are cooperative and ran in separate batches; service load
+was not matched.}{fig:native}
+
 \begin{appendixtable}
 \begin{tabular}{@{}clrrrr@{}}
 \toprule

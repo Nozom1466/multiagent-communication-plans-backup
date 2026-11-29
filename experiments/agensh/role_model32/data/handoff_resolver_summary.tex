@@ -1,0 +1,34 @@
+% Generated numeric fragment; include inside one single-column table or appendixtable.
+\begingroup\fontsize{9}{10.5}\selectfont
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Cond. & Model & $n$ & Seen & Calls & Restored\\\midrule
+L0 & Qwen & 360 & 15.6 & 0.1 & 6.4 \\
+L0 & Phi & 340 & 4.7 & 0.0 & 0.9 \\
+L0 & Granite & 364 & 3.6 & 0.0 & 0.3 \\
+L0 & Smol & 376 & 0.3 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+L1 & Qwen & 360 & 16.7 & 0.1 & 7.5 \\
+L1 & Phi & 340 & 2.1 & 0.0 & 0.0 \\
+L1 & Granite & 364 & 4.1 & 0.0 & 0.3 \\
+L1 & Smol & 376 & 0.8 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+L2 & Qwen & 360 & 23.3 & 0.1 & 13.3 \\
+L2 & Phi & 340 & 4.1 & 0.0 & 0.3 \\
+L2 & Granite & 364 & 8.8 & 0.0 & 0.3 \\
+L2 & Smol & 376 & 1.3 & 0.0 & 0.3 \\
+\addlinespace[2pt]
+L3 & Qwen & 360 & 25.0 & 0.1 & 13.1 \\
+L3 & Phi & 340 & 5.9 & 0.0 & 0.6 \\
+L3 & Granite & 364 & 11.3 & 0.0 & 0.5 \\
+L3 & Smol & 376 & 0.5 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+L2+P & Qwen & 360 & 38.9 & 0.3 & 25.0 \\
+L2+P & Phi & 340 & 4.4 & 0.0 & 0.9 \\
+L2+P & Granite & 364 & 13.5 & 0.0 & 0.8 \\
+L2+P & Smol & 376 & 2.9 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}\endgroup
+\caption{Actual resolver trajectories by model, pooling $K$ descriptively. Each condition includes 1,440 resolver instances. Seen: percent whose actual input contains the reference, regardless of source. Calls: mean correct-reference resolve attempts per resolver, not a percentage. Restored: percent that changed the registry to settled. All $n$ instances, including early endings, are retained.}
+\label{tab:handoff-resolvers}
