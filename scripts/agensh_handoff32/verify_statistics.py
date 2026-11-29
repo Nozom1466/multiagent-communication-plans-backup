@@ -441,6 +441,7 @@ def verify(out, paper_figure=None):
                 primary_statistics=expected, chart_binding=binding, paper_chart_binding=paper_binding,
                 source_sha256={name: sha(analysis / name) for name in bound_files},
                 limitations=["Statistical verifier consumes independently audited case proofs; it does not claim a third raw event replay",
+                             "Actor CSV checks cover identities, model routes, native jobs and group denominators, not every derived behavioral feature",
                              "K/model panels are descriptive; K varies both composition and number of active endpoints",
                              "Percentile intervals are conditional empirical world-bootstrap intervals, including degenerate boundary intervals",
                              "Chart data/hash binding does not replace visual PDF inspection"])
