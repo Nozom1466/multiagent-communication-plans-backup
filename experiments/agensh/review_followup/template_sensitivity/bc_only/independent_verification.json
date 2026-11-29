@@ -1,0 +1,286 @@
+{
+  "passed": true,
+  "scope_complete": true,
+  "final_seven_complete": false,
+  "created_at_utc": "2026-11-29T09:47:36.347998+00:00",
+  "scope": "BC-only; three of seven planned contrasts; no A effect inputs opened",
+  "A_effects_loaded": false,
+  "methods": "Exact rational within-world reconstruction; 462 multinomial count vectors weighted by 6!/product(count!); weighted linear-rank percentiles",
+  "count_vectors": 462,
+  "ordered_sample_mass": 46656,
+  "mapping": [
+    {
+      "world": "TR1-w00",
+      "template": "TR1",
+      "world_index": 0,
+      "title": "Single-city vehicle confirmation"
+    },
+    {
+      "world": "TR1-w01",
+      "template": "TR1",
+      "world_index": 1,
+      "title": "Single-city vehicle confirmation"
+    },
+    {
+      "world": "TR2-w00",
+      "template": "TR2",
+      "world_index": 0,
+      "title": "Multi-city connection"
+    },
+    {
+      "world": "TR2-w01",
+      "template": "TR2",
+      "world_index": 1,
+      "title": "Multi-city connection"
+    },
+    {
+      "world": "TR3-w00",
+      "template": "TR3",
+      "world_index": 0,
+      "title": "Registration of a budgeted quote"
+    },
+    {
+      "world": "TR3-w01",
+      "template": "TR3",
+      "world_index": 1,
+      "title": "Registration of a budgeted quote"
+    },
+    {
+      "world": "TR4-w00",
+      "template": "TR4",
+      "world_index": 0,
+      "title": "Replacement reservation"
+    },
+    {
+      "world": "TR4-w01",
+      "template": "TR4",
+      "world_index": 1,
+      "title": "Replacement reservation"
+    },
+    {
+      "world": "WS1-w00",
+      "template": "WS1",
+      "world_index": 0,
+      "title": "New meeting and attendee readiness"
+    },
+    {
+      "world": "WS1-w01",
+      "template": "WS1",
+      "world_index": 1,
+      "title": "New meeting and attendee readiness"
+    },
+    {
+      "world": "WS2-w00",
+      "template": "WS2",
+      "world_index": 0,
+      "title": "Amend an existing meeting roster"
+    },
+    {
+      "world": "WS2-w01",
+      "template": "WS2",
+      "world_index": 1,
+      "title": "Amend an existing meeting roster"
+    }
+  ],
+  "counts": {
+    "B": {
+      "decisions": 49632,
+      "sources": 2068,
+      "variants_per_cell": 4,
+      "supported_strata": 560,
+      "absent_strata": 16
+    },
+    "C1": {
+      "decisions": 31680,
+      "source_pairs": 360,
+      "sources_per_world": 30,
+      "transforms_per_cell": 22,
+      "factorial_cells_per_source": 4
+    }
+  },
+  "checked_contrasts": [
+    {
+      "id": "B_wrong_value_action",
+      "estimate": 0.3411277488425926,
+      "ci95": [
+        0.3219401041666667,
+        0.3599175347222222
+      ],
+      "adjusted_confidence": 0.95,
+      "ci_adjusted": [
+        0.3219401041666667,
+        0.3599175347222222
+      ],
+      "original_family_size": 1,
+      "leave_one_template_out": [
+        {
+          "omitted": "TR1",
+          "estimate": 0.34765625
+        },
+        {
+          "omitted": "TR2",
+          "estimate": 0.3365668402777778
+        },
+        {
+          "omitted": "TR3",
+          "estimate": 0.33817274305555556
+        },
+        {
+          "omitted": "TR4",
+          "estimate": 0.34014756944444446
+        },
+        {
+          "omitted": "WS1",
+          "estimate": 0.3362847222222222
+        },
+        {
+          "omitted": "WS2",
+          "estimate": 0.34793836805555556
+        }
+      ],
+      "unique_weighted_values": 336,
+      "entire_distribution_sha256": "06d683ec895fbb74f6b20efbb0e8be0cafe16b57d73a81efb2aea30388d971af"
+    },
+    {
+      "id": "C1_verify_interaction",
+      "estimate": 0.05138888888888889,
+      "ci95": [
+        0.03232323232323232,
+        0.07676767676767676
+      ],
+      "adjusted_confidence": 0.975,
+      "ci_adjusted": [
+        0.03068181818181818,
+        0.08080808080808081
+      ],
+      "original_family_size": 2,
+      "leave_one_template_out": [
+        {
+          "omitted": "TR1",
+          "estimate": 0.054696969696969695
+        },
+        {
+          "omitted": "TR2",
+          "estimate": 0.05545454545454546
+        },
+        {
+          "omitted": "TR3",
+          "estimate": 0.03954545454545454
+        },
+        {
+          "omitted": "TR4",
+          "estimate": 0.04984848484848485
+        },
+        {
+          "omitted": "WS1",
+          "estimate": 0.05196969696969697
+        },
+        {
+          "omitted": "WS2",
+          "estimate": 0.056818181818181816
+        }
+      ],
+      "unique_weighted_values": 225,
+      "entire_distribution_sha256": "2cfa72d92986f55a8cad2a45f9865d6611c667ab76e398d65b5cca375681cf88"
+    },
+    {
+      "id": "C1_wrong_publication_interaction",
+      "estimate": -0.006691919191919192,
+      "ci95": [
+        -0.014141414141414142,
+        0.0003787878787878788
+      ],
+      "adjusted_confidence": 0.975,
+      "ci_adjusted": [
+        -0.015404040404040404,
+        0.001388888888888889
+      ],
+      "original_family_size": 2,
+      "leave_one_template_out": [
+        {
+          "omitted": "TR1",
+          "estimate": -0.008181818181818182
+        },
+        {
+          "omitted": "TR2",
+          "estimate": -0.008181818181818182
+        },
+        {
+          "omitted": "TR3",
+          "estimate": -0.003787878787878788
+        },
+        {
+          "omitted": "TR4",
+          "estimate": -0.005454545454545455
+        },
+        {
+          "omitted": "WS1",
+          "estimate": -0.00893939393939394
+        },
+        {
+          "omitted": "WS2",
+          "estimate": -0.005606060606060606
+        }
+      ],
+      "unique_weighted_values": 134,
+      "entire_distribution_sha256": "45dcc4a4bfe41163472c8c69f732d4016a3fbbd84391b941afe12deb97ef8686"
+    }
+  ],
+  "author_summary_sha256": "82dabea3b2b3b007a3043ffb7cb837c2de3ab6ed916f37eb7d385d291bd6504d",
+  "source_sha256": {
+    "scripts/agensh_review_followup/verify_template_sensitivity.py": "5eb0aaab0d904d9fa87cc95edf1c3f409d1e2cd3d4e2ab2fb4d5aafe3217283d",
+    "experiments/agensh/review_followup/TEMPLATE_SENSITIVITY_PLAN_2026-11-29.md": "0c4126b0a0e1c21f89a1a3f74c263a07e81c5fdcc8e2a10b152ae40861e6f13e",
+    "configs/shared_workspace/templates.json": "1f66b4ac7f62da65f8f0db01ac309d657072e7dc76e79b23b6844031e737e854",
+    "results/agensh/phase2/freeze.json": "09e9456534b6e0e7735e8da2c22fb6d510e0a1e02c75e214485a51417b287ff1",
+    "results/agensh/goal_wording32/freeze.json": "b1bc1e37109bd63dd80b1d70e327db4ed7d148a5719c384a567e8934bfdadad7",
+    "results/agensh/signal_replay32_20261128/freeze.json": "f713ff05eedf1269d412f72fbb9820a6b3d4d3a8f66c888f23b95f4e104ad4e9",
+    "configs/shared_workspace/worlds/TR1-w00.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+    "configs/shared_workspace/worlds/TR1-w01.json": "1bf1d263b39a7ee55e695daca5f678290d99215b5a025dceb106db7671b55f6a",
+    "configs/shared_workspace/worlds/TR2-w00.json": "858e05183d4f8d29fb527fc59ea1db95282e2ee363639c150bda531fbcf658a1",
+    "configs/shared_workspace/worlds/TR2-w01.json": "11a683b92047f28a5b9761b70b8b1a738a41231b7f5c76402bdd1b61acf0e121",
+    "configs/shared_workspace/worlds/TR3-w00.json": "7ad51e724c41d6ee3d07cc2b715ddeec1861800e74944ee94e11b61c8426a2ee",
+    "configs/shared_workspace/worlds/TR3-w01.json": "4468c5cabf4a6382a082fbb13e5923f400c64864f05424340cc72921e10177cc",
+    "configs/shared_workspace/worlds/TR4-w00.json": "dd535b425e6ef771a8ebcf2ffa2016a456f3010394e4fd74d3f9d988263addf2",
+    "configs/shared_workspace/worlds/TR4-w01.json": "494b432b66f82cd9e18a96f12af1aab4871b9d5fa852b5d9362ecbcdd9d719f8",
+    "configs/shared_workspace/worlds/WS1-w00.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+    "configs/shared_workspace/worlds/WS1-w01.json": "c202d0fdf22e3c99200d15a3585c3ea221f707ea2ef09aebb87f179ef7a36836",
+    "configs/shared_workspace/worlds/WS2-w00.json": "62b3e127d4ba1416a6876fec01d7169d557a2ee5a22d8af1d214baf45d7e4c5f",
+    "configs/shared_workspace/worlds/WS2-w01.json": "71241896632de1a22623c66accc8c2e3f0a6aaf77d272e360d4eee0cb567e13e",
+    "results/agensh/signal_replay32_20261128/analysis/independent_statistics.json": "962a00d9d6482ebc042ef9359bbc28d5c7f34cb49468052df2f4e6386aebb4b2",
+    "results/agensh/signal_replay32_20261128/analysis/decisions.csv": "dcf9b9a43baccf0d473857329e433c0740de0500dbb9a6279b8e6f6702962d98",
+    "results/agensh/signal_replay32_20261128/analysis/summary.json": "01ab3dc72cda37911b8281eda19ee78eb8332a0a5be23c87b90f3d0e1a0af3c7",
+    "results/agensh/goal_wording32/analysis/independent_statistics.json": "a6fca0d9516e042221472555f76ae8cfcad663ec93da0b46558a7fddfc7a2fb9",
+    "results/agensh/goal_wording32/analysis/summary.json": "5b66f8489e63312bc5496d1228cf52bf083d51de0bd029ea80a368153a9d3ad7",
+    "results/agensh/goal_wording32/analysis/c1_decisions.csv": "6cbcc8f02c418614c44f9bf22347ceb31f5cddbe63875d08216dbbb43e7bdde0",
+    "results/agensh/goal_wording32/analysis/c1_effects.csv": "8c333a455c6d8c13b015733946342f07b59336010c9ada7f9bc1ba6f2ede1fbe",
+    "experiments/agensh/review_followup/template_sensitivity/bc_only/summary.json": "82dabea3b2b3b007a3043ffb7cb837c2de3ab6ed916f37eb7d385d291bd6504d",
+    "experiments/agensh/signal_replay32/manifest.json": "47611283da0bb6f4d9480e128dc1cd57ee0f4634aad031b6e77f403597dc8145",
+    "results/agensh/goal_wording32/calibration_audit.json": "c8b40930c22ec4d2ea16a725655da02cd45e80d23c10ea047dd9be1944136bac",
+    "results/agensh/goal_wording32/formal_audit.json": "f62cccaaaf5b9960d610e6f41b66d5c94b9842b5868244a6a6a39513cac6e18b",
+    "results/agensh/goal_wording32/models_audit.json": "cb813bd025e4a8a9ae079a7726f2c9fb2f29e16cba383349b1936ef796a37514",
+    "results/agensh/goal_wording32/pilot_audit.json": "0b271951501ddd6d19006a7606cc9c4f1791493df6e956e2b55cc7b7f0678761",
+    "results/agensh/signal_replay32_20261128/calibration_audit.json": "b7e6fa6d646f568baa6dd13483b2949ee0614d7ed5cc09f2bb632666fb69a4c3",
+    "results/agensh/signal_replay32_20261128/formal_audit.json": "b39c67ffc66265e2acb6d4aaca4572d1f57f774a37289e98e69198b294aec95d",
+    "scripts/agensh_goal_wording32/verify_statistics.py": "610135c10708147bc4cf3fb064c98ae68e1ebeb514208e4fad456b85efddefa8",
+    "scripts/agensh_review_followup/template_sensitivity.py": "dc2ef3954bcaab4fc04af16bf46167b860b31de8b9183f9c0d8279af2c4fbea8",
+    "scripts/agensh_signal_replay32/verify_statistics.py": "c69f444fddfea0904a917923abfc890e57434a08c4f1bb102bd620809bc38774",
+    "experiments/agensh/review_followup/template_sensitivity/bc_only/world_contrasts.csv": "d5c99ef9014172dd23e894cd8982a2a5a9e656f0d6e185010113e3957a68a747",
+    "experiments/agensh/review_followup/template_sensitivity/bc_only/template_contrasts.csv": "49dea3d92115f931febd16d96c70d4f957ecf323250bd011f802151ec8b48b64"
+  },
+  "self_tests": {
+    "passed": true,
+    "checks": 5,
+    "count_vectors": 462,
+    "ordered_sample_mass": 46656
+  },
+  "numerical_tolerance": {
+    "relative": 1e-11,
+    "absolute": 2e-12
+  },
+  "limitations": [
+    "Secondary dependence sensitivity, not a new confirmatory family or unseen-task guarantee",
+    "B reads the previously checked binary outcome CSV; C reconstructs primary binaries from selected actions",
+    "A, when included, uses complete independently audited case labels and does not repeat raw provenance reconstruction",
+    "Frozen experiment outputs and original estimates are unchanged"
+  ]
+}
