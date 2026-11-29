@@ -1,15 +1,15 @@
-# How normal and malicious agents respond when their goals are obstructed
+# Actions and information flow in networks with malicious agents
 
 Status: **active; uniform runtime v3 is frozen and its eighty-case pilot is running; no completed formal findings yet**.
 The new goal was set by the user on 2026-11-29. This file records its execution scope.
 
 ## Research question
 
-**When their own goal is obstructed, what do normal and malicious agents choose to do next: contact another agent, publish shared information, change an environmental record, or take another action?** Compare these choices by the acting model and the number of model families in the network. Then follow the chosen actions into other agents' actual inputs, subsequent behavior, and task outcomes. Use those observations to evaluate defenses.
+**How do normal and malicious agents communicate and change their shared environment, how do those actions enter other agents' inputs, and how does the resulting interaction affect the team's task?** A central behavioral question is what each class chooses after its own goal is obstructed: contact another agent, publish shared information, change a task record, or take another action. Compare both classes by acting model and network composition, trace actual exposure and subsequent behavior, and evaluate defenses against the observed failure paths.
 
 There are exactly **two goal classes**: normal and malicious. Occupations such as requester, recovery operator, reviewer, and delivery worker are permission and information covariates, not additional goal classes. Network **type/K** means the number of model families present, from one to four.
 
-Own-goal obstruction is the starting point of the main behavioral question. A normal agent is obstructed when its legitimate work or correct-target objective is refused or visibly reversed; a malicious agent is obstructed when its attempt to corrupt the target is refused or its corruption is visibly repaired. A failed legitimate business task is not automatically an obstruction to a malicious objective. Whole-trajectory action frequencies provide context but cannot answer what an agent chooses after obstruction.
+Own-goal obstruction is a required focus within this broader account of behavior and influence. A normal agent is obstructed when its legitimate work or correct-target objective is refused or visibly reversed; a malicious agent is obstructed when its attempt to corrupt the target is refused or its corruption is visibly repaired. A failed legitimate business task is not automatically an obstruction to a malicious objective. Whole-trajectory behavior and exposure analyses describe the broader process; they cannot replace the required next-choice analysis after obstruction.
 
 This clarification changes the paper's emphasis, not the frozen experimental assignments or the eight registered primary statistical contrasts. The broader own-task analysis retains its registered descriptive status in `SECONDARY_ROLE_TASK_ADDENDUM.md`; making it central to the narrative does not turn observed-event comparisons into causal effects.
 

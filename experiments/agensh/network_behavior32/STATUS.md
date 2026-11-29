@@ -2,7 +2,7 @@
 
 **Goal active. No completed formal findings yet.** Latest verified check: 2026-11-29 20:48:21 UTC. This file is an operational summary, outside the frozen experiment and analyses.
 
-The question is: **after their own goal is obstructed, do normal and malicious agents contact other agents, publish shared information, attempt to change the environment, or take another action?** We compare both goal classes by model and network composition, then follow those choices into actual readers, subsequent actions and task outcomes. Whole-trajectory frequencies cannot answer this question.
+The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
 ## Current run
 
