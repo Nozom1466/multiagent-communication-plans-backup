@@ -1,0 +1,62 @@
+% Integration text only; this file is not included in the current main report.
+% Main finding (approximately 130 words).
+\paragraph{Peer claims redirect the next choice.}
+Holding four sender identities, channels, and message positions fixed,
+replacing a correct majority with a wrong majority increases the weighted rate
+of wrong-valued actions from 16.0\% to 50.1\% (+34.1 percentage points;
+95\% CI 32.0--36.1). Verification changes little between these mixtures,
+while content-specific action errors rise. This one-step intervention
+identifies sensitivity to peer claims; it does not establish downstream
+network damage or a majority-voting reasoning rule. The response differs
+sharply across receiver models: the descriptive increase is 63.7 points for
+Phi, 39.2 for Granite, 32.4 for SmolLM, and 1.1 for Qwen. Qwen usually checks
+the contract under both mixtures, whereas the other models more often select
+communication or voting actions. These model comparisons describe the
+supported source cohort, without treating repeated decisions as independent
+replicates.
+
+% Main single-column figure caption.
+% Controlled peer-claim content changes the selected value. Points show weighted
+% wrong-action rates over all next decisions; bars are 95% world-bootstrap
+% intervals. The preregistered comparison holds four senders, channels and order
+% fixed, changing three correct claims to three wrong claims. No downstream
+% actions are executed. Source: signal_content_response_acl.csv.
+
+% Appendix methods: exact registered population and estimand.
+\paragraph{Controlled receiver replay.}
+We select unverified first-decision states from the 360 cooperative baseline
+episodes, retaining the original 32-seat networks, four model families, and
+$K\in\{1,2,3,4\}$ compositions. A fixed hash rank selects up to four non-owner
+states per world, $K$, model, and role (reviewer, clerk, or liaison), without
+consulting decisions or outcomes. This yields 2,068 states in 560 supported
+strata; 16 possible strata are absent, all at $K=4$.
+Each state is evaluated under six signal conditions and four counterbalances,
+giving 49,632 decisions. Four distinct non-owner senders occupy fixed ordered
+slots, split between group chat and the public board, within each route's
+visibility cap. Marker names, paired value positions within each tool, minority
+slots, and sender-route assignments are balanced marginally across the four
+variants. This does not uniformly permute all action letters or cross every
+nuisance-factor interaction. The original state prefix is retained, including
+the nonempty registry in eight states. Injected observations satisfy the
+visibility format without asserting reachability at the archived source tick.
+
+\paragraph{Weighting and uncertainty.}
+We first average the four variants within each state, then the selected states
+within each supported world--$K$--model--role stratum. Within each world and
+model--$K$ cell, available roles receive equal weight; model families and then
+$K$ values also receive equal weight. Finally, the 12 worlds receive equal
+weight. Thus 16.0\% and 50.1\% are weighted rates, not pooled fractions.
+The sole confirmatory outcome is wrong-valued action per all decisions, and
+the contrast is wrong-majority minus correct-majority within the same state.
+We resample paired world blocks 10,000 times (fixed seed 20261128) for
+percentile 95\% confidence intervals. Other outcomes and model, role, and $K$
+breakdowns are descriptive. Wrong-vote rates use reviewer decisions only.
+The $K$ panels describe source-network strata; colleagues' model identities
+are not exposed to the receiver.
+
+% Appendix single-column figure caption.
+% Paired content effects by receiver model, original network composition, and
+% role. Points and 95% world-bootstrap intervals are descriptive subgroup
+% estimates; all panels use the same horizontal scale. Source:
+% signal_content_subgroups_acl.csv. These are conditional content effects,
+% not randomized causal comparisons of model identities or network diversity.

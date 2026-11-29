@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "study": "B",
+  "description": "49,632 controlled single decisions from 2,068 source states; calibration separately archived; independent reanalysis of existing traces.",
+  "roots": [
+    "results/agensh/signal_replay32_20261128",
+    "results/agensh/review_followup/existing_audit"
+  ],
+  "archive": "10-controlled-signals-and-review-audit.tar.zst",
+  "archive_sha256": "c842ea97699ed7092d4e0965548f97372695b8752748cd58acd12f65c2475638",
+  "archive_bytes": 18118251,
+  "manifest": "10-controlled-signals-and-review-audit.manifest.tsv.gz",
+  "manifest_sha256": "807c363c3310246179201f1cc650ccb789f806ef065742e07891b1dc03b6fd51",
+  "regular_files": 415,
+  "logical_bytes": 53380135,
+  "release_gates": {
+    "results/agensh/signal_replay32_20261128/calibration_audit.json": "b7e6fa6d646f568baa6dd13483b2949ee0614d7ed5cc09f2bb632666fb69a4c3",
+    "results/agensh/signal_replay32_20261128/formal_audit.json": "b39c67ffc66265e2acb6d4aaca4572d1f57f774a37289e98e69198b294aec95d",
+    "results/agensh/signal_replay32_20261128/analysis/summary.json": "01ab3dc72cda37911b8281eda19ee78eb8332a0a5be23c87b90f3d0e1a0af3c7",
+    "results/agensh/signal_replay32_20261128/analysis/independent_statistics.json": "962a00d9d6482ebc042ef9359bbc28d5c7f34cb49468052df2f4e6386aebb4b2",
+    "results/agensh/signal_replay32_20261128/accounting.json": "55e7d3a178ae27cc1aafc9d60125bd2424b2b148c5a48cb90da3a2a7d87abe5e",
+    "results/agensh/review_followup/existing_audit/audit.json": "64e9866e2ee4f7a40b6d30dfb6c55075be6ab667b9674054c0e068af80b43116"
+  },
+  "all_member_bytes_independently_rehashed": true
+}
