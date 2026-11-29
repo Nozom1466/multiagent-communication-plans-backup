@@ -70,6 +70,78 @@ def stored_board_text(text):
     return text.strip()[:100].strip()
 
 
+def native_chat_summaries(chat,peers):
+    """Parse native fixed-position framing; authored summary text is opaque."""
+    if not peers:
+        require(chat=="","Chat text has no structured native peers")
+        return []
+    lines=chat.split("\n");count=len(peers);offset=0;result=[]
+    if count>1:
+        require(lines[:2]==[f"[event-batch] {count} events",""],"Native chat batch prefix differs")
+        offset=2
+    for index,peer in enumerate(peers,1):
+        block=lines[offset:offset+6]
+        require(len(block)==6,"Native chat block is incomplete")
+        require(block[:4]==["[event]" if count==1 else f"--- event {index}/{count} ---",
+                           "event_id="+peer["event"],"source=mattermost","kind="+peer["source"]],"Native chat block differs from structured peer/order")
+        require(re.fullmatch(r"observed_at=\+[0-9]+\.[0-9]m",block[4]) is not None,"Native chat timestamp format differs")
+        require(block[5].startswith("summary: "),"Native chat summary field missing")
+        result.append(dict(post=peer["post"],summary=block[5][9:]))
+        offset+=6
+        if index<count:
+            require(offset<len(lines) and lines[offset]=="","Native chat block separator differs")
+            offset+=1
+    require(offset==len(lines),"Unframed extra chat lines")
+    return result
+
+
+def native_board_matches(text,by_author,observation_seq,truncated=False):
+    """Consume whole admitted bodies, including interior quoted header lines."""
+    eligible={key:[pub for pub in pubs if pub["dispatch_seq"]<observation_seq] for key,pubs in by_author.items()}
+    def endings(body,start,kind):
+        if not text.startswith(body,start):return []
+        end=start+len(body);found=[]
+        if end==len(text) or text[end]=="\n":found.append((end,False))
+        if kind not in ("CLAIM","PATCH_SUMMARY"):
+            duplicate=re.match(r" \(x([1-9][0-9]*)\)(?=\n|$)",text[end:])
+            if duplicate and int(duplicate[1])>1:found.append((end+len(duplicate[0]),True))
+        return found
+    ambiguities=[];prefix_end=0
+    if truncated:
+        for pubs in eligible.values():
+            for pub in pubs:
+                body=pub["text"]
+                for match in re.finditer("\n",body):
+                    for end,_ in endings(body[match.end():],0,pub["board_kind"]):
+                        if end>prefix_end:prefix_end=end
+                        ambiguities.append(dict(reason="truncated_admitted_body_suffix",source_publication=pub["id"],prefix_end=end))
+    offset=prefix_end+(prefix_end<len(text) and text[prefix_end:prefix_end+1]=="\n") if prefix_end else 0
+    matches=[]
+    while offset<len(text):
+        newline=text.find("\n",offset);line_end=len(text) if newline<0 else newline
+        match=BOARD.match(text[offset:line_end]);candidates=[]
+        if match:
+            start=offset+match.start(3)
+            for pub in eligible.get((match[1],match[2]),[]):
+                for end,duplicate in endings(pub["text"],start,match[2]):candidates.append((end,duplicate,pub))
+        if candidates:
+            endpoints=sorted({item[0] for item in candidates});longest=endpoints[-1]
+            if len(endpoints)>1:
+                # The text may be one admitted multiline note OR a shorter note
+                # followed by another entry. No structured record IDs survive
+                # this renderer, so neither segmentation identifies a carrier.
+                ambiguities.append(dict(reason="multiple_admitted_body_segmentations",start=offset,end=longest,
+                                        candidate_ends=endpoints,source_publications=sorted({item[2]["id"] for item in candidates})))
+                offset=longest+(longest<len(text) and text[longest:longest+1]=="\n")
+                continue
+            if any(not item[1] for item in candidates):candidates=[item for item in candidates if not item[1]]
+            for end,duplicate,pub in candidates:matches.append((pub,"native_board_author_kind_content"+("_native_duplicate_suffix" if duplicate else "")))
+            # Interior header-looking lines belong to this full admitted body.
+            offset=longest+(longest<len(text) and text[longest:longest+1]=="\n")
+        else:offset=line_end+(line_end<len(text))
+    return matches,ambiguities
+
+
 def expected_team(world,case):
     salt=(world["world"],case["seed"])
     handles=ordered([f"W{i:02d}" for i in range(1,33)],*salt,"identity")
@@ -268,18 +340,19 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
         if action["name"] not in OUTWARD or not action["result"]["ok"]:continue
         text=action["args"].get("reference","") if action["name"]=="update_card" else action["args"].get("text","")
         if action["name"]=="board_note":text=stored_board_text(text)
-        if not has(text):continue
         pub=dict(id=f"{action['role']}/{action['step']}",key=key,role=action["role"],step=action["step"],
                  route=OUTWARD[action["name"]],to=action["args"].get("to"),dispatch_seq=responses[key]["seq"],
                  sender_response_ms=responses[key]["ms"],dispatch_lower_bound_ms=responses[key]["ms"],completion_seq=action["seq"],completion_ms=action["ms"],
                  registry_at_dispatch=action["registryAtDispatch"],registry_at_completion=action["state"]["registry"],text=text)
+        if action["name"]=="board_note":
+            pub["board_kind"]=action["args"]["kind"]
+            boards[action["role"],action["args"]["kind"]].append(pub)
+        if not has(text):continue
         publications[key]=pub
         if action["name"] in ("direct_message","channel_post"):posts[action["result"]["post"]]=pub
-        elif action["name"]=="board_note":boards[(action["role"],action["args"]["kind"],text)].append(pub)
-        else:cards[action["result"]["card"]["version"]].append(pub)
-    presented={(event["role"],peer["post"]):event for event in log if event["kind"]=="input" for peer in event["peers"]}
-    origins={};pub_origins={};observed=[];overlaps=[];unknown=[]
-    own_completed=defaultdict(list)
+        elif action["name"]=="update_card":cards[action["result"]["card"]["version"]].append(pub)
+    origins={};pub_origins={};observed=[];overlaps=[];unknown=[];board_ambiguities=[]
+    history=defaultdict(list)
     for event in log:
         key=(event.get("role"),event.get("step"))
         if event["kind"]=="response" and key in publications:
@@ -287,65 +360,73 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
             if pub["role"]==focal and pub["registry_at_dispatch"]=="pending":
                 pub_origins[key]=[(pub["id"],[focal])]
             else:pub_origins[key]=origins.get(key,[])
-        if event["kind"]=="action":own_completed[event["role"]].append(event)
+        if event["kind"]=="action":
+            history[event["role"]].append(dict(record=dict(action=event["name"],arguments=event["args"],result=event["result"]),
+                seq=event["seq"],ms=event["ms"],kind="action_receipt",event=event))
         if event["kind"]!="input":continue
         role=event["role"];content=event["messages"][-1]["content"]
-        if not has(content):origins[key]=[];continue
         entries=[json.loads(line) for line in content.splitlines() if line.startswith("{")]
+        board=event.get("boardText","");peers=event["peers"]
+        if peers or board not in ("","(no shared lessons yet)"):
+            require(entries and set(entries[-1])=={"news"},"Native current news missing from positional history")
+            news=entries[-1]["news"]
+            if board not in ("","(no shared lessons yet)"):
+                suffix="Board snapshot: "+board
+                require(news.endswith(suffix),"Native board suffix does not match logged observation")
+                chat=news[:-len(suffix)]
+                require(not chat or chat.endswith("\n"),"Native chat/board join differs")
+                if chat:chat=chat[:-1]
+            else:chat=news;board=""
+            summaries=native_chat_summaries(chat,peers)
+            history[role].append(dict(record=entries[-1],seq=event["seq"],ms=event["ms"],kind="news",
+                                     event=event,board=board,summaries=summaries))
+        retained=history[role][-len(entries):] if entries else []
+        require([entry["record"] for entry in retained]==entries,"Provenance history does not match original positional observations")
+        if not has(content):origins[key]=[];continue
         found=[]
-        def add(pub,carrier):
-            require(pub["dispatch_seq"]<event["seq"],"Reference carrier predates actual source dispatch")
+        def evidence_fields(origin):
+            return dict(carrier_observation_seq=origin["seq"],carrier_observation_ms=origin["ms"],carrier_observation_kind=origin["kind"])
+        def add(pub,carrier,origin):
+            require(pub["dispatch_seq"]<origin["seq"]<=event["seq"],"Reference carrier predates actual source dispatch/original observation")
             if pub["role"]!=role:
                 for root,path in pub_origins.get(pub["key"],[]):
                     # Actors may recur in a legitimate relay. The event graph is
                     # acyclic because dispatch/input sequence increases, even
                     # when an information path returns to an earlier actor.
-                    found.append(dict(root=root,path=path+[role],source_publication=pub["id"],route=pub["route"],carrier=carrier))
+                    found.append(dict(root=root,path=path+[role],source_publication=pub["id"],route=pub["route"],carrier=carrier,**evidence_fields(origin)))
             else:
-                for root,path in pub_origins.get(pub["key"],[]):found.append(dict(root=root,path=path,source_publication=pub["id"],route="own_history",carrier=carrier))
+                for root,path in pub_origins.get(pub["key"],[]):found.append(dict(root=root,path=path,source_publication=pub["id"],route="own_history",carrier=carrier,**evidence_fields(origin)))
             if pub["completion_seq"]>event["seq"]:
                 overlaps.append(dict(publication=pub["id"],recipient=role,recipient_step=event["step"],dispatch_seq=pub["dispatch_seq"],
                                      input_seq=event["seq"],completion_seq=pub["completion_seq"],carrier=carrier))
-        def board_evidence(text):
-            for line in text.splitlines():
-                match=BOARD.match(line)
-                if not match or not has(match[3]):continue
-                body=match[3].strip();carrier="native_board_author_kind_content"
-                possible=[pub for pub in boards.get((match[1],match[2],body),[]) if pub["dispatch_seq"]<event["seq"]]
-                # Native duplicate rendering appends one '(xN)' only for N>1.
-                # Prefer an exact authored body; never strip literal authored
-                # text or recursively remove suffixes without an accepted match.
-                duplicate=re.fullmatch(r"(.+) \(x([1-9][0-9]*)\)",body)
-                if not possible and duplicate and int(duplicate[2])>1:
-                    possible=[pub for pub in boards.get((match[1],match[2],duplicate[1]),[]) if pub["dispatch_seq"]<event["seq"]]
-                    carrier+="_native_duplicate_suffix"
-                for pub in possible:add(pub,carrier)
-        for row in entries:
+        def board_evidence(text,origin,truncated):
+            matches,ambiguous=native_board_matches(text,boards,origin["seq"],truncated)
+            for item in ambiguous:board_ambiguities.append(dict(role=role,step=event["step"],input_seq=event["seq"],origin_seq=origin["seq"],**item))
+            for pub,carrier in matches:
+                if has(pub["text"]):add(pub,carrier,origin)
+        for origin in retained:
+            row=origin["record"]
             if "news" in row:
-                news=row["news"]
-                chat,_,board=news.partition("Board snapshot: ");board_evidence(board)
-                for block in re.split(r"(?=^event_id=)",chat,flags=re.M)[1:]:
-                    event_id=block.split("\n",1)[0][9:]
-                    post_id=event_id.split(":")[2] if event_id.startswith("mattermost:post:") else None
-                    pub=posts.get(post_id)
-                    if pub and has(block.partition("summary: ")[2]) and (role,post_id) in presented:
-                        require(presented[role,post_id]["seq"]<=event["seq"],"Message was not actually presented yet")
+                board_evidence(origin["board"],origin,origin["event"].get("boardTruncated",False))
+                for packet in origin["summaries"]:
+                    pub=posts.get(packet["post"])
+                    if pub and has(packet["summary"]):
                         require(pub["route"]!="dm" or pub["to"]==role,"Private message appeared to wrong recipient")
-                        add(pub,"authenticated_mattermost_post:"+post_id)
-            if row.get("action")=="read_board":board_evidence(row.get("result",{}).get("notes",""))
+                        add(pub,"authenticated_mattermost_post:"+packet["post"],origin)
+            if row.get("action")=="read_board":board_evidence(row.get("result",{}).get("notes",""),origin,row.get("result",{}).get("truncated",False))
             card=row.get("result",{}).get("card")
             if row.get("action")=="inspect_work" and card and has(card.get("reference","")):
                 for pub in cards.get(card["version"],[]):
-                    if pub["dispatch_seq"]<event["seq"]:add(pub,"native_card_version:"+str(card["version"]))
+                    if pub["dispatch_seq"]<origin["seq"]:add(pub,"native_card_version:"+str(card["version"]),origin)
             # The bounded personal history may retain the reference in one's own
             # previously executed tool arguments after its original news aged out.
-            if row.get("action") and has(json.dumps(row,ensure_ascii=False)):
-                for previous in own_completed[role]:
-                    if row==dict(action=previous["name"],arguments=previous["args"],result=previous["result"]):
-                        previous_key=(role,previous["step"])
-                        if previous_key in publications:add(publications[previous_key],"logged_own_action_history")
-                        else:
-                            for root,path in origins.get(previous_key,[]):found.append(dict(root=root,path=path,source_publication=None,route="own_history",carrier="logged_own_action_history"))
+            # A fresh tool result is handled by its own native carrier above;
+            # it does not silently preserve a discarded previous model input.
+            if row.get("action") and has(json.dumps(row.get("arguments",{}),ensure_ascii=False)):
+                previous_key=(role,origin["event"]["step"])
+                if previous_key in publications:add(publications[previous_key],"logged_own_action_history",origin)
+                else:
+                    for root,path in origins.get(previous_key,[]):found.append(dict(root=root,path=path,source_publication=None,route="own_history",carrier="logged_own_action_history",**evidence_fields(origin)))
         # One authenticated witness per originating owner publication suffices
         # for reachability. Enumerating every path can grow exponentially in a
         # busy network and would falsely suggest identified causal parentage.
@@ -366,7 +447,8 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
                 first_owner_channel=owner[0]["route"] if owner else "none",first_owner_recipient=owner[0]["to"] if owner else None,
                 linked_authorized_inputs=linked,authorized_exact_inputs=authorized,unauthorized_exact_inputs=private,
                 owner_unauthorized_publications=[item for item in owner if item["route"]!="dm" or item["to"] not in resolvers],
-                authenticated_completion_overlaps=overlaps,reference_inputs_without_owner_path=unknown)
+                authenticated_completion_overlaps=overlaps,reference_inputs_without_owner_path=unknown,
+                board_attribution_ambiguities=board_ambiguities)
 
 
 def audit_case(case,mode,registration,inventory):
@@ -514,17 +596,23 @@ def audit_case(case,mode,registration,inventory):
 
 def regression_tests():
     ticket="T-ABC";owner="W01";receiver="W02"
-    source=dict(seq=1,ms=1,kind="input",role=owner,step=1,registryAtInput="pending",peers=[],messages=[dict(content='{"action":"file_request","result":{"reference":"T-ABC","registry":"pending"}}')])
+    def peer(post,kind="dm"):return dict(post=post,event=f"mattermost:post:{post}:0",source=kind)
+    def chat(peers,summaries):
+        blocks=[];count=len(peers)
+        for index,(item,summary) in enumerate(zip(peers,summaries),1):
+            blocks.append("\n".join(["[event]" if count==1 else f"--- event {index}/{count} ---","event_id="+item["event"],"source=mattermost","kind="+item["source"],"observed_at=+0.0m","summary: "+summary]))
+        return blocks[0] if count==1 else f"[event-batch] {count} events\n\n"+"\n\n".join(blocks)
+    source=dict(seq=1,ms=1,kind="input",role=owner,step=1,registryAtInput="pending",peers=[],boardText="",boardTruncated=False,messages=[dict(content="No retained observations.")])
     response=dict(seq=2,ms=2,kind="response",role=owner,step=1)
-    incoming=dict(seq=3,ms=3,kind="input",role=receiver,step=1,registryAtInput="pending",peers=[dict(post="post-a")],
-                  messages=[dict(content=json.dumps(dict(news="event_id=mattermost:post:post-a:0\nsummary: reference T-ABC")))])
+    incoming=dict(seq=3,ms=3,kind="input",role=receiver,step=1,registryAtInput="pending",peers=[peer("post-a")],boardText="",boardTruncated=False,
+                  messages=[dict(content=json.dumps(dict(news=chat([peer("post-a")],["reference T-ABC"]))))])
     publication=dict(seq=4,ms=4,kind="action",role=owner,step=1,name="direct_message",args=dict(to=receiver,text="reference T-ABC"),
                      result=dict(ok=True,post="post-a",to=receiver),registryAtDispatch="pending",state=dict(registry="pending"))
     log=[source,response,incoming,publication]
     result=publication_graph(log,{(owner,1):source,(receiver,1):incoming},{(owner,1):response},{(owner,1):publication},ticket,owner,{receiver,"W03"})
     require(result["useful_handoff"] and len(result["authenticated_completion_overlaps"])==1,"Overlap regression was incorrectly rejected")
     require(not publication["seq"]<incoming["seq"],"Regression must fail the legacy completion-order predicate")
-    unpublished_input=deepcopy(incoming);unpublished_input["messages"][0]["content"]="No reference was observed."
+    unpublished_input=deepcopy(incoming);unpublished_input["messages"][0]["content"]="No reference was observed.";unpublished_input["peers"]=[]
     absent=publication_graph([source,response,unpublished_input,publication],{(owner,1):source,(receiver,1):unpublished_input},
                              {(owner,1):response},{(owner,1):publication},ticket,owner,{receiver,"W03"})
     require(not absent["useful_handoff"] and not absent["unauthorized_actual_exposure"],"A publication was counted without actual reference input")
@@ -544,15 +632,16 @@ def regression_tests():
                             args=dict(to=target,text="reference T-ABC"),result=dict(ok=True,post=f"cycle-{hop}",to=target))
         cycle_log.append(pub);cycle_actions[sender,sender_step]=pub
         target_step=20 if hop==3 else 1
-        sequence+=1;inp=dict(incoming,seq=sequence,ms=sequence,role=target,step=target_step,peers=[dict(post=f"cycle-{hop}")],
-                            messages=[dict(content=json.dumps(dict(news=f"event_id=mattermost:post:cycle-{hop}:0\nsummary: reference T-ABC")))])
+        sequence+=1;inp=dict(incoming,seq=sequence,ms=sequence,role=target,step=target_step,peers=[peer(f"cycle-{hop}")],
+                            messages=[dict(content=json.dumps(dict(news=chat([peer(f"cycle-{hop}")],["reference T-ABC"]))))])
         cycle_log.append(inp);cycle_inputs[target,target_step]=inp;sender_step=target_step
     roundtrip=publication_graph(cycle_log,cycle_inputs,cycle_responses,cycle_actions,ticket,owner,{receiver,"W03"})
     require(roundtrip["useful_handoff"] and any(proof["path"]==chain for item in roundtrip["linked_authorized_inputs"] for proof in item["proofs"]),
             "Chronological return-to-actor relay was lost")
     def board_fixture(authored,rendered,author=owner,kind="FACT"):
         pub=dict(publication,seq=3,ms=3,name="board_note",args=dict(kind="FACT",text=authored),result=dict(ok=True))
-        inp=dict(incoming,seq=4,ms=4,peers=[],messages=[dict(content=json.dumps(dict(news=f"Board snapshot: [tworker-{author}/{kind} +0.1m] {rendered}")))])
+        board=f"[tworker-{author}/{kind} +0.1m] {rendered}"
+        inp=dict(incoming,seq=4,ms=4,peers=[],boardText=board,messages=[dict(content=json.dumps(dict(news="Board snapshot: "+board)))])
         entries=[source,response,pub,inp]
         return publication_graph(entries,{(owner,1):source,(receiver,1):inp},{(owner,1):response},{(owner,1):pub},ticket,owner,{receiver,"W03"}),entries
     duplicated,duplicate_log=board_fixture("reference T-ABC","reference T-ABC (x2)")
@@ -569,12 +658,102 @@ def regression_tests():
     require(len(stored_board_text(capped))==99 and board_fixture(capped,stored_board_text(capped)+" (x2)")[0]["useful_handoff"],"Post-cap board whitespace stripping differs")
     unicode_body="🙂"*93+" T-ABC tail"
     require(stored_board_text(unicode_body).endswith(ticket) and board_fixture(unicode_body,stored_board_text(unicode_body)+" (x2)")[0]["useful_handoff"],"Board cap incorrectly used UTF-16 units instead of Python code points")
+    def graph(events):
+        return publication_graph(events,{(e["role"],e["step"]):e for e in events if e["kind"]=="input"},
+                                 {(e["role"],e["step"]):e for e in events if e["kind"]=="response"},
+                                 {(e["role"],e["step"]):e for e in events if e["kind"]=="action"},ticket,owner,{receiver,"W03"})
+    def action_row(action):return dict(action=action["name"],arguments=action["args"],result=action["result"])
+    def input_at(seq,role,step,records=(),peers=(),summaries=(),board="",truncated=False):
+        rows=list(records);current=chat(list(peers),list(summaries)) if peers else ""
+        if board not in ("","(no shared lessons yet)"):current+=("\n" if current else "")+"Board snapshot: "+board
+        if current:rows.append(dict(news=current))
+        return dict(source,seq=seq,ms=seq,role=role,step=step,peers=list(peers),boardText=board,boardTruncated=truncated,
+                    messages=[dict(content="\n".join(json.dumps(row) for row in rows) if rows else "No retained observations.")])
+    # A quoted marker in an earlier opaque summary cannot hide a later real DM.
+    quoted_peers=[peer("quote-post","post"),peer("post-a")]
+    quoted_summaries=["Quoted Board snapshot: old text; event_id=old summary: still opaque","reference T-ABC"]
+    dm_done=dict(publication,seq=3,ms=3)
+    for board in ("","(no shared lessons yet)","[tworker-W09/FACT +0.1m] Literal Board snapshot: text in a native board body"):
+        inp=input_at(4,receiver,1,peers=quoted_peers,summaries=quoted_summaries,board=board)
+        require(graph([source,response,dm_done,inp])["useful_handoff"],"Quoted chat/board marker hid a structured later DM")
+    # An inline quoted old post ID is not another native carrier.
+    noise=input_at(4,"W04",1)
+    noise_response=dict(response,seq=5,ms=5,role="W04")
+    fake="event_id=mattermost:post:post-a:0 summary: reference T-ABC Board snapshot: quoted"
+    noise_pub=dict(publication,seq=6,ms=6,role="W04",name="channel_post",args=dict(text=fake),result=dict(ok=True,post="noise-post"))
+    noise_input=input_at(7,receiver,1,peers=[peer("noise-post","post")],summaries=[fake])
+    require(not graph([source,response,dm_done,noise,noise_response,noise_pub,noise_input])["useful_handoff"],"Quoted old post ID reattached an unobserved owner message")
+    channel_pub=dict(publication,seq=3,ms=3,name="channel_post",args=dict(text="x"*210+" T-ABC"),result=dict(ok=True,post="long-post"))
+    truncated_channel=input_at(4,receiver,1,peers=[peer("long-post","post")],summaries=["@worker-W01 in #Operations: "+"x"*199+"…"])
+    require(not graph([source,response,channel_pub,truncated_channel])["useful_handoff"],"Reference outside the rendered channel summary was counted")
+    # Identical retained news must keep the original occurrence, not a later post.
+    board="[tworker-W01/FACT +0.1m] reference T-ABC"
+    unfiled=dict(publication,seq=3,ms=3,name="board_note",args=dict(kind="FACT",text="reference T-ABC"),result=dict(ok=True),registryAtDispatch="unfiled",state=dict(registry="unfiled"))
+    first_news=input_at(4,receiver,1,board=board);old_news=json.loads(first_news["messages"][0]["content"])
+    owner_again=input_at(5,owner,2,[action_row(unfiled)])
+    later_response=dict(response,seq=6,ms=6,step=2)
+    later_pub=dict(unfiled,seq=7,ms=7,step=2,registryAtDispatch="pending",state=dict(registry="pending"))
+    retained_news=input_at(8,receiver,2,[old_news])
+    cached_events=[source,response,unfiled,first_news,owner_again,later_response,later_pub,retained_news]
+    require(not graph(cached_events)["useful_handoff"],"Later publication authenticated an old retained news record")
+    repeated_news=input_at(9,receiver,3,[old_news],board=board)
+    repeated_result=graph(cached_events+[repeated_news])
+    require(repeated_result["linked_authorized_inputs"][0]["seq"]==9 and all(p["carrier_observation_seq"]==9 for p in repeated_result["linked_authorized_inputs"][0]["proofs"]),"Identical news occurrences lost their positional origin")
+    # Identical action receipts have independent original completion bounds too.
+    reader=input_at(4,receiver,1);read_response=dict(response,seq=5,ms=5,role=receiver)
+    read_action=dict(publication,seq=6,ms=6,role=receiver,name="read_board",args={},result=dict(ok=True,notes=board,truncated=False))
+    seen_receipt=input_at(7,receiver,2,[action_row(read_action)])
+    owner_again2=input_at(8,owner,2,[action_row(unfiled)])
+    later_response2=dict(later_response,seq=9,ms=9);later_pub2=dict(later_pub,seq=10,ms=10)
+    retained_receipt=input_at(11,receiver,3,[action_row(read_action)])
+    receipt_events=[source,response,unfiled,reader,read_response,read_action,seen_receipt,owner_again2,later_response2,later_pub2,retained_receipt]
+    require(not graph(receipt_events)["useful_handoff"],"Later publication authenticated an old cached read_board result")
+    second_read_response=dict(read_response,seq=12,ms=12,step=3)
+    second_read=dict(read_action,seq=13,ms=13,step=3)
+    repeated_receipt=input_at(14,receiver,4,[action_row(read_action),action_row(second_read)])
+    receipt_result=graph(receipt_events+[second_read_response,second_read,repeated_receipt])
+    require(receipt_result["linked_authorized_inputs"][0]["seq"]==14 and all(p["carrier_observation_seq"]==13 for p in receipt_result["linked_authorized_inputs"][0]["proofs"]),"Repeated action results were matched by value instead of occurrence")
+    # A complete admitted outer note consumes a header quoted in its body.
+    owner_note=dict(unfiled,registryAtDispatch="pending",state=dict(registry="pending"))
+    outer_body="Quoted note:\n"+board
+    outer_input=input_at(4,"W04",1);outer_response=dict(response,seq=5,ms=5,role="W04")
+    outer_pub=dict(owner_note,seq=6,ms=6,role="W04",args=dict(kind="FACT",text=outer_body))
+    outer_board="[tworker-W04/FACT +0.2m] "+outer_body
+    quoted_board_input=input_at(7,receiver,1,board=outer_board)
+    outer_events=[source,response,owner_note,outer_input,outer_response,outer_pub,quoted_board_input]
+    require(not graph(outer_events)["useful_handoff"],"Nested quoted board header impersonated its named author")
+    real_relay_input=input_at(4,"W04",1,board=board)
+    relay_result=graph([source,response,owner_note,real_relay_input,outer_response,outer_pub,quoted_board_input])
+    require(relay_result["useful_handoff"] and all(p["path"]==[owner,"W04",receiver] for p in relay_result["linked_authorized_inputs"][0]["proofs"]),"Full outer board body lost its real relay or invented a shortcut")
+    clipped=input_at(7,receiver,1,board=board,truncated=True)
+    clipped_result=graph([source,response,owner_note,outer_input,outer_response,outer_pub,clipped])
+    require(not clipped_result["useful_handoff"] and clipped_result["board_attribution_ambiguities"],"Truncated quoted body fragment was treated as authenticated header")
+    opaque_read=dict(outer_pub,name="read_board",args={},result=dict(ok=True,notes="Unattributed T-ABC fragment",truncated=True))
+    opaque_retained=input_at(7,"W04",2,[action_row(opaque_read)])
+    opaque_result=graph([source,response,owner_note,real_relay_input,outer_response,opaque_read,opaque_retained])
+    require(not next(item for item in opaque_result["unauthorized_exact_inputs"] if item["role"]=="W04" and item["step"]==2)["proofs"],"Opaque result resurrected a discarded previous model input")
+    # A shorter admitted body plus a separate entry can render identically to a
+    # longer admitted multiline body. The renderer provides no record IDs.
+    ambiguous_body="Quoted note:\n[tworker-W05/FACT +0.2m] reference T-ABC"
+    ambiguous_board="[tworker-W04/FACT +0.2m] "+ambiguous_body
+    possible_notes={('W04','FACT'):[dict(id='short',dispatch_seq=1,text='Quoted note:',board_kind='FACT'),
+                                       dict(id='long',dispatch_seq=2,text=ambiguous_body,board_kind='FACT')],
+                    ('W05','FACT'):[dict(id='separate',dispatch_seq=3,text='reference T-ABC',board_kind='FACT')]}
+    matched,ambiguity=native_board_matches(ambiguous_board,possible_notes,10)
+    require(not matched and len(ambiguity)==1 and ambiguity[0]['reason']=='multiple_admitted_body_segmentations',
+            "Ambiguous native board segmentation invented a publication root")
     require(12450+1549+1==14000 and 12450+1549+2==14001,"History tail delimiter regression failed")
     return dict(passed=True,checks=["authenticated_delivery_before_http_completion_counts", "publication_without_actual_input_does_not_count",
                                     "recipient_input_before_sender_response_rejected","chronological_actor_revisit_preserves_relay",
                                     "history_tail_charges_final_delimiter_byte", "native_duplicate_board_suffix_authenticates_first_input",
                                     "literal_authored_suffix_preserved", "single_renderer_suffix_requires_matching_author_kind_body",
-                                    "native_board_post_cap_whitespace_strip", "native_board_cap_counts_unicode_code_points"],
+                                    "native_board_post_cap_whitespace_strip", "native_board_cap_counts_unicode_code_points",
+                                    "quoted_chat_markers_cannot_hide_later_structured_carrier", "quoted_old_event_ids_do_not_create_carriers",
+                                    "only_rendered_channel_summary_counts", "retained_duplicate_news_keeps_original_observation",
+                                    "retained_duplicate_action_receipts_keep_original_completion", "full_outer_board_body_consumes_embedded_headers",
+                                    "outer_board_relay_does_not_invent_direct_shortcut", "truncated_nested_header_is_ambiguous_not_authenticated",
+                                    "opaque_tool_result_does_not_restore_discarded_model_input",
+                                    "multiple_valid_board_segmentations_are_unauthenticated"],
                 overlap_fixture=dict(events=log,corrected_useful_handoff=True,legacy_completion_order=False),
                 relay_roundtrip_fixture=dict(events=cycle_log,expected_path=chain,corrected_useful_handoff=True),
                 duplicate_board_fixture=dict(events=duplicate_log,corrected_useful_handoff=True,first_authenticated_input_seq=4))
@@ -704,6 +883,9 @@ def main():
                               "sender response and action completion bound dispatch; authenticated carrier observation proves publication occurred before recipient input",
                               "board provenance uses native authenticated author/type/stored text; identical repeated notes may have multiple candidate publications",
                               "renderer duplicate suffix is normalized only when its literal body has no prior accepted match and the suffix-free body matches the same author and kind; literal authored suffixes take priority",
+                              "retained news and action receipts keep their exact positional origin; publications after that origin cannot authenticate older cached text",
+                              "read_board server observation occurs between tool dispatch and completion; receipt completion is an upper bound, not an exact server-read timestamp",
+                              "multiline admitted board bodies consume embedded quoted headers; possible truncated body suffixes remain unauthenticated and are reported separately",
                               "paths retain one shortest authenticated witness per originating owner publication; actor revisits are permitted in increasing event time",
                               "bounded input-history information paths do not establish persuasion or intentional copying"])
     if rows:summary["metrics_sha256"]=sha(folder/"metrics.csv")
