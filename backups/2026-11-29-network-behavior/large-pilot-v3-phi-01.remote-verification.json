@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-29T19:58:56.642042+00:00",
+  "commit": "292c9a9ab22d9e7de7fe0f1c136a7547fe126ee4",
+  "label": "large-pilot-v3-phi-01",
+  "actual_remote_downloads": true,
+  "all_downloads_rehashed": true,
+  "study_complete": false,
+  "files": [
+    {
+      "label": "large-pilot-v3-phi-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/292c9a9ab22d9e7de7fe0f1c136a7547fe126ee4/backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.tar.zst",
+      "bytes": 7571381,
+      "sha256": "358b0af229073455045c82fd88b297c3e0cc900077fc7b6eee1dc48d149fa256",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-phi-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/292c9a9ab22d9e7de7fe0f1c136a7547fe126ee4/backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.inventory.json",
+      "bytes": 3250,
+      "sha256": "255d17eadec319d7f866d36f0c0f876b2f7efc8f19d87872ad361b419eb890df",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-phi-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/292c9a9ab22d9e7de7fe0f1c136a7547fe126ee4/backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.members.json.gz",
+      "bytes": 6448,
+      "sha256": "d7cadc8a4f50f6b9c39bd131b79810cd3bf1e8361312a08582050f773aaa12cd",
+      "verified": true
+    },
+    {
+      "label": "large-pilot-v3-phi-01",
+      "path": "backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.coverage.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/292c9a9ab22d9e7de7fe0f1c136a7547fe126ee4/backups/2026-11-29-network-behavior/large-pilot-v3-phi-01.coverage.json",
+      "bytes": 21795,
+      "sha256": "6883dfcc20806c913a34d17664695e0733d243696b8e5f39cce0d99f4f720b04",
+      "verified": true
+    }
+  ]
+}
