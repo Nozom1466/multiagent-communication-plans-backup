@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "label": "engineering-snapshot-01",
+  "created_at": 1795965974.253376,
+  "roots": [
+    "results/agensh/network_behavior32/calibration-v1",
+    "results/agensh/network_behavior32/model-verification",
+    "results/agensh/network_behavior32/native-smoke/20261129T151324Z-f7165b"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 448,
+  "uncompressed_member_bytes": 814654041,
+  "archive_bytes": 7121014,
+  "archive_sha256": "da4baf5ef3f547fd7491d4aa2fc581ed0781e6b8e858f4bcb954dc26787dd137",
+  "parts": [
+    {
+      "file": "engineering-snapshot-01.tar.zst",
+      "bytes": 7121014,
+      "sha256": "da4baf5ef3f547fd7491d4aa2fc581ed0781e6b8e858f4bcb954dc26787dd137"
+    }
+  ],
+  "member_manifest": {
+    "file": "engineering-snapshot-01.members.json.gz",
+    "sha256": "37a5a4cf9da57185c7ac4b42e97f7bfce46e87a4aee7b1d0dbcf57c6eb1740e0"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
