@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "label": "large-superseded-main-v2-snapshot-01",
+  "created_at": 1795977381.405185,
+  "roots": [
+    "results/agensh/network_behavior32/main-v2/allocation_plan.json",
+    "results/agensh/network_behavior32/main-v2/analysis",
+    "results/agensh/network_behavior32/main-v2/controller",
+    "results/agensh/network_behavior32/main-v2/environment",
+    "results/agensh/network_behavior32/main-v2/freeze.json",
+    "results/agensh/network_behavior32/main-v2/main",
+    "results/agensh/network_behavior32/main-v2/main_manifest.json",
+    "results/agensh/network_behavior32/main-v2/operations",
+    "results/agensh/network_behavior32/main-v2/pilot_certificate.json",
+    "results/agensh/network_behavior32/main-v2/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v2/post-obstruction",
+    "results/agensh/network_behavior32/main-v2/prompt_inventory.json",
+    "results/agensh/network_behavior32/main-v2/registration_derivation.json",
+    "results/agensh/network_behavior32/main-v2/slurm",
+    "results/agensh/network_behavior32/main-v2/source",
+    "results/agensh/network_behavior32/main-v2/source_external",
+    "results/agensh/network_behavior32/main-v2/submissions"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 4717,
+  "uncompressed_member_bytes": 12699079721,
+  "archive_bytes": 151750625,
+  "archive_sha256": "926679bd08990d7ed2a2060ef8a467e0d4a5491115d3a69400de6b6a05101afa",
+  "parts": [
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0000",
+      "bytes": 50331648,
+      "sha256": "9b92e177472126ac784229854cfb4e678d47d980cb85fece880243401fc013b1"
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0001",
+      "bytes": 50331648,
+      "sha256": "84f7745dd89c35db7d255741c656aa842ebbae3f9d89d717c52ec17d0fd74862"
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0002",
+      "bytes": 50331648,
+      "sha256": "bd3abb6a799080bcc65ffc04051e66de7c6750d1e7872c9e82d500f94d45abc3"
+    },
+    {
+      "file": "large-superseded-main-v2-snapshot-01.tar.zst.part0003",
+      "bytes": 755681,
+      "sha256": "8724dadd6dda9c9a6b86b183cc63008c6d29e0f6b272994031adb99dc8823184"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-superseded-main-v2-snapshot-01.members.json.gz",
+    "sha256": "02d99c687ba2ffd2d8dc738d2045e5e37bf91ee50df83f2463c6290670928532"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

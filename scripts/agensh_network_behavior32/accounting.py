@@ -179,24 +179,25 @@ def parse_allocations(raw,registry):
         start,end=stamp(r['Start']),stamp(r['End'])
         if not start:require(elapsed==0 and cpus==0 and allocated['gpus']==0,'Unstarted record consumes allocation')
         if allocated['cpus'] is not None:require(cpus==allocated['cpus'],'CPU TRES differs from AllocCPUS')
-        # sacct --array expands still-pending siblings from one database record.
+        # sacct --array expands never-started siblings from one database record.
         # Local raw accounting confirms a shared DBIndex/JobIDRaw for these
         # distinct, zero-allocation tasks. Never relax uniqueness for a started
         # allocation, a repeated task, or records from different arrays.
         # https://slurm.schedmd.com/sacct.html (--array)
-        pending_array=(state=='PENDING' and start is None and end is None
+        unstarted_array=(state in {'PENDING','CANCELLED'} and start is None
+            and (state!='PENDING' or end is None)
             and elapsed==cpus==allocated['gpus']==0 and r['JobIDRaw']==base
             and re.fullmatch(r'\d+_\d+',r['JobID']) is not None)
         key=(r['Cluster'],r['DBIndex'])
         if key in seen:
             previous=seen[key]
-            require(pending_array and previous['pending_array'] and base==previous['base']
+            require(unstarted_array and previous['unstarted_array'] and base==previous['base']
                 and r['JobID'] not in previous['job_ids'],
                 'Duplicate DBIndex would double count allocation')
             require(all(int(j.split('_')[1]) in reg['submitted_tasks']
                 for j in previous['job_ids']|{r['JobID']}),'Expanded pending task was not submitted')
             previous['job_ids'].add(r['JobID'])
-        else:seen[key]=dict(pending_array=pending_array,base=base,job_ids={r['JobID']})
+        else:seen[key]=dict(unstarted_array=unstarted_array,base=base,job_ids={r['JobID']})
         rows.append(dict(study=reg['study'],version=reg['version'],mode=reg['mode'],scope=reg['scope'],
             registered_job_id=base,job_id=r['JobID'],numeric_job_id=r['JobIDRaw'],db_index=r['DBIndex'],cluster=r['Cluster'],
             job_name=r['JobName'],state=state,state_detail=r['State'],live=state in LIVE,pending=state=='PENDING',
@@ -365,6 +366,8 @@ def main():
         live_allocation_records=sum(r['live'] for r in study_rows),pending_records=sum(r['pending'] for r in study_rows),
         expanded_pending_dbindex_groups=sum(n>1 for n in Counter((r['cluster'],r['db_index'])
             for r in study_rows if r['pending']).values()),
+        expanded_unstarted_dbindex_groups=sum(n>1 for n in Counter((r['cluster'],r['db_index'])
+            for r in study_rows if r['start_epoch'] is None).values()),
         startup_runs=len(warmups),ready_startup_runs=sum(r.get('complete_startup_interval',False) for r in warmups),
         repeated_execution_starts=sum(max(0,n-1) for n in Counter((r.get('version'),r.get('mode'),r.get('job')) for r in warmups).values()),
         startup_allocated_gpu_hours=sum(r.get('startup_gpu_seconds',0) for r in warmups)/3600,

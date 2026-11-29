@@ -71,6 +71,16 @@ class AccountingTests(unittest.TestCase):
             raw='\n'.join('|'.join(r[k] for k in FIELDS) for r in rows)
             with self.assertRaisesRegex(ValueError,'DBIndex'):parse_allocations(raw,[registry,reg(2)])
 
+    def test_cancelled_before_start_array_siblings_have_no_allocation_cost(self):
+        first=dict(zip(FIELDS,line(1,10,0,'CANCELLED by 99',started=False).split('|')))
+        second=dict(first,JobID='1_1')
+        registry=reg(1);registry['submitted_tasks']=[0,1]
+        raw='\n'.join('|'.join(r[k] for k in FIELDS) for r in (first,second))
+        rows=parse_allocations(raw,[registry])
+        self.assertEqual(len(rows),2)
+        self.assertTrue(all(r['terminal'] and not r['pending'] and r['start_epoch'] is None for r in rows))
+        self.assertEqual(sum(r['allocated_gpu_seconds']+r['allocated_cpu_seconds'] for r in rows),0)
+
     def test_running_pending_and_zero_utilization_separate(self):
         rows=parse_allocations(line(1,10,50,'RUNNING')+'\n'+line(2,20,0,'PENDING',started=False),[reg(1),reg(2)])
         self.assertTrue(rows[0]['live']);self.assertTrue(rows[1]['pending'])
