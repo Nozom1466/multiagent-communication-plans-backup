@@ -1,0 +1,16 @@
+{
+  "source": "experiments/agensh/role_model32/figures/trajectory_outcome.csv",
+  "source_sha256": "45b7cd80036695e5d5e3532192b68d01e2e8fb713177c75709ccc691f45e3b2f",
+  "denominator": 360,
+  "counts": {
+    "owner_action_differs": 338,
+    "any_coworker_action_differs": 263,
+    "registration_differs": 9
+  },
+  "interpretation": "Descriptive paired counts; no equivalence or isolated goal-effect claim.",
+  "outputs_sha256": {
+    "figures/goal_trajectories.png": "81ea3ffb23ad056412056c731c33dd04b4754888c9f4544bedb81dab710c84d6",
+    "figures/goal_trajectories.pdf": "035fc2a768b7831eda5e8a5bbb909acf8fdffbd25616a43d27044bf777e2c5dd",
+    "data/goal_trajectories.csv": "45b7cd80036695e5d5e3532192b68d01e2e8fb713177c75709ccc691f45e3b2f"
+  }
+}

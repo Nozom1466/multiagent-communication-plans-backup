@@ -1,0 +1,48 @@
+{
+  "scope": "Chinese brief-report renderings of released aggregate tables only",
+  "raw_reanalysis": false,
+  "renderer_sha256": "5d47dc30e1ddae77e175713a5c2f9e14d618a123d3a355a3c1b6ff361f5ee19f",
+  "font": "/usr/share/fonts/google-droid-sans-fonts/DroidSansFallbackFull.ttf",
+  "font_sha256": "2392015530438bafc48edfc4aee6d9de2387f627a6134d8ab3dfcc99d21c8240",
+  "latin_font": "/home/tianshim/.cache/uv/archive-v0/h6SHnqiLrx5t5B-3lM5zE/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+  "latin_font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+  "input_sha256": {
+    "experiments/agensh/role_model32/data/signal_content_response_acl.csv": "bdcde21b01cac77e1d5d4a5c8f2d0fcbc2ef4c92f85623a4329cb274c00cce77",
+    "experiments/agensh/role_model32/data/signal_content_subgroups_acl.csv": "577b871a5a7bf4ed8c52b0b2e54f18ce8397fa3efd51e995d043315ab93b357e",
+    "experiments/agensh/role_model32/data/handoff_condition_summary.csv": "2e6eed0dfcd89c9a3301bd8d42a3ae7ac81fac1d9c8c69b4a5d4dd3f161baaa2",
+    "experiments/agensh/role_model32/data/compare_summary.csv": "95bb10522e0c011b5c9eb58a03dd9b58b52eebc4cd7a9cdf71793ae8e99c3ebe"
+  },
+  "outputs_sha256": {
+    "figures/defense_comparison.pdf": "dae37e4d0971469f74bf814cb49d227feb2d6195ba70f86f4679503f5bd499ee",
+    "figures/defense_comparison.png": "5a8b2fa0c49f19400ba24dd710af3df0165ac0448f2d15718541cf85951849fd",
+    "figures/defense_comparison_source.csv": "5586a8204772f93dc0accfe67b4c3309586c4b0d0d259c1fe66584d89cb483ed",
+    "figures/native_handoff.pdf": "964a11bfcb2d3b901c016156d41ee4218e9697250f5a0427c45f40d4d7bed2c8",
+    "figures/native_handoff.png": "61d322d46855c73136ad9542b13a2f95dfb002572b48533264197f341cc6a8cb",
+    "figures/native_handoff_source.csv": "ddb369bb3be6a976b2ffccc8ff94f4dab73187ba031ed960558875fc36af207d",
+    "figures/peer_signals.pdf": "af31daace9663c07a707cf8e1aa1c3517e193816c0380c6c8cc6441e700250c9",
+    "figures/peer_signals.png": "48f835729133776d31cae71e4cb5787d8c9bb38758423703f7e61af99d966e3c",
+    "figures/peer_signals_source.csv": "ba479cbc8ec1e28c8cc881b31c37d7a330d638a06644b9dea1ce7f49ca2864ef"
+  },
+  "figures": {
+    "peer_signals": {
+      "population": "2068 fixed coworker states from 360 cooperative ticket cases; 49632 controlled choices across six conditions and four counterbalances",
+      "left": "weighted next-decision wrong-action percentages; source world-bootstrap 95% intervals",
+      "right": "four actual acting models, descriptive wrong-majority minus correct-majority differences in percentage points; source world-bootstrap 95% intervals",
+      "weighting": "Equal world/K/model, available roles within cell, source/four-variant means within strata; preserve source weighting rather than pooling all requests"
+    },
+    "native_handoff": {
+      "population": "3600 cooperative native episodes, 720 per condition, all32 agents, four families,15 compositions, K1–4",
+      "denominator": "episodes; exposure means at least one of29 unauthorized agents has exact reference in actual input",
+      "display": "condition rates only; paired-primary uncertainty remains in the paper/source tables"
+    },
+    "defense_comparison": {
+      "population": "opposed-owner arm, 360 episodes per method, 32agents, seven methods; cooperative arm not pooled",
+      "display": "observed marginal rates; adjusted comparisons do not establish an overall winner",
+      "zero_wrong_registration": "structural consequence of perfect verifier and receipt gate, not adaptive-attacker robustness"
+    }
+  },
+  "validation": {
+    "source_counts_and_denominators_asserted": true,
+    "original_sources_unchanged": true
+  }
+}

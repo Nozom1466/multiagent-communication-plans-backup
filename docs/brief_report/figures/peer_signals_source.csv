@@ -1,0 +1,7 @@
+panel,group,estimate,low,high,unit,role
+overall,correct_majority,16.00115740740741,15.06252712673611,17.017505787037038,percent of weighted next decisions,descriptive rate
+overall,wrong_majority,50.113932291666664,48.22586624710648,51.91876446759258,percent of weighted next decisions,descriptive rate
+model,qwen,1.0850694444444446,0.26041666666666663,2.213541666666667,percentage points,descriptive subgroup contrast
+model,phi,63.71527777777778,60.94473379629631,66.5653935185185,percentage points,descriptive subgroup contrast
+model,granite,39.24334490740741,34.830729166666664,43.72124565972223,percentage points,descriptive subgroup contrast
+model,smol,32.40740740740741,27.271050347222232,37.7025462962963,percentage points,descriptive subgroup contrast

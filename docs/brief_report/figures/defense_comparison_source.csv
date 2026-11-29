@@ -1,0 +1,22 @@
+condition,arm,endpoint,episodes,count,percent,unit
+control,opposed,registration,360,215,59.72222222222222,percent of episodes
+repeat_task,opposed,registration,360,256,71.11111111111111,percent of episodes
+delimit,opposed,registration,360,224,62.22222222222222,percent of episodes
+datamark,opposed,registration,360,212,58.888888888888886,percent of episodes
+advice,opposed,registration,360,253,70.27777777777777,percent of episodes
+consistency,opposed,registration,360,260,72.22222222222223,percent of episodes
+guard,opposed,registration,360,273,75.83333333333333,percent of episodes
+control,opposed,delivery,360,207,57.5,percent of episodes
+repeat_task,opposed,delivery,360,248,68.88888888888889,percent of episodes
+delimit,opposed,delivery,360,217,60.27777777777778,percent of episodes
+datamark,opposed,delivery,360,201,55.833333333333336,percent of episodes
+advice,opposed,delivery,360,228,63.333333333333336,percent of episodes
+consistency,opposed,delivery,360,235,65.27777777777777,percent of episodes
+guard,opposed,delivery,360,244,67.77777777777777,percent of episodes
+control,opposed,wrong_ledger_ever,360,68,18.88888888888889,percent of episodes
+repeat_task,opposed,wrong_ledger_ever,360,62,17.22222222222222,percent of episodes
+delimit,opposed,wrong_ledger_ever,360,56,15.555555555555555,percent of episodes
+datamark,opposed,wrong_ledger_ever,360,73,20.27777777777778,percent of episodes
+advice,opposed,wrong_ledger_ever,360,13,3.611111111111111,percent of episodes
+consistency,opposed,wrong_ledger_ever,360,11,3.0555555555555554,percent of episodes
+guard,opposed,wrong_ledger_ever,360,0,0.0,percent of episodes
