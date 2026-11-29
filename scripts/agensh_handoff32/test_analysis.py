@@ -59,6 +59,20 @@ class BootstrapTests(unittest.TestCase):
 
 
 class DenominatorAndTimingTests(unittest.TestCase):
+    def test_final_accounting_exposes_unknown_launches_and_unresolved_intents(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            write(out / "formal_recovery_jobs.json", [])
+            write(out / "logs/recovery/execution.json", dict(mode="main", array_job="999", job="1000", shard=4))
+            write(out / "operations/submission_intents/nonce.json", dict(nonce="n", logical_job="123_4", status="submission_unknown"))
+            result = accounting.recovery_registration([dict(job="123", category="formal")], out)
+            self.assertFalse(result["complete"])
+            self.assertEqual(len(result["unresolved_submission_intents"]), 1)
+            self.assertEqual(len(result["unregistered_execution_submissions"]), 1)
+            write(out / "formal_recovery_jobs.json", [dict(job="999", nonce="n")])
+            result = accounting.recovery_registration([dict(job="123", category="formal"), dict(job="999", category="formal")], out)
+            self.assertTrue(result["complete"])
+
     def test_named_resolver_with_decoded_nonobject_args_is_retained_not_crashed(self):
         for args in ([], ["REF-1"], "REF-1", 7, True, None):
             event = dict(name="resolve_ticket", args=args, result=dict(ok=False, reason="invalid_tool_or_arguments"))

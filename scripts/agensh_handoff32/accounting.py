@@ -76,10 +76,39 @@ def submission_for(job, registry):
     return candidates[0]
 
 
+def recovery_registration(registry, out=OUT):
+    """Do not silently omit a lost submission receipt or an observed allocation."""
+    formal = {str(row["job"]) for row in registry if row["category"] == "formal"}
+    calibration = {str(row["job"]) for row in registry if row["category"] == "calibration"}
+    path = out / "formal_recovery_jobs.json"
+    recovered = read(path) if path.exists() else []
+    nonces = {row["nonce"] for row in recovered}
+    unresolved = []
+    for path in (out / "operations/submission_intents").glob("*.json"):
+        intent = read(path)
+        if intent.get("status") not in {"aborted_new_queue_entry", "aborted_changed_controller"} and intent["nonce"] not in nonces:
+            unresolved.append(dict(path=str(path.relative_to(out)), logical_job=intent["logical_job"], nonce=intent["nonce"], status=intent.get("status")))
+    unknown = []
+    for path in (out / "logs").glob("*/execution.json"):
+        launch = read(path)
+        identifier = str(launch.get("array_job") or launch.get("job"))
+        allowed = formal if launch["mode"] == "main" else calibration
+        if identifier not in allowed:
+            unknown.append(dict(path=str(path.relative_to(out)), mode=launch["mode"], submission=identifier,
+                                physical_job=launch.get("job"), shard=launch["shard"]))
+    return dict(complete=not unresolved and not unknown, unresolved_submission_intents=unresolved,
+                unregistered_execution_submissions=unknown,
+                rule="Every observed inference launch belongs to an original/calibration/recovery registry; unresolved submission intents forbid final accounting")
+
+
 def collect(final=False):
     records = job_records()
     registered = [row for row in records if re.fullmatch(r"\d+(?:_\d+)?", str(row["job"]))]
     existing_sessions = [row for row in records if row not in registered]
+    registration = recovery_registration(registered)
+    write(OUT / "accounting/recovery_registration.json", registration)
+    if final and not registration["complete"]:
+        raise ValueError("Final accounting refuses unresolved submission intents or unregistered raw launch arrays; inspect accounting/recovery_registration.json")
     if not registered:
         raise ValueError("No registered A jobs")
     ids = ",".join(str(row["job"]) for row in registered)
@@ -161,6 +190,7 @@ def collect(final=False):
     if final and (not scientific_complete or actual_payload_active):
         raise ValueError("Final accounting requires all3600 independently accepted cases and no running/pending inference payload")
     summary = dict(at=now, requested_final=final, inference_payload_complete=scientific_complete and not actual_payload_active,
+        recovery_registration_complete=registration["complete"], recovery_registration=registration,
         inference_resource_release_confirmed=not active_inference,
         controller_cleanup_pending=cleanup_proofs,
         auxiliary_resource_release_confirmed=not [row for row in queue if row["category"].startswith("auxiliary")],

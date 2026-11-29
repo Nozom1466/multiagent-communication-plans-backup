@@ -235,6 +235,22 @@ class OperationsTests(unittest.TestCase):
         self.assertEqual(result["status"], "uncertain_submission_manual_diagnosis")
         self.assertEqual(result["reason"], "accounting_element_not_expanded")
 
+    def test_empty_comment_uses_exact_persisted_submission_token(self):
+        nonce = "a" * 32
+        argv = recovery.template(self.original_command(), 4, nonce)
+        target = dict(array="234", shard=4, K=1, registered_command=argv)
+        row = self.accounting_row(target, state="PENDING")
+        self.assertEqual(row["Comment"], "")
+        self.assertTrue(recovery.has_submit_nonce(row, nonce))
+        recovery.validate(row, target, require_terminal=False)
+        self.assertFalse(recovery.has_submit_nonce(dict(row, SubmitLine=shlex.join(["sbatch", "--other=--comment=handoff32-recovery:" + nonce])), nonce))
+        self.assertFalse(recovery.has_submit_nonce(dict(row, SubmitLine="sbatch 'malformed"), nonce))
+        with self.assertRaises(ValueError):
+            recovery.validate(dict(row, Comment="handoff32-recovery:" + "b" * 32), target, require_terminal=False)
+        mismatched = [item.replace(nonce, "b" * 32) if item.startswith("--output=") else item for item in argv]
+        with self.assertRaises(ValueError):
+            recovery.validate(dict(row, SubmitLine=shlex.join(mismatched)), target, require_terminal=False)
+
     def test_deadline_guard_runs_independently_of_main_io(self):
         stop, fired = threading.Event(), threading.Event()
         with patch.object(watch, "self_deadline", side_effect=lambda job: fired.set() or True):

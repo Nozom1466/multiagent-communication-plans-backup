@@ -54,7 +54,7 @@ def validate(row, target, require_terminal=True):
     if require_terminal and row["State"].split()[0].rstrip("+") not in {"TIMEOUT", "NODE_FAIL", "PREEMPTED"}:
         raise ValueError("Only explicit infrastructure terminal states authorize recovery")
     expected_comment = next((item.split("=", 1)[1] for item in expected if item.startswith("--comment=")), "")
-    if expected_comment and row["Comment"] != expected_comment:
+    if expected_comment and row["Comment"] and row["Comment"] != expected_comment:
         raise ValueError("Recovery nonce differs")
     return row
 
@@ -62,6 +62,14 @@ def validate(row, target, require_terminal=True):
 def ledger():
     path = OUT / "formal_recovery_jobs.json"
     return read(path) if path.exists() else []
+
+
+def has_submit_nonce(row, nonce):
+    """AccountingStoreFlags may omit Comment; SubmitLine retains exact argv."""
+    try:
+        return "--comment=handoff32-recovery:" + nonce in shlex.split(row["SubmitLine"])
+    except ValueError:
+        return False
 
 
 def register(intent, job):
@@ -103,7 +111,7 @@ def reconcile(intent, command):
     if receipt["returncode"]:
         return dict(status="uncertain_submission_manual_diagnosis", lookup=receipt)
     try:
-        candidates = [row for row in parse(receipt["stdout"]) if row["Comment"] == "handoff32-recovery:" + intent["nonce"]]
+        candidates = [row for row in parse(receipt["stdout"]) if has_submit_nonce(row, intent["nonce"])]
     except ValueError as error:
         return dict(status="uncertain_submission_manual_diagnosis", reason="malformed_accounting_reply", error=str(error), lookup=receipt)
     jobs = {row["JobID"].split("_", 1)[0] for row in candidates}
