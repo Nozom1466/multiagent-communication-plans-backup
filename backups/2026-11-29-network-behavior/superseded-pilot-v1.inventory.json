@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "label": "superseded-pilot-v1",
+  "created_at": 1795967023.09181,
+  "roots": [
+    "results/agensh/network_behavior32/main-v1"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 147,
+  "uncompressed_member_bytes": 527693680,
+  "archive_bytes": 4277738,
+  "archive_sha256": "a819b23b61ff025c3bf7c7536c26c1000f06a7c12d5adfa54ad9d5e81c0ca354",
+  "parts": [
+    {
+      "file": "superseded-pilot-v1.tar.zst",
+      "bytes": 4277738,
+      "sha256": "a819b23b61ff025c3bf7c7536c26c1000f06a7c12d5adfa54ad9d5e81c0ca354"
+    }
+  ],
+  "member_manifest": {
+    "file": "superseded-pilot-v1.members.json.gz",
+    "sha256": "666a1d74762b0c45d35713ea6681403884ca54369dc54030cf165d4da9c815ca"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

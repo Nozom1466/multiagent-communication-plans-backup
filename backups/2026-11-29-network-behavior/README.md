@@ -17,3 +17,7 @@ zstd -dc engineering-snapshot-01.tar.zst | tar -x
 ```
 
 Later snapshots supplement this one. Completed scientific failures are retained. A generated archive becomes a verified remote backup only after publication and remote checksum verification.
+
+## Superseded full-interface pilot v1
+
+`superseded-pilot-v1.tar.zst` preserves the first full-interface registration, frozen source and private prompt/menu inventory, one accepted Granite pilot, interrupted attempts and scheduler records (147 files, 527,693,680 uncompressed bytes). The pilot was superseded by v2 to correct a validator edge case at the final deadline-canceled step. No formal experiments had started. V2 retains the same scientific assignments and agent execution; the earlier engineering records remain available and are not pooled with formal results.
