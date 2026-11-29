@@ -74,11 +74,12 @@ class AccountingTests(unittest.TestCase):
             for relative,jid,name in [
                 ('main-v2/controller/submission.json','101','nb32-main-v2-controller'),
                 ('main-v2/controller/submission-replacement.json','102','nb32-main-v2-controller'),
-                ('main-v2/analysis/submissions/first.json','103','nb32-main-v2-analysis')]:
+                ('main-v2/analysis/submissions/first.json','103','nb32-main-v2-analysis'),
+                ('main-v2/analysis/submissions/environment.json','104','nb32-main-v2-environment')]:
                 path=root/relative;path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_text(json.dumps(dict(command=['/usr/bin/sbatch','--job-name='+name],returncode=0,stdout=jid)))
             result=inventory(root)
-            self.assertEqual({r['job_id'] for r in result['jobs']},{'101','102','103'})
+            self.assertEqual({r['job_id'] for r in result['jobs']},{'101','102','103','104'})
             self.assertEqual([r['mode'] for r in result['jobs']].count('study_controller'),2)
             self.assertTrue(all(r['submitted_gpu_per_task']==0 for r in result['jobs']))
             self.assertTrue(all(r['scope']=='study_job' for r in result['jobs']))

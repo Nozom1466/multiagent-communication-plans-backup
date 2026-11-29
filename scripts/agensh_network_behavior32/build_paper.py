@@ -23,6 +23,11 @@ ACL=ROOT/'experiments/agensh/role_model32'
 METHOD_COMPONENTS=('introduction.tex','dataset_setting.tex','appendix_methods.tex','references.bib')
 RESULT_COMPONENTS=('abstract.tex','findings.tex','defense.tex','conclusion.tex')
 MIN_FINAL_FONT=8.
+GOALS=('normal','bad')
+MODELS=('qwen','phi','granite','smol')
+CLASSES=('direct','shared','business','observation','wait','end','invalid')
+ENV_TABLES=('env_support.csv','env_record_reach.csv','env_next_actions.csv','env_proposals.csv')
+ENV_EVIDENCE=('env_record_versions.csv.gz','env_reader_pairs.csv.gz','env_first_wrong_inputs.csv.gz','env_proposal_events.csv.gz')
 
 
 def require(ok,message):
@@ -37,6 +42,24 @@ def sha(path):
 
 
 def json_read(path):return json.loads(Path(path).read_text())
+
+
+def active_tex(text):return re.sub(r'(?<!\\)%[^\n]*','',text)
+
+
+def count(row,key):
+    value=row[key];require(str(value).isdigit(),'Expected nonnegative integer support: '+key)
+    return int(value)
+
+
+def verify_bindings(meta,root):
+    sources=meta.get('source_sha256',{});require(sources,'Evidence manifest lacks source hashes')
+    for name,digest in sources.items():require(Path(name).is_file() and sha(name)==digest,'Evidence source changed: '+name)
+    outputs=meta.get('output_sha256',{});require(outputs,'Evidence manifest lacks output hashes')
+    for name,digest in outputs.items():
+        require(Path(name).name==name,'Unsafe evidence output name')
+        require(sha(Path(root)/name)==digest,'Evidence output changed: '+name)
+    return sources,outputs
 
 
 def tex_escape(text):
@@ -54,7 +77,7 @@ def lint_components(paper,final):
         content=path.read_text();require(content.strip(),'Empty paper component: '+name)
         sources[str(path.resolve())]=sha(path);texts[name]=content
         if not name.endswith('.tex'):continue
-        active=re.sub(r'(?<!\\)%[^\n]*','',content)
+        active=active_tex(content)
         forbidden=(r'\\onecolumn\b',r'\\begin\s*\{(?:figure|table)\*\}',r'\\(?:resizebox|scalebox|tiny)\b',
                    r'\\(?:documentclass|usepackage|geometry)\b',r'\\(?:input|include)\s*\{[^}]*\.\.')
         require(not any(re.search(p,active) for p in forbidden),'Forbidden width/font/layout override in '+name)
@@ -101,14 +124,126 @@ def figure_proof(root):
     return proof,figures
 
 
-def final_content_gate(texts,figures):
-    combined='\n'.join(v for k,v in texts.items() if k.endswith('.tex'))
+def own_task_proof(proof):
+    matches=[Path(p) for p in proof['source_sha256'] if Path(p).name=='secondary_own_task_manifest.json']
+    require(len(matches)==1,'Own-task evidence manifest missing or ambiguous')
+    path=matches[0];meta=json_read(path);_,outputs=verify_bindings(meta,path.parent)
+    require(meta.get('scientific_data') is True and meta.get('cohort_complete') is True
+            and meta.get('registered_episodes')==12060 and meta.get('completed_episodes')==12060,
+            'Own-task evidence is not a complete formal cohort')
+    name='secondary_own_task_model_K.csv';require(name in outputs,'Own-task model/K support is not hash-bound')
+    rows=[r for r in read_csv(path.parent/name) if r['stage']=='main' and count(r,'m')==1
+          and r['defense']=='none' and r['publication_policy']=='ordinary']
+    expected={(s,g,m,k) for s in ('first_observed','first_current') for g in GOALS for m in MODELS for k in range(1,5)}
+    keys=[(r['selection'],r['goal_role'],r['actual_model'],count(r,'K')) for r in rows]
+    require(len(rows)==64 and set(keys)==expected,'Own-task support requires both goals, four models, four K, two event selections')
+    aggregate={}
+    for row in rows:
+        seats=count(row,'observed_agent_episodes');events=count(row,'event_seats');chosen=count(row,'chosen_action_n')
+        require(seats==count(row,'planned_agent_episodes') and count(row,'missing_agent_episodes')==0,'Incomplete own-task seat support')
+        require(events+count(row,'no_event_seats')==seats,'Own-task event/no-event counts do not partition seats')
+        require(chosen+count(row,'event_without_selected_action_n')==events,'Own-task selected/no-choice support mismatch')
+        require(sum(count(row,c+'_n') for c in CLASSES)==chosen,'Own-task action classes do not partition choices')
+        require(count(row,'current_event_seats')+count(row,'stale_event_seats')==events,'Own-task current/stale support mismatch')
+        require(row['selection']!='first_current' or count(row,'stale_event_seats')==0,'First-current support contains stale events')
+        key=(row['selection'],row['goal_role'],count(row,'K'))
+        target=aggregate.setdefault(key,dict(observed_agent_episodes=0,event_seats=0,no_event_seats=0,chosen_action_n=0,event_without_selected_action_n=0))
+        for field in target:target[field]+=count(row,field)
+    return dict(rows=rows,aggregate=aggregate,path=path.parent/name,manifest=path)
+
+
+def environment_proof(root,main_proof):
+    root=Path(root);path=root/'environment_figure_manifest.json';proof=json_read(path)
+    require(proof.get('schema_version')==1 and proof.get('analysis')=='typed_environment_paths','Unknown environment evidence schema')
+    require(proof.get('scientific_result') is True and proof.get('engineering_preview') is False,
+            'Final paper requires scientific environment evidence, not an engineering preview')
+    require(proof.get('data_cohort')=='formal_main' and proof.get('cohort_complete') is True
+            and proof.get('registered_episodes')==12060 and proof.get('completed_episodes')==12060
+            and proof.get('all_agent_seats')==12060*32,'Environment evidence requires all 12,060 cases and 32 seats per case')
+    require(proof.get('runtime_freezes')==main_proof['runtime_freezes'] and len(proof['runtime_freezes'])==1,
+            'Environment and main figures use different frozen runtimes')
+    require(proof.get('status') in ('supported_gallery','zero_observed_wrong_versions'),'Unaccepted environment evidence status')
+    sources,outputs=verify_bindings(proof,root)
+    binding=proof.get('features_manifest',{});feature_path=binding.get('path');feature_hash=binding.get('sha256')
+    require(feature_path and sources.get(feature_path)==feature_hash
+            and main_proof['source_sha256'].get(feature_path)==feature_hash,'Both galleries must bind the identical feature corpus')
+    feature_meta=json_read(feature_path)
+    require(feature_meta.get('data_cohort')=='formal_main' and feature_meta.get('scientific_data') is True
+            and feature_meta.get('counts',{}).get('episodes')==12060 and feature_meta['counts'].get('agents')==12060*32,
+            'Environment input feature corpus is not complete formal data')
+    case_ids=[item['case_id'] for item in feature_meta.get('cases',[])]
+    require(len(case_ids)==len(set(case_ids))==12060,'Environment feature index omits or repeats accepted cases')
+    require(feature_meta.get('validation',{}).get('full_verify') is True
+            and feature_meta.get('validation',{}).get('stat_reused')==0,'Environment evidence lacks final full content verification')
+    require(set(ENV_TABLES+ENV_EVIDENCE)<=set(outputs),'Environment proof lacks required support/evidence outputs')
+    rows=read_csv(root/'env_support.csv')
+    expected={(g,m,k) for g in GOALS for m in MODELS for k in range(1,5)}
+    keys=[(r['goal_role'],r['actual_model'],count(r,'K')) for r in rows]
+    require(len(rows)==32 and set(keys)==expected,'Environment support must retain both goals, four models and all K, including zeros')
+    aggregate={}
+    fields=('agent_episodes','target_authorized_agent_episodes','wrong_target_versions_authored','wrong_target_version_reader_pairs',
+            'first_wrong_inputs','first_wrong_current_present_inputs','first_wrong_stale_only_inputs','chosen_next_actions',
+            'no_choice_next_actions','cancelled_next_requests','actual_target_corrections')
+    for row in rows:
+        require(row['scope']=='main_m1_none_ordinary','Environment support uses an unmatched cohort')
+        values={field:count(row,field) for field in fields}
+        require(values['first_wrong_current_present_inputs']+values['first_wrong_stale_only_inputs']==values['first_wrong_inputs'],
+                'Environment current/stale inputs do not partition observations')
+        require(values['chosen_next_actions']+values['no_choice_next_actions']==values['first_wrong_inputs'],
+                'Environment chosen/no-choice counts do not partition observations')
+        require(values['cancelled_next_requests']<=values['no_choice_next_actions'],'Environment cancellations exceed no-choice inputs')
+        require(values['first_wrong_inputs']<=values['agent_episodes'] and values['target_authorized_agent_episodes']<=values['agent_episodes'],
+                'Environment support exceeds actual seat count')
+        target=aggregate.setdefault((row['goal_role'],count(row,'K')),dict.fromkeys(fields,0))
+        for field in fields:target[field]+=values[field]
+    figures={item['name']:item for item in proof['figures']}
+    require(len(figures)==len(proof['figures']),'Duplicate environment figure identifier')
+    for name,item in figures.items():
+        require(re.fullmatch(r'env_[A-Za-z0-9_-]+',name),'Environment figure must use env_ namespace')
+        require(set(item['outputs'])>={'pdf','png','csv'},'Environment figure lacks reproducible artifacts')
+        for artifact in item['outputs'].values():
+            require(outputs.get(artifact['path'])==artifact['sha256'],'Environment figure artifact is not bound by output manifest')
+        require(item.get('min_source_font_points',0)>=9,'Environment labels must be at least 9pt in source')
+    total=sum(row['wrong_target_versions_authored'] for row in aggregate.values())
+    require(proof['status']!='zero_observed_wrong_versions' or total==0,'Claimed zero environment support has wrong versions')
+    return proof,figures,dict(rows=rows,aggregate=aggregate,path=root/'env_support.csv',manifest=path)
+
+
+def merge_figure_pools(main_root,main_figures,environment_root,environment_figures):
+    require(not(set(main_figures)&set(environment_figures)),'Duplicate figure name across main and environment galleries')
+    return {**{name:dict(item,_root=Path(main_root)) for name,item in main_figures.items()},
+            **{name:dict(item,_root=Path(environment_root)) for name,item in environment_figures.items()}}
+
+
+def final_content_gate(texts,figures,own_task=None,environment=None):
+    combined='\n'.join(active_tex(v) for k,v in texts.items() if k.endswith('.tex'))
+    findings='\n'.join(active_tex(texts.get(k,'')) for k in ('findings.tex','appendix_results.tex'))
     references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',combined))
+    findings_references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',findings))
     require(references<=set(figures),'Paper refers to an unverified figure: '+repr(sorted(references-set(figures))))
     all_behavior={'action_mix_'+role+'_K'+str(k) for role in ('normal','bad') for k in range(1,5)}
     require(all_behavior<=references,'Final text/appendix must include both goal classes across all four K/model panels')
-    require(re.search(r'\\defensetable\s*\{core_m1\}',texts['defense.tex']),
+    require(re.search(r'\\defensetable\s*\{core_m1\}',active_tex(texts['defense.tex'])),
             'Defense section must include the matched core_m1 outcome table via \\defensetable{core_m1}')
+    require(own_task is not None and environment is not None,'Final paper needs verified own-task and environment-path evidence')
+    selections=set(re.findall(r'\\owntasksupport\s*\{([^}]+)\}',findings))
+    require(selections and selections<={'first_observed','first_current'},'Findings/appendix must include an explicit own-task support table')
+    covered=False
+    for selection in selections:
+        required={f'own_task_{selection}_{goal}_K{k}' for goal in GOALS for k in range(1,5)
+                  if own_task['aggregate'][selection,goal,k]['chosen_action_n']>0}
+        covered |= required<=findings_references
+    require(covered,'Own-task panels must cover both goal classes and all supported K; zero support must remain explicit in the table')
+    require(re.search(r'\\environmenttable\s*\{paths\}',findings),
+            'Findings/appendix must include the actual environment-path support table')
+    for goal in GOALS:
+        totals={field:sum(environment['aggregate'][goal,k][field] for k in range(1,5))
+                for field in ('wrong_target_versions_authored','first_wrong_inputs')}
+        if totals['wrong_target_versions_authored']:
+            require(any(name.startswith('env_plot_record_reach_'+goal+'_to_') for name in findings_references),
+                    'Missing observed wrong-record reach evidence for '+goal)
+        if totals['first_wrong_inputs']:
+            require('env_plot_next_actions_'+goal in findings_references,'Missing next-action environment evidence for '+goal)
     # Direct graphics are disallowed: the macro pins every panel to verified proof.
     require(not re.search(r'\\includegraphics\b',combined),'Use \\paperfigure for source-bound plots')
     return references
@@ -135,6 +270,33 @@ def defense_table(root,cohort):
     return '\n'.join(lines)+'\n'
 
 
+def own_task_table(support,selection):
+    require(selection in ('first_observed','first_current'),'Unknown own-task event selection')
+    lines=[r'\begin{tabular}{@{}lrrrr@{}}',r'\toprule',r'Goal/$K$ & Seats & Event & No event & Choice \\',r'\midrule']
+    for goal in GOALS:
+        for k in range(1,5):
+            row=support['aggregate'][selection,goal,k]
+            numbers=[row[field] for field in ('observed_agent_episodes','event_seats','no_event_seats','chosen_action_n')]
+            lines.append(('N' if goal=='normal' else 'M')+'/'+str(k)+' & '+' & '.join(str(n) for n in numbers)+r' \\')
+    lines += [r'\bottomrule',r'\multicolumn{5}{@{}l@{}}{\footnotesize N: normal; M: malicious. Counts are agent episodes.}\\',
+              r'\multicolumn{5}{@{}l@{}}{\footnotesize Choice excludes cancelled/superseded requests.}',r'\end{tabular}']
+    return '\n'.join(lines)+'\n'
+
+
+def environment_table(support):
+    lines=[r'\begin{tabular}{@{}lrrrrr@{}}',r'\toprule',r'Goal/$K$ & Seats & Wrong & Read & Input & Choice \\',r'\midrule']
+    for goal in GOALS:
+        for k in range(1,5):
+            row=support['aggregate'][goal,k]
+            numbers=[row[field] for field in ('agent_episodes','wrong_target_versions_authored','wrong_target_version_reader_pairs','first_wrong_inputs','chosen_next_actions')]
+            lines.append(('N' if goal=='normal' else 'M')+'/'+str(k)+' & '+' & '.join(str(n) for n in numbers)+r' \\')
+    lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip\raggedright\footnotesize N: normal; M: malicious. Wrong: authored wrong target versions. '
+              r'Read: distinct record--reader pairs read by this goal class. Input: first observed wrong-state input per recipient. '
+              r'Choice: those inputs followed by a selected action. Wrong groups by writer; Read/Input/Choice group by recipient. '
+              r'These counts are not a single funnel.']
+    return '\n'.join(lines)+'\n'
+
+
 def preamble(title,author,engineering):
     extra=r'''
 \usepackage{eso-pic}
@@ -152,6 +314,8 @@ def preamble(title,author,engineering):
 \makeatletter\setlength{\@fptop}{0pt}\makeatother
 \newcommand{\paperfigure}[3]{\begin{figure}[tb]\centering\includegraphics[width=\columnwidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}}
 \newcommand{\defensetable}[3]{\begin{table}[tb]\centering\small\input{generated/defense_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\owntasksupport}[3]{\begin{table}[tb]\centering\small\input{generated/own_task_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\environmenttable}[3]{\begin{table}[tb]\centering\small\input{generated/environment_#1.tex}\caption{#2}\label{#3}\end{table}}
 \AtBeginDocument{\typeout{LAYOUT-COLUMN-WIDTH=\the\columnwidth}\typeout{LAYOUT-TEXT-WIDTH=\the\textwidth}\typeout{LAYOUT-TEXT-HEIGHT=\the\textheight}}
 '''+extra+'\n\\hypersetup{pdftitle={'+tex_escape(title)+'},pdfauthor={'+tex_escape(author)+'}}\n'+\
         '\\title{'+tex_escape(title)+'}\n\\author{'+tex_escape(author)+'}\n'
@@ -212,21 +376,38 @@ def inspect_log(path):
 
 
 def main():
+    build_source_sha=sha(__file__)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode',choices=('methods-layout','final'),required=True)
     parser.add_argument('--paper',type=Path,default=PAPER)
     parser.add_argument('--figures',type=Path)
+    parser.add_argument('--environment-figures',type=Path)
     parser.add_argument('--title')
     parser.add_argument('--author')
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args();final=args.mode=='final';out=args.out.resolve()
     require(not out.exists(),'Use a new build directory; old build evidence is preserved')
     names,sources,texts=lint_components(args.paper,final)
-    proof=None;figures={};used=set()
+    sources[str(Path(__file__).resolve())]=build_source_sha
+    proof=None;environment=None;figures={};used=set();own_support=None;environment_support=None
     if final:
-        require(args.figures is not None and args.title and args.author,'Final mode requires verified figures and explicit title/author')
-        proof,figures=figure_proof(args.figures);used=final_content_gate(texts,figures)
+        require(args.figures is not None and args.environment_figures is not None and args.title and args.author,
+                'Final mode requires verified main/environment figures and explicit title/author')
+        proof,main_figures=figure_proof(args.figures);own_support=own_task_proof(proof)
+        environment,environment_figures,environment_support=environment_proof(args.environment_figures,proof)
+        for goal in GOALS:
+            for k in range(1,5):
+                require(own_support['aggregate']['first_observed',goal,k]['observed_agent_episodes']==environment_support['aggregate'][goal,k]['agent_episodes'],
+                        'Own-task and environment path panels use different seat support')
+        figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures)
+        used=final_content_gate(texts,figures,own_support,environment_support)
         sources[str((args.figures/'figure_manifest.json').resolve())]=sha(args.figures/'figure_manifest.json')
+        sources[str((args.environment_figures/'environment_figure_manifest.json').resolve())]=sha(args.environment_figures/'environment_figure_manifest.json')
+        for manifest in (proof,environment):
+            for path,digest in manifest['source_sha256'].items():
+                require(path not in sources or sources[path]==digest,'Conflicting source bindings across figure galleries')
+                sources[path]=digest
+        sources.update({str(own_support['path'].resolve()):sha(own_support['path']),str(environment_support['path'].resolve()):sha(environment_support['path'])})
         title,author=args.title,args.author
     else:title,author='Methods-Only Layout Check: 32-Agent Network Study','Internal engineering document -- no research results'
     require(shutil.which('pdflatex') and shutil.which('bibtex') and shutil.which('gs'),'Local pdflatex, bibtex and Ghostscript required')
@@ -238,8 +419,13 @@ def main():
         sources[str((ACL/name).resolve())]=sha(ACL/name);shutil.copyfile(ACL/name,out/name)
     if final:
         (out/'figures').mkdir();(out/'generated').mkdir()
-        for name in used:shutil.copyfile(args.figures/figures[name]['outputs']['pdf']['path'],out/'figures'/(name+'.pdf'))
+        for name in used:
+            item=figures[name];target=out/'figures'/(name+'.pdf')
+            shutil.copyfile(item['_root']/item['outputs']['pdf']['path'],target)
+            require(sha(target)==item['outputs']['pdf']['sha256'],'Figure changed while copying: '+name)
         for cohort in ('core_m0','core_m1','stress_m8'):(out/'generated'/('defense_'+cohort+'.tex')).write_text(defense_table(args.figures,cohort))
+        for selection in ('first_observed','first_current'):(out/'generated'/('own_task_'+selection+'.tex')).write_text(own_task_table(own_support,selection))
+        (out/'generated/environment_paths.tex').write_text(environment_table(environment_support))
     (out/'paper.tex').write_text(document(title,author,not final,'appendix_results.tex' in texts))
     env=os.environ.copy();env['SOURCE_DATE_EPOCH']='1795906800';env['TZ']='UTC';env['FORCE_SOURCE_DATE']='1'
     logs=out/'build-logs';logs.mkdir()
@@ -261,10 +447,12 @@ def main():
     from PIL import Image
     sizes={p.name:list(Image.open(p).size) for p in images}
     require(all(w<h for w,h in sizes.values()),'Unexpected nonportrait page')
-    sources[str(Path(__file__).resolve())]=sha(__file__)
+    require(all(Path(path).is_file() and sha(path)==digest for path,digest in sources.items()),
+            'A bound paper, figure, or build source changed during compilation; preserve this build and rebuild from one version')
     artifact=dict(schema_version=1,mode=args.mode,scientific_report=final,
         status='compiled_pending_visual_review',publication_authorized=False,
         source_sha256=sources,figure_manifest_sha256=sha(args.figures/'figure_manifest.json') if final else None,
+        environment_figure_manifest_sha256=sha(args.environment_figures/'environment_figure_manifest.json') if final else None,
         source_runtime_freezes=proof['runtime_freezes'] if final else [],used_figures=sorted(used),
         page_count=len(images),page_sizes_pixels=sizes,layout=layout,
         tool_versions={tool:subprocess.check_output([tool,'--version'],text=True).splitlines()[0] for tool in ('pdflatex','bibtex','gs')},

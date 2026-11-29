@@ -33,3 +33,9 @@ Later snapshots supplement this one. Completed scientific failures are retained.
 - `pilot-v2-c4-all-models-closed.tar.zst`: all sixteen four-family pilot episodes, all their attempts and closed service/scheduler logs; 147 files and 1,134,937,891 uncompressed bytes.
 
 Both shards passed all 192 accepted-evidence file hashes across their 32 cases. Every archive member was independently rehashed and the source inventories were unchanged before and after packaging. These are engineering pilots, not formal findings. The other pilot shards and formal outcomes are not included in these two snapshots. Each accompanying remote-verification file, when present, identifies the exact GitHub commit downloaded and checked.
+
+## Engineering review evidence
+
+`large-engineering-evidence-01.tar.zst` is a Git LFS payload containing 209 files: the sealed 67-pilot feasibility review with exact selected/excluded case lists and replay scripts; independent statistics, controller and paper-gate reviews; methods-layout evidence; a timestamped resource-accounting snapshot; and startup/recovery/submission records. It is 120,759,950 bytes before compression and 1,528,433 bytes archived. It is not the full 80-pilot cohort or any formal result.
+
+The payload and member manifest were downloaded and verified at commit `f252fdb4bfdb74cec9440005cf9940dc087e894f`. Use GitHub's download button or Git LFS to obtain the payload if a local checkout contains only its small pointer. [Large-data delivery procedure](../../scripts/agensh_network_behavior32/BACKUP_DELIVERY.md) records storage locations and verification requirements.

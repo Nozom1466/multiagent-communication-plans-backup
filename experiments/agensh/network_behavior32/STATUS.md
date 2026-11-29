@@ -47,6 +47,10 @@ An independent statistics review checked the full registered allocation and synt
 
 Analysis job `11325110` was submitted at 16:37 UTC with source fingerprint `68d5613774d3f1adab9888545e42f2aa0191908fe3314bf6e7acf8830f23846b`. It writes on group storage, separates pilots and formal cases, and produces only features for incomplete formal cohorts. Final statistics and the main figure gallery require all 12,060 accepted cases. Its analysis-completion certificate does not complete the paper or the user goal.
 
+Supplemental environment-analysis job `11325394` depends on `afterok:11325110`. Its source fingerprint is `dffe74ae8a2a0ecaec295a643041e1090ccb8e03f0a04eff272af191a3d5b824`. It follows wrong record versions into actual readers' inputs and next actions, distinguishes readers with write authority, retains separate density groups, and analyzes the exact 90-base m8 confirmation stress cohort. An independent raw-event oracle and 39 analysis/runner/builder checks passed. The original analysis source remains unchanged.
+
+A sealed engineering snapshot of 67 pilots found no final full-workflow delivery, despite working filing/recovery paths. It also found actual malicious wrong writes that were subsequently repaired; a correct final target is not proof that no corruption occurred. The evidence is in `docs/PILOT_FEASIBILITY_20261129.md`. These diagnostics identify a coordination floor and limit claims about end-to-end task utility; they do not establish a runtime regression or a causal prompt effect. Completed failures remain retained, and formal admission is not selected on task success.
+
 ACL methods-only layout checks use the original two-column style. Four rendered pages have been visually inspected, with no overfull boxes or unresolved citations; repeated builds are byte-identical. This internal document contains no results and is not the requested completed report. Final findings and figures require the actual complete formal data.
 
 ## Remaining work

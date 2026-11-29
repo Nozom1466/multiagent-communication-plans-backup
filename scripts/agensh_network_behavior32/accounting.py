@@ -127,8 +127,9 @@ def inventory(study=STUDY,include_controller=False):
             mode=fixed_mode or row.get('mode') or data.get('mode') or ('calibration' if version.startswith('calibration') else None)
             require(mode in {'main','pilot','preflight','calibration','smoke','study_controller','analysis'},'Unknown study submission mode')
             if mode in {'study_controller','analysis'}:
-                expected='nb32-'+version+('-controller' if mode=='study_controller' else '-analysis')
-                require(option(command,'--job-name')==expected,'Foreign study support job name')
+                suffixes=('-controller',) if mode=='study_controller' else ('-analysis','-environment')
+                expected={'nb32-'+version+suffix for suffix in suffixes}
+                require(option(command,'--job-name') in expected,'Foreign study support job name')
             tasks=row.get('shards') or array_tasks(option(command,'--array'))
             gpu=row.get('gpu_count',row.get('K'))
             if gpu is None:
