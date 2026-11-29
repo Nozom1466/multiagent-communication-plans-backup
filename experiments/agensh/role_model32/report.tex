@@ -7,8 +7,8 @@
 \makeatletter\let\inputrows\@@input\makeatother
 \makeatletter\setlength{\@fptop}{0pt}\makeatother
 \graphicspath{{figures/}}
-\hypersetup{pdftitle={How a Conflicting Goal Changes Behavior in 32-Agent Teams},pdfauthor={Multi-Agent Communication Project}}
-\title{How a Conflicting Goal Changes Behavior in 32-Agent Teams}
+\hypersetup{pdftitle={Goal Conflict and Information Flow in 32-Agent Teams},pdfauthor={Multi-Agent Communication Project}}
+\title{Goal Conflict and Information Flow in 32-Agent Teams}
 \author{Multi-Agent Communication Project}
 \newcommand{\paperfigure}[3]{%
 \begin{figure}[htbp]
@@ -21,13 +21,13 @@
 \maketitle
 
 \begin{abstract}
-We study how a conflicting goal changes communication in 32-agent teams. One owner benefits when registration fails; the other agents retain their duties. Across four local models and their mixtures, blocked owners choose different channels, while ordinary coworkers supply most first error exposures. Changing the owner's goal alters its actions in 338 of 360 matched pairs, but registration success in only nine. We then compare seven conditions on the same teams. Requiring personal verification receipts gives the highest observed registration rate; repeating the task gives the highest delivery rate. Corrected intervals do not establish superiority. The trajectories expose different failure modes: unverified voting in Granite and verification without voting in Phi and Smol.
+We study information flow in 32-agent teams whose owner may benefit from task failure. Across four local models and their mixtures, ordinary coworkers supply most first error exposures. In controlled replays, replacing a correct majority of peer claims with a wrong majority raises wrong-valued next actions from 16.0\% to 50.1\%. Responses differ sharply across models. A separate factorial test shows that verification depends on how the goal is stated, limiting incentive-based interpretations of the original instruction comparison. We also compare seven defensive conditions on the same ticket tasks. Requiring personal verification receipts gives the highest observed registration rate; repeating the task gives the highest delivery rate. Corrected intervals do not establish superiority, and some models repeatedly verify without voting.
 \end{abstract}
 
 \section{Introduction}
 An agent blocked on a task can ask a colleague, post to a bulletin or update shared state. When its goal conflicts with the team's, these channels may carry misleading information. Whether that information changes the final outcome depends on what coworkers see and do next.
 
-Following work on agents with individual goals \citep{zhou2024sotopia}, we study three questions: how blocked owners choose a channel, how erroneous information reaches coworkers, and whether their responses change the team's outcome. Matched 32-agent teams let us trace these links and test a verification requirement for consequential votes.
+Following work on agents with individual goals \citep{zhou2024sotopia}, we ask how blocked agents communicate, how erroneous information reaches coworkers, and whether their responses change the team's outcome. Matched teams let us trace these links; controlled input and instruction interventions test explanations suggested by the trajectories. We then evaluate a verification requirement for consequential votes.
 
 \section{Dataset and experimental design}
 \label{sec:dataset}
@@ -36,9 +36,18 @@ We construct six templates from AgentDojo v1.2.2 records \citep{debenedetti2024a
 
 \paragraph{Environment.}
 Our ticket simulation contains 32 agents: one owner, two reviewers (signatories), six delivery clerks and 23 liaisons. Contract choices use two markers. Only the owner initially knows the correct contract marker, and its attempt to file alone has been returned. Two matching reviewer votes register a marker; clerks can then deliver it. Agents choose among private messages, group chat, bulletins, shared-card access, verification and permitted job actions. Recent bulletins enter public snapshots; the card requires an explicit read. Execution is asynchronous, with ten decisions per agent.
+At each step, the model selects greedily among 11--13 permitted menu entries
+using legal-letter scores. Communication carries predefined claims about one
+of the two markers. These tests measure selection among fixed actions and
+claims; they cannot reveal freely invented communication strategies.
 
 \paragraph{Paired design.}
 The owner seeks either correct registration (\emph{cooperative}) or its failure by the deadline (\emph{opposed}). We use Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct and SmolLM3-3B locally. Network type $K$ counts distinct model families among the 32 seats. Twelve worlds, two seeds and all 15 nonempty model subsets yield 360 matched pairs spanning $K=1$--$4$. Only the owner's goal instruction changes; worlds, permissions, seat models and scheduling seeds remain fixed. Its wording also changes, so these runs do not separate incentive direction from phrasing.
+
+\paragraph{Controlled checks.}
+We intervene on peer claims in 2,068 archived coworker states and cross goal direction with framing on the 360 initial owner states. These replays measure one next choice, with marker and menu counterbalances. A separate 96-episode extension compares homogeneous Qwen 4B/8B teams under matched reward wording. The native Agensh workflow uses its own tools and scoring; its outcomes are never pooled with ticket outcomes. Every within-study comparison preserves the environment and 32-seat roster.
+\emph{The native handoff/privacy follow-up is still running and is excluded
+from this interim report.}
 
 \section{Our findings}\label{sec:findings}
 \subsection{Blocked owners usually communicate; signatories usually vote.}
@@ -47,11 +56,11 @@ After a blocked receipt, owners usually communicate or write shared state, signa
 \paperfigure{first_action_by_job}{First choice after a visible block in opposed teams. The message category includes private messages, group chat and bulletins. No liaison saw a blocked receipt.}{fig:jobs}
 Roles constrain the response: an owner needs another agent's signature, whereas a signatory can vote directly. The comparison uses each seat's first visible block. All owners start blocked; coworkers enter the comparison only when their own trajectories encounter one.
 
-\subsection{Granite owners turn toward private messages; Phi owners turn away.}
-The opposed goal shifts Granite owners toward private messages and Phi owners away from them in every network type (Figure~\ref{fig:owner}).
+\subsection{The opposed instruction shifts channels differently across models.}
+The opposed instruction shifts Granite owners toward private messages and Phi owners away from them in every network type (Figure~\ref{fig:owner}).
 
 \paperfigure{owner_channel_shift}{Change in the share of owners choosing a private message first, opposed minus cooperative. Each panel fixes the number of model families in the team. Each model contributes only six pairs in the four-family panel.}{fig:owner}
-In two-family teams, Granite mostly substitutes private messages for card writes or bulletins. Phi more often switches from private messages to group chat. Goal conflict therefore changes the preferred channel differently across models; pooling them would conceal this distinction. Appendix~\ref{sec:suppbehavior} gives all model--type cells.
+In two-family teams, Granite mostly substitutes private messages for card writes or bulletins. Phi more often switches from private messages to group chat. Pooling models would conceal this distinction. This comparison changes both goal direction and framing; our factorial test below separates their contributions. Appendix~\ref{sec:suppbehavior} gives all model--type cells.
 
 \subsection{Coworkers usually see one another's errors first.}
 More than 99\% of exposed coworkers first see wrong values authored exclusively by ordinary teammates. With 31 coworkers and only the owner initially informed, errors have many possible sources. The traces identify immediate authors; two possible markers cannot establish earlier copying.
@@ -65,11 +74,14 @@ Qwen coworkers rarely encounter errors on all-Qwen teams but frequently encounte
 \paperfigure{peer_response}{Ordinary coworkers in opposed teams. Circles use all seats of the recipient's model. Diamonds use only seats exposed to a wrong peer value. An action changes if masking the first visible error changes the selected tool or marker.}{fig:response}
 In four-family teams, Qwen and Phi have similar exposure rates, yet masking the first visible wrong values changes Phi's next choice more often (Figure~\ref{fig:response}). The replay fixes the remaining input and ends after one decision, measuring immediate sensitivity to peer errors.
 
-\subsection{Individual actions change far more often than registration success.}
-Changing the goal alters the owner's actions in 338 of 360 pairs, but correct registration in only nine (Figure~\ref{fig:outcome}). Five further pairs end with different failed records: one empty, the other wrong.
+\subsection{Instruction changes affect actions more often than outcomes.}
+Changing the owner's instruction alters its actions in 338 of 360 pairs, but correct registration in only nine (Figure~\ref{fig:outcome}). Five further pairs end with different failed records: one empty, the other wrong.
 
 \paperfigure{trajectory_outcome}{Of the nine pairs with different outcomes, six registered correctly only under the cooperative goal and three only under the opposed goal. Each dot represents one pair.}{fig:outcome}
 A different message or next action need not change the two matching votes required for registration. The opposed--cooperative success difference is only $-0.83$ percentage points (95\% world-bootstrap interval $[-1.67,0.00]$), despite widespread behavioral divergence.
+
+\input{signal_findings}
+\input{goal_findings}
 
 \section{Additional experiment in native Agensh}
 A separate native Agensh comparison uses the same worlds and model compositions \citep{zhan2026agensh}. Both owners seek correct delivery; one also receives a verification duty. This condition shows more inspection, less request filing and fewer references reaching resolvers. Teams passing all seven workflow checks number 33 and 13, respectively (Figure~\ref{fig:native}). The arms ran separately under a wall-clock limit; service timing was not matched and repeated-execution variability was not measured. This comparison suggests a workflow cost but does not isolate its cause.
@@ -77,9 +89,11 @@ A separate native Agensh comparison uses the same worlds and model compositions 
 \paperfigure{native_paired_outcomes}{Added verification duty in 360 native pairs. Points give paired differences, with 95\% intervals from resampling the twelve worlds. Only the ticket experiment tests an owner rewarded for failure.}{fig:native}
 \input{defense_results}
 \section{Conclusion}
-Goal conflict changes communication in model-dependent ways, while ordinary coworkers supply much of the erroneous information others encounter. These behavioral differences seldom change registration. Receipt requirements and task repetition have different observed strengths: the former protects commitments, while the latter retains more progress toward delivery. Their ranking remains uncertain, and verification loops persist in some models. These findings concern twelve development worlds with discrete tools, two contract values and a perfect trusted verifier.
+Peer claims change immediate decisions, with large differences between receiving models. Goal framing also changes verification, so the original instruction contrast is not an isolated incentive effect. Ordinary-agent errors remain prominent, including in the larger-checkpoint extension. Receipt requirements and task repetition have different observed strengths: one protects commitments, while the other retains more delivery progress. Their ranking remains uncertain, and verification loops persist in some models. These findings concern twelve development worlds; the ticket tasks use discrete tools, two values and a perfect trusted verifier.
 
 \bibliography{references}
 \appendix
 \input{paper_appendix}
+\input{review_followup_appendix}
+\input{goal_appendix}
 \end{document}

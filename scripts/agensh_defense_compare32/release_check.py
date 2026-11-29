@@ -24,6 +24,17 @@ with zipfile.ZipFile(report/'acl_report_source_and_data.zip') as z:
     assert z.read('report.tex') == (report/'report.tex').read_bytes()
     assert json.loads(z.read('dataset/defense_compare32/audit.json'))['passed']
     assert json.loads(z.read('dataset/defense_compare32/accounting.json'))['final']
+compact_path=report/'acl_report_manuscript_and_tables.zip'
+if compact_path.exists():
+    with zipfile.ZipFile(compact_path) as z:
+        compact_checks=dict((name,digest) for digest,name in (line.split('  ',1) for line in z.read('SHA256SUMS.txt').decode().splitlines()))
+        assert set(compact_checks)==set(z.namelist())-{'SHA256SUMS.txt'}
+        for name,digest in compact_checks.items():
+            assert hashlib.sha256(z.read(name)).hexdigest()==digest,name
+        assert z.read('report.pdf')==(report/'report.pdf').read_bytes()
+        assert z.read('report.tex')==(report/'report.tex').read_bytes()
+        assert 'FILE_SCOPE.md' in z.namelist()
+        assert compact_path.stat().st_size <= 10*1024*1024
 with tempfile.TemporaryDirectory() as td:
     tmp=Path(td)
     with zipfile.ZipFile(io.BytesIO(package)) as z:

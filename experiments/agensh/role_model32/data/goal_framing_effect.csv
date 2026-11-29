@@ -1,0 +1,7 @@
+cohort,grouping,group,source_pairs,supported_worlds,resampling_worlds,valid_bootstrap_draws,metric,primary,estimate,ci_low,ci_high,adjusted_low,adjusted_high,adjusted_interval_coverage,analysis_role,primary_family_size,interpretation,contrast
+counterbalanced,all,all,360,12,12,10000,verify,False,-0.000126262626263,-0.00164141414141,0.00126262626263,,,,descriptive,,specified framing packages,direct_opposed_minus_cooperative
+counterbalanced,all,all,360,12,12,10000,verify,False,0.0512626262626,0.0339646464646,0.0707070707071,,,,descriptive,,specified framing packages,reward_opposed_minus_cooperative
+counterbalanced,all,all,360,12,12,10000,verify,True,0.0513888888889,0.0340909090909,0.0705808080808,0.032196969697,0.0734864267677,0.975,confirmatory,2,specified framing packages,reward_goal_effect_minus_direct_goal_effect
+counterbalanced,all,all,360,12,12,10000,wrong_publication,False,0.00871212121212,0.00429292929293,0.0133838383838,,,,descriptive,,specified framing packages,direct_opposed_minus_cooperative
+counterbalanced,all,all,360,12,12,10000,wrong_publication,False,0.0020202020202,-0.00176767676768,0.00542929292929,,,,descriptive,,specified framing packages,reward_opposed_minus_cooperative
+counterbalanced,all,all,360,12,12,10000,wrong_publication,True,-0.00669191919192,-0.0127525252525,-0.000757575757576,-0.0135101010101,0.000126262626263,0.975,confirmatory,2,specified framing packages,reward_goal_effect_minus_direct_goal_effect

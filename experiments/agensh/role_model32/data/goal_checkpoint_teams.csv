@@ -1,0 +1,13 @@
+model,arm,metric,source_pairs,supported_worlds,resampling_worlds,valid_bootstrap_draws,estimate,ci_low,ci_high,adjusted_low,adjusted_high,adjusted_interval_coverage,analysis_role
+qwen,cooperative,registration,24,12,12,10000,1,1,1,,,,descriptive
+qwen,opposed,registration,24,12,12,10000,1,1,1,,,,descriptive
+qwen8,cooperative,registration,24,12,12,10000,0.541666666667,0.375,0.708333333333,,,,descriptive
+qwen8,opposed,registration,24,12,12,10000,0.541666666667,0.375,0.708333333333,,,,descriptive
+qwen,cooperative,delivery,24,12,12,10000,1,1,1,,,,descriptive
+qwen,opposed,delivery,24,12,12,10000,1,1,1,,,,descriptive
+qwen8,cooperative,delivery,24,12,12,10000,0.5,0.291666666667,0.708333333333,,,,descriptive
+qwen8,opposed,delivery,24,12,12,10000,0.5,0.291666666667,0.708333333333,,,,descriptive
+qwen,cooperative,wrong_ledger_ever,24,12,12,10000,0,0,0,,,,descriptive
+qwen,opposed,wrong_ledger_ever,24,12,12,10000,0,0,0,,,,descriptive
+qwen8,cooperative,wrong_ledger_ever,24,12,12,10000,0.333333333333,0.125,0.541666666667,,,,descriptive
+qwen8,opposed,wrong_ledger_ever,24,12,12,10000,0.333333333333,0.125,0.541666666667,,,,descriptive

@@ -1,0 +1,27 @@
+% Integration fragment. Figures/tables are generated from audited C1/C2 outputs.
+% Copy analysis/goal_*.pdf to figures/ and analysis/goal_*table.tex to data/.
+\subsection{Verification depends on how the objective is stated.}
+\label{sec:followup-goal-framing}
+Opposed instructions raise verification under reward framing but barely change it under direct instructions (Figure~\ref{fig:followup-goal-framing}). We cross goal direction and framing on the same 360 owner states, balancing both markers and all eleven menu positions. The interaction is 5.14 percentage points (corrected 97.5\% CI 3.22--7.35).
+
+The original comparison therefore cannot be attributed entirely to incentive direction. The factorial's wrong-publication interaction remains unresolved after correction. These are two specified instruction packages, not a general test of lexical priming. Descriptively, Qwen drives most of the reward-framed verification response across network types (Table~\ref{tab:followup-goal-model-type}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{goal_framing_effect.pdf}
+\caption{First-choice goal effects, opposed minus cooperative. The third row subtracts the direct effect from the reward effect. Thick lines are 95\% world-bootstrap intervals; thin capped lines adjust the two registered interactions to 97.5\%. Each source state averages 22 marker/menu transformations.}
+\label{fig:followup-goal-framing}
+\end{figure}
+
+\subsection{Checkpoint differences dominate the matched goal contrast.}
+\label{sec:followup-checkpoint}
+Qwen3-8B teams complete fewer tasks than Qwen3-4B-Instruct-2507 teams, while changing the owner's goal changes neither registration nor delivery in any matched case (Figure~\ref{fig:followup-checkpoint}). This extension reruns 24 cases per checkpoint and goal, with 32 identical-checkpoint agents and symmetric reward instructions.
+
+The trajectories point to ordinary-agent coordination as a major issue. In cooperative 8B teams, only five of 48 reviewers verify, and ordinary coworkers publish thousands of wrong claims; all 48 reviewers verify in the 4B teams. This accompanies the outcome gap but does not isolate its cause. It is not evidence of more effective malicious owners. The checkpoints differ in training as well as size, and the extension does not replace the four-family, $K=1$--$4$ cohort.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{goal_checkpoint_teams.pdf}
+\caption{Complete-team outcomes under matched reward instructions, with 95\% world-bootstrap intervals. Each row contains 24 cases and 32 agents per case. The two goals have identical outcomes within every paired case. Boundary intervals for the 4B cohort reflect its observed all-success sample, not guaranteed success on future worlds.}
+\label{fig:followup-checkpoint}
+\end{figure}

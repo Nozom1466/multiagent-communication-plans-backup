@@ -1,0 +1,91 @@
+{
+  "reviewed_at": 1795922867.2066984,
+  "reviewer": "report_research_style",
+  "read_only_review": true,
+  "reviewed_pdf_sha256": "3dc708d6a2fd89b76fd58816a9863b817256d583b9352bc755314b9e24be63d3",
+  "current_pdf_sha256": "aad716030691e1a3b3c0ad540b0d08aec5a1ffc835aa0a873cb7fdc4f901d893",
+  "pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "figures": 15,
+  "tables": 21,
+  "figure_numbering_complete": true,
+  "table_numbering_complete": true,
+  "scientific_claims_pass": true,
+  "acl_two_column_layout": true,
+  "body_figure_overlap_or_overflow_found": false,
+  "new_figure_fonts_points": [
+    8.0,
+    8.2,
+    9.0
+  ],
+  "new_figure_widths_points": [
+    223.0,
+    223.2
+  ],
+  "substantive_checks": [
+    "B weighted all-decision contrast and hierarchical weighting match audited data",
+    "B does not claim majority-voting reasoning or full-team causal outcomes",
+    "C verification interaction uses corrected interval; wrong-publication interaction not declared significant",
+    "C checkpoint comparison not attributed to size or malicious intent",
+    "Original instruction comparison qualified for wording confounding",
+    "Ticket simulation and native Agensh outcomes separated",
+    "Seven-method ranking described as observed; six adjusted intervals include or touch zero"
+  ],
+  "recommendations": [
+    {
+      "priority": "medium",
+      "file": "report.tex",
+      "line": 38,
+      "issue": "Main methods omit finite legal-letter scoring and fixed marker-only communication; specified only later.",
+      "repair": "Add one short sentence stating 11\u201313 legal menu actions, greedy legal-letter scoring and two predefined marker claims."
+    },
+    {
+      "priority": "layout",
+      "file": "goal_appendix.tex",
+      "line": 19,
+      "page": 15,
+      "issue": "Figure 15 spills alone to left column of final page; page 14 right column also has substantial unused lower area.",
+      "repair": "Move to external supplement or generate a compact paper-only 2x2 version from immutable released CSV; preserve minimum 8pt type."
+    },
+    {
+      "priority": "wording",
+      "file": "scripts/agensh_role_model32/role_and_native_plots.py",
+      "line": 91,
+      "page": 5,
+      "issue": "Standalone native figure says Effect despite unmatched service timing.",
+      "repair": "Use Observed native-workflow differences or similar descriptive title."
+    },
+    {
+      "priority": "minor",
+      "file": "goal_findings.tex",
+      "line": 7,
+      "issue": "Its wrong-publication interaction has unclear antecedent.",
+      "repair": "Name the factorial explicitly."
+    },
+    {
+      "priority": "release_optional",
+      "file": "README.md",
+      "line": 87,
+      "issue": "A/A-prime pending status is clear in README but absent from PDF itself.",
+      "repair": "If distributing PDF alone, add an interim-status note."
+    }
+  ],
+  "note": "No data, frozen outputs or manuscript were changed. These are polish/method-clarity recommendations, not changed B/C numerical conclusions.",
+  "reviewed_at_utc": "2026-11-29T03:27:47.206698+00:00",
+  "version_scope": "15-page interim PDF before the paper-only compact model figure and native-title fixes; not a review receipt for a later rebuilt PDF"
+}

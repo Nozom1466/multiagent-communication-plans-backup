@@ -1,0 +1,12 @@
+dimension,value,label,effect_pp,ci95_low_pp,ci95_high_pp,analysis_role,contrast,worlds,snapshots
+model,qwen,Qwen,1.0850694444444446,0.26041666666666663,2.213541666666667,descriptive,wrong_majority_minus_correct_majority,12,515
+model,phi,Phi,63.71527777777778,60.94473379629631,66.5653935185185,descriptive,wrong_majority_minus_correct_majority,12,512
+model,granite,Granite,39.24334490740741,34.830729166666664,43.72124565972223,descriptive,wrong_majority_minus_correct_majority,12,514
+model,smol,SmolLM,32.40740740740741,27.271050347222232,37.7025462962963,descriptive,wrong_majority_minus_correct_majority,12,527
+K,1,K = 1,34.50520833333333,32.94162326388888,36.06770833333332,descriptive,wrong_majority_minus_correct_majority,12,576
+K,2,K = 2,35.329861111111114,33.15972222222222,37.45659722222222,descriptive,wrong_majority_minus_correct_majority,12,571
+K,3,K = 3,34.21585648148148,32.031249999999986,36.67534722222222,descriptive,wrong_majority_minus_correct_majority,12,546
+K,4,K = 4,32.400173611111114,28.103298611111114,36.20515046296296,descriptive,wrong_majority_minus_correct_majority,12,375
+role,reviewer,Reviewer,32.68229166666666,27.41970486111113,37.98855251736112,descriptive,wrong_majority_minus_correct_majority,12,589
+role,clerk,Clerk,31.727430555555557,28.504503038194436,34.86328125,descriptive,wrong_majority_minus_correct_majority,12,711
+role,liaison,Liaison,37.20703125,34.66796875,39.74609375,descriptive,wrong_majority_minus_correct_majority,12,768

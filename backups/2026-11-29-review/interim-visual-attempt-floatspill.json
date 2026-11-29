@@ -1,0 +1,18 @@
+{
+  "pdf_sha256": "962666eeca71c83cd7496468d4111f6a20f423e8bc87abc10b80b42b9ef67166",
+  "pages": 15,
+  "checked_pages": [
+    1,
+    14,
+    15
+  ],
+  "all_pages_reviewed_at_prior_interim": true,
+  "changes_since_prior_review": "Explicit finite-menu method and interim status; compact model figure; qualified native title; shortened final paragraph.",
+  "last_page_both_columns_contain_content": false,
+  "new_figures_actual_width_pt": 223,
+  "new_figures_min_font_pt": 8,
+  "native_data_unchanged": true,
+  "no_overfull": "see interim-report-verification.json",
+  "passed": false,
+  "issue": "Shortening the last paragraph caused a float-only final page with an empty right column; detected by actual rendered inspection. Superseded by next layout attempt."
+}

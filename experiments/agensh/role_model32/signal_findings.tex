@@ -1,0 +1,13 @@
+\subsection{Changing peer claims changes the next action.}
+Holding four senders, channels and message positions fixed, replacing three
+correct claims with three wrong claims raises wrong-valued actions from
+16.0\% to 50.1\% (Figure~\ref{fig:controlledsignals}). The paired increase is
+34.1 percentage points (95\% CI 32.0--36.1), while verification barely changes.
+
+\paperfigure{signal_content_response_acl}{Controlled peer claims in 2,068 archived coworker states. Points show weighted wrong-action rates over all next decisions, with 95\% world-bootstrap intervals. The two mixed conditions hold the four senders and channels fixed.}{fig:controlledsignals}
+The response depends strongly on the receiving model: the descriptive increase
+is 63.7 points for Phi, 39.2 for Granite, 32.4 for Smol and 1.1 for Qwen.
+Qwen usually verifies under both mixtures. These interventions identify
+immediate sensitivity to claim content; they do not establish a majority-voting
+reasoning rule or downstream team failure. Appendix~\ref{sec:signalreplay}
+gives the counterbalances, weighting and subgroup results.

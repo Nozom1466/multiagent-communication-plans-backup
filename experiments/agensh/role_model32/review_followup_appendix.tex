@@ -1,0 +1,41 @@
+\section{Controlled peer-signal replay}\label{sec:signalreplay}
+We select unverified first-decision states from the 360 cooperative baseline
+episodes, retaining the original 32-seat networks, four model families and
+$K=1$--$4$. A fixed hash rank selects up to four non-owner states per
+world, $K$, model and role (reviewer, clerk or liaison), without consulting
+decisions or outcomes. This yields 2,068 states in 560 supported strata;
+16 possible strata are absent, all at $K=4$.
+
+Each state is evaluated under six signal conditions and four counterbalances,
+giving 49,632 decisions. Four distinct non-owner senders occupy fixed ordered
+slots, split between group chat and the public board within each route's
+visibility cap. Marker names, paired value positions within each tool,
+minority slots and sender-route assignments are balanced marginally across
+the four variants. This does not uniformly permute all action letters or
+cross every nuisance-factor interaction. The original state prefix is
+retained, including a nonempty registry in eight states. Injected records
+satisfy the visibility format; we do not assert reachability at the archived
+source tick. Replay ends after the receiver's next choice.
+
+\paragraph{Weighting and uncertainty.}
+We average the four variants within each state, then states within each
+supported world--$K$--model--role stratum. Available roles, model families,
+$K$ values and finally the twelve worlds receive equal weight at each
+successive level. The reported 16.0\% and 50.1\% are thus weighted rates,
+not pooled fractions. The single confirmatory outcome is a wrong-valued
+action per all decisions; its contrast is wrong-majority minus
+correct-majority in the same state. We resample paired world blocks
+10,000 times (seed 20261128) for percentile 95\% intervals.
+Other outcomes and subgroup results are descriptive. Wrong-vote rates use
+reviewer decisions only. The $K$ panels describe source-network strata;
+colleagues' model identities are not shown to the receiver.
+
+\paperfigure{signal_content_subgroups_acl}{Paired claim-content effects by receiver model, source-network composition and role. Points and 95\% world-bootstrap intervals are descriptive subgroup estimates on a common scale. These are not randomized comparisons of model identities or diversity.}{fig:signalsubgroups}
+
+All 49,632 manipulated requests passed independent reconstruction of the
+native prompt, action mapping and recorded choice. Thirty-two original
+requests reproduced their full inference records exactly. Independent
+calculation from the released decision CSV reproduced all 40 reported
+contrasts and intervals. Calibration results are excluded from the findings.
+There are 46,442 distinct native inputs among these requests; neither those
+inputs nor repeated variants are treated as independent experimental units.

@@ -1,0 +1,48 @@
+{
+  "created": 1795923032.2131596,
+  "paper_only": true,
+  "writes_frozen_experiment_output": false,
+  "source": "experiments/agensh/role_model32/data/goal_framing_models.csv",
+  "source_sha256": "115af45fc78803cd941497e23055f4b0a08e6f5c8c2fcd750c8ceb74e64f2223",
+  "renderer": "scripts/agensh_role_model32/followup_figures.py",
+  "renderer_sha256": "c01d8d1ee650fd8a2bcea5ed10aa507fe431eea289fc835a16ce28866769283c",
+  "plotted_rows": 32,
+  "source_pairs_per_model": 90,
+  "condition_mapping": {
+    "D+": {
+      "framing": "direct",
+      "goal": "cooperative"
+    },
+    "D\u2212": {
+      "framing": "direct",
+      "goal": "opposed"
+    },
+    "R+": {
+      "framing": "reward",
+      "goal": "cooperative"
+    },
+    "R\u2212": {
+      "framing": "reward",
+      "goal": "opposed"
+    }
+  },
+  "metric_mapping": {
+    "Verify": "verify",
+    "Wrong publication": "wrong_publication"
+  },
+  "plot_width_points": 223,
+  "plot_height_points": 218,
+  "shared_y_limits": [
+    0,
+    100
+  ],
+  "font_sizes_points": [
+    8,
+    9
+  ],
+  "artifacts": {
+    "experiments/agensh/role_model32/figures/goal_framing_models_compact.pdf": "2d1782af088309821e6777dfb488b2626c2e94726d24c3d0789e0aad724233fe",
+    "experiments/agensh/role_model32/figures/goal_framing_models_compact.png": "c4276e6bd8ab71d8aefd4c0f03ad63b37e8d9556529e29f0e72308bef738ed33",
+    "experiments/agensh/role_model32/figures/goal_framing_models_compact.csv": "deeb6a1d6485f02af2417f38ab04c9d3792a1816a0361199223662710124a19c"
+  }
+}

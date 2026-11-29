@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "pdf_sha256": "275d2e56f85f0e3e7c763d25244e6f721d4c6e5267935b9d5eb4eb0765d90aec",
+  "pages": 15,
+  "all_pages_reviewed_at_prior_interim": true,
+  "rechecked_changed_pages": [
+    1,
+    14,
+    15
+  ],
+  "last_page_both_columns_contain_content": true,
+  "final_paragraph_unsplit": true,
+  "new_figures_actual_width_pt": 223,
+  "new_figures_min_font_pt": 8,
+  "native_data_unchanged": true,
+  "note": "Actual rendered first/last-page inspection after compact2x2 figure and unbreakable final paragraph; earlier float spill attempt retained separately.",
+  "rendered_pdf_sha256": "80801f28bd3ade225ed7c0cb320536da45bb953b4851172c846c375c337bb4b2",
+  "unchanged_compilation_inputs_sha256": "3ab0dd52027d1ac2778122e574f41815b3a0954b4049164eac7c22a6bc24118b",
+  "last_rebuild_changes": "Embedded review-response status only; byte-identical Overleaf sources and figures, refreshed PDF creation metadata."
+}

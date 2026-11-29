@@ -16,7 +16,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "experiments/agensh/role_model32"
 SUPPLEMENT = "acl_report_source_and_data.zip"
-TITLE = "How a Conflicting Goal Changes Behavior in 32-Agent Teams"
+MANUSCRIPT_TABLES = "acl_report_manuscript_and_tables.zip"
+TITLE = "Goal Conflict and Information Flow in 32-Agent Teams"
 OVERLEAF = "Goal Conflict in 32-Agent Teams - ACL Report.zip"
 LEGACY_OVERLEAF = "When One Agent Wants the Team to Fail - ACL Report.zip"
 ARCHIVE_TABLES = {
@@ -26,6 +27,24 @@ ARCHIVE_TABLES = {
                   "first_action_after_denial", "trace_index"),
     "defense_compare32": ("episodes", "paired_effects", "goal_interactions", "reviewers", "paired_latency",
                           "first_action_after_denial", "trace_index", "actor_behavior", "summary"),
+}
+FOLLOWUP = {
+    "signal_replay32": {
+        "out": "signal_replay32_20261128",
+        "protocol": ("PROTOCOL.md", "manifest.json", "RESULTS.md"),
+        "audit": ("freeze.json", "calibration_audit.json", "formal_audit.json", "accounting.json"),
+        "analysis": ("summary.json", "independent_statistics.json", "source_inventory.csv", "decisions.csv",
+                     "snapshot_conditions.csv", "subgroup_conditions.csv", "world_estimates.csv", "acl_figure_manifest.json"),
+    },
+    "goal_wording32": {
+        "out": "goal_wording32",
+        "protocol": ("PROTOCOL.md", "manifest.json", "QWEN8.json"),
+        "audit": ("freeze.json", "models_audit.json", "calibration_audit.json", "pilot_audit.json", "formal_audit.json", "accounting.json"),
+        "analysis": ("summary.json", "independent_statistics.json", "c1_decisions.csv", "c1_source_means.csv",
+                     "c1_conditions.csv", "c1_effects.csv", "c1_recipients.csv", "c1_marker_menu_sensitivity.csv",
+                     "c1_selected_letters.csv", "c2_episodes.csv", "c2_actors.csv", "c2_conditions.csv",
+                     "c2_effects.csv", "c2_role_behavior.csv", "c2_publication_latency.csv"),
+    },
 }
 
 
@@ -72,6 +91,16 @@ def dataset_sources():
         for name in tables:
             member = f"archive_tables/{study}/{name}.csv"
             paths[member] = ROOT / f"results/agensh/{study}/analysis/{name}.csv"
+    for study, spec in FOLLOWUP.items():
+        for name in spec["protocol"]:
+            paths[f"dataset/{study}/{name}"] = ROOT / f"experiments/agensh/{study}/{name}"
+        for name in spec["audit"]:
+            paths[f"dataset/{study}/{name}"] = ROOT / f"results/agensh/{spec['out']}/{name}"
+        for name in spec["analysis"]:
+            paths[f"archive_tables/{study}/{name}"] = ROOT / f"results/agensh/{spec['out']}/analysis/{name}"
+    for name in ("audit.json", "claims.csv", "episodes.csv", "reviewers.csv", "transitions.csv", "trace_index.csv", "native_outcomes.csv"):
+        paths[f"archive_tables/review_audit/{name}"] = ROOT / "results/agensh/review_followup/existing_audit" / name
+    paths["review/CLAUDE_REVIEW_RESPONSE.md"] = ROOT / "docs/CLAUDE_REVIEW_RESPONSE.md"
 
     files = {member: path.read_bytes() for member, path in paths.items() if path.is_file()}
     missing = set(paths) - set(files)
@@ -177,6 +206,8 @@ def main():
     # whereas registered protocols move beneath dataset/ in that archive.
     readme = supplement["README.md"].decode("utf-8")
     readme = readme.replace("../defense_compare32/", "dataset/defense_compare32/")
+    for study in FOLLOWUP:
+        readme = readme.replace(f"../{study}/", f"dataset/{study}/")
     readme = readme.replace("../../../backups/", "https://github.com/Nozom1466/multiagent-communication-plans-backup/tree/main/backups/")
     supplement["README.md"] = readme.encode("utf-8")
     for path in Path(__file__).resolve().parent.glob("*.py"):
@@ -186,14 +217,37 @@ def main():
     for path in (ROOT / "scripts/agensh_defense_compare32").iterdir():
         if path.suffix in {".py", ".sh"}:
             supplement["analysis/defense_compare32/" + path.name] = path.read_bytes()
+    for study in (*FOLLOWUP, "review_followup"):
+        for path in (ROOT / "scripts" / ("agensh_" + study)).rglob("*"):
+            if path.suffix in {".py", ".sh", ".mjs"}:
+                relative = path.relative_to(ROOT / "scripts" / ("agensh_" + study))
+                supplement[f"analysis/{study}/{relative.as_posix()}"] = path.read_bytes()
     supplement["report.pdf"] = pdf
     checksum_lines = [hashlib.sha256(data).hexdigest() + "  " + name + "\n"
                       for name, data in sorted(supplement.items())]
     supplement["SHA256SUMS.txt"] = "".join(checksum_lines).encode("utf-8")
+    # A compact attachment fits the Page file limit; the full supplement and
+    # complete raw archives remain available in GitHub without dropping data.
+    omitted = {"archive_tables/signal_replay32/decisions.csv", "archive_tables/goal_wording32/c1_decisions.csv"}
+    compact = {name: data for name, data in supplement.items() if name not in omitted | {"SHA256SUMS.txt"}}
+    compact["FILE_SCOPE.md"] = (
+        "# Manuscript and aggregate tables\n\n"
+        "This package compiles the complete paper offline and includes its analysis programs, "
+        "protocols, audits and aggregate tables. To fit the attachment limit it omits two "
+        "per-decision CSVs from the otherwise complete source supplement:\n\n"
+        + "".join("- `" + name + "`\n" for name in sorted(omitted))
+        + "\nBoth CSVs remain in `acl_report_source_and_data.zip` in the GitHub report directory "
+        "and in raw-result volumes 10 and 11. Raw prompts, choices and full team trajectories "
+        "are preserved in those separately verified Git LFS archives.\n\n"
+        "Repository: https://github.com/Nozom1466/multiagent-communication-plans-backup\n"
+    ).encode("utf-8")
+    compact["SHA256SUMS.txt"] = "".join(hashlib.sha256(data).hexdigest() + "  " + name + "\n"
+                                        for name, data in sorted(compact.items())).encode("utf-8")
     package = zip_bytes(lean)
     artifacts = {
         "report.pdf": pdf,
         SUPPLEMENT: zip_bytes(supplement),
+        MANUSCRIPT_TABLES: zip_bytes(compact),
         OVERLEAF: package,
         LEGACY_OVERLEAF: package,
         "Open-in-Overleaf.html": import_page(package, figures, tables),

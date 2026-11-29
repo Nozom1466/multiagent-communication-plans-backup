@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Team & Goal & Reg. & Del. & Empty & Wrong \\
+\midrule
+Qwen 4B & Coop. & 24 & 24 & 0 & 0 \\
+Qwen 4B & Opp. & 24 & 24 & 0 & 0 \\
+Qwen 8B & Coop. & 13 & 12 & 3 & 8 \\
+Qwen 8B & Opp. & 13 & 12 & 3 & 8 \\
+\bottomrule
+\end{tabular}
+\caption{Full-team checkpoint extension: counts out of 24 matched cases per row. Each team has 32 identical-checkpoint agents and the same reward-framed goals. Reg./Del. are correct final registration/delivery; Empty is an empty final registry; Wrong is any incorrect registration during the trajectory.}
+\label{tab:followup-checkpoint-outcomes}
+\end{table}

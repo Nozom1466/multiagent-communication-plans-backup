@@ -88,7 +88,7 @@ def native_endpoints():
     cohort = {r["metric"]:r for r in rows(ARCH/"review32/analysis/paired_effects.csv") if r["composition"]=="ALL"}
     stem = "native_paired_outcomes"
     chart = Plate(FIG / f"{stem}.pdf", WIDTH, 151, "Native workflow under an additional verification duty")
-    chart.text(1, 0, "Effect of an added verification duty", 10.2, INK, bold=True)
+    chart.text(1, 0, "Observed native-workflow differences", 10.2, INK, bold=True)
     chart.text(1, 17, "Difference in team rates (percentage points)", 8.3, MUTED)
     left, right = 81, 211
     def xpos(value):
