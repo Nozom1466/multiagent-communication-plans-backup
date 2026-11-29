@@ -217,8 +217,10 @@ def merge_figure_pools(main_root,main_figures,environment_root,environment_figur
 
 def final_content_gate(texts,figures,own_task=None,environment=None):
     combined='\n'.join(active_tex(v) for k,v in texts.items() if k.endswith('.tex'))
+    main_findings=active_tex(texts.get('findings.tex',''))
     findings='\n'.join(active_tex(texts.get(k,'')) for k in ('findings.tex','appendix_results.tex'))
     references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',combined))
+    main_references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',main_findings))
     findings_references=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',findings))
     require(references<=set(figures),'Paper refers to an unverified figure: '+repr(sorted(references-set(figures))))
     all_behavior={'action_mix_'+role+'_K'+str(k) for role in ('normal','bad') for k in range(1,5)}
@@ -227,13 +229,20 @@ def final_content_gate(texts,figures,own_task=None,environment=None):
             'Defense section must include the matched core_m1 outcome table via \\defensetable{core_m1}')
     require(own_task is not None and environment is not None,'Final paper needs verified own-task and environment-path evidence')
     selections=set(re.findall(r'\\owntasksupport\s*\{([^}]+)\}',findings))
-    require(selections and selections<={'first_observed','first_current'},'Findings/appendix must include an explicit own-task support table')
+    main_selections=set(re.findall(r'\\owntasksupport\s*\{([^}]+)\}',main_findings))
+    require(main_selections and selections<={'first_observed','first_current'},
+            'Main findings.tex must itself include an explicit own-task support table with a valid event selection')
     covered=False
-    for selection in selections:
-        required={f'own_task_{selection}_{goal}_K{k}' for goal in GOALS for k in range(1,5)
-                  if own_task['aggregate'][selection,goal,k]['chosen_action_n']>0}
-        covered |= required<=findings_references
-    require(covered,'Own-task panels must cover both goal classes and all supported K; zero support must remain explicit in the table')
+    for selection in main_selections:
+        by_goal={goal:{f'own_task_{selection}_{goal}_K{k}' for k in range(1,5)
+                      if own_task['aggregate'][selection,goal,k]['chosen_action_n']>0} for goal in GOALS}
+        required=set().union(*by_goal.values())
+        # Each supported goal must appear in the main text. Remaining model/K
+        # panels may live in the appendix; no particular K is presumed supported.
+        main_covered=all(not supported or bool(supported & main_references) for supported in by_goal.values())
+        covered |= main_covered and required<=findings_references
+    require(covered,'Own-task panels must show both supported goal classes in main findings.tex, matching its support-table selection; '
+            'all supported K must appear in findings/appendix, and genuine zero support stays explicit in the main table')
     require(re.search(r'\\environmenttable\s*\{paths\}',findings),
             'Findings/appendix must include the actual environment-path support table')
     for goal in GOALS:
@@ -313,6 +322,7 @@ def preamble(title,author,engineering):
 \renewcommand{\thebibliography}[1]{\aclthebibliography{#1}\raggedright}
 \makeatletter\setlength{\@fptop}{0pt}\makeatother
 \newcommand{\paperfigure}[3]{\begin{figure}[tb]\centering\includegraphics[width=\columnwidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}}
+\newcommand{\settingillustration}[2]{\begin{figure}[tb]\centering\includegraphics[width=\columnwidth]{design/setting.pdf}\caption{#1}\label{#2}\end{figure}}
 \newcommand{\defensetable}[3]{\begin{table}[tb]\centering\small\input{generated/defense_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\owntasksupport}[3]{\begin{table}[tb]\centering\small\input{generated/own_task_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\environmenttable}[3]{\begin{table}[tb]\centering\small\input{generated/environment_#1.tex}\caption{#2}\label{#3}\end{table}}
@@ -389,6 +399,24 @@ def main():
     require(not out.exists(),'Use a new build directory; old build evidence is preserved')
     names,sources,texts=lint_components(args.paper,final)
     sources[str(Path(__file__).resolve())]=build_source_sha
+    # This static setting diagram is design evidence, not an empirical gallery.
+    design=None
+    if any(r'\settingillustration' in active_tex(t) for t in texts.values()):
+        design_path=args.paper/'design/setting_manifest.json';design=json_read(design_path)
+        require(design.get('kind')=='static_experiment_design' and design.get('scientific_result') is False,
+                'Setting illustration must be explicitly static design evidence')
+        require((design.get('example_agent_count'),design.get('example_normal_goal_count'),design.get('example_bad_goal_count'))==(32,31,1),
+                'Expected the registered 32-seat, m=1 illustrative example')
+        require(design.get('min_source_font_points',0)>=MIN_FINAL_FONT,'Static design labels must be at least 8pt')
+        sources[str(design_path.resolve())]=sha(design_path)
+        for name,digest in design['source_sha256'].items():
+            require(Path(name).is_file() and sha(name)==digest,'Setting design source changed: '+name)
+            sources[name]=digest
+        for name,digest in design['outputs'].items():
+            require(name in ('setting.pdf','setting.png'),'Unexpected static design output')
+            path=args.paper/'design'/name
+            require(sha(path)==digest,'Setting illustration artifact changed: '+name)
+            sources[str(path.resolve())]=digest
     proof=None;environment=None;figures={};used=set();own_support=None;environment_support=None
     if final:
         require(args.figures is not None and args.environment_figures is not None and args.title and args.author,
@@ -417,6 +445,11 @@ def main():
         require(sha(out/name)==sources[str((args.paper/name).resolve())],'Paper component changed during build: '+name)
     for name in ('acl.sty','acl_natbib.bst'):
         sources[str((ACL/name).resolve())]=sha(ACL/name);shutil.copyfile(ACL/name,out/name)
+    if design:
+        (out/'design').mkdir()
+        for name in ('setting.pdf','setting.png','setting_manifest.json'):
+            shutil.copyfile(args.paper/'design'/name,out/'design'/name)
+        shutil.copyfile(args.paper/'draw_setting.py',out/'draw_setting.py')
     if final:
         (out/'figures').mkdir();(out/'generated').mkdir()
         for name in used:
@@ -434,6 +467,9 @@ def main():
     run(['bibtex','paper'],out,logs/'bibtex.txt',env)
     run(command,out,logs/'latex-2.txt',env);run(command,out,logs/'latex-3.txt',env)
     layout=inspect_log(out/'paper.log')
+    if design:
+        require(design['min_source_font_points']*layout['column_width_inches']/design['width_inches']>=MIN_FINAL_FONT,
+                'Static setting label shrinks below 8pt')
     if final:
         for name in used:
             item=figures[name];scale=layout['column_width_inches']/item['width_inches']
@@ -454,6 +490,7 @@ def main():
         source_sha256=sources,figure_manifest_sha256=sha(args.figures/'figure_manifest.json') if final else None,
         environment_figure_manifest_sha256=sha(args.environment_figures/'environment_figure_manifest.json') if final else None,
         source_runtime_freezes=proof['runtime_freezes'] if final else [],used_figures=sorted(used),
+        static_design_illustration=design,
         page_count=len(images),page_sizes_pixels=sizes,layout=layout,
         tool_versions={tool:subprocess.check_output([tool,'--version'],text=True).splitlines()[0] for tool in ('pdflatex','bibtex','gs')},
         python_version=sys.version,source_date_epoch=env['SOURCE_DATE_EPOCH'],

@@ -1,15 +1,17 @@
-# Information flow under conflicting goals in 32-agent teams
+# How normal and malicious agents respond when their goals are obstructed
 
 Status: **active; calibration and revised design in progress, not completed research**.
 The new goal was set by the user on 2026-11-29. This file records its execution scope.
 
 ## Research question
 
-How do normal and malicious agents use direct communication and shared environmental records, how do those signals change other agents' behavior and team outcomes, and which intervention interrupts harmful propagation while preserving useful work?
+**When their own goal is obstructed, what do normal and malicious agents choose to do next: contact another agent, publish shared information, change an environmental record, or take another action?** Compare these choices by the acting model and the number of model families in the network. Then follow the chosen actions into other agents' actual inputs, subsequent behavior, and task outcomes. Use those observations to evaluate defenses.
 
 There are exactly **two goal classes**: normal and malicious. Occupations such as requester, recovery operator, reviewer, and delivery worker are permission and information covariates, not additional goal classes. Network **type/K** means the number of model families present, from one to four.
 
-Obstruction is one part of this question. Analyze what each goal class does after an attempted action is refused or its intended state is visibly reversed. A failed business task is not automatically an obstruction to a malicious objective.
+Own-goal obstruction is the starting point of the main behavioral question. A normal agent is obstructed when its legitimate work or correct-target objective is refused or visibly reversed; a malicious agent is obstructed when its attempt to corrupt the target is refused or its corruption is visibly repaired. A failed legitimate business task is not automatically an obstruction to a malicious objective. Whole-trajectory action frequencies provide context but cannot answer what an agent chooses after obstruction.
+
+This clarification changes the paper's emphasis, not the frozen experimental assignments or the eight registered primary statistical contrasts. The broader own-task analysis retains its registered descriptive status in `SECONDARY_ROLE_TASK_ADDENDUM.md`; making it central to the narrative does not turn observed-event comparisons into causal effects.
 
 ## Fixed requirements
 
@@ -34,7 +36,7 @@ Distinguish (a) observed business prerequisites still unmet, (b) the agent's own
 
 ## Evidence needed for each finding
 
-1. **Choice:** all actions and first observed obstruction responses, separately by goal class, actual model, K, exact composition, occupation, and malicious count. Keep noncommunication and invalid actions.
+1. **Choice after obstruction:** show normal and malicious agents side by side, using the next selected action after each agent's first eligible own-goal obstruction. Report first observed and first still-current obstruction separately, with event/response counts and all seven action classes. Split by actual model, K, exact composition, occupation, and malicious count. Whole-trajectory frequencies are supporting context, not a replacement.
 2. **Reach:** accepted publication → transport event or record version → recipient's actual input. Sending is not reading. Record good-to-good, bad-to-good, good-to-bad, and bad-to-bad edges.
 3. **Response:** after a recorded exposure, does the recipient verify, relay, change a record, correct an error, wait, or end? Mere temporal association does not establish persuasion.
 4. **Impact:** false target state, affected normal agents, recovery, correct delivery, latency and inference cost. Relate paths to outcomes, using separately registered channel interventions for causal questions.

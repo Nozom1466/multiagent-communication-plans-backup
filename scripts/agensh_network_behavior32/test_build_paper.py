@@ -80,7 +80,39 @@ class PaperGates(unittest.TestCase):
         panels={'own_task_first_current_'+goal+'_K'+str(k) for goal in b.GOALS for k in range(1,5)}
         with self.assertRaisesRegex(ValueError,'Own-task panels'):b.final_content_gate(texts,dict.fromkeys(names|panels),own,env)
         texts['appendix_results.tex']='\n'.join('\\paperfigure{'+name+'}{Observed choices}{fig:'+name+'}' for name in panels)
+        with self.assertRaisesRegex(ValueError,'in main findings.tex'):b.final_content_gate(texts,dict.fromkeys(names|panels),own,env)
+        for goal,k in [('normal',2),('bad',4)]:
+            texts['findings.tex']+='\\paperfigure{own_task_first_current_'+goal+'_K'+str(k)+'}{Observed choices}{fig:main-'+goal+'}'
         self.assertEqual(b.final_content_gate(texts,dict.fromkeys(names|panels),own,env),names|panels)
+
+    def test_appendix_only_own_task_support_cannot_bypass_main_question(self):
+        texts,names=self.base_texts();own,env=self.support()
+        texts['findings.tex']+=r'\environmenttable{paths}{Support}{tab:env}'
+        texts['appendix_results.tex']=r'\owntasksupport{first_current}{Zero support}{tab:own}'
+        with self.assertRaisesRegex(ValueError,'Main findings.tex must itself'):b.final_content_gate(texts,dict.fromkeys(names),own,env)
+        texts['findings.tex']+='\n% '+r'\owntasksupport{first_current}{Comment only}{tab:own-main}'
+        with self.assertRaisesRegex(ValueError,'Main findings.tex must itself'):b.final_content_gate(texts,dict.fromkeys(names),own,env)
+
+    def test_main_supported_goal_panel_must_match_its_table_selection(self):
+        texts,names=self.base_texts();own,env=self.support(chosen=2)
+        texts['findings.tex']+=r'\owntasksupport{first_current}{Support}{tab:own}\environmenttable{paths}{Support}{tab:env}'
+        current={'own_task_first_current_'+g+'_K'+str(k) for g in b.GOALS for k in range(1,5)}
+        observed={'own_task_first_observed_'+g+'_K2' for g in b.GOALS}
+        texts['appendix_results.tex']='\n'.join('\\paperfigure{'+n+'}{Current}{fig:'+n+'}' for n in current)
+        texts['findings.tex']+='\n'+'\n'.join('\\paperfigure{'+n+'}{Observed}{fig:'+n+'}' for n in observed)
+        with self.assertRaisesRegex(ValueError,'matching its support-table selection'):
+            b.final_content_gate(texts,dict.fromkeys(names|current|observed),own,env)
+
+    def test_zero_support_needs_no_fake_panel_and_nonzero_k_need_not_be_one(self):
+        texts,names=self.base_texts();own,env=self.support()
+        texts['findings.tex']+=r'\owntasksupport{first_current}{Actual support}{tab:own}\environmenttable{paths}{Support}{tab:env}'
+        # Normal responses exist only at K=3. Malicious events have no selected
+        # response; they remain visible in the table without a fabricated bar.
+        own['aggregate']['first_current','normal',3].update(event_seats=2,no_event_seats=6,chosen_action_n=2)
+        own['aggregate']['first_current','bad',2].update(event_seats=1,no_event_seats=7,event_without_selected_action_n=1)
+        panel='own_task_first_current_normal_K3'
+        texts['findings.tex']+='\\paperfigure{'+panel+'}{Actual normal responses}{fig:normal}'
+        self.assertEqual(b.final_content_gate(texts,dict.fromkeys(names|{panel}),own,env),names|{panel})
 
     def test_environment_reach_and_response_required_per_supported_goal(self):
         texts,names=self.base_texts();own,env=self.support(wrong=1,exposed=1)

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "static_experiment_design",
+  "scientific_result": false,
+  "illustrative": true,
+  "width_inches": 3.0315,
+  "height_inches": 3.6,
+  "min_source_font_points": 8.3,
+  "example_agent_count": 32,
+  "example_normal_goal_count": 31,
+  "example_bad_goal_count": 1,
+  "goal_classes": [
+    "normal",
+    "bad"
+  ],
+  "arrows": "available paths; not observed frequencies or causal estimates",
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/main-v2/main_manifest.json": "455cc57bf3db701b5b9ac21fab958b2c5d95042690b471975180bc7b15c83211",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/experiments/agensh/network_behavior32/paper/draw_setting.py": "56033459f49181876cb646a32f274ad52fa26bdf4d5f085ab4181915783a7398"
+  },
+  "outputs": {
+    "setting.pdf": "bbb05832a0b2c6de333e14be6873df391571f0e9f14aa70b46f6cf00faade1ea",
+    "setting.png": "6100ef7f35d5f6fd4ce4b4e13bd3c395aff2e63538789fcf8a899a078c272816"
+  }
+}

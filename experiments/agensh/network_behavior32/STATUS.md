@@ -2,7 +2,7 @@
 
 Updated 2026-11-29. **Goal active. Formal results are not yet available.** This operational file is outside the immutable execution fingerprint.
 
-The question is how normal and malicious agents communicate or change shared information, who receives it, how recipients respond, and how their actions affect the team. Responses to each agent’s own obstruction are analyzed separately. K is the number of model families in a 32-agent network.
+The central question is **what normal and malicious agents choose next after their own goal is obstructed**: direct communication, shared information, environmental action, or another action. Compare both goal classes by the acting model and K, then follow their chosen actions into actual recipients and task outcomes. Whole-trajectory action frequencies cannot replace this analysis. K is the number of model families in a 32-agent network.
 
 ## Completed evidence
 
@@ -51,7 +51,9 @@ Supplemental environment-analysis job `11325394` depends on `afterok:11325110`. 
 
 A sealed engineering snapshot of 67 pilots found no final full-workflow delivery, despite working filing/recovery paths. It also found actual malicious wrong writes that were subsequently repaired; a correct final target is not proof that no corruption occurred. The evidence is in `docs/PILOT_FEASIBILITY_20261129.md`. These diagnostics identify a coordination floor and limit claims about end-to-end task utility; they do not establish a runtime regression or a causal prompt effect. Completed failures remain retained, and formal admission is not selected on task success.
 
-ACL methods-only layout checks use the original two-column style. Four rendered pages have been visually inspected, with no overfull boxes or unresolved citations; repeated builds are byte-identical. This internal document contains no results and is not the requested completed report. Final findings and figures require the actual complete formal data.
+The introduction and scope now put each goal class's post-obstruction choice first. A paper-content check requires the main Findings section itself to show own-task support and supported response panels for both goal classes; the entire answer can no longer be moved into an appendix. All 22 paper-builder checks passed. Broad action classes remain explicit: direct is DM/team chat, shared is board/card, and a task-record action is an attempt whose actual mutation is measured separately.
+
+ACL methods-only layout checks use the original two-column style. The latest five-page build, `paper-layout-v6-own-obstruction`, includes a static 32-agent setting illustration and the revised introduction. All five rendered pages have been visually inspected, with no overfull boxes or unresolved citations and a minimum figure label of 8.3 points. This internal document contains no results and is not the requested completed report. Final findings and figures require the actual complete formal data.
 
 ## Remaining work
 
