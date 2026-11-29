@@ -48,6 +48,29 @@ class AccountingTests(unittest.TestCase):
         other=reg(1);other['expected_job_name']='other'
         with self.assertRaisesRegex(ValueError,'Foreign'):parse_allocations(text,[other])
 
+    def test_expanded_pending_array_shares_database_record_without_cost(self):
+        first=dict(zip(FIELDS,line(1,10,0,'PENDING',started=False).split('|')))
+        first['End']='Unknown'
+        second=dict(first,JobID='1_1')
+        registry=reg(1);registry['submitted_tasks']=[0,1]
+        raw='\n'.join('|'.join(r[k] for k in FIELDS) for r in (first,second))
+        rows=parse_allocations(raw,[registry])
+        self.assertEqual(len(rows),2)
+        self.assertEqual(sum(r['allocated_gpu_seconds'] for r in rows),0)
+        self.assertEqual(sum(r['allocated_cpu_seconds'] for r in rows),0)
+        with self.assertRaisesRegex(ValueError,'DBIndex'):parse_allocations(raw+'\n'+raw.splitlines()[0],[registry])
+        with self.assertRaisesRegex(ValueError,'not submitted'):parse_allocations(raw,[reg(1)])
+
+    def test_database_record_reuse_requires_both_unstarted_same_array_tasks(self):
+        pending=dict(zip(FIELDS,line(1,10,0,'PENDING',started=False).split('|')))
+        pending['End']='Unknown'
+        registry=reg(1);registry['submitted_tasks']=[0,1]
+        started=dict(zip(FIELDS,line(1,10,40,'RUNNING').split('|')),JobID='1_1')
+        foreign=dict(pending,JobID='2_1',JobIDRaw='2',JobName='nb32-2')
+        for rows in ((pending,started),(started,pending),(pending,foreign)):
+            raw='\n'.join('|'.join(r[k] for k in FIELDS) for r in rows)
+            with self.assertRaisesRegex(ValueError,'DBIndex'):parse_allocations(raw,[registry,reg(2)])
+
     def test_running_pending_and_zero_utilization_separate(self):
         rows=parse_allocations(line(1,10,50,'RUNNING')+'\n'+line(2,20,0,'PENDING',started=False),[reg(1),reg(2)])
         self.assertTrue(rows[0]['live']);self.assertTrue(rows[1]['pending'])
@@ -75,12 +98,14 @@ class AccountingTests(unittest.TestCase):
                 ('main-v2/controller/submission.json','101','nb32-main-v2-controller'),
                 ('main-v2/controller/submission-replacement.json','102','nb32-main-v2-controller'),
                 ('main-v2/analysis/submissions/first.json','103','nb32-main-v2-analysis'),
-                ('main-v2/analysis/submissions/environment.json','104','nb32-main-v2-environment')]:
+                ('main-v2/analysis/submissions/environment.json','104','nb32-main-v2-environment'),
+                ('main-v2/analysis/submissions/post-obstruction.json','105','nb32-main-v2-post-obstruction')]:
                 path=root/relative;path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_text(json.dumps(dict(command=['/usr/bin/sbatch','--job-name='+name],returncode=0,stdout=jid)))
             result=inventory(root)
-            self.assertEqual({r['job_id'] for r in result['jobs']},{'101','102','103','104'})
+            self.assertEqual({r['job_id'] for r in result['jobs']},{'101','102','103','104','105'})
             self.assertEqual([r['mode'] for r in result['jobs']].count('study_controller'),2)
+            self.assertEqual([r['mode'] for r in result['jobs']].count('analysis'),3)
             self.assertTrue(all(r['submitted_gpu_per_task']==0 for r in result['jobs']))
             self.assertTrue(all(r['scope']=='study_job' for r in result['jobs']))
 

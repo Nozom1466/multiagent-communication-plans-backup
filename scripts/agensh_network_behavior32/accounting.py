@@ -127,7 +127,7 @@ def inventory(study=STUDY,include_controller=False):
             mode=fixed_mode or row.get('mode') or data.get('mode') or ('calibration' if version.startswith('calibration') else None)
             require(mode in {'main','pilot','preflight','calibration','smoke','study_controller','analysis'},'Unknown study submission mode')
             if mode in {'study_controller','analysis'}:
-                suffixes=('-controller',) if mode=='study_controller' else ('-analysis','-environment')
+                suffixes=('-controller',) if mode=='study_controller' else ('-analysis','-environment','-post-obstruction')
                 expected={'nb32-'+version+suffix for suffix in suffixes}
                 require(option(command,'--job-name') in expected,'Foreign study support job name')
             tasks=row.get('shards') or array_tasks(option(command,'--array'))
@@ -163,7 +163,7 @@ def base_job(jid):return str(jid).split('_',1)[0].split('.',1)[0]
 
 
 def parse_allocations(raw,registry):
-    indexed={r['job_id']:r for r in registry};rows=[];seen=set()
+    indexed={r['job_id']:r for r in registry};rows=[];seen={}
     for line in raw.splitlines():
         if not line.strip():continue
         cells=line.split('|');require(len(cells)==len(FIELDS),'Unexpected sacct field count')
@@ -172,14 +172,31 @@ def parse_allocations(raw,registry):
         require('.' not in r['JobID'],'Job step unexpectedly included in allocation accounting')
         reg=indexed[base]
         if reg['expected_job_name']:require(r['JobName']==reg['expected_job_name'],'Foreign/recycled job ID: name mismatch')
-        key=(r['Cluster'],r['DBIndex']);require(key not in seen,'Duplicate DBIndex would double count allocation')
-        seen.add(key);state=r['State'].split(' ',1)[0].rstrip('+')
+        state=r['State'].split(' ',1)[0].rstrip('+')
         allocated=tres(r['AllocTRES']);requested=tres(r['ReqTRES'])
         elapsed=number(r['ElapsedRaw']);cpus=number(r['AllocCPUS'])
         require(elapsed is not None and cpus is not None,'Missing elapsed/allocated CPU count')
         start,end=stamp(r['Start']),stamp(r['End'])
         if not start:require(elapsed==0 and cpus==0 and allocated['gpus']==0,'Unstarted record consumes allocation')
         if allocated['cpus'] is not None:require(cpus==allocated['cpus'],'CPU TRES differs from AllocCPUS')
+        # sacct --array expands still-pending siblings from one database record.
+        # Local raw accounting confirms a shared DBIndex/JobIDRaw for these
+        # distinct, zero-allocation tasks. Never relax uniqueness for a started
+        # allocation, a repeated task, or records from different arrays.
+        # https://slurm.schedmd.com/sacct.html (--array)
+        pending_array=(state=='PENDING' and start is None and end is None
+            and elapsed==cpus==allocated['gpus']==0 and r['JobIDRaw']==base
+            and re.fullmatch(r'\d+_\d+',r['JobID']) is not None)
+        key=(r['Cluster'],r['DBIndex'])
+        if key in seen:
+            previous=seen[key]
+            require(pending_array and previous['pending_array'] and base==previous['base']
+                and r['JobID'] not in previous['job_ids'],
+                'Duplicate DBIndex would double count allocation')
+            require(all(int(j.split('_')[1]) in reg['submitted_tasks']
+                for j in previous['job_ids']|{r['JobID']}),'Expanded pending task was not submitted')
+            previous['job_ids'].add(r['JobID'])
+        else:seen[key]=dict(pending_array=pending_array,base=base,job_ids={r['JobID']})
         rows.append(dict(study=reg['study'],version=reg['version'],mode=reg['mode'],scope=reg['scope'],
             registered_job_id=base,job_id=r['JobID'],numeric_job_id=r['JobIDRaw'],db_index=r['DBIndex'],cluster=r['Cluster'],
             job_name=r['JobName'],state=state,state_detail=r['State'],live=state in LIVE,pending=state=='PENDING',
@@ -346,6 +363,8 @@ def main():
         shared_controller_allocation_cpu_hours=sum(r['allocated_cpu_seconds'] for r in rows if r['scope']=='shared_controller')/3600,
         requeued_allocation_gpu_seconds=sum(r['allocated_gpu_seconds'] for r in study_rows if r['requeued']),
         live_allocation_records=sum(r['live'] for r in study_rows),pending_records=sum(r['pending'] for r in study_rows),
+        expanded_pending_dbindex_groups=sum(n>1 for n in Counter((r['cluster'],r['db_index'])
+            for r in study_rows if r['pending']).values()),
         startup_runs=len(warmups),ready_startup_runs=sum(r.get('complete_startup_interval',False) for r in warmups),
         repeated_execution_starts=sum(max(0,n-1) for n in Counter((r.get('version'),r.get('mode'),r.get('job')) for r in warmups).values()),
         startup_allocated_gpu_hours=sum(r.get('startup_gpu_seconds',0) for r in warmups)/3600,
