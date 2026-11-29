@@ -89,7 +89,8 @@ sealed labels are reused. Journal the sbatch result under an accounting-supporte
 `main-v3/controller/submission*.json` with the exact existing controller job name;
 packaging records belong under operations, never submissions/*.json.
 
-Final core/environment/post analysis trees are **not covered yet**. Their separate
-phase must wait for each full completion certificate and actual terminal job
-closure, then include all caches, attempts and outputs. This raw watcher must not
-copy a growing analysis tree or claim that final report delivery is automated.
+Final core/environment/post analysis trees use the [separate final-analysis
+archive and publisher](FINAL_ANALYSIS_ARCHIVE.md). That phase waits for all full
+completion certificates and terminal jobs, then includes every cache, attempt
+and output. This raw watcher does not copy growing analysis trees. Paper writing
+and review still require completed scientific results.

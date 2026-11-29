@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-07",
+  "created_at": 1795985166.5997958,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/operations/automatic-publisher-feasibility-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-independent-lifetimes-delivery-20261129T200912Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-mixture-four-20261129T202316Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-closed-shard-archiver-independent-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-closed-shard-archiver-independent-v2-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-closed-shard-archiver-formal-mapping-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/isolated-publisher-local-acceptance-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/isolated-publisher-local-acceptance-v2-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-isolated-publisher-independent-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-final-analysis-producer-independent-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-final-analysis-publisher-independent-20261129.json",
+    "results/agensh/network_behavior32/main-v3/operations/final-analysis-archive-preflight-20261129T204211Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-background-chain-20261129T204510Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/backup-evidence-07-20261129",
+    "results/agensh/network_behavior32/analysis-engineering/archive-watcher-before-main-registration-fix-20261129",
+    "results/agensh/network_behavior32/main-v3/operations/archive/worker-20261129T202734Z",
+    "results/agensh/network_behavior32/main-v3/operations/archive/worker-v2-20261129T203343Z/submission-intent.json",
+    "results/agensh/network_behavior32/main-v3/operations/archive/worker-v2-20261129T203343Z/spooled-worker.sh",
+    "results/agensh/network_behavior32/main-v3/operations/archive/worker-v2-20261129T203343Z/launch-verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/publisher/worker-20261129T203638Z/submission-intent.json",
+    "results/agensh/network_behavior32/main-v3/operations/publisher/worker-20261129T203638Z/spooled-worker.sh",
+    "results/agensh/network_behavior32/main-v3/operations/publisher/worker-20261129T203638Z/launch-verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-archive-20261129T204324Z/submission-intent.json",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-archive-20261129T204324Z/spooled-worker.sh",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-archive-20261129T204324Z/submission-verification.json",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-publication-20261129T204324Z/submission-intent.json",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-publication-20261129T204324Z/spooled-worker.sh",
+    "results/agensh/network_behavior32/main-v3/operations/final-backup/final-analysis-publication-20261129T204324Z/submission-verification.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-archive-20261129T202734Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-archive-20261129T203343Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-publisher-20261129T203638Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-archive-20261129T204324Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-publication-20261129T204324Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/publisher/first-real-publication-20261129T203533Z.intent.json",
+    "results/agensh/network_behavior32/main-v3/operations/publisher/first-real-publication-20261129T203533Z.result.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 66,
+  "uncompressed_member_bytes": 201539,
+  "archive_bytes": 41367,
+  "archive_sha256": "6b3e1728561ef41e184b013dd6c26da728d7f12d37ed8d009f7b694e7732b72a",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-07.tar.zst",
+      "bytes": 41367,
+      "sha256": "6b3e1728561ef41e184b013dd6c26da728d7f12d37ed8d009f7b694e7732b72a"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-07.members.json.gz",
+    "sha256": "f6c6f6db63b31666658caf109a44a5823c2883ab7b39262d3e8d7f353c0169fc"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
