@@ -2,3 +2,4 @@ backups/2026-11-27/*.tar.zst filter=lfs diff=lfs merge=lfs -text
 backups/2026-11-28/*.tar.zst filter=lfs diff=lfs merge=lfs -text
 backups/2026-11-28-comparison/*.tar.zst filter=lfs diff=lfs merge=lfs -text
 backups/2026-11-29-review/*.tar.zst filter=lfs diff=lfs merge=lfs -text
+backups/2026-11-29-network-behavior/large-*.tar.zst* filter=lfs diff=lfs merge=lfs -text

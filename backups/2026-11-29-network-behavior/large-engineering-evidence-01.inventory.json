@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-01",
+  "created_at": 1795971644.619319,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/pilot-feasibility-20261129",
+    "results/agensh/network_behavior32/analysis-engineering/storage-estimate-20261129/README.md",
+    "results/agensh/network_behavior32/analysis-engineering/storage-estimate-20261129/storage_estimate.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-20261129-statistics.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-controller-integration-20261129.json",
+    "results/agensh/network_behavior32/analysis-engineering/review-paper-evidence-gates-20261129.json",
+    "results/agensh/network_behavior32/analysis-engineering/paper-layout-v4-scope-update",
+    "results/agensh/network_behavior32/accounting/20261129T163518Z-52e727",
+    "results/agensh/network_behavior32/main-v2/operations",
+    "results/agensh/network_behavior32/main-v2/controller/submission-20261129T163018Z.json",
+    "results/agensh/network_behavior32/main-v2/controller/submission.json",
+    "results/agensh/network_behavior32/main-v2/controller/submission-20261129T162603Z.json",
+    "results/agensh/network_behavior32/main-v2/controller/submit-bin/sbatch",
+    "results/agensh/network_behavior32/main-v2/analysis/submissions/20261129T163723Z.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 209,
+  "uncompressed_member_bytes": 120759950,
+  "archive_bytes": 1528433,
+  "archive_sha256": "9569d105e90528ba20558f377508a39eceafca2f3323d9b13a77ea3970a0add6",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-01.tar.zst",
+      "bytes": 1528433,
+      "sha256": "9569d105e90528ba20558f377508a39eceafca2f3323d9b13a77ea3970a0add6"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-01.members.json.gz",
+    "sha256": "13c04d000a3751c64dae2938043310764fe0a76f1d63dda2ead6e89e6de14103"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
