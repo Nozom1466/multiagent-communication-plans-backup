@@ -50,9 +50,10 @@ HANDOFF_SPEC = {
     "out": "handoff32-2026-11-28",
     "protocol": ("PROTOCOL.md", "manifest.json", "prompt_inventory.json", "registration_checks.json", "source_freeze.json", "RESULTS.md"),
     "audit": ("freeze.json", "calibration_certificate.json", "calibration_cost.json", "formal_release.json",
-              "audit/calibration/summary.json", "audit/formal/summary.json", "audit/formal/regression_tests.json",
+              "audit/calibration/summary.json", "audit/formal/summary.json", "audit/formal/regression_tests.json", "audit/accepted_auditor.json",
               "accounting/summary.json", "accounting/allocations.json", "accounting/controller_cleanup_history.json",
-              "allocation_updates.json", "formal_jobs.json", "calibration_jobs.json", "analysis_jobs.json", "audit/jobs.json"),
+              "allocation_updates.json", "formal_jobs.json", "formal_recovery_jobs.json", "calibration_jobs.json",
+              "analysis_jobs.json", "audit/jobs.json", "operations_jobs.json"),
     "analysis": ("summary.json", "primary_statistics.json", "independent_statistics.json", "legacy_label_corrections.json",
                  "episodes.csv", "actors.csv", "condition_summary.csv", "owner_model_by_K.csv", "actor_model_by_job_by_K.csv",
                  "owner_first_channel.csv", "owner_first_any_communication.csv", "owner_after_obstruction.csv",
@@ -66,6 +67,7 @@ def enable_handoff():
     """Require a final release before adding native follow-up evidence."""
     out = ROOT / "results/agensh" / HANDOFF_SPEC["out"]
     gates = {
+        "audit/accepted_auditor.json": {"regressions_passed": True},
         "audit/formal/summary.json": {"passed": True, "complete": True, "audited_cases": 3600,
                                       "missing": 0, "errors": [], "workers_ended": 115200,
                                       "final_raw_hash_revalidation": True},
@@ -74,6 +76,7 @@ def enable_handoff():
         "accounting/summary.json": {"requested_final": True, "inference_payload_complete": True,
                                     "auxiliary_resource_release_confirmed": True},
     }
+    loaded, gate_hashes = {}, {}
     # The previous checked full supplement also permits later lightweight rebuilds.
     for name, expected in gates.items():
         path = out / name
@@ -90,6 +93,15 @@ def enable_handoff():
         data = json.loads(raw)
         if any(data.get(key) != value for key, value in expected.items()):
             raise ValueError("Unmet native handoff release gate: " + name)
+        loaded[name] = data
+        gate_hashes[name] = hashlib.sha256(raw).hexdigest()
+    pinned = loaded["audit/accepted_auditor.json"]["accepted_audit_source_sha256"]
+    audit = loaded["audit/formal/summary.json"]
+    statistics = loaded["analysis/independent_statistics.json"]
+    if (audit["audit_source_sha256"] != pinned or statistics.get("accepted_audit_source_sha256") != pinned
+            or statistics.get("accepted_auditor_pointer_sha256") != gate_hashes["audit/accepted_auditor.json"]
+            or statistics["independent_audit_sha256"] != gate_hashes["audit/formal/summary.json"]):
+        raise ValueError("Native supplement audit version or statistics binding differs")
     FOLLOWUP["handoff32"] = HANDOFF_SPEC
 
 

@@ -241,6 +241,7 @@ def render_tables(condition_rows, owner_rows, actor_rows, block_rows, statistics
 
 def full_gate(out):
     audit = read(out / "audit/formal/summary.json")
+    accepted = read(out / "audit/accepted_auditor.json")
     stats = read(out / "analysis/independent_statistics.json")
     summary = read(out / "analysis/summary.json")
     for data, expected in (
@@ -254,6 +255,10 @@ def full_gate(out):
             "A execution freeze differs")
     require(sha(out / "audit/formal/summary.json") == stats["independent_audit_sha256"] == summary["independent_audit_sha256"],
             "Independent statistics/raw audit binding differs")
+    require(accepted.get("regressions_passed") is True
+            and audit["audit_source_sha256"] == accepted["accepted_audit_source_sha256"] == stats.get("accepted_audit_source_sha256")
+            and sha(out / "audit/accepted_auditor.json") == stats.get("accepted_auditor_pointer_sha256"),
+            "Accepted auditor version or pointer binding differs")
     require(stats["conditions"] == dict.fromkeys(CONDITIONS, 720), "Complete condition coverage differs")
     for filename, digest in stats["source_sha256"].items():
         require(sha(out / "analysis" / filename) == digest, "Source changed since independent verification: " + filename)
@@ -328,7 +333,8 @@ def prepare(out):
                                       contains_observed_results=False)
     require(figure_bindings["primary_contrasts"]["paper_outputs"]["figures/handoff_primary_contrasts.pdf"] ==
             checked["chart_binding"]["outputs"]["primary_contrasts.pdf"], "Primary figure differs from independent verification")
-    for name in ("freeze.json", "audit/formal/summary.json"):
+    payload["data/handoff_accepted_auditor.json"] = (out / "audit/accepted_auditor.json").read_bytes()
+    for name in ("freeze.json", "audit/formal/summary.json", "audit/accepted_auditor.json"):
         source_hashes[name] = sha(out / name)
     # Bind every input before any destination write, and reject concurrent changes.
     for name, digest in source_hashes.items():

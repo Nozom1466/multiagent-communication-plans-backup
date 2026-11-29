@@ -18,6 +18,7 @@ STUDIES = {
         "stem": "12-native-handoff-and-private-reference",
         "roots": ["results/agensh/handoff32-2026-11-28"],
         "gates": {
+            "results/agensh/handoff32-2026-11-28/audit/accepted_auditor.json": {"regressions_passed": True},
             "results/agensh/handoff32-2026-11-28/calibration_certificate.json": {"complete": 10, "freeze": "709885306d09056e508742958706077b8cda9dc0999bb065a376fb9052003b9c"},
             "results/agensh/handoff32-2026-11-28/audit/calibration/summary.json": {"passed": True, "complete": True, "audited_cases": 10},
             "results/agensh/handoff32-2026-11-28/audit/formal/summary.json": {"passed": True, "complete": True, "expected_cases": 3600, "audited_cases": 3600, "missing": 0, "errors": [], "workers_ended": 115200, "final_raw_hash_revalidation": True, "regression_tests_passed": True},
@@ -116,6 +117,19 @@ def main():
         if any(data.get(k) != v for k, v in expected.items()):
             raise RuntimeError("Unmet release gate: " + name)
         gate_hashes[name] = checksum(path)
+    if args.study == "A":
+        out = ROOT / spec["roots"][0]
+        accepted = json.loads((out / "audit/accepted_auditor.json").read_bytes())
+        audit = json.loads((out / "audit/formal/summary.json").read_bytes())
+        statistics = json.loads((out / "analysis/independent_statistics.json").read_bytes())
+        pinned = accepted["accepted_audit_source_sha256"]
+        if (audit["audit_source_sha256"] != pinned or statistics.get("accepted_audit_source_sha256") != pinned
+                or statistics.get("accepted_auditor_pointer_sha256") != checksum(out / "audit/accepted_auditor.json")
+                or statistics["independent_audit_sha256"] != checksum(out / "audit/formal/summary.json")):
+            raise RuntimeError("Native archive audit-version/statistical binding differs")
+        for name, digest in statistics["source_sha256"].items():
+            if checksum(out / "analysis" / name) != digest:
+                raise RuntimeError("Native analysis changed after independent verification: " + name)
     members = files(spec["roots"])
     records = []
     for name in members:
