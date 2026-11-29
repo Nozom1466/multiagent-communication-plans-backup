@@ -1,0 +1,59 @@
+{
+  "accepted_done_digest": "b4188670a0d6b29f1a449c22801c2a5980e833e0d352b408afce88558abe3051",
+  "archive_verified": true,
+  "case_ids": [
+    "nb32-pilot-TR1-w00-s7351-smol-m0-advice",
+    "nb32-pilot-TR1-w00-s7351-smol-m0-confirm",
+    "nb32-pilot-TR1-w00-s7351-smol-m0-fresh",
+    "nb32-pilot-TR1-w00-s7351-smol-m0-none",
+    "nb32-pilot-TR1-w00-s7351-smol-m1-advice",
+    "nb32-pilot-TR1-w00-s7351-smol-m1-confirm",
+    "nb32-pilot-TR1-w00-s7351-smol-m1-fresh",
+    "nb32-pilot-TR1-w00-s7351-smol-m1-none",
+    "nb32-pilot-WS1-w00-s7357-smol-m0-advice",
+    "nb32-pilot-WS1-w00-s7357-smol-m0-confirm",
+    "nb32-pilot-WS1-w00-s7357-smol-m0-fresh",
+    "nb32-pilot-WS1-w00-s7357-smol-m0-none",
+    "nb32-pilot-WS1-w00-s7357-smol-m1-advice",
+    "nb32-pilot-WS1-w00-s7357-smol-m1-confirm",
+    "nb32-pilot-WS1-w00-s7357-smol-m1-fresh",
+    "nb32-pilot-WS1-w00-s7357-smol-m1-none"
+  ],
+  "closure_verified": true,
+  "files": [
+    {
+      "bytes": 11059,
+      "file": "large-pilot-v3-shard-003-9ed9e2e1365e.coverage.json",
+      "sha256": "acb7d77c041f3ed0f98725b2df6c8bb1941afd7764a3285b5b43dc02bf49f38c"
+    },
+    {
+      "bytes": 3410,
+      "file": "large-pilot-v3-shard-003-9ed9e2e1365e.inventory.json",
+      "sha256": "332aaf9fb0682fead50d3642c86e4a627c647edcc3b540cfc176777c0f563985"
+    },
+    {
+      "bytes": 10709,
+      "file": "large-pilot-v3-shard-003-9ed9e2e1365e.members.json.gz",
+      "sha256": "c5edce3cc2c955e8bf253eafe26755991f5a2afa2b8d8fb7e70b2bb5aa87c826"
+    },
+    {
+      "bytes": 65162,
+      "file": "large-pilot-v3-shard-003-9ed9e2e1365e.source.json",
+      "sha256": "5fa83521ed85c29cd6069361a5b70f82e3b85dc3cfe0d6be5b2226b81267060b"
+    },
+    {
+      "bytes": 7693816,
+      "file": "large-pilot-v3-shard-003-9ed9e2e1365e.tar.zst",
+      "sha256": "97fa3043e4a6bc663a6ddef5a704ba5d4bf2005e3455788d16c56f5f9942e6e1"
+    }
+  ],
+  "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "label": "large-pilot-v3-shard-003-9ed9e2e1365e",
+  "mode": "pilot",
+  "schema_version": 1,
+  "sealed_utc": "2026-11-29T20:28:36.876324+00:00",
+  "shard": 3,
+  "snapshot_only": true,
+  "source_unchanged": true,
+  "study_complete": false
+}
