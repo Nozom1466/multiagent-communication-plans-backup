@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "study": "A",
+  "description": "3,600 native asynchronous 32-agent episodes: 360 base cases, five prompt/privacy conditions, two execution replicates. Includes calibration, retained partial attempts, complete input/action/environment traces, independent audits, analysis, figures and allocation accounting.",
+  "roots": [
+    "results/agensh/handoff32-2026-11-28"
+  ],
+  "archive": "12-native-handoff-and-private-reference.tar.zst",
+  "archive_sha256": "4882f48d2569f2297fbe863438c16bfca48df50ada9da0f3a8860691feb8f699",
+  "archive_bytes": 291049942,
+  "manifest": "12-native-handoff-and-private-reference.manifest.tsv.gz",
+  "manifest_sha256": "8afb14402b598299394c764f4d39e244542a11ddbe7c1ba6565f892aa2b3a416",
+  "regular_files": 36140,
+  "logical_bytes": 11415395397,
+  "release_gates": {
+    "results/agensh/handoff32-2026-11-28/audit/accepted_auditor.json": "352c01ffc3bcecccec8ea42088a079a0e9d0064e79e12f69aec021a1b077547c",
+    "results/agensh/handoff32-2026-11-28/calibration_certificate.json": "ef3d95e59e4d300392f816c122dcbaafa4d22733b57a86d39a4b069f0fc9ccbe",
+    "results/agensh/handoff32-2026-11-28/audit/calibration/summary.json": "ef3b80db1efb6d25ee68063e83117472f1751a36e38b81068f85081305c14345",
+    "results/agensh/handoff32-2026-11-28/audit/formal/summary.json": "07299bf87685b08e71cca3065e3ed03206940abeb410f59dc804f647928fdeba",
+    "results/agensh/handoff32-2026-11-28/analysis/summary.json": "49991f0996b1a7d328ed20aaa0b92c2bb82f2d57ea4b81627a8169d596e414ed",
+    "results/agensh/handoff32-2026-11-28/analysis/independent_statistics.json": "c64a45badad93e3c6563d4da4aa43fd1c2e99f74d34b79789871dcef7ae334ef",
+    "results/agensh/handoff32-2026-11-28/accounting/summary.json": "a767c040fa6d73c1dad90356626e24dd89e8e7c6e0f53ff920a32e8c92021f2e"
+  },
+  "all_member_bytes_independently_rehashed": true
+}
