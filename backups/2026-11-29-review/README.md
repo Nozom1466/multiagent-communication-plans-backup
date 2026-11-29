@@ -15,6 +15,10 @@ calibration and formal audits, independent statistical reconstruction, analysis
 tables and figures, source freeze, execution journals and resource accounting.
 Its SHA-256 is
 `c842ea97699ed7092d4e0965548f97372695b8752748cd58acd12f65c2475638`.
+After pushing commit `83ae396`, a second check downloaded volume 10 into empty
+LFS storage and independently verified all 415 remote file hashes and sizes.
+The [remote receipt](10-controlled-signals-and-review-audit.remote-verification.json)
+records the exact commit, manifest and archive digests.
 Study B is a controlled **single-decision replay**, not a newly executed network
 rollout. R reconstructs existing results; the original traces remain in earlier
 volumes and are not duplicated here. Its native component audits outcome/launch
