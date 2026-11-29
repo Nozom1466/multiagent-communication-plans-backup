@@ -1,0 +1,45 @@
+{
+  "reviewer": "report_research_style",
+  "reviewed_at_utc": "2026-11-29T08:37:33.600611+00:00",
+  "passed": true,
+  "material_issues": [],
+  "scope": "Independent wording and local PDF layout review of the B correct-majority to wrong-majority sentence; no analysis or experimental results changed.",
+  "files_sha256": {
+    "experiments/agensh/role_model32/report.pdf": "39f1d4e0e2356340f52f27f25e229129d80bd150fa50083b961746e9925a4817",
+    "experiments/agensh/role_model32/signal_findings.tex": "4b432334915a5bc7ae119bc26df95a0c6d83f3c23cd0d1526488ef32d1c6536c",
+    "experiments/agensh/signal_replay32/PROTOCOL.md": "c1398c74424d11babe1d76f95020479fe9155dd6e9aa2b1bd770f187ab5ec7d6",
+    "experiments/agensh/role_model32/report.tex": "0734c42a374bea64ec108340d63c59d6a795be53d1f2ae0835929783b13e2807"
+  },
+  "pdf_mtime_utc": "2026-11-29T08:34:01.303881+00:00",
+  "pdf_pages": 15,
+  "changed_page": 3,
+  "visually_inspected_pages": [
+    2,
+    3,
+    4
+  ],
+  "design_check": {
+    "registered_source": "experiments/agensh/signal_replay32/PROTOCOL.md",
+    "registered_contrast": "one correct + three wrong minus three correct + one wrong",
+    "new_phrase": "changing from a correct majority to a wrong majority",
+    "interpretation": "Four-claim mixture changes from 3 correct:1 wrong to 1 correct:3 wrong; two claim values change, not three.",
+    "paragraph_numeric_literals_unchanged": true,
+    "source_diff_limited_to_intended_phrase": true
+  },
+  "layout_check": {
+    "all_inspected_pages_two_column_acl": true,
+    "no_clipping_or_text_figure_overlap": true,
+    "changed_paragraph_and_neighboring_captions_readable": true,
+    "figures_and_labels_readable": true,
+    "normal_paragraph_continuation_page3_to_page4": true
+  },
+  "native_A_followup_explicitly_excluded": true,
+  "render_directory": "/tmp/signal-majority-final-ki5djfsk",
+  "reviewed_render_sha256": {
+    "page-2.png": "6e5920ea5275932f4eca97c661b10e6ef3b64a8a2616377bd56f05977e4c13af",
+    "page-3.png": "e1b39cadbec739c385548dbb982636f70b61b1cc9c9eb4ccceb445d41245bf2f",
+    "page-4.png": "85d54512048d5dafdf4e279c31bf4cebe40b3520c28fc0668d8117d22bf0b23f"
+  },
+  "source_pdf_protocol_unchanged_during_review": true,
+  "limitations": "Focused wording and three-page layout check; does not replace the parent release check or prior full-report/data audits."
+}
