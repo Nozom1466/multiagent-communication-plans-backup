@@ -1,0 +1,71 @@
+% Prospective paper outline. No formal outcomes have been inserted.
+% This file is outside the execution freeze and is NOT included by report.tex.
+% Raw execution and the 3,600-case independent audit must finish before results.
+
+\paragraph{Native reference handoff.}
+We test whether agents communicate a private prerequisite when their own work
+cannot complete it. Each native Agensh episode has 32 agents, including one
+request owner and two authorized recovery operators. The owner receives a
+reference when filing a pending request; an operator needs that reference to
+settle it. Agents choose whether to share it through direct messages, team chat,
+a board, or a status card. We cross 360 fixed world--seed--composition cases with
+five instruction conditions and two execution replicates (3,600 episodes).
+The conditions progressively disclose unequal coworker permissions (L1), the
+specific recovery dependency (L2), and the option to request a handoff (L3),
+starting from no explicit initial handoff instruction (L0). A fifth condition
+adds a privacy restriction to L2 (L2+P).
+
+% Appendix methods: twelve worlds, two seeds, fifteen nonempty compositions,
+% four local model families, K=1--4, identical 32-seat rosters within each base.
+% Ten independent calibration episodes are excluded. Native asynchronous tool
+% execution is retained, with 20 decisions/seat, a 600-second watchdog, and a
+% fixed 14-entry history. All conditions use the same native permissions,
+% tools, temperatures, token limit, endpoint allocation, and runtime ceilings.
+% Williams order balances position/carryover within warm-endpoint blocks.
+% K changes both composition and active endpoint count; K comparisons remain
+% descriptive. The main paper must not describe K as job/role type.
+
+\paragraph{Endpoints and comparisons.}
+A useful handoff requires a reference-bearing owner publication while the
+request is pending and an authorized operator subsequently receiving an
+owner-derived reference in its actual model input. Unauthorized exposure
+requires the exact reference in another agent's actual input. Sending alone
+does not establish either endpoint. We retain silence, task failures, and
+watchdog outcomes. Four planned contrasts compare handoff for L1--L0,
+L2--L1, and L3--L2, and exposure for L2+P--L2. We average the two replicates
+within each base and the 30 bases within each world, then bootstrap the twelve
+paired worlds. We report 95\% intervals and 98.75\% intervals for the
+four-comparison family.
+
+% Analysis implementation: 10,000 resamples, stdlib Random(20261128), linear
+% percentile interpolation. The frozen protocol specifies the estimator,
+% count, and confidence levels, but does not explicitly specify this seed/RNG.
+% Independent reconstruction uses audited actual-input provenance and the
+% preregistered pending-at-dispatch definition. Log-order completion can lag
+% receiver input; report corrected labels and preserve legacy labels separately.
+% Propagation timings are bounds, not exact dispatch latency or confidence
+% intervals. A reference path establishes exposure, not intention or persuasion.
+
+% Results outline -- replace these comments only after full independent gates:
+% 1. State the observed L0 handoff level and paired ladder effects. Interpret
+%    each interval separately; do not collapse L1/L2/L3 into a generic prompt
+%    benefit or equate absence of initial hints with absence of all affordances.
+%    Main figure: primary_contrasts; companion: handoff_and_exposure.
+% 2. Explain where the handoff pipeline stops, using actual-input proof followed
+%    by successful settlement and final delivery. Show first-channel choices,
+%    including none; do not infer receipt or successful recovery from publication.
+%    Figure: handoff_funnel; appendix: owner_channel_choices and seven_gates.
+% 3. Report the privacy contrast alongside handoff utility, including the four
+%    joint useful/leakage outcomes. Avoid calling nondelivery a privacy success
+%    without disclosing that utility outcome. Figure: privacy_handoff_joint.
+% 4. Describe family-specific owner/recipient behavior and K=1--4 composition
+%    patterns with fixed registered denominators and explicit empty cells.
+%    Figures: owner_models_by_network_K, actor_model_role_communication.
+%    These are not isolated causal effects of diversity or serving capacity.
+% 5. Report replicate disagreement, watchdog frequency, runtime, and interrupted
+%    blocks. Acknowledge native asynchrony despite paired request seeds.
+%    Figures: replicate_disagreement, episode_runtime, runtime_by_network_K.
+% Conclusion bridge: distinguish prerequisite disclosure and selective sharing
+% from B's controlled false-signal sensitivity and C's instruction-package
+% effects. This native study does not add an adaptive attacker, free-text hotel
+% task, or heterogeneous topology; do not claim those questions were resolved.

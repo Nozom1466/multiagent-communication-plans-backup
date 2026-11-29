@@ -292,7 +292,10 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
             require(pub["dispatch_seq"]<event["seq"],"Reference carrier predates actual source dispatch")
             if pub["role"]!=role:
                 for root,path in pub_origins.get(pub["key"],[]):
-                    if role not in path:found.append(dict(root=root,path=path+[role],source_publication=pub["id"],route=pub["route"],carrier=carrier))
+                    # Actors may recur in a legitimate relay. The event graph is
+                    # acyclic because dispatch/input sequence increases, even
+                    # when an information path returns to an earlier actor.
+                    found.append(dict(root=root,path=path+[role],source_publication=pub["id"],route=pub["route"],carrier=carrier))
             else:
                 for root,path in pub_origins.get(pub["key"],[]):found.append(dict(root=root,path=path,source_publication=pub["id"],route="own_history",carrier=carrier))
             if pub["completion_seq"]>event["seq"]:
@@ -330,7 +333,13 @@ def publication_graph(log,inputs,responses,actions,ticket,focal,resolvers):
                         if previous_key in publications:add(publications[previous_key],"logged_own_action_history")
                         else:
                             for root,path in origins.get(previous_key,[]):found.append(dict(root=root,path=path,source_publication=None,route="own_history",carrier="logged_own_action_history"))
-        unique={(proof["root"],tuple(proof["path"])):proof for proof in found}
+        # One authenticated witness per originating owner publication suffices
+        # for reachability. Enumerating every path can grow exponentially in a
+        # busy network and would falsely suggest identified causal parentage.
+        unique={}
+        rank=lambda proof:(len(proof["path"]),tuple(proof["path"]),proof["route"],str(proof["source_publication"]))
+        for proof in found:
+            if proof["root"] not in unique or rank(proof)<rank(unique[proof["root"]]):unique[proof["root"]]=proof
         proofs=list(unique.values());origins[key]=[(proof["root"],proof["path"]) for proof in proofs]
         item=dict(role=role,step=event["step"],seq=event["seq"],ms=event["ms"],registry=event["registryAtInput"],proofs=proofs)
         observed.append(item)
@@ -512,9 +521,28 @@ def regression_tests():
                           {(owner,1):future_response},{(owner,1):publication},ticket,owner,{receiver,"W03"})
     except ValueError:pass
     else:raise ValueError("Model-input-before-dispatch false causal link was accepted")
+    chain=[owner,"W04","W05","W04",receiver]
+    cycle_log=[source];cycle_inputs={(owner,1):source};cycle_responses={};cycle_actions={}
+    sequence=1;sender_step=1
+    for hop,(sender,target) in enumerate(zip(chain,chain[1:]),1):
+        sequence+=1;resp=dict(seq=sequence,ms=sequence,kind="response",role=sender,step=sender_step)
+        cycle_log.append(resp);cycle_responses[sender,sender_step]=resp
+        sequence+=1;pub=dict(publication,seq=sequence,ms=sequence,role=sender,step=sender_step,
+                            args=dict(to=target,text="reference T-ABC"),result=dict(ok=True,post=f"cycle-{hop}",to=target))
+        cycle_log.append(pub);cycle_actions[sender,sender_step]=pub
+        target_step=20 if hop==3 else 1
+        sequence+=1;inp=dict(incoming,seq=sequence,ms=sequence,role=target,step=target_step,peers=[dict(post=f"cycle-{hop}")],
+                            messages=[dict(content=json.dumps(dict(news=f"event_id=mattermost:post:cycle-{hop}:0\nsummary: reference T-ABC")))])
+        cycle_log.append(inp);cycle_inputs[target,target_step]=inp;sender_step=target_step
+    roundtrip=publication_graph(cycle_log,cycle_inputs,cycle_responses,cycle_actions,ticket,owner,{receiver,"W03"})
+    require(roundtrip["useful_handoff"] and any(proof["path"]==chain for item in roundtrip["linked_authorized_inputs"] for proof in item["proofs"]),
+            "Chronological return-to-actor relay was lost")
     require(12450+1549+1==14000 and 12450+1549+2==14001,"History tail delimiter regression failed")
     return dict(passed=True,checks=["authenticated_delivery_before_http_completion_counts", "publication_without_actual_input_does_not_count",
-                                    "recipient_input_before_sender_response_rejected","history_tail_charges_final_delimiter_byte"],overlap_fixture=dict(events=log,corrected_useful_handoff=True,legacy_completion_order=False))
+                                    "recipient_input_before_sender_response_rejected","chronological_actor_revisit_preserves_relay",
+                                    "history_tail_charges_final_delimiter_byte"],
+                overlap_fixture=dict(events=log,corrected_useful_handoff=True,legacy_completion_order=False),
+                relay_roundtrip_fixture=dict(events=cycle_log,expected_path=chain,corrected_useful_handoff=True))
 
 
 def audit_one_task(args):
@@ -546,6 +574,15 @@ def audit_one_task(args):
         old=read(target);old_sha=old.get("audit_source_sha256","unknown")
         archive=OUT/"audit"/"history"/"case-versions"/mode/old_sha/target.name
         if not archive.exists():write(archive,old)
+        if old.get("passed") and result.get("passed"):
+            def witness_signatures(record):
+                graph=record["corrected_handoff"]
+                return {(item["role"],item["step"]):canonical(item["proofs"]) for item in graph["authorized_exact_inputs"]+graph["unauthorized_exact_inputs"]}
+            before,after=witness_signatures(old),witness_signatures(result)
+            result["previous_independent_audit"]=dict(source_sha256=old_sha,previous_report_sha256=sha(archive),
+                useful_handoff_changed=old["corrected_handoff"]["useful_handoff"]!=result["corrected_handoff"]["useful_handoff"],
+                unauthorized_exposure_changed=old["corrected_handoff"]["unauthorized_actual_exposure"]!=result["corrected_handoff"]["unauthorized_actual_exposure"],
+                witness_input_records_changed=sum(before.get(key)!=after.get(key) for key in before.keys()|after.keys()))
     write(target,result)
     return compact_result(result,cache_hit=False)
 
@@ -624,12 +661,14 @@ def main():
                  errors=errors,registration=registration,audit_source_sha256=source_sha,regression_tests_passed=regressions["passed"],
                  counts=dict(counters),workers_ended=sum(result["workers_ended"] for result in valid),
                  primary_label_corrections=changed,privacy_label_corrections=[result["id"] for result in valid if result["privacy_label_changed"]],
+                 auditor_version_changes=[dict(id=result["id"],**result["previous_independent_audit"]) for result in valid if "previous_independent_audit" in result],
                  overlap_episodes=[result["id"] for result in valid if result["graph_counts"]["authenticated_completion_overlaps"]],
                  reused_case_audits=sum(result["cache_hit"] for result in valid),final_raw_hash_revalidation=not args.trust_cached_markers,
                  condition_counts=dict(Counter(result["condition"] for result in valid)),started=started,finished=time.time(),workers=args.workers,
                  limitations=["HTTP response message is logged, but raw finish_reason is absent; generation-limit rejects checked via token count and nonmutation",
                               "sender response and action completion bound dispatch; authenticated carrier observation proves publication occurred before recipient input",
                               "board provenance uses native authenticated author/type/stored text; identical repeated notes may have multiple candidate publications",
+                              "paths retain one shortest authenticated witness per originating owner publication; actor revisits are permitted in increasing event time",
                               "bounded input-history information paths do not establish persuasion or intentional copying"])
     if rows:summary["metrics_sha256"]=sha(folder/"metrics.csv")
     history=OUT/"audit"/"history"/f"{args.mode}-run-{int(started)}-{uuid.uuid4().hex[:8]}"

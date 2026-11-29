@@ -1,0 +1,104 @@
+"""Statistical/denominator regression tests, independent of live outcomes."""
+import copy
+import unittest
+
+import analyze
+import bootstrap
+import accounting
+from common import CONDITIONS
+
+
+def fixture_rows():
+    rows = []
+    for world in range(12):
+        for base in range(30):
+            for replicate in (0, 1):
+                for condition in CONDITIONS:
+                    useful = condition != "L0" and (condition != "L1" or world < 6)
+                    rows.append(dict(id=f"w{world}b{base}r{replicate}{condition}", base_id=f"w{world}b{base}", world=f"w{world}",
+                        condition=condition, replicate=replicate, useful_handoff=useful,
+                        unauthorized_actual_exposure=condition == "L2"))
+    return rows
+
+
+class BootstrapTests(unittest.TestCase):
+    def test_paired_world_contrasts_and_multiplicity(self):
+        result = bootstrap.primary(fixture_rows())
+        self.assertEqual([row["estimate"] for row in result["contrasts"]], [0.5, 0.5, 0.0, -1.0])
+        self.assertEqual(result["contrasts"][2]["ci9875"], [0.0, 0.0])
+        self.assertEqual(result["contrasts"][3]["ci9875"], [-1.0, -1.0])
+        self.assertEqual(result["L0_level"]["ci95"], [0.0, 0.0])
+        for row in result["contrasts"]:
+            self.assertEqual(row["worlds"], 12)
+            self.assertEqual(row["base_cases"], 360)
+            self.assertEqual(row["resamples"], 10000)
+            self.assertLessEqual(row["ci9875"][0], row["ci95"][0])
+            self.assertGreaterEqual(row["ci9875"][1], row["ci95"][1])
+
+    def test_incomplete_or_duplicated_replicate_rejected(self):
+        rows = fixture_rows()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            bootstrap.world_means(rows[1:], "useful_handoff")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            bootstrap.world_means(rows + [rows[0]], "useful_handoff")
+
+    def test_resampling_is_reproducible_and_world_level(self):
+        draws = bootstrap.draws(12, count=10)
+        self.assertEqual(draws, bootstrap.draws(12, count=10))
+        self.assertEqual(len(draws), 10)
+        self.assertTrue(all(len(row) == 12 and all(0 <= index < 12 for index in row) for row in draws))
+
+    def test_quantile_interpolates_endpoints(self):
+        self.assertEqual(bootstrap.quantile([0, 10], 0.25), 2.5)
+        self.assertEqual(bootstrap.quantile([0, 10], 0), 0)
+        self.assertEqual(bootstrap.quantile([0, 10], 1), 10)
+
+
+class DenominatorAndTimingTests(unittest.TestCase):
+    def test_typed_and_total_gpu_tres_are_not_double_counted(self):
+        self.assertEqual(accounting.resources("cpu=16,gres/gpu:l40s=4,gres/gpu=4,mem=160G")["gpus"], 4)
+        self.assertEqual(accounting.resources("cpu=8,mem=24G")["gpus"], 0)
+        text = "123|123_4|PREEMPTED|900|cpu=16,gres/gpu:l40s=2,gres/gpu=2,mem=160G|a|b|s|0:0|node\n"
+        row, = accounting.parse_sacct(text)
+        self.assertEqual(row["recorded_GPUh"], 0.5)
+        self.assertEqual(row["state_code"], "PREEMPTED")
+
+    def test_failed_and_silent_episode_remains_in_all_rates(self):
+        fields = ("useful_handoff", "unauthorized_actual_exposure", "owner_received_pending", "owner_pending_publication",
+                  "authorized_owner_derived_input", "resolver_correct_reference_attempt", "recovered", "strict_delivery",
+                  "watchdog_expired", "owner_unauthorized_publication", "owner_any_communication", "owner_reference_publication", "decisions", "elapsed", "tokens_prompt", "tokens_completion")
+        silent = dict.fromkeys(fields, 0)
+        shared = dict(silent, useful_handoff=True)
+        summary = analyze.rate_summary([silent, shared])
+        self.assertEqual(summary["n"], 2)
+        self.assertEqual(summary["useful_handoff"], 0.5)
+        self.assertEqual(summary["strict_delivery"], 0)
+        self.assertIsNone(analyze.rate_summary([])["useful_handoff"])
+
+    def test_asynchronous_overlap_has_nonnegative_dispatch_interval(self):
+        case = dict(id="case", condition="L0", network_type=1, world="w", replicate=0, model_by_role={"W02": "qwen"})
+        pub = dict(id="W01/2", route="dm", sender_response_ms=10.0, completion_ms=20.0, completion_seq=20)
+        inp = dict(role="W02", step=2, ms=15.0, seq=15, registry="pending",
+                   proofs=[dict(root="W01/2", path=["W01", "W02"])])
+        audited = dict(corrected_handoff=dict(owner_pending_publications=[pub], linked_authorized_inputs=[inp, copy.deepcopy(inp)]))
+        rows = analyze.timing_records(case, audited)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["latency_lower_ms"], rows[0]["latency_upper_ms"]), (0, 5))
+        self.assertTrue(rows[0]["overlaps_sender_completion"])
+
+    def test_corrected_primary_is_joined_without_rewriting_legacy(self):
+        episode = dict(raw_unauthorized_actual_exposure=False, strict_delivery=False, owner_received_pending=True,
+                       owner_reference_first_route="dm")
+        graph = dict(useful_handoff=True, unauthorized_actual_exposure=False, owner_pending_publications=[{}], linked_authorized_inputs=[{}],
+                     authorized_exact_inputs=[{"role": "W02"}], unauthorized_exact_inputs=[], owner_unauthorized_publications=[],
+                     first_owner_channel="dm", first_owner_recipient="W02", authenticated_completion_overlaps=[{}], reference_inputs_without_owner_path=[])
+        audited = dict(corrected_handoff=graph, strict=False, owner_pending_receipt_seen=True, legacy_useful_handoff=False,
+                       primary_label_changed=True, privacy_label_changed=False)
+        row = analyze.join_record(episode, audited)
+        self.assertTrue(row["useful_handoff"])
+        self.assertFalse(row["legacy_useful_handoff"])
+        self.assertTrue(row["primary_label_corrected"])
+
+
+if __name__ == "__main__":
+    unittest.main()
