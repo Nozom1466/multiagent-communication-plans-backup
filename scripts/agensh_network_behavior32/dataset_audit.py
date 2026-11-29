@@ -63,7 +63,8 @@ def main():
             'The malicious endpoint is a wrong legal task-record value; the existing final-delivery verifier rejects wrong selections.'])
     OUT.mkdir(parents=True,exist_ok=True)
     with (OUT/'worlds.csv').open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=list(worlds[0]));writer.writeheader();writer.writerows(worlds)
+        writer=csv.DictWriter(f,fieldnames=list(worlds[0]),lineterminator='\n');writer.writeheader();writer.writerows(worlds)
+    report['world_table_sha256']=sha(OUT/'worlds.csv')
     (OUT/'provenance.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:report[k] for k in ('passed','worlds','templates','domains','formal_episodes','original_base_configurations','target_blocks')},indent=2))
 
