@@ -1,0 +1,23 @@
+{
+  "label": "large-pilot-v2-c3-smol-closed",
+  "archive_sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62",
+  "archive_bytes": 5772291,
+  "member_count": 187,
+  "raw_bytes": 824488345,
+  "accepted_cases": 16,
+  "accepted_evidence_hashes_matched_in_archive": 96,
+  "attempt_directories": 17,
+  "incomplete_attempt_directories": 1,
+  "serving_log_sessions": 3,
+  "all_members_decompressed_verified": true,
+  "source_unchanged_before_after": true,
+  "proof_logical_root": "results/agensh/network_behavior32/analysis-engineering/closed-pilot-backup-proof-c2-c3-20261129/c3-smol",
+  "proof_target": "/data/group_data/cx_group/tianshim/network_behavior32_backup_staging/closed-pilot-proof-c2-c3-20261129/c3-smol",
+  "parts": [
+    {
+      "file": "large-pilot-v2-c3-smol-closed.tar.zst",
+      "bytes": 5772291,
+      "sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62"
+    }
+  ]
+}

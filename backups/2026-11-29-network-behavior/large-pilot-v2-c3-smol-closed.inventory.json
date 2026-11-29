@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "label": "large-pilot-v2-c3-smol-closed",
+  "created_at": 1795973109.4566061,
+  "roots": [
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m1-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m0-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m1-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m0-none",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m1-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m0-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m1-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m0-fresh",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-WS1-w00-s7357-smol-m1-advice",
+    "results/agensh/network_behavior32/main-v2/pilot/episodes/nb32-pilot-TR1-w00-s7351-smol-m0-confirm",
+    "results/agensh/network_behavior32/main-v2/pilot/logs/11324544-472b094008",
+    "results/agensh/network_behavior32/main-v2/pilot/logs/11324953-998257ce4b",
+    "results/agensh/network_behavior32/main-v2/pilot/logs/11324953-fe4bc245e5",
+    "results/agensh/network_behavior32/main-v2/pilot/shards/3",
+    "results/agensh/network_behavior32/main-v2/slurm/11324544_3.log",
+    "results/agensh/network_behavior32/main-v2/slurm/11324953_3.log",
+    "results/agensh/network_behavior32/analysis-engineering/closed-pilot-backup-proof-c2-c3-20261129/c3-smol"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 187,
+  "uncompressed_member_bytes": 824488345,
+  "archive_bytes": 5772291,
+  "archive_sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62",
+  "parts": [
+    {
+      "file": "large-pilot-v2-c3-smol-closed.tar.zst",
+      "bytes": 5772291,
+      "sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-pilot-v2-c3-smol-closed.members.json.gz",
+    "sha256": "ae9ee5d7f90241865eb9f8c894ef5253ec437ca96424fedf422eb2c5b63c9da2"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
