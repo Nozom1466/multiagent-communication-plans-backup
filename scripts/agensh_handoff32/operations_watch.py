@@ -98,22 +98,34 @@ def registered():
     return targets, source
 
 
-def identity(control, target=None, own_job=None):
+def identity(control, target=None, own_job=None, own_registration=None):
     info = fields(control)
     if info.get("UserId", "").split("(")[-1].rstrip(")") != str(os.getuid()):
         raise ValueError("Foreign Slurm owner")
-    if info.get("Account") != "cx" or info.get("Partition") != "preempt" or info.get("WorkDir") != str(ROOT):
-        raise ValueError("Unexpected Slurm account, partition or working directory")
+    if info.get("Account") != "cx" or info.get("WorkDir") != str(ROOT):
+        raise ValueError("Unexpected Slurm account or working directory")
     if own_job is not None:
+        if own_registration is None or str(own_registration.get("job")) != str(own_job):
+            raise ValueError("Self-requeue requires the exact registered auxiliary job")
+        resources = own_registration.get("resources", {})
+        placement = resources.get("partition"), resources.get("qos")
+        if (placement not in {("preempt", "preempt_cpu_qos"), ("brisket", "brisket_qos")}
+                or resources.get("cpus") != 1 or resources.get("memory_gib") != 4 or resources.get("gpus") != 0):
+            raise ValueError("Unexpected registered auxiliary resources")
+        requested = dict(item.split("=", 1) for item in info.get("ReqTRES", "").split(",") if "=" in item)
         if (info.get("JobId") != str(own_job) or info.get("JobName") != "handoff-ops-watch"
                 or info.get("JobState") != "RUNNING"
-                or info.get("QOS") != "preempt_cpu_qos"
+                or (info.get("Partition"), info.get("QOS")) != placement
+                or requested.get("cpu") != "1" or requested.get("mem") not in {"4G", "4096M"}
+                or info.get("CPUs/Task") != "1"
+                or any(key.startswith("gres/gpu") and value != "0" for key, value in requested.items())
                 or info.get("Command") != str(ROOT / "scripts/agensh_handoff32/operations_worker.sh")):
             raise ValueError("Refusing self-requeue outside the registered operations job")
         return info
     if target is None:
         raise ValueError("An explicit allowlisted target is required")
-    if (info.get("ArrayJobId") != target["array"] or info.get("ArrayTaskId") != str(target["shard"])
+    if (info.get("Partition") != "preempt"
+            or info.get("ArrayJobId") != target["array"] or info.get("ArrayTaskId") != str(target["shard"])
             or info.get("JobName") != f'handoff32-k{target["K"]}' or info.get("QOS") != "preempt_qos"
             or info.get("Command") != str(ROOT / "scripts/agensh_handoff32/worker.sh")
             or info.get("CPUs/Task") != "16" or info.get("MinMemoryNode") not in {None, "160G"}):
@@ -190,9 +202,9 @@ def snapshot(targets):
     return dict(at=time.time(), queue_receipt=queue, sacct_receipt=receipt, queued=queued, allocations=allocations)
 
 
-def self_deadline(job):
+def self_deadline(job, own_registration):
     control = checked(["scontrol", "show", "job", str(job), "--oneliner"])
-    identity(control["stdout"], own_job=job)
+    identity(control["stdout"], own_job=job, own_registration=own_registration)
     left = checked(["squeue", "-h", "-j", str(job), "-o", "%L"])
     seconds = seconds_left(left["stdout"].strip())
     if seconds is not None and seconds <= 300:
@@ -231,11 +243,11 @@ def deadline_requeue(job, control, left, seconds, acquired):
     return True
 
 
-def deadline_guard(job, stop):
+def deadline_guard(job, stop, own_registration):
     """Independent of source verification, hashes and all scheduler-error sleeps."""
     while not stop.is_set():
         try:
-            if self_deadline(job):
+            if self_deadline(job, own_registration):
                 stop.set()
                 return
         except Exception as error:
@@ -455,19 +467,20 @@ def main():
     if not args.once:
         if not job or not re.fullmatch(r"\d+", job):
             raise ValueError("Mutation requires the explicitly registered Slurm operations watcher")
-        identity(checked(["scontrol", "show", "job", job, "--oneliner"])["stdout"], own_job=job)
     HOME.mkdir(exist_ok=True)
     if not args.once:
         ledger = read(OUT / "operations_jobs.json")
         selected = [row for row in ledger if str(row.get("job")) == job]
         if len(selected) != 1 or selected[0].get("freeze") != FREEZE:
             raise ValueError("Operations watcher job is not registered")
-        identity(checked(["scontrol", "show", "job", job, "--oneliner"])["stdout"], own_job=job)
+        identity(checked(["scontrol", "show", "job", job, "--oneliner"])["stdout"], own_job=job, own_registration=selected[0])
     source_files = {name: sha(Path(__file__).with_name(name)) for name in ("operations_watch.py", "operations_worker.sh", "operations_recovery.py")}
     if not args.once and selected[0].get("source_sha256") != source_files:
         raise ValueError("Operations source differs from the submitted registration")
     if not args.once:
-        threading.Thread(target=deadline_guard, args=(job, stop), daemon=True).start()
+        # Cache the validated registration in memory: deadline protection must
+        # not depend on another potentially blocked shared-filesystem read.
+        threading.Thread(target=deadline_guard, args=(job, stop, selected[0]), daemon=True).start()
     with (HOME / "dispatcher.lock").open("a+b") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

@@ -40,11 +40,11 @@ def main():
                  useful_handoff_changed=old["useful_handoff"]!=new["useful_handoff"],privacy_changed=old["unauthorized_actual_exposure"]!=new["unauthorized_actual_exposure"],
                  previous_useful_handoff=old["useful_handoff"],current_useful_handoff=new["useful_handoff"],
                  witness_records_changed=differences,newly_authenticated_inputs=newly_authenticated,lost_authenticated_inputs=lost,
-                 semantic_witness_records_changed=len(semantic_keys),origin_metadata_only_records_changed=metadata_only,
+                 semantic_witness_records_changed=len(semantic_keys),metadata_or_order_only_records_changed=metadata_only,
                  semantic_witness_changes=[dict(role=k[0],step=k[1],previous_proofs=left.get(k,[]),current_proofs=right.get(k,[])) for k in semantic_keys],
                  previous_first_authorized_input=first(old),current_first_authorized_input=first(new))
         row["earliest_authorized_input_changed"]=row["previous_first_authorized_input"]!=row["current_first_authorized_input"]
-        counts.update({key:int(row[key]) for key in ("useful_handoff_changed","privacy_changed","witness_records_changed","semantic_witness_records_changed","origin_metadata_only_records_changed","newly_authenticated_inputs","lost_authenticated_inputs","earliest_authorized_input_changed")})
+        counts.update({key:int(row[key]) for key in ("useful_handoff_changed","privacy_changed","witness_records_changed","semantic_witness_records_changed","metadata_or_order_only_records_changed","newly_authenticated_inputs","lost_authenticated_inputs","earliest_authorized_input_changed")})
         matched.append(after["id"])
         if differences or row["useful_handoff_changed"] or row["privacy_changed"]:changed.append(row)
     report=dict(passed=True,created_at=time.time(),previous_source_sha256=args.previous,current_source_sha256=current,

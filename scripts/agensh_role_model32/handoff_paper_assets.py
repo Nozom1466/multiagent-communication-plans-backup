@@ -230,11 +230,11 @@ def render_tables(condition_rows, owner_rows, actor_rows, block_rows, statistics
         values = [percent(item[field] / n) if n else "--" for field in ("communication_count", "request_count", "wait_or_end_count", "other_count")]
         lines.append(" & ".join([LABELS[label], str(n), str(item["feedback_not_seen_n"])] + values) + r" \\")
     payload["data/handoff_obstruction_summary.tex"] = table("lrrrrrr", lines,
-        "Owner next recorded attempts (\\%) after actual input contains a prior pending receipt or business refusal. "
-        "$E$ is this eligible denominator out of 720 episodes; $U$ counts produced feedback absent from any later input. "
-        "Categories describe attempted tools, including valid business refusals; malformed calls are invalid. "
-        "Other includes reads, invalid/business attempts and no dispatch after an eligible input. This last case can be "
-        "superseded by termination, not unwillingness. Parsing failures do not define the obstruction trigger.", "tab:handoff-obstruction", synthetic)
+        "Next recorded owner attempts after the first pending/refusal receipt becomes visible. "
+        "$E$ is eligible episodes (of 720); $U$ counts first receipts never observed. Percentages use $E$. "
+        "Other includes reads, business calls, malformed/generation-failed attempts and no dispatched action; "
+        "valid business refusals retain their attempted-tool category. Termination can supersede dispatch. "
+        "Parsing failures do not define the obstruction trigger.", "tab:handoff-obstruction", synthetic)
     payload["data/handoff_obstruction_summary.csv"] = csv_bytes(records)
     bindings["obstruction_summary"] = ["owner_after_obstruction.csv", "episodes.csv"]
     return payload, bindings

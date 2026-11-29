@@ -66,7 +66,7 @@ multiple valid segmentations.
 The correction preserves the frozen author-side labels as legacy diagnostics.
 Matched independent-auditor version comparisons separately report primary-label
 changes, privacy-label changes, earliest authenticated inputs, semantic path or
-source changes, and changes caused only by added observation-origin metadata.
+source changes, and changes caused only by observation-origin metadata or proof order.
 They verify identical raw hashes and unchanged outcomes, worker counts, and
 action/input counts. These comparisons apply only to episodes with preserved
 proofs from both versions; newly completed episodes are not matched observations.

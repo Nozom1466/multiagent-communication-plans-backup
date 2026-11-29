@@ -51,12 +51,30 @@ class OperationsTests(unittest.TestCase):
 
     def test_self_requeue_cannot_target_root_or_other_jobs(self):
         own = self.control(JobName="handoff-ops-watch", QOS="preempt_cpu_qos", JobState="RUNNING",
+                           ReqTRES="cpu=1,mem=4G,node=1", **{"CPUs/Task": "1"},
                            Command=str(watch.ROOT / "scripts/agensh_handoff32/operations_worker.sh"))
-        self.assertEqual(watch.identity(own, own_job="123")["JobId"], "123")
+        registration = dict(job="123", resources=dict(cpus=1, memory_gib=4, gpus=0, partition="preempt", qos="preempt_cpu_qos"))
+        self.assertEqual(watch.identity(own, own_job="123", own_registration=registration)["JobId"], "123")
         with self.assertRaises(ValueError):
-            watch.identity(own, own_job="124")
+            watch.identity(own, own_job="124", own_registration=registration)
         with self.assertRaises(ValueError):
-            watch.identity(self.control(), own_job="123")
+            watch.identity(self.control(), own_job="123", own_registration=registration)
+
+    def test_brisket_auxiliary_requires_exact_registration_and_resources(self):
+        own = self.control(JobName="handoff-ops-watch", Partition="brisket", QOS="brisket_qos", JobState="RUNNING",
+                           ReqTRES="cpu=1,mem=4G,node=1", **{"CPUs/Task": "1"},
+                           Command=str(watch.ROOT / "scripts/agensh_handoff32/operations_worker.sh"))
+        registration = dict(job="123", resources=dict(cpus=1, memory_gib=4, gpus=0, partition="brisket", qos="brisket_qos"))
+        self.assertEqual(watch.identity(own, own_job="123", own_registration=registration)["JobId"], "123")
+        with self.assertRaises(ValueError):
+            watch.identity(own, own_job="123")
+        for before, after in (("cpu=1", "cpu=2"), ("mem=4G", "mem=8G"),
+                              ("node=1", "node=1,gres/gpu=1"), ("Partition=brisket", "Partition=preempt"),
+                              ("QOS=brisket_qos", "QOS=preempt_cpu_qos")):
+            with self.assertRaises(ValueError):
+                watch.identity(own.replace(before, after), own_job="123", own_registration=registration)
+        with self.assertRaises(ValueError):
+            watch.identity(self.control(Partition="brisket"), target=dict(array="11317076", shard=4, K=1))
 
     def test_time_left_handles_days_and_unlimited(self):
         self.assertEqual(watch.seconds_left("2-03:04:05"), 183845)
@@ -253,8 +271,8 @@ class OperationsTests(unittest.TestCase):
 
     def test_deadline_guard_runs_independently_of_main_io(self):
         stop, fired = threading.Event(), threading.Event()
-        with patch.object(watch, "self_deadline", side_effect=lambda job: fired.set() or True):
-            thread = threading.Thread(target=watch.deadline_guard, args=("123", stop))
+        with patch.object(watch, "self_deadline", side_effect=lambda job, registration: fired.set() or True):
+            thread = threading.Thread(target=watch.deadline_guard, args=("123", stop, {}))
             thread.start()
             self.assertTrue(fired.wait(1))
             thread.join(1)
