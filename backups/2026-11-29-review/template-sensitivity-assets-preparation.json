@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "source_sha256": "8f47f866cafa87751022d95c7ae1ea9ab0d5089ed9f041a20b1b4ad38eba4a64",
+  "reviewed_prior_source_sha256": "9c437ebf86b2dba95784d8cb1b701551c58d8b294390e8fa8fcb2e403335be7b",
+  "post_review_changes": [
+    "Caption says nominal interval levels, not achieved coverage",
+    "Exposure explicitly excludes owner and two authorized operators",
+    "CSV metadata key renamed nominal_interval_level"
+  ],
+  "numerical_self_tests_passed": 5,
+  "independent_review": {
+    "schema_and_gates_passed": true,
+    "influence_points_checked": 42,
+    "B_C_primary_CIs_checked": true,
+    "A_primary_CI_mappings": "synthetic only; actual final A still gated",
+    "prior_negative_gate_checks": 7
+  },
+  "current_live_incomplete_final_gate": {
+    "rejected": true,
+    "returncode": 1,
+    "paper_assets_written": false
+  },
+  "current_synthetic_layout": {
+    "directory": "/tmp/template-sensitivity-assets-preview-v4",
+    "pages": 1,
+    "overfull_or_underfull_or_warning": false,
+    "table_width_TeX_pt": 208.74301,
+    "column_width_TeX_pt": 219.08614,
+    "table_font_pt": 9,
+    "figure_size_pdf_pt": [
+      223,
+      248
+    ],
+    "minimum_figure_font_before_scaling_pt": 8.3,
+    "pdf_sha256": "847f9367de0da597e74c6b831b38602c84edd8a8ef26899412ed819940a14d04",
+    "root_visual_review": "Readable table, plot and legends; no clipping; explicitly synthetic; not scientific results"
+  },
+  "formal_results_generated": false
+}

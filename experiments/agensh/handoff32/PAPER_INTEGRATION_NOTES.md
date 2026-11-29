@@ -124,3 +124,19 @@ Parent revision `76390ee` corrects K active endpoints, the history entry/byte ca
 Release sequence: all 3,600 registered DONE markers → complete independent formal audit with final raw-hash revalidation → author `analyze.py` and `figures.py` → `verify_statistics.py` → visual review of actual PDF/PNG and table denominators → manuscript integration and two-column compilation → archive/remote verification. The statistics verifier checks primary labels, four contrasts, main rate tables, first-reference channels, joint outcomes, replicate disagreements, all actor identities/routes and model/job/K denominators. It does **not** independently recompute every author-derived behavioral feature, so a novel mechanism claim using an additional feature needs a focused raw/proof check.
 
 No outcome-dependent subset may replace the primary cohort. Continuity-only or successful-delivery-only analyses, if added, must be labeled exploratory and cannot repair the main estimate by dropping difficult cases. Preserve source/output hashes and the prospective/registered distinction when copying figures or tables into the paper.
+
+## 8. Secondary template-dependence check added before A effects
+
+The twelve worlds are two authored variants of each of six templates, sharing a source catalog and some upstream records. In the ticket adapter, concrete booking/date/attendee variants are not rendered into the decision prompt; the template title, binary contract state and seeded assignments are used. State this abstraction in the final dataset description. The registered twelve-world intervals describe empirical resampling within this constructed suite, not guaranteed coverage on unseen tasks.
+
+The dated [secondary plan](../review_followup/TEMPLATE_SENSITIVITY_PLAN_2026-11-29.md), committed as `8943b55`, adds a dependence sensitivity for B's one, C1's two and A's four existing contrasts. It is post hoc for B/C1 and specified before inspecting A effects. Original primary estimates and multiplicity families remain unchanged. Both variants stay together in all 46,656 ordered six-template bootstrap samples; six leave-one-template-out estimates show influence without selecting omissions. Six templates still share sources and do not establish generalization.
+
+B/C-only results have passed an independent weighted-multinomial calculation over 462 count vectors, including complete distribution hashes. Their interpretation is unchanged; this partial artifact does not include A. After A's complete accepted audit and independent statistics pass, run these sequentially using the project analysis Python:
+
+```bash
+python scripts/agensh_review_followup/template_sensitivity.py --all
+python scripts/agensh_review_followup/verify_template_sensitivity.py --include-a
+python scripts/agensh_role_model32/template_sensitivity_assets.py
+```
+
+The final seven-contrast output is separate from the preserved BC-only artifact, under `experiments/agensh/review_followup/template_sensitivity/final_seven/`. It must pass independent verification before paper integration. Include the planned narrow world/template interval table and the descriptive leave-one-template-out influence plot in the appendix; do not replace the registered primary plots. Explain any changed interpretation. Preserve the plan, small result/provenance files and both analysis programs in Git and the final source supplement. Their underlying observations remain in raw volumes 10--12; no model inference is added by this check.
