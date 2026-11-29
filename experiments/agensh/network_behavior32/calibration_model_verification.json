@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "verified_at_utc": "2026-11-29T14:42:22.277153+00:00",
+  "registry_sha256": "df3bb3c6705396aa3f5555bb4460443500eca2d2b7efa677c4653a2756755890",
+  "serving_source_sha256": "5ef440a4b5ea31ed600e3adbd98d5945add6ffeeaae06bdf5e3fb8589aab3129",
+  "verifier_source_sha256": "bdbe6837a33020a1bfbe3ecb440e9db10ba9ccb54d574f74d972a4d6341abfff",
+  "registry_path": "scripts/agensh_phase2/MODELS.json",
+  "serving_source_path": "scripts/agensh_native32/serving.py",
+  "verifier_source_path": "scripts/agensh_network_behavior32/verify_models.py",
+  "verification": "Full SHA-256 and byte count for every registered serving file at the actual serving.command path. Qwen LICENSE/README absent there are verified at the archival registry path and explicitly excluded from loading dependencies. No GPU or inference process started. Per-file stable stats and hashes support resuming interrupted verification.",
+  "interruption_evidence": "results/agensh/network_behavior32/model-verification/interruptions.json",
+  "models": {
+    "qwen": {
+      "repo": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "registry_model_path": "/data/group_data/cx_group/tianshim/qwen-4b-instruct",
+      "serving_model_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+      "serving_model_resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554",
+      "files": {
+        "config.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/6988f134db143052042f2bd6e0c897bc6a605189",
+          "sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+          "stat": {
+            "size": 727,
+            "mtime_ns": 1781722663214509571,
+            "inode": 359416,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.268078+00:00"
+        },
+        "generation_config.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/generation_config.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/432531a002c181a19de338313d2375e9d7494d7e",
+          "sha256": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+          "stat": {
+            "size": 238,
+            "mtime_ns": 1781737485388602792,
+            "inode": 395094,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.274310+00:00"
+        },
+        "merges.txt": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/merges.txt",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "stat": {
+            "size": 1671839,
+            "mtime_ns": 1781722661510504737,
+            "inode": 362380,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.295372+00:00"
+        },
+        "model-00001-of-00003.safetensors": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model-00001-of-00003.safetensors",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+          "sha256": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+          "stat": {
+            "size": 3957900840,
+            "mtime_ns": 1781737556660813688,
+            "inode": 397560,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:56.229581+00:00"
+        },
+        "model-00002-of-00003.safetensors": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model-00002-of-00003.safetensors",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+          "sha256": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+          "stat": {
+            "size": 3987450520,
+            "mtime_ns": 1781737554909808515,
+            "inode": 397562,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.228867+00:00"
+        },
+        "model-00003-of-00003.safetensors": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model-00003-of-00003.safetensors",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+          "sha256": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+          "stat": {
+            "size": 99630640,
+            "mtime_ns": 1781737488604612641,
+            "inode": 397564,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.389988+00:00"
+        },
+        "model.safetensors.index.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/model.safetensors.index.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4747b0297d3109f14db49886972e3369c9a00b2a",
+          "sha256": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c",
+          "stat": {
+            "size": 32819,
+            "mtime_ns": 1781737486176605336,
+            "inode": 398648,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.392115+00:00"
+        },
+        "tokenizer.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "stat": {
+            "size": 11422654,
+            "mtime_ns": 1781722662379507202,
+            "inode": 336162,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.417060+00:00"
+        },
+        "tokenizer_config.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer_config.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/51c1be0d9192e7f6e6596de71d0f07d58fbc32ac",
+          "sha256": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+          "stat": {
+            "size": 9377,
+            "mtime_ns": 1781722660855502879,
+            "inode": 335982,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.419834+00:00"
+        },
+        "vocab.json": {
+          "path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/vocab.json",
+          "resolved_path": "/home/tianshim/.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4783fe10ac3adce15ac8f358ef5462739852c569",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "stat": {
+            "size": 2776833,
+            "mtime_ns": 1781722661217503906,
+            "inode": 362372,
+            "device": 53
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:38:03.427853+00:00"
+        }
+      },
+      "nonserving_documentation": {
+        "LICENSE": {
+          "path": "/data/group_data/cx_group/tianshim/qwen-4b-instruct/LICENSE",
+          "resolved_path": "/data/group_data/cx_group/tianshim/qwen-4b-instruct/LICENSE",
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "stat": {
+            "size": 11343,
+            "mtime_ns": 1772486028136386951,
+            "inode": 8810940,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.262364+00:00",
+          "missing_from_actual_serving_directory": true,
+          "loaded_by_serving": false,
+          "reason": "License/readme documentation is not a model, tokenizer, configuration or chat-template loading dependency."
+        },
+        "README.md": {
+          "path": "/data/group_data/cx_group/tianshim/qwen-4b-instruct/README.md",
+          "resolved_path": "/data/group_data/cx_group/tianshim/qwen-4b-instruct/README.md",
+          "sha256": "8e3dd0c3b5b11897cc71092ccfe517bb7a9783479baa3665aad73c8d1a2041cd",
+          "stat": {
+            "size": 8168,
+            "mtime_ns": 1772486028138386961,
+            "inode": 8811336,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.264948+00:00",
+          "missing_from_actual_serving_directory": true,
+          "loaded_by_serving": false,
+          "reason": "License/readme documentation is not a model, tokenizer, configuration or chat-template loading dependency."
+        }
+      },
+      "actual_file_count": 10,
+      "actual_bytes": 8060896487,
+      "all_registered_files_verified": true
+    },
+    "phi": {
+      "repo": "microsoft/Phi-3.5-mini-instruct",
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "registry_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127",
+      "serving_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127",
+      "serving_model_resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127",
+      "files": {
+        "LICENSE": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/LICENSE",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/LICENSE",
+          "sha256": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+          "stat": {
+            "size": 1084,
+            "mtime_ns": 1795501292595072289,
+            "inode": 758730,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.254292+00:00"
+        },
+        "NOTICE.md": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/NOTICE.md",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/NOTICE.md",
+          "sha256": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+          "stat": {
+            "size": 1809,
+            "mtime_ns": 1795501292519072431,
+            "inode": 760794,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.259423+00:00"
+        },
+        "README.md": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/README.md",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/README.md",
+          "sha256": "cab9d7e23368cf9e8ba469e6c9facf2535f4d32eb9381a604d6d6757f9915b94",
+          "stat": {
+            "size": 48686,
+            "mtime_ns": 1795501273914107396,
+            "inode": 771330,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.261723+00:00"
+        },
+        "added_tokens.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/added_tokens.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/added_tokens.json",
+          "sha256": "f8e5a880c6c563a126d9efacb654e105fc4b66f21e5a540f04436e9487a955fb",
+          "stat": {
+            "size": 306,
+            "mtime_ns": 1795501292889071736,
+            "inode": 760684,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.263461+00:00"
+        },
+        "config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/config.json",
+          "sha256": "224de4f6a15b9d2a89695ec04b7f7ab2dd93a008a506979925e5a88cb5804974",
+          "stat": {
+            "size": 3451,
+            "mtime_ns": 1795501292379072695,
+            "inode": 650976,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.265055+00:00"
+        },
+        "generation_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/generation_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/generation_config.json",
+          "sha256": "71ff75d883319b53e16cbb8c7b61363a5138e3d342fc79dd96c2b1cb208d8ff8",
+          "stat": {
+            "size": 195,
+            "mtime_ns": 1795501293110071321,
+            "inode": 757734,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.267366+00:00"
+        },
+        "model-00001-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model-00001-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model-00001-of-00002.safetensors",
+          "sha256": "c5214cdb995ed3dd716add8d9efbfe016b76bb2f1c4c1e6c1c6a95497d7a8837",
+          "stat": {
+            "size": 4972489328,
+            "mtime_ns": 1795501292602072275,
+            "inode": 770728,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:39:02.166409+00:00"
+        },
+        "model-00002-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model-00002-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model-00002-of-00002.safetensors",
+          "sha256": "41246eed2b75b66526339c5d32d6f7acdefe0bd24180f97c74303f4656877344",
+          "stat": {
+            "size": 2669692552,
+            "mtime_ns": 1795501192516257932,
+            "inode": 770736,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:32.892913+00:00"
+        },
+        "model.safetensors.index.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model.safetensors.index.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/model.safetensors.index.json",
+          "sha256": "6eec78ee2a442445d9d342a7cd9a763da40a49bd91d8611b7db5e9a29c90a428",
+          "stat": {
+            "size": 16331,
+            "mtime_ns": 1795501291047075198,
+            "inode": 771046,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:32.900458+00:00"
+        },
+        "special_tokens_map.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/special_tokens_map.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/special_tokens_map.json",
+          "sha256": "4e87d5e13d218af26da10a072490ebc08ccadddaef10ab0ec52b33204a49e918",
+          "stat": {
+            "size": 665,
+            "mtime_ns": 1795501292817071871,
+            "inode": 770796,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:32.908584+00:00"
+        },
+        "tokenizer.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer.json",
+          "sha256": "9e2ae3d66819f163cdcfedba5078f3a3af8118c2712491ed60912f77886bda6f",
+          "stat": {
+            "size": 1844408,
+            "mtime_ns": 1795501268411117738,
+            "inode": 771232,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:33.082876+00:00"
+        },
+        "tokenizer.model": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer.model",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer.model",
+          "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+          "stat": {
+            "size": 499723,
+            "mtime_ns": 1795501273811107590,
+            "inode": 771328,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:33.190760+00:00"
+        },
+        "tokenizer_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/phi-2fe192450127/tokenizer_config.json",
+          "sha256": "92a6e3f894075fda19f47d8755c6ce65b2a974716307d13ae5d79196011ebb44",
+          "stat": {
+            "size": 3984,
+            "mtime_ns": 1795501292305072833,
+            "inode": 757732,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:33.193218+00:00"
+        }
+      },
+      "nonserving_documentation": {},
+      "actual_file_count": 13,
+      "actual_bytes": 7644602522,
+      "all_registered_files_verified": true
+    },
+    "granite": {
+      "repo": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "registry_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205",
+      "serving_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205",
+      "serving_model_resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205",
+      "files": {
+        "README.md": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/README.md",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/README.md",
+          "sha256": "dd7a9d401b703f4d6136b70b575a8070b88d173f61804dad48fccc7949afe610",
+          "stat": {
+            "size": 37026,
+            "mtime_ns": 1795501279033097776,
+            "inode": 650974,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.274248+00:00"
+        },
+        "added_tokens.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/added_tokens.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/added_tokens.json",
+          "sha256": "bb33d55934aa82d29cc62f3d19cdbc60f315763f6ccee21bdfd8b3bde2f33d3b",
+          "stat": {
+            "size": 207,
+            "mtime_ns": 1795501293030071471,
+            "inode": 760686,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.290089+00:00"
+        },
+        "config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/config.json",
+          "sha256": "9202d328d8368958aab7dad89a8e6aa35c250b3a2eedd2d8850ee0bcceca65f6",
+          "stat": {
+            "size": 787,
+            "mtime_ns": 1795501292729072037,
+            "inode": 770794,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.291731+00:00"
+        },
+        "generation_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/generation_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/generation_config.json",
+          "sha256": "9c95e80167f08fbeb1feba239e0749507c25d18ffab43ffa10887821eed21c38",
+          "stat": {
+            "size": 132,
+            "mtime_ns": 1795501293251071056,
+            "inode": 760690,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.295640+00:00"
+        },
+        "merges.txt": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/merges.txt",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/merges.txt",
+          "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030",
+          "stat": {
+            "size": 441810,
+            "mtime_ns": 1795501269539115618,
+            "inode": 650972,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.354548+00:00"
+        },
+        "model-00001-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model-00001-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model-00001-of-00002.safetensors",
+          "sha256": "12880d33c0ad4726af5cf8c07406905f9b496253c58ee46f52be8bde8ccf2254",
+          "stat": {
+            "size": 4999999840,
+            "mtime_ns": 1795501303930050986,
+            "inode": 770730,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:14.711192+00:00"
+        },
+        "model-00002-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model-00002-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model-00002-of-00002.safetensors",
+          "sha256": "a8757c5bf7627933e7fddbd9bab0533491b4dc0962820e0617f356ca1a379ffa",
+          "stat": {
+            "size": 67121712,
+            "mtime_ns": 1795501249045154133,
+            "inode": 771084,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.664996+00:00"
+        },
+        "model.safetensors.index.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model.safetensors.index.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/model.safetensors.index.json",
+          "sha256": "32ea3f438335d51c8e630a83898ceb23bdffd34291a0eade07474211928fa243",
+          "stat": {
+            "size": 29835,
+            "mtime_ns": 1795501294121069421,
+            "inode": 760800,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.677116+00:00"
+        },
+        "special_tokens_map.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/special_tokens_map.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/special_tokens_map.json",
+          "sha256": "21ce694081bb9ae1bd4bc64549e72e0799ebb74705e6b650e3585d85b71ebdc1",
+          "stat": {
+            "size": 801,
+            "mtime_ns": 1795501292660072167,
+            "inode": 760796,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.683482+00:00"
+        },
+        "tokenizer.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/tokenizer.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/tokenizer.json",
+          "sha256": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e",
+          "stat": {
+            "size": 3476578,
+            "mtime_ns": 1795501268194118146,
+            "inode": 771230,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.838851+00:00"
+        },
+        "tokenizer_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/tokenizer_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/tokenizer_config.json",
+          "sha256": "f65a6a5a911424c85f157c40cfbdf06e025814c755480ba2e998d7fba1178664",
+          "stat": {
+            "size": 9930,
+            "mtime_ns": 1795501291598074162,
+            "inode": 760682,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.840950+00:00"
+        },
+        "vocab.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/vocab.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/granite-707f574c6205/vocab.json",
+          "sha256": "80ab859339a2525fdfbda14bc39df02dffb824aefdaf86426217bbb146d17e01",
+          "stat": {
+            "size": 776995,
+            "mtime_ns": 1795501268543117490,
+            "inode": 771234,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:20.973128+00:00"
+        }
+      },
+      "nonserving_documentation": {},
+      "actual_file_count": 12,
+      "actual_bytes": 5071895653,
+      "all_registered_files_verified": true
+    },
+    "smol": {
+      "repo": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "registry_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16",
+      "serving_model_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16",
+      "serving_model_resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16",
+      "files": {
+        "README.md": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/README.md",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/README.md",
+          "sha256": "24f16f90b883af3618425a589783a944356a7fc2e3cfa69b579c9ff06963e178",
+          "stat": {
+            "size": 17452,
+            "mtime_ns": 1795501288526079935,
+            "inode": 760788,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.359378+00:00"
+        },
+        "chat_template.jinja": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/chat_template.jinja",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/chat_template.jinja",
+          "sha256": "3e0e275a527f249670056e0078e474eadbdd007c134b4fdfae5a7b3089702814",
+          "stat": {
+            "size": 5598,
+            "mtime_ns": 1795501292215073003,
+            "inode": 760790,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.361690+00:00"
+        },
+        "config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/config.json",
+          "sha256": "c72b1031274ff4626e434d0019e88e95a767460135db9ee492eb80652b786af1",
+          "stat": {
+            "size": 1915,
+            "mtime_ns": 1795501292448072565,
+            "inode": 760792,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.363221+00:00"
+        },
+        "generation_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/generation_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/generation_config.json",
+          "sha256": "3458d62b3f9654f4bbe285223b0f4e5a1e67cae61c92bb6aeaadf04468bf9e01",
+          "stat": {
+            "size": 182,
+            "mtime_ns": 1795501293179071191,
+            "inode": 760688,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:37:44.380379+00:00"
+        },
+        "model-00001-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model-00001-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model-00001-of-00002.safetensors",
+          "sha256": "e5eed4113a925264c33e3cdf76cd9f547c06a207ef2270914a7274a2bf685ffd",
+          "stat": {
+            "size": 4966315264,
+            "mtime_ns": 1795501288295080369,
+            "inode": 770726,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:40:29.051894+00:00"
+        },
+        "model-00002-of-00002.safetensors": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model-00002-of-00002.safetensors",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model-00002-of-00002.safetensors",
+          "sha256": "6c3ad90646457295723e4da5ee8afac47006e20407b122df5174693dd8d68a43",
+          "stat": {
+            "size": 1183919744,
+            "mtime_ns": 1795501263408127140,
+            "inode": 760766,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:41:16.092992+00:00"
+        },
+        "model.safetensors.index.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model.safetensors.index.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/model.safetensors.index.json",
+          "sha256": "e3a7254c086c4a78f95ad5864f435d165ffed1ed8998326ce5107b4423c15b76",
+          "stat": {
+            "size": 26899,
+            "mtime_ns": 1795501288415080144,
+            "inode": 760786,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:41:16.115070+00:00"
+        },
+        "special_tokens_map.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/special_tokens_map.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/special_tokens_map.json",
+          "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515",
+          "stat": {
+            "size": 289,
+            "mtime_ns": 1795501292961071601,
+            "inode": 770798,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:41:16.126184+00:00"
+        },
+        "tokenizer.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/tokenizer.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/tokenizer.json",
+          "sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005",
+          "stat": {
+            "size": 17208819,
+            "mtime_ns": 1795501269347115979,
+            "inode": 757730,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:41:16.713480+00:00"
+        },
+        "tokenizer_config.json": {
+          "path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/tokenizer_config.json",
+          "resolved_path": "/data/group_data/cx_group/tianshim/agensh_phase2_models/smol-a07cc9a04f16/tokenizer_config.json",
+          "sha256": "59a64b39f05ee0acf7479bbccf99a44d9e481c1a4a494eb03838ae3c35eb29be",
+          "stat": {
+            "size": 50387,
+            "mtime_ns": 1795501287279082279,
+            "inode": 771236,
+            "device": 55
+          },
+          "matches_registry": true,
+          "verified_at_utc": "2026-11-29T14:41:16.715728+00:00"
+        }
+      },
+      "nonserving_documentation": {},
+      "actual_file_count": 10,
+      "actual_bytes": 6167546549,
+      "all_registered_files_verified": true
+    }
+  },
+  "actual_total_files": 45,
+  "actual_total_bytes": 26944941211,
+  "archival_documentation_files": 2
+}

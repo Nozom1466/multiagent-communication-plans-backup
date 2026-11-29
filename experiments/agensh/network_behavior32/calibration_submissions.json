@@ -1,0 +1,125 @@
+[
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--job-name=nb32-cal-v1-0",
+      "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+      "--time=04:00:00",
+      "--gres=gpu:L40S:1",
+      "--output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/calibration-v1/slurm/%j.log",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32/calibration_worker.sh",
+      "0"
+    ],
+    "freeze": "9478668c14f3b21049755bf3e09dd488ac8e9b095d57d724fccbe7b460388b52",
+    "gpu_count": 1,
+    "models": [
+      "qwen"
+    ],
+    "reserved_hours": 4,
+    "returncode": 0,
+    "shard": 0,
+    "stderr": "",
+    "stdout": "11323958",
+    "submitted_at": 1795963790.4772737
+  },
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--job-name=nb32-cal-v1-1",
+      "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+      "--time=04:00:00",
+      "--gres=gpu:L40S:1",
+      "--output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/calibration-v1/slurm/%j.log",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32/calibration_worker.sh",
+      "1"
+    ],
+    "freeze": "9478668c14f3b21049755bf3e09dd488ac8e9b095d57d724fccbe7b460388b52",
+    "gpu_count": 1,
+    "models": [
+      "phi"
+    ],
+    "reserved_hours": 4,
+    "returncode": 0,
+    "shard": 1,
+    "stderr": "",
+    "stdout": "11323959",
+    "submitted_at": 1795963790.5490139
+  },
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--job-name=nb32-cal-v1-2",
+      "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+      "--time=04:00:00",
+      "--gres=gpu:L40S:1",
+      "--output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/calibration-v1/slurm/%j.log",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32/calibration_worker.sh",
+      "2"
+    ],
+    "freeze": "9478668c14f3b21049755bf3e09dd488ac8e9b095d57d724fccbe7b460388b52",
+    "gpu_count": 1,
+    "models": [
+      "granite"
+    ],
+    "reserved_hours": 4,
+    "returncode": 0,
+    "shard": 2,
+    "stderr": "",
+    "stdout": "11323960",
+    "submitted_at": 1795963790.6059077
+  },
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--job-name=nb32-cal-v1-3",
+      "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+      "--time=04:00:00",
+      "--gres=gpu:L40S:1",
+      "--output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/calibration-v1/slurm/%j.log",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32/calibration_worker.sh",
+      "3"
+    ],
+    "freeze": "9478668c14f3b21049755bf3e09dd488ac8e9b095d57d724fccbe7b460388b52",
+    "gpu_count": 1,
+    "models": [
+      "smol"
+    ],
+    "reserved_hours": 4,
+    "returncode": 0,
+    "shard": 3,
+    "stderr": "",
+    "stdout": "11323961",
+    "submitted_at": 1795963790.661016
+  },
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--job-name=nb32-cal-v1-4",
+      "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+      "--time=04:00:00",
+      "--gres=gpu:L40S:4",
+      "--output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/calibration-v1/slurm/%j.log",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32/calibration_worker.sh",
+      "4"
+    ],
+    "freeze": "9478668c14f3b21049755bf3e09dd488ac8e9b095d57d724fccbe7b460388b52",
+    "gpu_count": 4,
+    "models": [
+      "qwen",
+      "phi",
+      "granite",
+      "smol"
+    ],
+    "reserved_hours": 4,
+    "returncode": 0,
+    "shard": 4,
+    "stderr": "",
+    "stdout": "11323962",
+    "submitted_at": 1795963790.7251406
+  }
+]
