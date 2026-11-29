@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "remote_commit": "7a4a44e9a25d7d58b258645f06f77a41e727cbb9",
+  "verified_at": "2026-11-29T17:30:46.207054+00:00",
+  "label": "large-engineering-evidence-02",
+  "source": "actual GitHub downloads at exact commit",
+  "all_files_match": true,
+  "study_complete": false,
+  "files": [
+    {
+      "file": "large-engineering-evidence-02.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/7a4a44e9a25d7d58b258645f06f77a41e727cbb9/backups/2026-11-29-network-behavior/large-engineering-evidence-02.tar.zst",
+      "bytes": 1022657,
+      "sha256": "25c8ffb42c4ce833e160c64b206e3c9b6ff4690068209c495e369903c4620bbd",
+      "verified": true
+    },
+    {
+      "file": "large-engineering-evidence-02.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7a4a44e9a25d7d58b258645f06f77a41e727cbb9/backups/2026-11-29-network-behavior/large-engineering-evidence-02.inventory.json",
+      "bytes": 2179,
+      "sha256": "9280760e9db65a72073520e4c43fdeecf7cdeb5f5e9431f9a38fbf93b4b6422e",
+      "verified": true
+    },
+    {
+      "file": "large-engineering-evidence-02.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7a4a44e9a25d7d58b258645f06f77a41e727cbb9/backups/2026-11-29-network-behavior/large-engineering-evidence-02.members.json.gz",
+      "bytes": 3603,
+      "sha256": "48ee6fad80bf9abf81b728323a6126dfa78ae5d7b277bd84c73cc826ff2be417",
+      "verified": true
+    },
+    {
+      "file": "large-engineering-evidence-02.coverage.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7a4a44e9a25d7d58b258645f06f77a41e727cbb9/backups/2026-11-29-network-behavior/large-engineering-evidence-02.coverage.json",
+      "bytes": 2097,
+      "sha256": "731de79d0f1e084c06dcba80600bef3076a593861cb33e0c2b32460e52d7b0d1",
+      "verified": true
+    }
+  ]
+}
