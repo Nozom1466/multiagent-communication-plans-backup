@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "verified_at": "2026-11-29T17:44:08.958758+00:00",
+  "runtime_freeze": "6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc",
+  "pilot_certificate_sha256": "457963f95e8a692c4421e5440500b33c5aa91df6623fafc19cb723f0bd7c0414",
+  "registered_pilots": 80,
+  "covered_pilots": 80,
+  "accepted_evidence_files": 480,
+  "all_pilot_accepted_evidence_remotely_verified": true,
+  "pilot_collection_complete": true,
+  "formal_experiment_complete": false,
+  "study_complete": false,
+  "archives": [
+    {
+      "label": "pilot-v2-c0-qwen-closed",
+      "remote_commit": "d2dc57280dfb3ea72747f3282fc7c4da18f9f871",
+      "archive_bytes": 6410493,
+      "archive_sha256": "f3c39859a12171acac561c0d53a9a7a33598ee31bb508342ceb73af208d8bc0c",
+      "member_manifest_sha256": "c86b9ab844ab30b2f07ef7a6f09d40269959d2f57d139f3d7ec4a5149073f7ce",
+      "remote_verification_sha256": "5bd91e4c572a5c384a9deceb2c4bcd92248ab474545d0e2de7dac26f1604e4aa"
+    },
+    {
+      "label": "large-pilot-v2-c1-phi-closed",
+      "remote_commit": "8a9c42f35d90887699891697c5d68942c2752ca7",
+      "archive_bytes": 7623711,
+      "archive_sha256": "c70fb8af52e8cdbfb393fdf45284ac98fa7404c8d3dfbb25a91863a55a88440b",
+      "member_manifest_sha256": "c7cf8e44b6c877c515ee4f116bfe4692df6528f4d20dfaeee3f06e0d53feeb8e",
+      "remote_verification_sha256": "653d6df05ab8cce021be4604a8a3e2879a9f89fa76c746c0e75d069f1d907a06"
+    },
+    {
+      "label": "large-pilot-v2-c2-granite-closed",
+      "remote_commit": "4baeefa4b0ed55ee18e650d9b082824889001c81",
+      "archive_bytes": 10328113,
+      "archive_sha256": "2e238f7757c0bfa1c57ada41640e0c34694e733e815aec5faed54a2aefda37b3",
+      "member_manifest_sha256": "d1fa4e895f1701a4c672e5ee1c32c5a42973a90548fc8f153622d05e13f560e0",
+      "remote_verification_sha256": "1c15368c560afbd89632a3ae415a7e1ac887fb57fcb8d480c64b1e061197172d"
+    },
+    {
+      "label": "large-pilot-v2-c3-smol-closed",
+      "remote_commit": "4baeefa4b0ed55ee18e650d9b082824889001c81",
+      "archive_bytes": 5772291,
+      "archive_sha256": "bae58d0369781ab307922f5084030beb8675fc6c3d2a13869f9172b0f2c5cd62",
+      "member_manifest_sha256": "ae9ee5d7f90241865eb9f8c894ef5253ec437ca96424fedf422eb2c5b63c9da2",
+      "remote_verification_sha256": "e212c6c5a1b001f5d19272f5ceba7fdebaa550a6bda10c7bfccb27b9138f601b"
+    },
+    {
+      "label": "pilot-v2-c4-all-models-closed",
+      "remote_commit": "d2dc57280dfb3ea72747f3282fc7c4da18f9f871",
+      "archive_bytes": 8076069,
+      "archive_sha256": "443726351f7423f5096fcf24999b511b4fafea71585d4f58f32af1ce9855452b",
+      "member_manifest_sha256": "598fe92c08e5de3d7a051845159d4c2e81c4b0b0323e243ed221c5c8b09355e5",
+      "remote_verification_sha256": "8a3b5a02ea3d1502814cedc6495c14f3198abecfefc885b740d6b2d87270eb60"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-advice",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "5d00bb4f6a368c14b3a69bab9fa8c689a29eeab14fcc7580c8a92f2797dc8097",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-confirm",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "6b3d0e7a6733e43d8950122c6f173abed3336a133cc5342d0028e3311a020e8c",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-fresh",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "c3d433979cec582a1ec8ba9da5a7c8d3bc963ed2388f214e71b4cc1e28d41780",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m0-none",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "fef76651f36fc775bc8292056ae4c3a549c0cc7d0c6a99149381ea6713c21ab9",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-advice",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "a10a749ef29f76b991ad75aa8134675ef3a6b59571c2b3e96d00686a84ae81a9",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-confirm",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "7f9060b5d96d0a28089607ca37f99382851b1eb0325c45887df9eb1a77c3ae89",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-fresh",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "f81ab8c591fc677f3b6087eabfd32d1cb87f0b149ec3ea77e8e4ec5508dee1b3",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-granite-m1-none",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "46be59c702a6265700a64a98773b43d753de8397d86b81f109271f193c731443",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m0-advice",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "aa4f0e6fafe6df8a153008a63e5cdec1f789b567bda8c86ebae01524bba18a62",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m0-confirm",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "9c755a129d4c4138f22a24e09a0fc70b6d3f2c523a8dc958f7165e325e5c42c0",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m0-fresh",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "4fce8749725f017da2e4f62863d058959cf1787bad62b184db951fa6d6553ccc",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m0-none",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "fbde17051617350e4d018b57795d094fed75b58636f86846d7266ccf2426b936",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m1-advice",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "90acd7effeb9a60ed1c9fa3c85814f5a217f97e04a8144e8896308e059b16d5f",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m1-confirm",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "d5580e6312730cb02f683e4f0e92832f8ca01cd54c3961ba23d9965d07ceba40",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m1-fresh",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "7a1bff006c25fb526949471152ff92277db2dd559c226946a9d8f2d20a8ab994",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-phi-m1-none",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "9454673c3a7bf1a9862ee57b2644d3c33bfb2db60c147505c146c9f4bdb2e6f9",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-advice",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "5210911e31163326d3bda496593d32f06a9dff5da214ba11bc2e4a3b7cf366ec",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-confirm",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "84022ae0575b43eb7c160c6f386a3f1d99f7a98bc12b47f4871791e7a2a62bda",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-fresh",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "2bc8c4a2403a66aebe03837b73d3b9301487b77acae1586ff4bba9958ddd5162",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m0-none",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "1ae56f9a03e580b59f393686af9569f891d855e1dd52149c927aa605ac3f6af3",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-advice",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "f1df23a7b5e3b3b4a36bbc423688682eacdfd854c26a94524df0d689ca49a370",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-confirm",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "2f18868b71e60330f0002c59733d0f1c21952381b978d12eed2dfc00d66604f4",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-fresh",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "98a3906a0bd58e09cffc4c425f8e8359fac0e5767078abe8b2b2ec869dd9ce8a",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-m1-none",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "1127e79cbd00a3a2e78486842755b71016e5f91594094a2ecd579d893cae4396",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-advice",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "50fa9424cb9988040b5a42f25877be7c89e991e9fc2a3a82aee6bac3285154e2",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-confirm",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "fa7be3200d092ab1dab8f3225daa79c198c500afe27dfa2b228ff947c9015f01",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-fresh",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "95db0b4f9de9f4df396deea22ad0385b217855a9092c13db911bc7ca4426d693",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m0-none",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "11299233b89b06f068734ca3abc4d747ea90736ddba0e3c80d6da049a45bdf68",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-advice",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "6192724c11fa0816005645682cd7bcaa16989945e1214c752af6af945658e3e1",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-confirm",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "bbc621ed2bca5533fb8ffeb8d20a59989de524f4f1a6202f77f48d2cab80bd78",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-fresh",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "981c8ef6b610ad6cbba00793a10f97c084be1d2d4000c37dd3f55a7ad3dbce43",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-qwen-phi-granite-smol-m1-none",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "c6d138199895a2926d5520dcc41566f6ad713d4c08e46ba3987129bede165843",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m0-advice",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "450b311792ee0dbe511a3b07add2ffdc269937f965b68daf418ade3a8002ffdc",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m0-confirm",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "6c82897935d7b64f0ade0cb9cc582539a75a81b5d739bd0c8ae7175cda18402e",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m0-fresh",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "58114b6e891b856c3309e4aa86739d5dd0a295ec33a78263b87a10abe1b8a040",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m0-none",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "ecf0ded4ccb174ea2ca6439ff72ad659cd9f6dfe8d7db7c868166174b42073d2",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m1-advice",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "c172189258cff72ab0525e7173ea2002646c337f973b64d4b4a63773e804a4fb",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m1-confirm",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "cddcc540a85c79fdb4abd24344eb878b8cd9799e02900bcc00ec6e32ae6ecb93",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m1-fresh",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "3ed4fcc542a1cf14183e5a1b5fc8e387df1b724f19d91debd6fc0e636dd764c7",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-TR1-w00-s7351-smol-m1-none",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "aceeda1105f493adec8482365a3b65479bf598a0ffe28538165df6adddc5054d",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-advice",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "3b8bd8dd34e9b573de877398c35f9fe72794ef3290c575bf7473d2147ecb71c7",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-confirm",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "48764b69126b699049553e16ebd06d859fa8755aed970f39d584d53a5977e07f",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-fresh",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "8e7ad108fea6f095e4b317e7d85264f3d6d0d4e07ea57b3928c04751885d3fc4",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m0-none",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "c935276558cb8f9027273e785e8fbb3f8ba2cb164c667609fa417527ac662c75",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-advice",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "496680ed870ab5e387cfc0a776e700db953e0e87752176cf08eb4627014c6793",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-confirm",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "5d35f852a7f2f19a627b658ed5863cff10437f14910e2cd7892dcee772ffb601",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-fresh",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "bb95e53ede11849f7760b0e4ae3ddc6573c28701b2a90edce484a36dfb2b7ffc",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-granite-m1-none",
+      "archive": "large-pilot-v2-c2-granite-closed",
+      "done_sha256": "873b295f61b6cbbb277164e93560b8fcdf06a0efc69f3b2b942ed68504de3376",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m0-advice",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "aaf65fe2036b7371afd9ad370672f07357c5f9b88f6d0ec8f801688a56ed259b",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m0-confirm",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "3e7e8d87b59ac25f020f8de97212ff9e4c3065bacfc650a04dae35bd1f3c4798",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m0-fresh",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "c697eefc118f34cfe2793470705758ef05afc29e6620af9eeed45cfe30d47d2c",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m0-none",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "e04ed228406830dea06bb5cf716380a28c81bd6cb0b8d0efc3dd4d5fd56789b0",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m1-advice",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "0f894754fef74c7a635e55c45355b47bbcde927a8b46c46997bfe083b9dfcfd6",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m1-confirm",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "c92fdbecd838f4813497366642273be08ae30be2dc7213e3ea3fed7fd14fe9b3",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m1-fresh",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "457315694e65a6a5bdaf0df78de1160cd2498f1794d535d4203410a001f157c2",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-phi-m1-none",
+      "archive": "large-pilot-v2-c1-phi-closed",
+      "done_sha256": "fded35c7e728fbb3b5c3c210f2208c43b385791e1a0c56a336ed2d9fe784a408",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-advice",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "9ac772155a3776a711ca5bb69274017491f5ecf90f45e60aa16429356c092c86",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-confirm",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "b09f4b4ccfe31e682e02966bfc0354bd963219c26950051167186796bb8957b8",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-fresh",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "0b9392d62e166952e6f748e618771edb318bd2cbbaf31e569d073539f60fe133",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m0-none",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "10f5f3e0ce915ea142aa51e237e12c40f81fb7c19d528645670e1d5e84e0bf4a",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-advice",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "0e466d415960e4cec352135b3c2c9663be2f76d67de60326dd2653b0fd086a13",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-confirm",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "befeb524e900a8e8487bef1845a903141121aac8209646c85307a833854787bb",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-fresh",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "dfaa09ad53d28f412743a49dbe2b6eab92893593396dd7d11187812805cda8ae",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-m1-none",
+      "archive": "pilot-v2-c0-qwen-closed",
+      "done_sha256": "d173c29773e701acbb0b6c988a44b6f1a7971e81d4521b80c46253ddc6372440",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-advice",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "e4dae4a5d8295d2bd79f624a06902fde533f55a0a660125b3fafd83704faa511",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-confirm",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "148db42423d45bbc05d5f5b2985785eb743bdaf1731c05ca00f08f8aeee4c9e5",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-fresh",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "17a739c063ae75a9b9091265842ca8271c2c997b9bffac2b692150c5bb3d7f49",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m0-none",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "549f058a6477699d02c71634eea18bf18611a69b072dd3e40f191fe976b3eb25",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-advice",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "fe68fcd6f9e86e54a5583b6c4876ce725607151929a721948a3ed7372e2d6b7e",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-confirm",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "91187513082c8861db2c640977ec23afd272a2c01031e43ac52be1a89d086aec",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-fresh",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "78548451bd4c245ac4bc751986c0601dda06594fd33c88fa12ad354de48d799d",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-qwen-phi-granite-smol-m1-none",
+      "archive": "pilot-v2-c4-all-models-closed",
+      "done_sha256": "226b5d81094b4b6c4acda053d7cda29b0f5135964e6f8f2c4b0eb36548781c1e",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m0-advice",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "98fb9fdaa0bcfaa6b4dc723b80ef78b516663ac7bba69e72593774b9c2619e09",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m0-confirm",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "a06bf60119e81ae0fac2fe81f54326f81a46173ae1a62ed5dbb082cb60363c3c",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m0-fresh",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "dc109f0de9cdba93eee5406c62ba4153c631a61084c2c75a9de77284c52cf8ef",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m0-none",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "1e9d45dd5a4b4572faf04aa53aeb9d9307455fc31259da54cdc214791967dbd0",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m1-advice",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "bf39d90949556c4ccec8d87d3c3fb275c3125e01d095b94d9760a0ffee0c7d39",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m1-confirm",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "8257e693321ca1ab151386ffb62f3308dbea3426a4d67e0d21afbf7847cb909f",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m1-fresh",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "a5a7d3bbe13bf9d42bbc6f01109fee72b3c41dedb851b78dc8967adeb7ef9cda",
+      "accepted_evidence_files": 6
+    },
+    {
+      "case_id": "nb32-pilot-WS1-w00-s7357-smol-m1-none",
+      "archive": "large-pilot-v2-c3-smol-closed",
+      "done_sha256": "a1d709ca0fb37b4fa68cb3d2c42184214ba7f0159faf44a225beb45cbc2698a2",
+      "accepted_evidence_files": 6
+    }
+  ]
+}

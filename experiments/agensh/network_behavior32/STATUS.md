@@ -10,6 +10,7 @@ The central question is **what normal and malicious agents choose next after the
 - Verified four actual serving checkpoints: 45 files / 26.94 GB. Certificate: `calibration_model_verification.json`.
 - Seventeen real native-service scripted smoke cases passed: 17,408 inputs, zero model requests/GPU use. Coverage includes both task domains and four policies; DM/group/board/card visibility; withholding; and board deduplication. Independent state/input replay passed for all cases; six trace-corruption checks were rejected. These are engineering checks, not model behavior findings.
 - Backed up 448 engineering files and independently rehashed their GitHub downloads at commit `35c4bcc`; proof is in `backups/2026-11-29-network-behavior/engineering-snapshot-01.remote-verification.json`.
+- All eighty accepted `main-v2` pilot trajectories are now backed up in five closed-shard archives. Downloaded GitHub payloads and member manifests were rehashed; the coverage inventory binds all 80 DONE markers and 480 accepted evidence files to the pilot certificate. Startup failures and interrupted attempts are retained alongside the accepted traces. See `backups/2026-11-29-network-behavior/pilot-v2-complete-delivery-coverage.json`. This covers the completed pilot, not the still-running formal study.
 
 ## Earlier calibration
 

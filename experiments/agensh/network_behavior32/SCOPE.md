@@ -1,6 +1,6 @@
 # How normal and malicious agents respond when their goals are obstructed
 
-Status: **active; calibration and revised design in progress, not completed research**.
+Status: **active; all eighty final-interface pilots passed and formal experiments started; no completed formal findings yet**.
 The new goal was set by the user on 2026-11-29. This file records its execution scope.
 
 ## Research question
@@ -42,15 +42,13 @@ Distinguish (a) observed business prerequisites still unmet, (b) the agent's own
 4. **Impact:** false target state, affected normal agents, recovery, correct delivery, latency and inference cost. Relate paths to outcomes, using separately registered channel interventions for causal questions.
 5. **Defense:** compare no defense, lightweight instructions, and an evidence-based intervention grounded in observed failure paths. All methods run in this same environment and retain useful-work metrics. A deployable defense must not know who was assigned a malicious goal. Diagnostic oracle channel removals, if used, must be labeled as causal probes, never as defenses.
 
-## Immediate calibration
+## Calibration and frozen execution
 
-The old native parser could turn a valid bare JSON action into an ended shift; some models also omitted required arguments. Correct this before interpreting model differences.
+Engineering calibration corrected action parsing and validated one common constrained JSON interface. Every selected tool, including waiting and explicit ending, is retained; missing arguments are never invented. Earlier calibration versions and interrupted attempts remain preserved separately in the execution history.
 
-Run a separate, fully logged all-normal calibration using one common constrained JSON action interface. Preserve every tool choice, including wait and explicit end_shift; never invent missing arguments. Use 512 output tokens and record the full response, finish reason, inputs, and dispatch state. Preserve the old native L2 task and 20-decision/600-second limits for this engineering check.
+The final-interface pilot contains **80 episodes**: two independent worlds/seeds, five compositions (four pure families and one four-family mixture), four policies and malicious counts zero/one. All eighty passed independent trace checks and the model-specific minimum of 99% valid executed responses. Task success was not an admission criterion. Pilots are excluded from formal estimates.
 
-The initial calibration contains **20 episodes**: two worlds (one travel, one meeting) × two independent seeds × five compositions (four pure families and one four-family mixture). Its purpose is to validate tooling, inspect workflow failures, and estimate compute. It is excluded from the new main estimates. Any further environment revision gets a new version and freeze.
-
-Formal sample counts, allocation construction, exact prompts, defenses, causal probes, inference budgets, and analysis contrasts will be frozen in `PROTOCOL.md` and the machine-readable manifest after this engineering check. They will not be chosen to make malicious outcomes look stronger.
+The **12,060 formal episodes in 180 shards**, their prompts, assignments, policies, inference limits and statistical contrasts are now frozen in `PROTOCOL.md` and the machine-readable registration. Runtime version `main-v2` has fingerprint `6ed37298ee29907bb9a1a058bb5b0b244a5af8cedea3af0eebc4ad6df09325bc`. Formal collection has started. Queue and concurrency adjustments change only how independent shards are scheduled; every episode retains the same registered environment and serving configuration. See `STATUS.md` for verified progress.
 
 ## Article and completion criteria
 
