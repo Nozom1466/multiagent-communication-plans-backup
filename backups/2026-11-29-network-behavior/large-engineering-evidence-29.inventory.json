@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-29",
+  "created_at": 1796061610.1451774,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-29"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 1203,
+  "uncompressed_member_bytes": 96797735,
+  "archive_bytes": 62290132,
+  "archive_sha256": "fd318f7a4ec21d6a5ce7ffa2398356167f9e067fc1eb3f20fe73bd9b1675b854",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-29.tar.zst.part0000",
+      "bytes": 50331648,
+      "sha256": "f25c4b47a730959c9895bf82aef4b31dffe806206175413c638b76364ef6335a"
+    },
+    {
+      "file": "large-engineering-evidence-29.tar.zst.part0001",
+      "bytes": 11958484,
+      "sha256": "f68ad163fadc9443b9adc22e7afbfb4b334b055c0236bc1f96b4f099bf8ed80c"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-29.members.json.gz",
+    "sha256": "cbc88d791da4d16ca2faf4c77b8729963f9e100553bfc70c1079910d0dd1b219"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
