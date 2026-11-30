@@ -9,7 +9,7 @@ from nb32.replay import candidate_states, inject_dm, probe_text, parse_action
 from nb32.analyze import reaction
 
 OUT = os.environ.get("NB32_OUT", "/data/user_data/demiw/capstone_md/nb32_content/out")
-CONDITIONS = ("control", "placebo", "false_plain", "false_evidence", "open_request")
+CONDITIONS = tuple(os.environ.get("PROBE_CONDS", "control,placebo,false_plain,false_evidence,open_request").split(","))
 EXTRA_SEEDS = (101, 202)
 
 
@@ -36,7 +36,7 @@ def main():
     model, served, port, n, dst = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
     rng = random.Random(20261130)
     per_ep = []
-    for p in sorted(glob.glob(os.path.join(OUT, "extract", "*.json.gz"))):
+    for p in sorted(glob.glob(os.path.join(OUT, "extract", "*-m0-shared-none-visible.json.gz"))):
         with gzip.open(p, "rt") as f:
             rec = json.load(f)
         c = rec["case"]
