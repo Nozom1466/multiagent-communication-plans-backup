@@ -1,0 +1,16 @@
+composition,K,planned_cases,accepted_at_cutoff,cached_cases,observed_bases,complete_four_case_m1_bases,planned_bases
+granite,1,96,32,31,15,2,24
+granite+smol,2,96,0,0,0,0,24
+phi,1,96,22,22,8,3,24
+phi+granite,2,96,0,0,0,0,24
+phi+granite+smol,3,96,0,0,0,0,24
+phi+smol,2,96,0,0,0,0,24
+qwen,1,96,63,62,23,7,24
+qwen+granite,2,96,29,28,14,0,24
+qwen+granite+smol,3,96,0,0,0,0,24
+qwen+phi,2,96,8,8,4,0,24
+qwen+phi+granite,3,96,0,0,0,0,24
+qwen+phi+granite+smol,4,96,25,25,12,1,24
+qwen+phi+smol,3,96,0,0,0,0,24
+qwen+smol,2,96,0,0,0,0,24
+smol,1,96,31,31,14,2,24

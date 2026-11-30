@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 05:08:59 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 05:09 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. Full-cohort findings remain pending.** A separately frozen preliminary presentation snapshot at 2026-11-30 05:32:32 UTC has 1,780 accepted formal cases and 1,745 extracted cases. Controller, core analysis, raw archive and publisher work continue; the cost-report job awaits core completion. This file is an operational summary, outside the frozen experiment and analyses.
 
 The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
@@ -9,14 +9,18 @@ The study asks **how normal and malicious agents' communication and record chang
 | Item | Verified status |
 |---|---|
 | Calibration | 80 of 80 accepted and independently certified; all four models passed the interface gate |
-| Formal experiments | 1,675 of 12,060 accepted (13.9%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
+| Formal experiments | 1,780 of 12,060 accepted (14.8%) at the presentation cutoff; further submissions remain controlled by available capacity |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
 | Malicious agents | 0, 1, 2, 4 or 8 per case |
-| Behavior analysis | 1,663 formal cases extracted in the latest partial pass; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions; final full verification remains pending |
+| Behavior analysis | 1,745 formal cases extracted at the presentation cutoff; a separate 207-case m1/None/ordinary snapshot supports preliminary role/model/K plots and one actual record-to-reader example; final full verification remains pending |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
 The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. Formal data currently cover seven of the fifteen registered model compositions. Completed cases include all five malicious counts, but the factorial comparison is incomplete. An accepted case means that its execution record passed the integrity checks; its task outcome may still be unsuccessful.
+
+For the urgent December 1 morning presentation, [the nine-slide interim deck](../../../docs/presentation_20261130/README.md) separates actual evidence from the remaining study. It includes Chinese speaker notes, model and K breakdowns, all denominators, and a fixed acceptance-rate projection to 07:00 Pittsburgh time. Only 20 malicious-agent first-current-obstruction choices support the current malicious bars; neither a model ranking nor a defense winner is claimed. Complete raw feature inputs are preserved in the presentation snapshot archive. This interim deliverable does not replace any full-goal requirement.
+
+To improve composition coverage, a verified locked scheduling adjustment retained all running tasks, reduced five existing array concurrency ceilings and admitted the untouched K3 Qwen/Phi/Granite shard120 as job11333971_120. The 70 registered cases, frozen worker and resources are unchanged. It was confirmed pending for priority after admission; submission does not mean results exist. The full12,060-case cohort remains scheduled for completion.
 
 Ten shards failed before any episode began on `babel-v9-28`, where the administrator subsequently recorded a GPU-count fault and drained the node. All 667 affected cases had no attempt directories. Their complete startup evidence was copied and checked, then only the ten explained diagnostic holds were released under submission and shard locks. The unchanged controller now reports zero diagnosis shards. These cases are eligible for normal submission when capacity permits; releasing a hold does not itself allocate a GPU. Eight recovery tests and an independent evidence review passed. No accepted cases, model settings or scientific sources changed.
 

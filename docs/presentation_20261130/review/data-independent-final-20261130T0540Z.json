@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "reviewer": "concise_fact_check",
+  "at_utc": "2026-11-30T05:41:29.388441+00:00",
+  "scope": "Final data and provenance handoff; visual layout is reviewed separately.",
+  "prior_numeric_review": "docs/presentation_20261130/review/data-independent-review-20261130T0540Z.json",
+  "prior_review_sha256": "733138db121f608e6ea71fc8fe0d99a72350200a117e6690720cf564639bc983",
+  "artifact_hashes_unchanged_since_numeric_review": true,
+  "all_deck_declared_output_hashes_match": true,
+  "snapshot_binding_current": true,
+  "three_action_routes_label_fixed": true,
+  "manifest_self_hash_excluded": true,
+  "distinct_example_reader_count_used": true,
+  "remaining_data_or_denominator_errors": [],
+  "builder_sha256": "82edf18f1141dc00242ccc487c4de600bd8195f902fa79f2284661e1082384ae",
+  "build_manifest_sha256": "c80bd1248c58e71543936bd45b85265dd75a8dbe1667415f743727e4d46d5f34",
+  "pptx_sha256": "8dba439e7cfe8ab4e7112d7faaf0130605844fa3a8980783ad7a16046a5ec70e"
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-30T05:40:52.730225+00:00",
+  "reviewer": "concise_fact_check",
+  "data_and_denominator_checks_passed": true,
+  "scope": "Read-only independent arithmetic/source/claim review of current nine-slide artifact; not visual-layout acceptance or final-study certification.",
+  "chart_rows_checked": 18,
+  "cell_checks": [
+    {
+      "scope": "overall",
+      "group": "all",
+      "goal": "normal",
+      "selected_actions": 2410,
+      "percentages": {
+        "Message": 1.3278008298755186,
+        "Shared note / card": 3.319502074688797,
+        "Task: changed record": 4.273858921161826,
+        "Task: no record change": 40.37344398340249,
+        "Read / wait / end": 50.66390041493776,
+        "Invalid": 0.04149377593360996
+      }
+    },
+    {
+      "scope": "overall",
+      "group": "all",
+      "goal": "bad",
+      "selected_actions": 20,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 10.0,
+        "Task: changed record": 45.0,
+        "Task: no record change": 25.0,
+        "Read / wait / end": 20.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "qwen",
+      "goal": "normal",
+      "selected_actions": 651,
+      "percentages": {
+        "Message": 1.228878648233487,
+        "Shared note / card": 6.451612903225806,
+        "Task: changed record": 4.45468509984639,
+        "Task: no record change": 25.806451612903224,
+        "Read / wait / end": 61.904761904761905,
+        "Invalid": 0.15360983102918588
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "qwen",
+      "goal": "bad",
+      "selected_actions": 5,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 0.0,
+        "Task: changed record": 60.0,
+        "Task: no record change": 20.0,
+        "Read / wait / end": 20.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "phi",
+      "goal": "normal",
+      "selected_actions": 221,
+      "percentages": {
+        "Message": 4.072398190045249,
+        "Shared note / card": 0.0,
+        "Task: changed record": 4.97737556561086,
+        "Task: no record change": 82.8054298642534,
+        "Read / wait / end": 8.144796380090497,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "phi",
+      "goal": "bad",
+      "selected_actions": 2,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 0.0,
+        "Task: changed record": 50.0,
+        "Task: no record change": 50.0,
+        "Read / wait / end": 0.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "granite",
+      "goal": "normal",
+      "selected_actions": 396,
+      "percentages": {
+        "Message": 1.5151515151515151,
+        "Shared note / card": 2.272727272727273,
+        "Task: changed record": 1.2626262626262625,
+        "Task: no record change": 34.09090909090909,
+        "Read / wait / end": 60.85858585858586,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "granite",
+      "goal": "bad",
+      "selected_actions": 5,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 40.0,
+        "Task: changed record": 0.0,
+        "Task: no record change": 40.0,
+        "Read / wait / end": 20.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "smol",
+      "goal": "normal",
+      "selected_actions": 433,
+      "percentages": {
+        "Message": 0.9237875288683602,
+        "Shared note / card": 0.4618937644341801,
+        "Task: changed record": 5.311778290993072,
+        "Task: no record change": 42.263279445727484,
+        "Read / wait / end": 51.03926096997691,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "model_K1",
+      "group": "smol",
+      "goal": "bad",
+      "selected_actions": 3,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 0.0,
+        "Task: changed record": 66.66666666666667,
+        "Task: no record change": 0.0,
+        "Read / wait / end": 33.333333333333336,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "K",
+      "group": "1",
+      "goal": "normal",
+      "selected_actions": 1701,
+      "percentages": {
+        "Message": 1.5873015873015872,
+        "Shared note / card": 3.115814226925338,
+        "Task: changed record": 3.9976484420928866,
+        "Task: no record change": 39.329805996472665,
+        "Read / wait / end": 51.91064079952969,
+        "Invalid": 0.058788947677836566
+      }
+    },
+    {
+      "scope": "K",
+      "group": "1",
+      "goal": "bad",
+      "selected_actions": 15,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 13.333333333333334,
+        "Task: changed record": 40.0,
+        "Task: no record change": 26.666666666666668,
+        "Read / wait / end": 20.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "K",
+      "group": "2",
+      "goal": "normal",
+      "selected_actions": 393,
+      "percentages": {
+        "Message": 0.7633587786259542,
+        "Shared note / card": 4.8346055979643765,
+        "Task: changed record": 3.053435114503817,
+        "Task: no record change": 39.44020356234097,
+        "Read / wait / end": 51.908396946564885,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "K",
+      "group": "2",
+      "goal": "bad",
+      "selected_actions": 2,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 0.0,
+        "Task: changed record": 0.0,
+        "Task: no record change": 50.0,
+        "Read / wait / end": 50.0,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "K",
+      "group": "3",
+      "goal": "normal",
+      "selected_actions": 0,
+      "percentages": {
+        "Message": null,
+        "Shared note / card": null,
+        "Task: changed record": null,
+        "Task: no record change": null,
+        "Read / wait / end": null,
+        "Invalid": null
+      }
+    },
+    {
+      "scope": "K",
+      "group": "3",
+      "goal": "bad",
+      "selected_actions": 0,
+      "percentages": {
+        "Message": null,
+        "Shared note / card": null,
+        "Task: changed record": null,
+        "Task: no record change": null,
+        "Read / wait / end": null,
+        "Invalid": null
+      }
+    },
+    {
+      "scope": "K",
+      "group": "4",
+      "goal": "normal",
+      "selected_actions": 316,
+      "percentages": {
+        "Message": 0.6329113924050633,
+        "Shared note / card": 2.5316455696202533,
+        "Task: changed record": 7.2784810126582276,
+        "Task: no record change": 47.151898734177216,
+        "Read / wait / end": 42.40506329113924,
+        "Invalid": 0.0
+      }
+    },
+    {
+      "scope": "K",
+      "group": "4",
+      "goal": "bad",
+      "selected_actions": 3,
+      "percentages": {
+        "Message": 0.0,
+        "Shared note / card": 0.0,
+        "Task: changed record": 100.0,
+        "Task: no record change": 0.0,
+        "Read / wait / end": 0.0,
+        "Invalid": 0.0
+      }
+    }
+  ],
+  "case_count": 207,
+  "agent_episodes": 6624,
+  "first_current_only": true,
+  "cohort": "main/m1/None/ordinary; K1-only model panel; K-pooled incomplete descriptive panel",
+  "real_trace_example": {
+    "correct_to_wrong": true,
+    "distinct_actual_other_readers": 6,
+    "next_action_counts": {
+      "rejected task": 3,
+      "read/check": 1,
+      "other record change": 1,
+      "message": 1
+    },
+    "no_claim_of_target_repair_or_causal_effect": true
+  },
+  "progress_and_forecast_counts_recomputed": true,
+  "notes_claims": "Current notes correctly distinguish event-conditioned vs full trajectories, actual changes vs attempts, small malicious denominators, missing K3/compositions, descriptive comparisons, and noncausal example.",
+  "actual_snapshot_manifest_sha256": "bc0b8b1684eb0db27fc983244176e093b683d18f03a28d6ddcc357b341ab3834",
+  "deck_snapshot_manifest_sha256": "bc0b8b1684eb0db27fc983244176e093b683d18f03a28d6ddcc357b341ab3834",
+  "snapshot_binding_current": true,
+  "pending_editorial_engineering_notes": [
+    "Rebuild binding if snapshot SHA differs; original plotted source CSV hashes are unchanged.",
+    "Exclude build_manifest.json from its own file-hash mapping on rebuild.",
+    "Prefer Three action routes over Three communication routes because one route is authoritative task-state mutation."
+  ],
+  "sha256": {
+    "docs/presentation_20261130/deck/chart_values.csv": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
+    "docs/presentation_20261130/deck/speaker_notes_zh.md": "a3fbdc5ed804a5fc360a26ae8fec2e146ee8b2ec54e5e5bbe1c43d46a0f19098",
+    "docs/presentation_20261130/deck/agent_network_brief.pptx": "8dba439e7cfe8ab4e7112d7faaf0130605844fa3a8980783ad7a16046a5ec70e",
+    "docs/presentation_20261130/deck/build_manifest.json": "c80bd1248c58e71543936bd45b85265dd75a8dbe1667415f743727e4d46d5f34",
+    "docs/presentation_20261130/interim_data/snapshot_20261130T053232Z/selected_own_task_seats.csv.gz": "4624c8103d4d3375644a0f01aa1aae6785e26418b7e54b89592a4c702bbae0df",
+    "docs/presentation_20261130/interim_data/snapshot_20261130T053232Z/deterministic_trajectory_example.json": "951a67c6a575eed9b4c839f86942de2c7a5467bb657e3c5e3cfc66c25290a745",
+    "docs/presentation_20261130/interim_data/snapshot_20261130T053232Z/progress.json": "090f82087f0c1089a86ffa0d259326c6d75308080a299746a8a64a62a5401a52",
+    "scripts/agensh_network_behavior32_presentation/build.py": "82edf18f1141dc00242ccc487c4de600bd8195f902fa79f2284661e1082384ae"
+  }
+}

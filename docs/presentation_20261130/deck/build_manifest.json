@@ -1,0 +1,31 @@
+{
+  "slides": 9,
+  "speaker_notes": 9,
+  "language": "English slides; Chinese speaker notes",
+  "status": "preliminary; full experiment remains active",
+  "data_snapshot": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/interim_data/snapshot_20261130T053232Z",
+  "snapshot_sha256": "bc0b8b1684eb0db27fc983244176e093b683d18f03a28d6ddcc357b341ab3834",
+  "input_sha256": {
+    "selected_own_task_seats.csv.gz": "4624c8103d4d3375644a0f01aa1aae6785e26418b7e54b89592a4c702bbae0df",
+    "composition_coverage.csv": "6ac3db527cf15560550621fdea734584c089f5c835b498931ba3dbab252b808a",
+    "deterministic_trajectory_example.json": "951a67c6a575eed9b4c839f86942de2c7a5467bb657e3c5e3cfc66c25290a745",
+    "progress.json": "090f82087f0c1089a86ffa0d259326c6d75308080a299746a8a64a62a5401a52",
+    "accepted_at_cutoff.csv": "82ba1eb948de77e30fc20b666ed54240600cfd5c3f5ec4345a20fcd8e4ac84dd"
+  },
+  "builder_sha256": "037d68e414c5d9589dbaf482bafd2d5812cf2a7ad1627e79f018a41c5555622f",
+  "object_bounds": "passed",
+  "actual_PPT_rendering": "pending separate LibreOffice PDF check",
+  "files": {
+    "agent_network_brief.pptx": "6f0535e555c4db618ca52a3ac9d1d620162063cb62d0e75a9d4d03e88df76f80",
+    "speaker_notes_zh.md": "a3fbdc5ed804a5fc360a26ae8fec2e146ee8b2ec54e5e5bbe1c43d46a0f19098",
+    "chart_values.csv": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
+    "04_roles.png": "8cb3b82c59df8af04c81a5e6c7726383cc834b72c79abc43efac0757636d585e",
+    "04_roles.pdf": "096e1dc5405854b6fa47057509b8619fe544b00396858f45a4ac4051320136e0",
+    "05_models.png": "2223d50286a2c1e0641037f15cf660703069f76d6c73446923001893c917a0f8",
+    "05_models.pdf": "ae554272a9f9fd1c0665a303b53508ab2839db62304cd326f005e17b0bc8a5d7",
+    "06_mixtures.png": "3de1f52ac1ea0302de4a733fea9b0cab5859f751c7bb2c16e96740652b9967a5",
+    "06_mixtures.pdf": "c1a8b6c59cec6d29479384a377de8d8013e324185333cb5523e0e0fab05ed067",
+    "09_progress.png": "46299b5d3eab05b87516c260e4e9df1420285506d9778f986c35bcc6e7bb0739",
+    "09_progress.pdf": "38cdc83280f8992d4b8fe6fdb85a37a569ef047bd4e9816b6b64d4a231167e63"
+  }
+}

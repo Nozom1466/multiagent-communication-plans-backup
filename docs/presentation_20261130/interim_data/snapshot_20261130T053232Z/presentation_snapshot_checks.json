@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Independent table arithmetic and coverage check from the fixed copied seat table, not a new raw-trace audit.",
+  "cell_rows_checked": 64,
+  "agent_episode_selection_rows": 13248,
+  "case_selection_groups": 414,
+  "all_groups_have_32_seats_and_exactly_one_bad": true,
+  "original_manifest_sha256": "0413f111de5660802bffe3c356867859c1b43345e1d1f95c2beaa3b163a65446",
+  "source_sha256": "082b0d6c1faac9630c2f91ffbfc13e92c05bd78096f2656eb60c01011a665b1c",
+  "formal_study_complete": false
+}

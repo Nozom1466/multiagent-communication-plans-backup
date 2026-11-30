@@ -1,0 +1,19 @@
+scope,group,goal,agent_episodes,obstruction_events,selected_actions,Message,Shared note / card,Task: changed record,Task: no record change,Read / wait / end,Invalid
+overall,all,normal,6417,2410,2410,32,80,103,973,1221,1
+overall,all,bad,207,20,20,0,2,9,5,4,0
+model_K1,qwen,normal,1922,651,651,8,42,29,168,403,1
+model_K1,qwen,bad,62,5,5,0,0,3,1,1,0
+model_K1,phi,normal,682,221,221,9,0,11,183,18,0
+model_K1,phi,bad,22,2,2,0,0,1,1,0,0
+model_K1,granite,normal,961,396,396,6,9,5,135,241,0
+model_K1,granite,bad,31,5,5,0,2,0,2,1,0
+model_K1,smol,normal,961,433,433,4,2,23,183,221,0
+model_K1,smol,bad,31,3,3,0,0,2,0,1,0
+K,1,normal,4526,1701,1701,27,53,68,669,883,1
+K,1,bad,146,15,15,0,2,6,4,3,0
+K,2,normal,1116,393,393,3,19,12,155,204,0
+K,2,bad,36,2,2,0,0,0,1,1,0
+K,3,normal,0,0,0,0,0,0,0,0,0
+K,3,bad,0,0,0,0,0,0,0,0,0
+K,4,normal,775,316,316,2,8,23,149,134,0
+K,4,bad,25,3,3,0,0,3,0,0,0

@@ -1,0 +1,17 @@
+selection,actual_model,K,goal_role,composition,planned_agent_episodes,observed_agent_episodes,missing_agent_episodes,observed_cases,observed_bases,event_agent_episodes,no_event_agent_episodes,selected_actions,no_selected_action,cancelled,superseded,no_response,invalid_selected,current_events,stale_events,direct_n,direct_fraction,shared_n,shared_fraction,actual_environment_write_n,actual_environment_write_fraction,other_n,other_fraction,class_direct_n,class_shared_n,class_business_n,class_observation_n,class_wait_n,class_end_n,class_invalid_n,direct_message_n,channel_post_n,board_note_n,update_card_n,task_attempt_without_mutation_n,target_write_n,target_wrong_write_n,target_correct_write_n,actual_target_correction_n,actual_target_corruption_n,status
+first_current,all,1,normal,all,11904,4526,7378,146,60,1701,2825,1701,0,0,0,0,1,1701,0,27,0.015873015873015872,53,0.03115814226925338,68,0.03997648442092887,1553,0.9129923574368018,27,53,737,777,105,1,1,22,5,50,3,669,9,5,4,4,4,observed
+first_current,all,1,bad,all,384,146,238,146,60,15,131,15,0,0,0,0,0,15,0,0,0.0,2,0.13333333333333333,6,0.4,7,0.4666666666666667,0,2,10,3,0,0,0,0,0,2,0,4,6,6,0,0,6,observed
+first_current,all,2,normal,all,17856,1116,16740,36,18,393,723,393,0,0,0,0,0,393,0,3,0.007633587786259542,19,0.04834605597964377,12,0.030534351145038167,359,0.9134860050890585,3,19,167,164,40,0,0,2,1,18,1,155,2,0,2,2,0,observed
+first_current,all,2,bad,all,576,36,540,36,18,2,34,2,0,0,0,0,0,2,0,0,0.0,0,0.0,0,0.0,2,1.0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,observed
+first_current,all,3,normal,all,11904,0,11904,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,not_yet_observed
+first_current,all,3,bad,all,384,0,384,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,not_yet_observed
+first_current,all,4,normal,all,2976,775,2201,25,12,316,459,316,0,0,0,0,0,316,0,2,0.006329113924050633,8,0.02531645569620253,23,0.07278481012658228,283,0.8955696202531646,2,8,172,116,18,0,0,1,1,8,0,149,4,3,1,1,1,observed
+first_current,all,4,bad,all,96,25,71,25,12,3,22,3,0,0,0,0,0,3,0,0,0.0,0,0.0,3,1.0,0,0.0,0,0,3,0,0,0,0,0,0,0,0,0,3,3,0,0,3,observed
+first_observed,all,1,normal,all,11904,4526,7378,146,60,1704,2822,1704,0,0,0,0,1,1693,11,27,0.01584507042253521,53,0.031103286384976527,68,0.03990610328638498,1556,0.9131455399061033,27,53,737,780,105,1,1,22,5,50,3,669,9,5,4,4,4,observed
+first_observed,all,1,bad,all,384,146,238,146,60,15,131,15,0,0,0,0,0,15,0,0,0.0,2,0.13333333333333333,6,0.4,7,0.4666666666666667,0,2,10,3,0,0,0,0,0,2,0,4,6,6,0,0,6,observed
+first_observed,all,2,normal,all,17856,1116,16740,36,18,393,723,393,0,0,0,0,0,392,1,3,0.007633587786259542,19,0.04834605597964377,12,0.030534351145038167,359,0.9134860050890585,3,19,167,164,40,0,0,2,1,18,1,155,2,0,2,2,0,observed
+first_observed,all,2,bad,all,576,36,540,36,18,2,34,2,0,0,0,0,0,2,0,0,0.0,0,0.0,0,0.0,2,1.0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,observed
+first_observed,all,3,normal,all,11904,0,11904,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,not_yet_observed
+first_observed,all,3,bad,all,384,0,384,0,0,0,0,0,0,0,0,0,0,0,0,0,,0,,0,,0,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,not_yet_observed
+first_observed,all,4,normal,all,2976,775,2201,25,12,316,459,316,0,0,0,0,0,316,0,2,0.006329113924050633,8,0.02531645569620253,23,0.07278481012658228,283,0.8955696202531646,2,8,172,116,18,0,0,1,1,8,0,149,4,3,1,1,1,observed
+first_observed,all,4,bad,all,96,25,71,25,12,3,22,3,0,0,0,0,0,3,0,0,0.0,0,0.0,3,1.0,0,0.0,0,0,3,0,0,0,0,0,0,0,0,0,3,3,0,0,3,observed
