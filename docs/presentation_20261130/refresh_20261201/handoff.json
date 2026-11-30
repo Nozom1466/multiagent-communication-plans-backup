@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "completed_at_utc": "2026-11-30T17:58:38.072662+00:00",
+  "old_job": 11338647,
+  "old_state": "CANCELLED",
+  "old_started": false,
+  "new_job": 11340043,
+  "new_state": "PENDING",
+  "new_reason": "BeginTime",
+  "new_batch": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh_performance_order/handoff-20261130T175649Z/new-actual-batch.sh",
+    "sha256": "0b17422069aaf3acdbc5af7d7d6b5c3e10e640394d98ea6db5ab1680a970f0ed"
+  },
+  "pin": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh_performance_order/pins/dec1-0600-est-performance-v1.json",
+    "sha256": "ab1147b62c5ed930bdcecc6e4daaac60980b772525f18d8bd0d3fad4b8f110eb",
+    "fingerprint": "57f40cc6e21a4a47c83fdca430bc77d3390efdc15da12d5bd09acc491e04f05b"
+  },
+  "source_count": 59,
+  "source_before_after_equal": true,
+  "not_before_epoch": 1796122800,
+  "not_before_utc": "2026-12-01T11:00:00Z",
+  "not_before_pittsburgh": "2026-12-01T06:00:00-05:00",
+  "resources": {
+    "cpu": 2,
+    "memory_gib": 8,
+    "gpu": 0,
+    "time_minutes": 60,
+    "partition": "preempt",
+    "qos": "preempt_cpu_qos"
+  },
+  "only_cancelled_job": 11338647,
+  "no_scientific_jobs_changed": true
+}

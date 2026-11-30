@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "at_utc": "2026-11-30T18:01:25.812099+00:00",
+  "source_hashes_checked": 59,
+  "new_job": 11340043,
+  "new_state": "PENDING",
+  "new_reason": "BeginTime",
+  "not_before_pittsburgh": "2026-12-01T06:00:00-05:00",
+  "old_job": 11338647,
+  "old_state": "CANCELLED",
+  "old_started": false,
+  "no_gpu": true,
+  "files": {
+    "scheduler-new.txt": "764d2d1a1c767f542772436e86d290d3aeb40776d4c42bce3d5e0499249e73f5",
+    "scheduler-old.txt": "70da299fc1816d99726ca13860b916527de81c9f2f0684dcf6f6ec715822df7a",
+    "source_pin.json": "ab1147b62c5ed930bdcecc6e4daaac60980b772525f18d8bd0d3fad4b8f110eb",
+    "handoff.json": "49ce980b8e56bc9b9b8b1f47e580f9a4875efc91ffaa1813b8dd2045b119dfc6",
+    "independent_candidate_review.json": "48876828fd573f2b800938b0fcef6297601bb9f32256a99c777a7f5ea136808b"
+  }
+}
