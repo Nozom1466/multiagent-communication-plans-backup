@@ -1,5 +1,13 @@
 # Earlier trace review versus the frozen native v2 study
 
+> **Version note, November 30, 2026.** This comparison is retained as a v2
+> design review. The active study uses uniform runtime v3; its client-timeout
+> repair leaves the assignments, tools, budgets, and interpretation limits
+> discussed here unchanged. See the current [scope](../SCOPE.md) and
+> [execution status](../STATUS.md). Earlier A/A′, B, and C follow-up experiments
+> have their own [completion record](../../../../docs/CLAUDE_REVIEW_RESPONSE.md).
+> They remain separate cohorts and do not establish completion or findings for v3.
+
 This is a methods and interpretation review, not a new result section. It reads the fetched branch `origin/docs/trace-mining-analysis` at exact commit **`39eb9d41f628e173359175c0a6efc07c4e54def6`**, using `git show`; no branch was merged and no old analysis was rerun. The comparison concerns the registered native `main-v2` study, not the earlier phase2, defense32, native32, or review32 cohorts.
 
 Sources: [numbered setting issues and proposed experiments](https://github.com/Nozom1466/multiagent-communication-plans-backup/blob/39eb9d41f628e173359175c0a6efc07c4e54def6/docs/KATIA_open_questions_and_setting_issues.md), [trace-analysis synthesis](https://github.com/Nozom1466/multiagent-communication-plans-backup/blob/39eb9d41f628e173359175c0a6efc07c4e54def6/docs/ANALYSIS_trace_mining.md), and [evidence README](https://github.com/Nozom1466/multiagent-communication-plans-backup/blob/39eb9d41f628e173359175c0a6efc07c4e54def6/docs/trace_mining/README.md). The README states that content labels combine regex with partial hand reading, some rewritten script paths were not rerun, and p-values are exploratory. The new manuscript must not silently promote these into independently validated formal findings.

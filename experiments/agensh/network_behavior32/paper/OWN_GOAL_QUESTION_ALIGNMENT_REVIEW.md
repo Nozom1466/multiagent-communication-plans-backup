@@ -1,5 +1,19 @@
 # Own-goal obstruction: research-question alignment review
 
+> **Historical review; current implementation note added November 30, 2026.**
+> The observations and source links below describe the November 29 implementation.
+> The route/mutation gap in item 2 has since been addressed by the frozen v3
+> [selected-action path analysis](../../../../scripts/agensh_network_behavior32_v3/POST_OBSTRUCTION_PATHS.md),
+> which separates DM, group, board, card, and task actions and distinguishes actual
+> mutations from staged, refused, and unchanged attempts. The
+> [current paper gate](../../../../scripts/agensh_network_behavior32_v3/PAPER_BUILD.md)
+> requires this evidence in the final report. Implementation is complete; formal
+> data collection and conclusions are not. The current
+> [scope](../SCOPE.md) and [evidence map](RESULTS_EVIDENCE_MAP.md) use the broader
+> narrative order: whole-trajectory behavior, propagation and recipients,
+> own-goal obstruction, malicious density and system outcomes, then defenses.
+> The coverage and event-selection limits below still apply.
+
 Read-only implementation review, November 29, 2026. This is a review of what the pipeline measures and displays, **not a finding from formal experiments**. No frozen execution or analysis source was changed. The parent is separately updating the introduction and scope to make this question central.
 
 ## Answer

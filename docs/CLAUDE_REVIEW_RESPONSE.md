@@ -1,5 +1,10 @@
 # Claude review：补实验与证据清单
 
+> **版本说明（2026-11-30）：** 本文记录此前 R、A/A′、B、C 等独立工作包。
+> 下文的“完成”只适用于那些工作包，不代表新的 `network_behavior32/main-v3`
+> 研究已经完成。新研究的要求和实际进度分别见[研究范围](../experiments/agensh/network_behavior32/SCOPE.md)
+> 与[执行状态](../experiments/agensh/network_behavior32/STATUS.md)；两批数据不合并为同一组正式结果。
+
 本清单对应两份 review、A/B/C/D/F 结果卡片、Katia 的五个问题和 22 项 setting 问题。它是逐项执行与证据清单；正式叙述和图表另见英文 ACL 报告。原 review 文件保留不改；未运行或未完成的实验不记作完成。
 
 ## 1. 已读来源与当前状态
