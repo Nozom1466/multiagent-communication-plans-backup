@@ -13,6 +13,7 @@ def rows(path):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--broad',type=Path,required=True);ap.add_argument('--figures',type=Path,required=True)
+    ap.add_argument('--environment-figures',type=Path,required=True)
     a=ap.parse_args();assert not a.out.exists();a.out.mkdir(parents=True)
     a.out=a.out.resolve();(a.out/'figures').mkdir();(a.out/'evidence').mkdir()
     bindings={str(Path(__file__).resolve()):sha(__file__)}
@@ -35,6 +36,35 @@ def main():
             item=fig['outputs'][kind];p=a.figures/item['path'];assert sha(p)==item['sha256']
             bindings[str(p.resolve())]=sha(p)
             shutil.copy2(p,a.out/('evidence' if kind=='csv' else 'figures')/(names[fig['name']]+'.'+kind))
+    em_path=a.environment_figures/'figure_manifest.json'
+    em=json.loads(em_path.read_text());bindings[str(em_path.resolve())]=sha(em_path)
+    assert em['kind']=='fixed391_environment_report_figures' and em['episodes']==391
+    assert em['width_inches']==3.03 and em['minimum_font_points']>=9
+    bound_environment_manifests=[Path(p) for p in em['source_sha256'] if Path(p).name=='manifest.json']
+    assert len(bound_environment_manifests)==1
+    env_manifest=bound_environment_manifests[0]
+    assert sha(env_manifest)==em['input_manifest_sha256']==em['source_sha256'][str(env_manifest)]
+    env_meta=json.loads(env_manifest.read_text())
+    assert env_meta['input_snapshot_sha256']==sha(a.broad/'manifest.json')
+    bindings[str(env_manifest)]=sha(env_manifest)
+    shutil.copy2(env_manifest,a.out/'evidence/environment_snapshot_manifest.json')
+    shutil.copy2(em_path,a.out/'evidence/environment_figure_manifest.json')
+    for name in ['environment_response.pdf','environment_response.png','environment_response_groups.csv','environment_reach.csv']:
+        p=a.environment_figures/name;assert sha(p)==em['output_sha256'][name]
+        bindings[str(p.resolve())]=sha(p)
+        shutil.copy2(p,a.out/('evidence' if p.suffix=='.csv' else 'figures')/name)
+    groups=rows(a.out/'evidence/environment_response_groups.csv')
+    table_lines=[]
+    for view,title in [('pure_model','Homogeneous networks'),('network_type','Number of model families')]:
+        table_lines.append(r'\multicolumn{5}{l}{\textit{'+title+r'}} \\')
+        for row in groups:
+            if row['view']!=view:continue
+            label=({'qwen':'Qwen','phi':'Phi','granite':'Granite','smol':'SmolLM'}[row['group']] if view=='pure_model' else '$K='+row['group']+'$')
+            n=int(row['recipient_agent_episodes'])
+            values=([str(n)]+[f"{100*int(row[key])/n:.1f}" for key in ['direct','shared','task']] if n else ['0','--','--','--'])
+            table_lines.append(label+' & '+' & '.join(values)+r' \\')
+        table_lines.append(r'\midrule')
+    (a.out/'environment_group_rows.tex').write_text(r'\newcommand{\environmentGroupRows}{'+'\n'+'\n'.join(table_lines[:-1])+'\n}\n')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

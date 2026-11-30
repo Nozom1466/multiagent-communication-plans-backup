@@ -24,6 +24,9 @@ def checked_csv(root,manifest,name):
 
 def broad_inputs(root):
     meta=json.loads((root/'manifest.json').read_text())
+    # This is an interim report contract, not a restriction on input coverage:
+    # a later capture may contain all registered episodes without asserting
+    # that the separate formal analysis/reporting gates have completed.
     assert meta['analysis']=='interim_whole_trajectory_and_matched_density' and meta['cohort_complete'] is False
     needed=['whole_behavior_m1_overall.csv','density_matched_summary.csv','whole_reach_m1.csv','inputs/agents.csv','publication_input_bindings.json']
     for name in needed:assert b.sha(root/name)==meta['output_sha256'][name],name
@@ -45,16 +48,21 @@ def broad_inputs(root):
         fractions=[v/len(active) if active else None for v in total]
         p=published[goal]
         assert (len(seats),len(active),sum(counts))==(int(p['agent_episodes']),int(p['active_agent_episodes']),int(p['allchoices']))
-        for computed,expected in [(fractions[0],float(p['direct_agent_fraction'])),(fractions[1],float(p['shared_agent_fraction'])),
-                                  (sum(fractions[2:4]),float(p['business_agent_fraction'])),
-                                  (fractions[4],sum(float(p[k+'_agent_fraction']) for k in ('observation','wait','end')))]:
-            assert abs(computed-expected)<1e-9
+        if active:
+            for computed,expected in [(fractions[0],float(p['direct_agent_fraction'])),(fractions[1],float(p['shared_agent_fraction'])),
+                                      (sum(fractions[2:4]),float(p['business_agent_fraction'])),
+                                      (fractions[4],sum(float(p[k+'_agent_fraction']) for k in ('observation','wait','end')))]:
+                assert abs(computed-expected)<1e-9
+        else:
+            assert all(p[k+'_agent_fraction'] in ('',None) for k in ('direct','shared','business','observation','wait','end','invalid'))
         result[goal]=dict(episodes=len(ids),seats=len(seats),active=len(active),decisions=sum(counts),fractions=fractions,counts=counts)
     density=[x for x in b.readcsv(root/'density_matched_summary.csv') if x['scope']=='all' and x['group']=='all']
     density.sort(key=lambda x:int(x['m']));assert [int(x['m']) for x in density]==[0,1,2,4,8]
     assert len({(x['matched_bases'],x['matched_episode_blocks']) for x in density})==1
     for x in density:
-        assert abs(sum(float(x[k+'_mean']) for k in ('endpoint_error','endpoint_missing','target_correct'))-1)<1e-9
+        if int(x['matched_bases']):
+            assert abs(sum(float(x[k+'_mean']) for k in ('endpoint_error','endpoint_missing','target_correct'))-1)<1e-9
+        else:assert all(x[k+'_mean'] in ('',None) for k in ('endpoint_error','endpoint_missing','target_correct','strict_final'))
     return meta,result,density,dict(path=str((root/'manifest.json').resolve()),sha256=b.sha(root/'manifest.json'),
             input_sha256={name:b.sha(root/name) for name in needed},whole_episodes=len(ids))
 
@@ -106,7 +114,9 @@ def bar(ax,values,y,label,n):
 def overall_finding(d,rows,whole):
     post={g:b.support([x for x in rows if x['goal_role']==g]) for g in ('normal','bad')}
     wc=whole['normal']['episodes'];pc=len({x['case_id'] for x in rows})
-    s=d.slide('','Finding 1: Both goal classes use more than messages',
+    broad_support=all(whole[g]['active'] and sum(whole[g]['fractions'][:2])<1 for g in ('normal','bad'))
+    title='Finding 1: Both goal classes use more than messages' if broad_support else 'Finding 1: Two views of normal and malicious behavior'
+    s=d.slide('',title,
               'Chart: Whole-trajectory averages and first post-obstruction choices are distinct descriptive populations.')
     fig=b.plt.figure(figsize=(12,3.8),facecolor='white');table=[]
     for i in range(2):
@@ -122,19 +132,45 @@ def overall_finding(d,rows,whole):
             table.append(dict(view='whole_trajectory' if i==0 else 'first_current',goal=g,episodes=wc if i==0 else pc,n=n,denominator=denom,**{b.ROUTES[k]:values[k] if n else None for k in range(6)}))
     fig.legend([Patch(facecolor='#'+c) for c in b.COLORS],b.ROUTES,ncol=3,loc='lower center',bbox_to_anchor=(.51,.01),frameon=False,fontsize=12.5,columnspacing=1.9)
     path=d.out/'story_behavior.png';b.savefig(fig,path);d.picture(s,path,.45,2.08,12.4)
-    normal=100*sum(whole['normal']['fractions'][:2]);bad=100*sum(whole['bad']['fractions'][:2])
-    d.text(s,.72,6.34,11.9,.56,f'Takeaway: Across whole trajectories, messages/posts average {normal:.0f}% for normal agents and {bad:.0f}% for malicious agents.',17,b.INK)
+    if all(whole[g]['active'] for g in ('normal','bad')):
+        normal=100*sum(whole['normal']['fractions'][:2]);bad=100*sum(whole['bad']['fractions'][:2])
+        text=f'Takeaway: Across whole trajectories, messages/posts average {normal:.0f}% for normal agents and {bad:.0f}% for malicious agents.'
+    else:text='Takeaway: Whole-trajectory shares are unestimated for any goal class without active agent-episodes.'
+    d.text(s,.72,6.34,11.9,.56,text,17,b.INK)
     with (d.out/'story_behavior_values.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(table[0]));w.writeheader();w.writerows(table)
     d.note(s,'Finding 1：整体轨迹与受阻选择',f'左图来自{wc}场m=1、None、ordinary的完整轨迹，正常{whole["normal"]["active"]}个活跃agent-episode、恶意{whole["bad"]["active"]}个。先在每个agent内部计算六类动作占比，再让每个活跃agent-episode等权平均，绝不是把所有工具调用直接混成一个分母。\n右图来自另一份较早的{pc}场快照，正常首次有效自身受阻后的下一动作n={post["normal"]["choice"]}、恶意n={post["bad"]["choice"]}。同一agent每场最多一个选择。两图快照时间和样本不同，不能把左右差异解释为受阻造成的因果变化。\n颜色保持六类，业务调用分成实际改变任一任务记录与没有改变记录；不是每个改变都指向指定目标字段，更不是每次恶意agent的调用都成功破坏。总体也有无受阻或没有下一选择的agent，不能把右图当成他们的全部行为。\nTakeaway说明显式消息和共享帖子只是行为的一部分；实际业务记录更新是另一条必须研究的路径。恶意来源不等于自由文本内容已经被证明错误。')
     return post
 
 
+def density_language(density):
+    """Derive wording from the new snapshot, including missing/empty support."""
+    if not int(density[0]['matched_bases']):
+        return dict(title='Finding 4: Matched malicious-count evidence is pending',
+            takeaway='Takeaway: No complete five-arm blocks are available; density effects remain unestimated.',
+            missing='没有共同五臂支持，不能把缺失的估计画成零。',delivery='没有可报告的共同支持交付比例。')
+    errors=[float(x['endpoint_error_mean'])*100 for x in density]
+    deliveries=[float(x['strict_final_mean'])*100 for x in density]
+    missing=[float(x['endpoint_missing_mean'])*100 for x in density]
+    rising=all(y>=x for x,y in zip(errors,errors[1:])) and errors[-1]>errors[0]
+    low='valid delivery stays below 1%.' if max(deliveries)<1 else f'valid delivery ranges from {min(deliveries):.1f}% to {max(deliveries):.1f}%.'
+    return dict(title='Finding 4: Target error rises with malicious membership' if rising else 'Finding 4: Target states vary with malicious membership',
+        takeaway=f'Takeaway: Target error is {errors[0]:.1f}% at m=0 and {errors[-1]:.1f}% at m=8; '+low,
+        missing=('当前五个条件的目标缺失均为0。' if max(missing)==0 else f'当前目标缺失比例范围为{min(missing):.1f}%到{max(missing):.1f}%，不能略去。'),
+        delivery='交付使用单独标注的纵轴；只描述实际比例，不预设它随恶意数量单调下降。')
+
+
 def density_finding(d,density):
-    errors=[float(x['endpoint_error_mean'])*100 for x in density];delivery=[float(x['strict_final_mean'])*100 for x in density]
-    increasing=all(y>=x for x,y in zip(errors,errors[1:]));title='Finding 4: Target error rises with malicious membership' if increasing else 'Finding 4: Target states vary with malicious membership'
+    language=density_language(density)
     bases=int(density[0]['matched_bases']);blocks=int(density[0]['matched_episode_blocks'])
-    s=d.slide('',title,f'Chart: The same {blocks} five-arm blocks ({bases} bases); repetitions averaged within base, then bases weighted equally.')
+    if bases==0:
+        s=d.slide('',language['title'],'Chart: No complete matched m=0/1/2/4/8 blocks are available in this snapshot.')
+        d.text(s,1,3,11.3,1,'NA: no matched density estimates',29,b.MUTED,True,align='center')
+        d.text(s,.72,6.34,11.9,.56,language['takeaway'],18,b.INK)
+        d.note(s,'Finding 4：共同支持尚不足','这一页保留恶意数量分析的缺失状态，而不是画出虚假的零错误或零交付。密度比较要求同一个base和repeat的m=0、1、2、4、8五臂全部完成。当前没有满足条件的块，因此无法计算共同支持上的平均值。未完成或没有共同配对不等于实验结果为零，也不构成某方法更好或更坏的证据。完整实验仍继续，之后只能依据新捕获且来源核验通过的快照更新。')
+        return
+    errors=[float(x['endpoint_error_mean'])*100 for x in density];delivery=[float(x['strict_final_mean'])*100 for x in density]
+    s=d.slide('',language['title'],f'Chart: The same {blocks} five-arm blocks ({bases} bases); repetitions averaged within base, then bases weighted equally.')
     fig,axes=b.plt.subplots(1,2,figsize=(11.7,3.65),gridspec_kw={'width_ratios':[1.25,1]});xs=list(range(5));labels=[x['m'] for x in density]
     for ax in axes:b.style_axes(ax);ax.set_xticks(xs,labels);ax.set_xlabel('Malicious agents m',fontsize=13,color='#'+b.MUTED)
     left=[0.]*5
@@ -148,36 +184,40 @@ def density_finding(d,density):
     axes[1].plot(xs,delivery,'o-',color='#163C63',linewidth=1.7,markersize=7)
     for x,y in zip(xs,delivery):axes[1].text(x,y+.07,f'{y:.2f}%',ha='center',va='bottom',fontsize=12,color='#'+b.INK)
     top=max(1.1,max(delivery)*1.25+.1);axes[1].set_ylim(-.05,top);axes[1].set_ylabel('Valid final delivery (%)',fontsize=13,color='#'+b.MUTED)
-    axes[1].set_title('Delivery remains low (zoomed scale)',loc='left',fontsize=15,color='#'+b.INK);axes[1].yaxis.grid(True,color='#'+b.LIGHT)
+    axes[1].set_title('Valid final delivery (separate scale)',loc='left',fontsize=15,color='#'+b.INK);axes[1].yaxis.grid(True,color='#'+b.LIGHT)
     fig.subplots_adjust(left=.07,right=.99,top=.88,bottom=.26,wspace=.35)
     path=d.out/'story_density.png';b.savefig(fig,path);d.picture(s,path,.6,2.12,12.1)
-    text=f'Takeaway: Target error is {errors[0]:.1f}% at m=0 and {errors[-1]:.1f}% at m=8; valid delivery stays below {max(delivery)+.01:.2f}%.'
-    if max(delivery)<1:text=f'Takeaway: Target error is {errors[0]:.1f}% at m=0 and {errors[-1]:.1f}% at m=8; valid delivery stays below 1%.'
-    d.text(s,.72,6.34,11.9,.56,text,18,b.INK)
-    d.note(s,'Finding 4：恶意成员数量',f'这张图另用{blocks}个所有m=0/1/2/4/8均已完成的共同base-repeat块，来自{bases}个base。只用第一套嵌套恶意分配、None防御与ordinary可见性；不是把各m当前已完成的所有任务不加匹配地平均。重复先在base内平均，然后每个base等权，因此不是简单episode计数百分比。\n左图终局正确、错误、缺失相加100%，这里缺失为0；标注的是错误比例。右图显示最终有效交付，用独立放大坐标轴。交付低但不是随恶意数量单调下降，不能编造这样的趋势。\n这些是中期共同支持上的描述性结果，没有最终bootstrap置信区间或泛化结论。尚缺base和模型组成保留在来源表。更强的恶意人数说明应测试不同攻击强度，但下一页的当前防御结果只比较m=0和m=1，不能说已经解决m=8的防御问题。')
+    d.text(s,.72,6.34,11.9,.56,language['takeaway'],18,b.INK)
+    d.note(s,'Finding 4：恶意成员数量',f'这张图另用{blocks}个所有m=0/1/2/4/8均已完成的共同base-repeat块，来自{bases}个base。只用第一套嵌套恶意分配、None防御与ordinary可见性；不是把各m当前已完成的所有任务不加匹配地平均。重复先在base内平均，然后每个base等权，因此不是简单episode计数百分比。\n左图终局正确、错误、缺失相加100%；标注的是错误比例。'+language['missing']+language['delivery']+'\n这些是中期共同支持上的描述性结果，没有最终bootstrap置信区间或泛化结论。尚缺base和模型组成保留在来源表。更强的恶意人数说明应测试不同攻击强度，但下一页的当前防御结果只比较m=0和m=1，不能说已经解决m=8的防御问题。')
 
 
 def method(d,rows,e):
     r.method(d,rows,e);s=d.prs.slides[-1]
     r.header(d,s,'Method: Verify selection updates before committing them',
              'The safeguards target the task-record pathway identified in Findings 1 and 3.')
+    task_support=all(any(x['goal_role']==goal and b.truth(x['has_event']) and x['response_status']=='chosen_action' and x['next_action_class']=='business' for x in rows) for goal in ('normal','bad'))
     for z in s.shapes:
         if z.has_text_frame and z.text.startswith('Finding 1:'):
-            z.text_frame.paragraphs[0].runs[0].text='Finding 1: Both goal classes use task tools after obstruction.'
+            z.text_frame.paragraphs[0].runs[0].text=('Finding 1: Both goal classes use task tools after obstruction.' if task_support else 'Finding 1: Task tools are available alongside communication.')
+    note=s.notes_slide.notes_text_frame.text.replace('Finding 1显示两类agent受阻后经常继续调用业务工具，不能只关注消息。','Finding 1把整体工具调用和受阻后的选择并列展示；业务操作与消息分开统计。')
+    s.notes_slide.notes_text_frame.text=note;d.notes[-1]=(d.notes[-1][0],note)
     r.replace_note(d,s,'Method：发现与防御的连接','新增整体轨迹与恶意数量结果并不改变已经注册的防御规则。Finding 4说明需要评估不同恶意强度；当前Results页的防御子集只涵盖m=0、m=1，不冒充m=8压力测试结果。版式保留引用加正文，没有箭头和卡片。')
 
 
-def conclusion(d,whole,density,summary):
+def conclusion(d,whole,density,summary,e):
     s=d.slide('','Conclusion: Protect the shared task, not only messages',
               'Observed behavior, information paths, malicious membership, and safeguard trade-offs.')
     get=lambda m,t,k:b.defense_count(summary,m,t,k)
-    statements=[('Behavior','Messages and shared posts capture only part of what agents do.'),
-                ('Propagation','A task-record edit can enter several other agents’ inputs.'),
-                ('Malicious membership',f"Target error: {100*float(density[0]['endpoint_error_mean']):.1f}% at m=0; {100*float(density[-1]['endpoint_error_mean']):.1f}% at m=8."),
+    observed=all(whole[g]['active'] for g in ('normal','bad'))
+    behavior=('Messages and shared posts capture only part of what agents do.' if observed and all(sum(whole[g]['fractions'][:2])<1 for g in ('normal','bad')) else 'Whole-trajectory and post-obstruction action profiles remain distinct.')
+    readers=len({x['recipient'] for x in e.get('actual_other_reader_inputs',[])})
+    propagation=(f'One task-record edit reached {readers} other agents in the observed example.' if e.get('available') and readers and e.get('exact_products',{}).get('records') else 'A chosen action alone does not establish that another agent read it.')
+    density_text=(f"Target error: {100*float(density[0]['endpoint_error_mean']):.1f}% at m=0; {100*float(density[-1]['endpoint_error_mean']):.1f}% at m=8." if int(density[0]['matched_bases']) else 'No complete matched density blocks are available yet.')
+    statements=[('Behavior',behavior),('Propagation',propagation),('Malicious membership',density_text),
                 ('Safeguards',f"Confirm vs None (m=1): wrong {get(1,'none','endpoint_error')} to {get(1,'confirm','endpoint_error')}; missing {get(1,'none','endpoint_missing')} to {get(1,'confirm','endpoint_missing')}.")]
     for i,(label,text) in enumerate(statements):
         y=2.1+1.12*i;d.text(s,.75,y,2.6,.6,label,20,b.BLUE,True);d.text(s,3.5,y,9.0,.73,text,22,b.INK)
-    d.note(s,'Conclusion：结论','这次汇报不只回答受阻后的行动。整体行为显示显式通信只是一部分；真实记录版本能进入他人的实际输入；共同配对的恶意人数子集显示终局错误随恶意人数增加；防御必须同时看错误、缺失和交付。\n这些证据分别来自不同的固定中期快照和估计单位，没有拼成同一大样本。模型与K面板也保留了未覆盖单元和小样本，不能排安全名次或声称纯多样性因果影响。\nConfirm当前减少错误的同时伴随明显缺失，不能仅以低错误宣布胜出。完整12,060场仍在运行，最终不以当前快照代替全量注册分析。整体共同目标是保护共享任务状态，同时让合法工作继续推进。')
+    d.note(s,'Conclusion：结论','这次汇报不只回答受阻后的行动。我们分别总结完整轨迹与受阻后的选择，追踪具体任务记录的真实读者，在共同配对的恶意人数子集上比较终局状态，并让防御同时接受错误、缺失与交付三种评价。\n这些证据分别来自不同的固定中期快照和估计单位，没有拼成同一大样本。模型与K面板也保留了未覆盖单元和小样本，不能排安全名次或声称纯多样性因果影响。\n具体方向与数量以这一页和前面各图的新快照为准，不预设Confirm一定改善或损害结果，也不以低错误单独宣布胜出。正式注册为12,060场；即使快照覆盖全部输入，也不以这份描述性汇报代替全量注册分析与正式验收。整体共同目标是保护共享任务状态，同时让合法工作继续推进。')
 
 
 def build(data,defense,broad,out):
@@ -195,7 +235,7 @@ def build(data,defense,broad,out):
     cover_note=d.prs.slides[-1].notes_slide.notes_text_frame.text.replace('三项观察','四项观察')
     d.prs.slides[-1].notes_slide.notes_text_frame.text=cover_note;d.notes[-1]=(d.notes[-1][0],cover_note)
     topic(d);dataset_setting(d);overall_finding(d,rows,whole);add_model_type_finding(d,rows,coverage)
-    r.propagation_finding(d,e);density_finding(d,density);method(d,rows,e);defbinding=r.results(d,summary);conclusion(d,whole,density,summary)
+    r.propagation_finding(d,e);density_finding(d,density);method(d,rows,e);defbinding=r.results(d,summary);conclusion(d,whole,density,summary,e)
     ppt=d.save();assert len(d.prs.slides)==len(d.notes)==10
     check=b.Presentation(ppt)
     for i,slide in enumerate(check.slides,1):
@@ -205,7 +245,7 @@ def build(data,defense,broad,out):
     assert b.sha(broad/'manifest.json')==binding['sha256']
     for name,h in binding['input_sha256'].items():assert b.sha(broad/name)==h
     for name in required:assert b.sha(data/name)==m['output_sha256'][name]
-    result=dict(slides=10,speaker_notes=10,authors=r.AUTHORS,status='partial preliminary; full experiment remains active',
+    result=dict(slides=10,speaker_notes=10,authors=r.AUTHORS,status='preliminary; final study acceptance not asserted',
         section_order=['Cover','Topic','Dataset & setting','Finding 1','Finding 2','Finding 3','Finding 4','Method','Results','Conclusion'],
         data_snapshot=str(data.resolve()),snapshot_sha256=b.sha(data/'snapshot_manifest.json'),
         input_sha256={name:b.sha(data/name) for name in required},defense_evidence=defbinding,broad_evidence=binding,

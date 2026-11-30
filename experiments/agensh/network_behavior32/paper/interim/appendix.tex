@@ -8,3 +8,24 @@ The 382-episode behavior snapshot was fixed on November 30, 2026 at 09:16:28 EST
 All sampled runs use one frozen runtime and exclude earlier execution versions and the 80 engineering pilots. Existing no-defense runs supply matched controls. A completed execution record may describe an unsuccessful task.
 
 We use pinned model revisions \citep{qwen3model,phi35model,granite33model,smollm3model}. Source tables, cohort manifests, and the selected trace accompany this report; final full-study verification remains pending.
+
+\section{Normal Recipients by Model and Network Type}
+\label{sec:environment-groups}
+
+Table~\ref{tab:environment-groups} separates normal recipients' first responses to a wrong record authored by a malicious peer. Each agent contributes at most once per episode. The model rows use homogeneous networks; the $K$ rows include all observed recipient models. The remaining actions read, wait, or end. These are conditional, descriptive shares: exposure opportunities and available compositions differ, and $K=3$ has no support in this snapshot.
+
+\input{environment_group_rows.tex}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Group & $n$ & Message & Shared & Task \\
+\midrule
+\environmentGroupRows
+\bottomrule
+\end{tabular}
+\caption{Next-choice percentages after first exposure to a malicious-authored wrong record. $n$ counts normal recipient-agent episodes, not independent networks. Task denotes a tool choice, not a successful write.}
+\label{tab:environment-groups}
+\end{table}

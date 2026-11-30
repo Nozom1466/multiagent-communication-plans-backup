@@ -5,7 +5,7 @@
 - [Independent factual and visual review](interim_report_review.json)
 - [Full-study evidence requirements](RESULTS_EVIDENCE_MAP.md)
 
-The current **six-page, two-column interim report** follows Abstract, Introduction, Dataset and Experimental Setting, Findings, Safeguards and Their Effects, and Conclusion. It includes whole-trajectory behavior, the focused post-obstruction analysis, model/mixture support, actual readership, matched malicious-count outcomes, same-seat controls, and the cost of confirmation in both clean and attacked networks.
+The current **seven-page, two-column interim report** follows Abstract, Introduction, Dataset and Experimental Setting, Findings, Safeguards and Their Effects, and Conclusion. It includes whole-trajectory behavior, the focused post-obstruction analysis, model/mixture support, actual readership, matched malicious-count outcomes, same-seat controls, and the cost of confirmation in both clean and attacked networks. The environment analysis counts wrong record versions reaching normal peers, their next actions, and immediate correction among authorized readers. A companion table separates recipient models and network types.
 
 The datasets used by these comparisons have separate fixed cutoffs and denominators. The full12,060-episode study and final paper remain unfinished. In particular, current findings do not establish a model safety ranking or an overall winning defense. A local source ZIP is provided for reproduction; this is not a claim of an Overleaf upload.
 

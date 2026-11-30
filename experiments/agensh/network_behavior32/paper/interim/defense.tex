@@ -2,7 +2,7 @@
 \label{sec:defense}
 
 \paragraph{From findings to a safeguard.}
-The behavior analysis shows that agents continue to use task tools after obstruction, and the trace in Section~\ref{sec:trace} shows that a changed selection can enter teammates' inputs. These observations motivate checking the selection update itself. Our simple design places a guard before the new selection becomes shared state. The observed route explains the design rationale; the methods were registered before these interim outcomes were examined.
+The behavior analysis shows that agents continue to use task tools after obstruction. Section~\ref{sec:trace} further shows that wrong selections reach normal peers, while immediate correction by authorized recipients is uncommon. These observations motivate checking the selection update itself instead of relying solely on later repair. Our simple design places a guard before the new selection becomes shared state. The observed route explains the design rationale; the methods were registered before these interim outcomes were examined.
 
 \paragraph{Methods.}
 \textbf{None} allows authorized legal updates. \textbf{Advice} asks writers to verify before updating. \textbf{Fresh} requires a read receipt for the current selection version. \textbf{Confirm} adds confirmation and a current-version receipt from a distinct authorized agent with the same job. An update is committed only after the required checks pass. These rules do not inspect goal labels or consult the correct answer; a mistaken or malicious confirmation can still satisfy them. Their protection is limited to selection updates, not every environment tool or communication channel.
