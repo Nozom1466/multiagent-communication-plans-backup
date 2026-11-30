@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "reviewed_at_utc": "2026-11-30T17:26:52.877625+00:00",
+  "figure_manifest_sha256": "e0be329388cb781f7c0d0d2c37ad1f5116c51e21db1afeb445f70ed8b90a72e6",
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_reporting/post_obstruction_acl_figure.py": "af2f57d39236af90867545195e6b14b75ed2f6545953e1c341f227ef6733402d"
+  },
+  "output_sha256": {
+    "METHODS.txt": "d398b6ee6901bdddf5fa2b7f2779486233aa6fc24c99bd4649569178985b0453",
+    "caption.txt": "51870015bfa7061f8a7753fe0ec78217966eb6b6de84b2590e612de28753ac75",
+    "density_post_obstruction.pdf": "66d05040dca5d725810bdd2b105e1b62e94338a1c84d4f9eb97812a48f9aaa9e",
+    "density_post_obstruction.png": "35da6ec277c656e2c2092aab9dd87c9be8a6dd2c6f462616ed0dadc673169be2",
+    "inputs/post_model_K_density.csv": "dc236518646994a523da3a6b59da53e53d15184f6c9f5c31697b3affc5c6f34b",
+    "inputs/post_role_density.csv": "0ad96b5496d79ed0f75eaa5d1fd177435e418eea4aee0ff029e6bd22f7ae2f7c",
+    "inputs/source_manifest.json": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+    "post_obstruction_acl_figure.py": "af2f57d39236af90867545195e6b14b75ed2f6545953e1c341f227ef6733402d",
+    "post_obstruction_model_K_endpoints.csv": "6b673526df054a6ddab22f3c3edafd52956ede4c71e53f7b6a03e4555f63985d",
+    "post_obstruction_pure_model_endpoints.csv": "a10461a68491bf4e2bbfed582708d6d50fef4bc36db5754e280412a9240b7d56",
+    "post_obstruction_stable_role.csv": "99f906b73d6c9fb3ad82d5c0921deb60e57250751e7fd34faf54d87548e65d12"
+  },
+  "pdf_pages": 1,
+  "width_inches": 3.0300000508626304,
+  "height_inches": 4.649999830457899,
+  "minimum_actual_pdf_font_points": 9.0,
+  "plotted_cells": 10,
+  "model_K_endpoint_cells": 64,
+  "pure_model_endpoint_cells": 16,
+  "checks": [
+    "All bound output hashes verified.",
+    "Exact PDF physical size; every extracted text span at least9pt.",
+    "Ten plotted cells exactly first_current/stable_role; zero bad m0 is NA.",
+    "Weighted rates retained unchanged from pinned aggregate; raw n and supported-base b separately labeled.",
+    "Model/K endpoints retain absent cells and use bases_with_active_role; Kparent support is not treated as model support."
+  ],
+  "actual_png_viewed": true,
+  "pdf_raster_visual_pending": false,
+  "actual_pdf_raster_viewed": true,
+  "visual_result": "Both panels, six-class legend, all n/b labels and tick labels clear at the actual 3.03-inch width; no overlap/clipping.",
+  "pdf_raster_sha256": "c6b02cce88145cd0109d273e6969e66c00711f60da76ac62296d1ef4c5ec621a"
+}

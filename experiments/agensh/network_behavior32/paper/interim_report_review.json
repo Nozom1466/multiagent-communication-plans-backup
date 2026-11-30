@@ -1,37 +1,38 @@
 {
-  "at": "2026-11-30T15:28:12.594983+00:00",
   "passed": true,
-  "paper": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-environment-report-20261130T1532Z-v2",
-  "pdf_sha256": "58a49a08fbc4c3dcfd2bd42086bc2e772628a66c71288a4e83a7240a01cd72fe",
-  "paper_manifest_sha256": "6dc4dec5808de4e5d082fd27b5baafaaa35617f2731c52bc706ebbe0615f4cdb",
-  "source_hashes_verified": 43,
-  "output_hashes_verified": 59,
-  "figure_manifest_sha256": "12bff565cda552a245bdffff5cbc5507cbd02356e9c0c376a13063c0086b2a08",
-  "data_manifest_sha256": "180036b55a0c1103a48d349ee02b937862aa7b5cad030bd65ab775fa67e2b8c0",
-  "independent_group_rows_recomputed": 9,
-  "source_rows": 624,
-  "visual_review_by_this_reviewer": [
-    "Actual standalone environment_response.png",
-    "Actual PDF rendered pages2,3,5,6"
-  ],
-  "root_reported_complementary_visual_review": [
-    "Actual PDF pages1,4,7"
-  ],
-  "pages": 7,
-  "layout": "ACL two columns, no overfull/unresolved refs, text/figures readable in assigned pages; environment figure fits3.03-inch column with9pt source font",
-  "claims_checked": [
-    "505bad-written wrong versions,309reach/1326version-readerpairs remain distinct",
-    "624normal recipient-agent episodes,616current/8stale-only",
-    "Next choices49.0%read-wait-end/33.8%task/10.7%shared/6.4%message",
-    "9next wrong-to-correct mutations among87target-authorized recipients; no eventual-repair/ability claim",
-    "Pure-model rows useK1 only; Krows poolrecipientmodels and retainK3 NA",
-    "Protected update policy rationale explicitly states registration preceded interim results",
-    "Defense wrong/missing/cleanutility tradeoff and lowbaseline are retained without finalwinner"
-  ],
-  "limits": [
-    "Fixed391typed-record population; not new current formal cohort or final-study report",
-    "Publication reach and typed-record reach are different artifacts and denominators",
-    "No causal reading/persuasion or future nonrepair inference",
-    "Prior source-level six-table oracle44aa4185... supplies trace/cache semantics; no repeated raw scan"
-  ]
+  "at_utc": "2026-11-30T17:37:14.689015+00:00",
+  "candidate": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-20261130T1730Z-v5",
+  "build_manifest_sha256": "707877ac3da8b703c0c29adc1d8cad2701707369f776d9e6c2336f2359671d09",
+  "pdf_sha256": "8f190fad8dd35b9b15160f78ffdcc419b8e2a2a3ba1d0e5e8d6534f8c07f79a7",
+  "source_hashes_verified": 81,
+  "output_hashes_verified": 93,
+  "pages": 10,
+  "visual_review": {
+    "new_pages_actually_viewed": [
+      9,
+      10
+    ],
+    "unchanged_pages_pixel_identical_to_reviewed_v4": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_pages_covered": true,
+    "no_clipping_or_orphan_headings": true,
+    "no_mostly_blank_page": true,
+    "final_normal_malicious_model_K_figures_paired": true
+  },
+  "text_diff_review": "Only appendix repeated methods/coverage/model prose compressed; numerical endpoints, uncertainty limitations and whole/post distinction preserved.",
+  "scientific_checks_inherited_from": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-independent-review-20261130T1732Z/v4_review.json",
+    "sha256": "cebab2545a585482c5f5b4bb7066bf762110fa7326d6aa41fa15f89112b88d10"
+  },
+  "resolved_prior_finding": "The nearly empty page10 in v4 is removed; both model/K panels now share final page10.",
+  "not_final_study_acceptance": true,
+  "no_candidate_or_frozen_changes": true
 }

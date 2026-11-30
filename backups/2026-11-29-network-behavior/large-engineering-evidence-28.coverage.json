@@ -1,0 +1,53 @@
+{
+  "actual_extraction_all_members_rehashed": true,
+  "all_live_cache_backed_up": false,
+  "archive_bytes": 133365877,
+  "archive_sha256": "6d088516f49322065e55fa6cc640bb73975c555bee791d6006a3062477bccad7",
+  "at_utc": "2026-11-30T17:33:46.830358+00:00",
+  "closed_root_membership_unchanged": true,
+  "excluded_entries": [
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-post-obstruction-20261130T1715Z/lo-profile-final",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-post-obstruction-20261130T1715Z/lo-profile",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/__pycache__",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-fixed930-batch-20261130T170715Z/__pycache__",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-post-obstruction-20261130T1716Z/lo-profile",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-post-obstruction-20261130T1716Z-v2/lo-profile",
+      "reason": "LibreOffice profile/cache or symlink directory; never traverse"
+    }
+  ],
+  "failed_and_interrupted_attempts_preserved": true,
+  "fixed_bases": 126,
+  "fixed_five_arm_blocks": 186,
+  "fixed_post_episodes": 930,
+  "label": "large-engineering-evidence-28",
+  "member_count": 7801,
+  "no_git_mutation": true,
+  "no_scientific_job_or_source_mutation": true,
+  "no_symlink_traversal": true,
+  "planned_source_bytes": 256349005,
+  "planned_source_files": 7791,
+  "slurm_job_id": "11339760",
+  "snapshot_only": true,
+  "source_before_after_unchanged": true,
+  "source_file_count": 7797,
+  "source_inventory_sha256": "381013251f804fb881b499f038685c8052d5d4b91218383e9ac14f57fd6e0dce",
+  "source_roots": 19,
+  "study_complete": false,
+  "uncompressed_member_bytes": 267853833
+}

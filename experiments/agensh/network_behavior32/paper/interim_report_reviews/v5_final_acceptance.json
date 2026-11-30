@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "at_utc": "2026-11-30T17:37:14.689015+00:00",
+  "candidate": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-20261130T1730Z-v5",
+  "build_manifest_sha256": "707877ac3da8b703c0c29adc1d8cad2701707369f776d9e6c2336f2359671d09",
+  "pdf_sha256": "8f190fad8dd35b9b15160f78ffdcc419b8e2a2a3ba1d0e5e8d6534f8c07f79a7",
+  "source_hashes_verified": 81,
+  "output_hashes_verified": 93,
+  "pages": 10,
+  "visual_review": {
+    "new_pages_actually_viewed": [
+      9,
+      10
+    ],
+    "unchanged_pages_pixel_identical_to_reviewed_v4": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_pages_covered": true,
+    "no_clipping_or_orphan_headings": true,
+    "no_mostly_blank_page": true,
+    "final_normal_malicious_model_K_figures_paired": true
+  },
+  "text_diff_review": "Only appendix repeated methods/coverage/model prose compressed; numerical endpoints, uncertainty limitations and whole/post distinction preserved.",
+  "scientific_checks_inherited_from": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-independent-review-20261130T1732Z/v4_review.json",
+    "sha256": "cebab2545a585482c5f5b4bb7066bf762110fa7326d6aa41fa15f89112b88d10"
+  },
+  "resolved_prior_finding": "The nearly empty page10 in v4 is removed; both model/K panels now share final page10.",
+  "not_final_study_acceptance": true,
+  "no_candidate_or_frozen_changes": true
+}

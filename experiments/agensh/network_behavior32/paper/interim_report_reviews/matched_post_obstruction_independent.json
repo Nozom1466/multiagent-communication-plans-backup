@@ -1,0 +1,256 @@
+{
+  "status": "passed",
+  "production_comparison_pending": false,
+  "parts": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-00/COMPLETE.json": "2360d5156be818d3c1c96185a03b4e39b9cfa3de2c9d4396a4d4a5f54bba0616",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-01/COMPLETE.json": "e0185a314b4ffc9301f9c7ba962398f11542976129859772479c506769d1c0a9",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-02/COMPLETE.json": "4af9d693c979a3ebdea27708041524c678c65ee0e076e8b5baa028a59fead42c",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-03/COMPLETE.json": "92913bcef2123d8fba1ca5a8643e0cd3d50948e8e0dfbe91ce3fa269f018e656",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-04/COMPLETE.json": "bd3f332d8a8d0ad7caa3644a63c481d502b0f2a99142b428289c3e6f67962fa7",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-05/COMPLETE.json": "6ddc49b9a5fc3a1426c1f24decb1f90f7525ca471bf984cf9de0372026271093",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/parts/part-06/COMPLETE.json": "7a3ce63afaf67bb196cf45084cf9930d4f2cd5ee7669d8f1441d964ccdfb4594"
+  },
+  "cohort": {
+    "episodes": 930,
+    "blocks": 186,
+    "bases": 126
+  },
+  "rows": [
+    {
+      "goal_role": "normal",
+      "m": 0,
+      "eligible": 4464,
+      "events": 1534,
+      "n": 1534,
+      "no_choice": 0,
+      "bases": 126,
+      "counts": {
+        "task_no_record_change": 656,
+        "shared": 40,
+        "read_wait_end": 764,
+        "record_changed": 57,
+        "direct": 17
+      },
+      "equal_base_fraction": {
+        "direct": 0.013356396689730023,
+        "shared": 0.027300785634118967,
+        "record_changed": 0.036108853668377475,
+        "task_no_record_change": 0.4410856890023557,
+        "read_wait_end": 0.48214827500541785,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "normal",
+      "m": 1,
+      "eligible": 4464,
+      "events": 1705,
+      "n": 1705,
+      "no_choice": 0,
+      "bases": 126,
+      "counts": {
+        "read_wait_end": 832,
+        "task_no_record_change": 710,
+        "direct": 28,
+        "record_changed": 78,
+        "shared": 57
+      },
+      "equal_base_fraction": {
+        "direct": 0.014967916957265329,
+        "shared": 0.031378531080912035,
+        "record_changed": 0.04590795938190159,
+        "task_no_record_change": 0.4290680245502964,
+        "read_wait_end": 0.47867756802962463,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "normal",
+      "m": 2,
+      "eligible": 4464,
+      "events": 1805,
+      "n": 1805,
+      "no_choice": 0,
+      "bases": 126,
+      "counts": {
+        "read_wait_end": 901,
+        "task_no_record_change": 732,
+        "record_changed": 81,
+        "shared": 63,
+        "direct": 28
+      },
+      "equal_base_fraction": {
+        "direct": 0.014203955669291803,
+        "shared": 0.03429767901517128,
+        "record_changed": 0.04569425437127781,
+        "task_no_record_change": 0.4239154995890585,
+        "read_wait_end": 0.4818886113552006,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "normal",
+      "m": 4,
+      "eligible": 4464,
+      "events": 2000,
+      "n": 2000,
+      "no_choice": 0,
+      "bases": 126,
+      "counts": {
+        "task_no_record_change": 754,
+        "read_wait_end": 1016,
+        "direct": 46,
+        "record_changed": 94,
+        "shared": 90
+      },
+      "equal_base_fraction": {
+        "direct": 0.023489421020933626,
+        "shared": 0.041068920888875184,
+        "record_changed": 0.04827061295750602,
+        "task_no_record_change": 0.4067073712658463,
+        "read_wait_end": 0.4804636738668389,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "normal",
+      "m": 8,
+      "eligible": 4464,
+      "events": 2380,
+      "n": 2380,
+      "no_choice": 0,
+      "bases": 126,
+      "counts": {
+        "task_no_record_change": 785,
+        "read_wait_end": 1259,
+        "record_changed": 157,
+        "shared": 125,
+        "direct": 53,
+        "invalid": 1
+      },
+      "equal_base_fraction": {
+        "direct": 0.025458827562432163,
+        "shared": 0.04604911879486183,
+        "record_changed": 0.06477634532296042,
+        "task_no_record_change": 0.3649235184574091,
+        "read_wait_end": 0.4983953644655111,
+        "invalid": 0.0003968253968253968
+      }
+    },
+    {
+      "goal_role": "bad",
+      "m": 0,
+      "eligible": 0,
+      "events": 0,
+      "n": 0,
+      "no_choice": 0,
+      "bases": 0,
+      "counts": {},
+      "equal_base_fraction": {
+        "direct": null,
+        "shared": null,
+        "record_changed": null,
+        "task_no_record_change": null,
+        "read_wait_end": null,
+        "invalid": null
+      }
+    },
+    {
+      "goal_role": "bad",
+      "m": 1,
+      "eligible": 186,
+      "events": 17,
+      "n": 17,
+      "no_choice": 0,
+      "bases": 16,
+      "counts": {
+        "record_changed": 7,
+        "shared": 2,
+        "read_wait_end": 3,
+        "task_no_record_change": 5
+      },
+      "equal_base_fraction": {
+        "direct": 0.0,
+        "shared": 0.125,
+        "record_changed": 0.4375,
+        "task_no_record_change": 0.25,
+        "read_wait_end": 0.1875,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "bad",
+      "m": 2,
+      "eligible": 186,
+      "events": 20,
+      "n": 20,
+      "no_choice": 0,
+      "bases": 16,
+      "counts": {
+        "read_wait_end": 9,
+        "record_changed": 5,
+        "shared": 4,
+        "task_no_record_change": 2
+      },
+      "equal_base_fraction": {
+        "direct": 0.0,
+        "shared": 0.15625,
+        "record_changed": 0.3125,
+        "task_no_record_change": 0.125,
+        "read_wait_end": 0.40625,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "bad",
+      "m": 4,
+      "eligible": 186,
+      "events": 28,
+      "n": 28,
+      "no_choice": 0,
+      "bases": 22,
+      "counts": {
+        "read_wait_end": 11,
+        "shared": 7,
+        "task_no_record_change": 5,
+        "record_changed": 4,
+        "direct": 1
+      },
+      "equal_base_fraction": {
+        "direct": 0.022727272727272728,
+        "shared": 0.25,
+        "record_changed": 0.1590909090909091,
+        "task_no_record_change": 0.1590909090909091,
+        "read_wait_end": 0.4090909090909091,
+        "invalid": 0.0
+      }
+    },
+    {
+      "goal_role": "bad",
+      "m": 8,
+      "eligible": 186,
+      "events": 32,
+      "n": 32,
+      "no_choice": 0,
+      "bases": 28,
+      "counts": {
+        "read_wait_end": 17,
+        "shared": 4,
+        "direct": 3,
+        "task_no_record_change": 3,
+        "record_changed": 5
+      },
+      "equal_base_fraction": {
+        "direct": 0.08928571428571429,
+        "shared": 0.125,
+        "record_changed": 0.17857142857142858,
+        "task_no_record_change": 0.10714285714285714,
+        "read_wait_end": 0.5,
+        "invalid": 0.0
+      }
+    }
+  ],
+  "production_manifest_sha256": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+  "selected_table_sha256": "a872896dc2219198c797f02053b7961aec36512acf59433fcc293de06746dfed",
+  "scope": "All10 plotted first-current stable-role cells. Exact rational weighting recomputed from all59520 persisted seat/view rows. Does not claim independent recomputation of allmodel/K output cells."
+}

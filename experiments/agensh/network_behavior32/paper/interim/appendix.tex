@@ -29,3 +29,50 @@ Group & $n$ & Message & Shared & Task \\
 \caption{Next-choice percentages after first exposure to a malicious-authored wrong record. $n$ counts normal recipient-agent episodes, not independent networks. Task denotes a tool choice, not a successful write.}
 \label{tab:environment-groups}
 \end{table}
+
+\section{Outcome Context for Malicious Membership}
+\label{sec:density-outcomes}
+
+The endpoint outcomes below provide context for the matched behavioral comparisons; they do not identify which action or communication channel produced an error.
+
+\paperfigure{density}{Wrong targets and valid delivery on the same 186 five-arm blocks (126 bases). Repetitions are averaged within base, then bases equally. No target is missing in this subset. This is an outcome check, not evidence that any particular communication behavior causes errors.}{fig:density}
+
+\section{Behavior across Malicious Membership}
+\label{sec:density-role-groups}
+
+The whole-trajectory comparison contains 930 episodes and 29,760 active agent-episodes. Actual rosters confirm the fixed intersections and unchanged model and job identities. The all-member view instead includes everyone assigned each goal at each count. Both views average agent fractions within episode, repetitions within base, and supported bases equally. Invalid calls remain in the denominator; malicious $m=0$ is absent.
+
+Figures~\ref{fig:density-model-normal} and~\ref{fig:density-model-bad} separate the fixed-identity comparisons by acting model and $K$. The shared-choice and record-change fractions increase in all 11 supported normal model-by-$K$ cells from $m=0$ to $m=8$. Malicious patterns vary: for example, Granite at $K=2$ has a small decrease in shared choices, from 41.9\% to 41.1\%, despite the pooled increase. Record-change fractions also move in different directions across malicious cells. This heterogeneity cautions against explaining the aggregate change as a universal strategy.
+
+Endpoints within a cell track the same actors and bases, but different cells need not share base populations. Seven compositions contribute: four homogeneous networks, two two-model mixtures, and the four-model mixture. The fixed malicious Qwen group at $K=4$ has only two bases and three blocks. NA denotes absent observations. These partial-cohort comparisons do not rank model safety or isolate diversity effects.
+
+\section{Coverage after Own-Goal Obstruction}
+\label{sec:density-post-coverage}
+
+Table~\ref{tab:density-post-coverage} retains 4,464 normal agent-episodes per arm and 186 original-malicious agent-episodes per attacked arm, from the same 186 blocks and 126 bases. Malicious $m=0$ is absent.
+
+\input{density_post_coverage_rows.tex}
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$m$ & Normal $n$ (\%) & Malicious $n$ (\%) & Bases N/M \\
+\midrule
+\densityPostCoverageRows
+\bottomrule
+\end{tabular}
+\caption{Raw selected choices and their percentage of the fixed identity pool. Every observed qualifying event in these cells has a selected next choice. Bases N/M counts configurations with a normal/malicious choice. These raw percentages measure coverage, not the equal-base action shares in Figure~\ref{fig:density-post}.}
+\label{tab:density-post-coverage}
+\end{table}
+
+No-event identities remain in coverage counts without being assigned zero-valued behavioral responses. Absence of an observed obstacle does not establish unimpeded work. Accompanying tables retain every model, $K$, composition, and role view.
+
+The post-obstruction increase is not uniform across models. In homogeneous networks, normal Qwen agents' record-changing share is 4.6\%/8.7\% at $m=1/8$ ($n=295/508$), whereas Phi's is 8.0\%/7.0\% ($n=110/123$). Granite and SmolLM also have opposite directions: 0.1\%/2.9\% and 4.9\%/4.1\%. Malicious homogeneous-model cells have only two to seven choices at these endpoints. Sparse support and changing conditional populations preclude reliable safety rankings.
+
+\clearpage
+\paperfigure{density_model_K_normal}{Changes in normal agents' action shares from $m=0$ to $m=8$, with the same agents retained within each model-by-$K$ cell. Values are percentage-point changes; cell support is reported in bases.}{fig:density-model-normal}
+
+\paperfigure{density_model_K_bad}{Changes in the original malicious agent's action shares from $m=1$ to $m=8$, by acting model and $K$. Agent identities are fixed within cells; small and differing base populations limit cross-cell comparisons.}{fig:density-model-bad}
+

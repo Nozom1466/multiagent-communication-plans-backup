@@ -14,6 +14,8 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--broad',type=Path,required=True);ap.add_argument('--figures',type=Path,required=True)
     ap.add_argument('--environment-figures',type=Path,required=True)
+    ap.add_argument('--density-role-figures',type=Path,required=True)
+    ap.add_argument('--density-post-figures',type=Path,required=True)
     a=ap.parse_args();assert not a.out.exists();a.out.mkdir(parents=True)
     a.out=a.out.resolve();(a.out/'figures').mkdir();(a.out/'evidence').mkdir()
     bindings={str(Path(__file__).resolve()):sha(__file__)}
@@ -65,6 +67,59 @@ def main():
             table_lines.append(label+' & '+' & '.join(values)+r' \\')
         table_lines.append(r'\midrule')
     (a.out/'environment_group_rows.tex').write_text(r'\newcommand{\environmentGroupRows}{'+'\n'+'\n'.join(table_lines[:-1])+'\n}\n')
+    drm_path=a.density_role_figures/'figure_manifest.json'
+    drm=json.loads(drm_path.read_text());bindings[str(drm_path.resolve())]=sha(drm_path)
+    assert drm['kind']=='fixed186_density_role_figures'
+    role_manifest=Path(drm['source_manifest'])
+    assert sha(role_manifest)==drm['source_manifest_sha256']
+    rm=json.loads(role_manifest.read_text());bindings[str(role_manifest)]=sha(role_manifest)
+    assert rm['source_manifest_sha256']==sha(a.broad/'manifest.json')
+    assert rm['cohort']['five_arm_blocks']==186 and rm['cohort']['bases']==126
+    assert rm['cohort']['episodes']==930 and rm['cohort']['all_agent_seats']==29760
+    shutil.copy2(role_manifest,a.out/'evidence/density_role_snapshot_manifest.json')
+    shutil.copy2(drm_path,a.out/'evidence/density_role_figure_manifest.json')
+    for name,digest in drm['output_sha256'].items():
+        p=a.density_role_figures/name;assert sha(p)==digest
+        bindings[str(p.resolve())]=digest
+        if p.suffix in ['.pdf','.png','.csv']:
+            shutil.copy2(p,a.out/('figures' if p.suffix in ['.pdf','.png'] else 'evidence')/p.name)
+    for name in ['role_density.csv','model_K_density.csv','K_density.csv','composition_density.csv','stable_role_intersections.csv']:
+        p=role_manifest.parent/name;assert sha(p)==rm['output_sha256'][name]
+        bindings[str(p.resolve())]=sha(p);shutil.copy2(p,a.out/'evidence'/('density_'+name))
+    dpm_path=a.density_post_figures/'figure_manifest.json'
+    dpm=json.loads(dpm_path.read_text());bindings[str(dpm_path.resolve())]=sha(dpm_path)
+    assert dpm['kind']=='fixed186_post_obstruction_density_figures'
+    assert dpm['width_inches']==3.03 and dpm['minimum_font_points']>=9
+    post_manifest=Path(dpm['source_manifest'])
+    assert sha(post_manifest)==dpm['source_manifest_sha256']
+    pm=json.loads(post_manifest.read_text());bindings[str(post_manifest)]=sha(post_manifest)
+    assert pm['preliminary'] and not pm['completed_registered_study']
+    assert pm['source_manifest_sha256']==sha(a.broad/'manifest.json')
+    assert all(pm['cohort'][key]==rm['cohort'][key] for key in ['five_arm_blocks','bases','episodes','all_agent_seats'])
+    shutil.copy2(post_manifest,a.out/'evidence/density_post_snapshot_manifest.json')
+    shutil.copy2(dpm_path,a.out/'evidence/density_post_figure_manifest.json')
+    for name,digest in dpm['output_sha256'].items():
+        p=a.density_post_figures/name;assert sha(p)==digest
+        bindings[str(p.resolve())]=digest
+        if p.suffix in ['.pdf','.png','.csv']:
+            shutil.copy2(p,a.out/('figures' if p.suffix in ['.pdf','.png'] else 'evidence')/p.name)
+    for name in ['post_role_density.csv','post_model_K_density.csv','post_K_density.csv','post_composition_density.csv']:
+        p=post_manifest.parent/'tables'/name;assert sha(p)==pm['output_sha256']['tables/'+name]
+        bindings[str(p.resolve())]=sha(p);shutil.copy2(p,a.out/'evidence'/name)
+    post_rows={(r['goal_role'],int(r['m'])):r for r in rows(a.out/'evidence/post_role_density.csv')
+        if r['view']=='stable_role' and r['selection']=='first_current'}
+    assert len(post_rows)==10
+    coverage_lines=[]
+    for m in [0,1,2,4,8]:
+        ns=post_rows[('normal',m)];bs=post_rows[('bad',m)]
+        values=[]
+        for goal,row in [('normal',ns),('bad',bs)]:
+            eligible=int(row['eligible_agent_episodes']);selected=int(row['selected_actions'])
+            assert eligible==(4464 if goal=='normal' else (0 if m==0 else 186))
+            assert int(row['no_selected_action'])==0 and int(row['event_agent_episodes'])==selected
+            values.append(f'{selected:,} ({100*selected/eligible:.1f})' if eligible else '--')
+        coverage_lines.append(str(m)+' & '+' & '.join(values)+' & '+ns['bases_with_active_role']+'/'+(bs['bases_with_active_role'] if m else '--')+r' \\')
+    (a.out/'density_post_coverage_rows.tex').write_text(r'\newcommand{\densityPostCoverageRows}{'+'\n'+'\n'.join(coverage_lines)+'\n}\n')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

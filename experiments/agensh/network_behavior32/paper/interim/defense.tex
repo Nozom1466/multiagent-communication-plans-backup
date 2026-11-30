@@ -1,4 +1,4 @@
-\section{Safeguards and Their Effects}
+\section{Earlier Safeguards and Next Designs}
 \label{sec:defense}
 
 \paragraph{From findings to a safeguard.}
@@ -17,3 +17,6 @@ With one malicious agent, None leaves nine wrong target records; Advice leaves 1
 
 \paragraph{Why the tradeoff matters.}
 Confirm also leaves 91 of 180 targets missing when no agent is malicious, compared with none for the unprotected baseline. This clean-network cost is consistent with an additional read-and-confirm dependency preventing legitimate updates from completing. Endpoint counts alone do not identify the precise failed dependency in each run. Moreover, even the clean baseline produces no valid final deliveries in this subset. The workflow's low baseline completion limits claims about both attack-induced failure and improved task performance. The useful result is narrower: enforcing checks can suppress incorrect updates while also suppressing required work. A practical defense must be evaluated on both.
+
+\paragraph{Two proposals for subsequent evaluation.}
+The findings also motivate safeguards beyond the earlier selection-update rules. First, messages and shared posts that reference task records could carry their source, record identifier, and version. Before a consequential update, the receiving agent would check the referenced record's current state. This targets the point where communicated claims are used, while recognizing that provenance and freshness do not establish truth. Second, stronger independent checks could be reserved for conflicting or unsupported updates, with bounded waiting and explicit unresolved dependencies. This aims to preserve ordinary progress while scrutinizing disagreement. Both are new proposals, not implemented or evaluated methods. Their evaluation must include clean and attacked networks, reporting wrong and missing records, delivery, delay, and inference cost by model, $K$, and malicious count.
