@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-17",
+  "created_at": 1796020258.7905955,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-17"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 2497,
+  "uncompressed_member_bytes": 23243498,
+  "archive_bytes": 10473040,
+  "archive_sha256": "a35ad1ef5599fdec9b75d06b1026957af88753e2c9fea7e1b6bbfbd5706e14cd",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-17.tar.zst",
+      "bytes": 10473040,
+      "sha256": "a35ad1ef5599fdec9b75d06b1026957af88753e2c9fea7e1b6bbfbd5706e14cd"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-17.members.json.gz",
+    "sha256": "53141019f1a97d8a30696fc7e43590a535686aa19adc01a4b6a8dbf95a52c6b7"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
