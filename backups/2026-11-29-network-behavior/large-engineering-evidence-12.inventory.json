@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-12",
+  "created_at": 1796011185.1356785,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-cost-20261130T0350Z",
+    "results/agensh/network_behavior32/analysis-engineering/cost-synthetic-layout-v1-20261130",
+    "results/agensh/network_behavior32/analysis-engineering/cost-synthetic-layout-v2-20261130",
+    "results/agensh/network_behavior32/analysis-engineering/cost-synthetic-layout-v3-20261130",
+    "results/agensh/network_behavior32/analysis-engineering/cost-independent-20261130",
+    "results/agensh/network_behavior32/main-v3/operations/cost-reporting-acceptance-20261130T0400Z"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 93,
+  "uncompressed_member_bytes": 3459748,
+  "archive_bytes": 1929678,
+  "archive_sha256": "71a0efd75876ed9e954f0a354e65f877552b64ac3095fe5b39a13feb666337a6",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-12.tar.zst",
+      "bytes": 1929678,
+      "sha256": "71a0efd75876ed9e954f0a354e65f877552b64ac3095fe5b39a13feb666337a6"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-12.members.json.gz",
+    "sha256": "e13014ce19a9d8c03b2c2dfd797917797f6a936622340169f6fd913220e0999a"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
