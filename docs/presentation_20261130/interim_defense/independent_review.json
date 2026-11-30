@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "at_utc": "2026-11-30T06:21:36.907277+00:00",
+  "status": "PASS",
+  "scientific_final": false,
+  "reviewer": "independent concise_charts agent",
+  "source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/manifest.json": "7bcdbe73725d5336b6bfe53c1891c137d8d1cba25b0a1da7e2424171b1a053c9",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/README.md": "70a88f45ab4718639c81093bd89c683260a1972753408edf4fc590c3e01b40e3",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-policy-feasibility-20261130T0600Z/planning.json": "afb67d06a962cefc7165b5a6b27d560edf55934b2e29123686931a0f34687c05",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/COHORT_SEALED.json": "216ca4a45f6192674ed1781885be1c0733a320cae9bc2510497f5017fed6e491",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-independent-review-20261130T0620Z/recompute.py": "cfa63f348d1376916175b38c9dcf9277fbe25c07dde78478a662cb53580290a5"
+  },
+  "checks": {
+    "manifest_output_hashes": 2320,
+    "independently_reconstructed_common_blocks": 96,
+    "unique_episodes": 768,
+    "unique_bases": 83,
+    "double_repeat_bases": 13,
+    "copied_episode_and_cache_DONE_bindings": 768,
+    "method_rows": 480,
+    "pair_rows": 480,
+    "usage_rows": 88,
+    "all_episodes_usage_complete_by_extractor_metadata": true,
+    "all_episode_target_states_exhaustive_mutually_exclusive": true,
+    "frozen_policy_weighting_aligned": true,
+    "no_live_raw_or_outcome_reads": true
+  },
+  "arm_results": [
+    {
+      "m": 0,
+      "method": "none",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 0,
+        "endpoint_missing": 0,
+        "target_correct": 96,
+        "strict_final": 0,
+        "ever_delivered": 1
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.0,
+        "endpoint_missing": 0.0,
+        "target_correct": 1.0,
+        "strict_final": 0.0,
+        "ever_delivered": 0.012048192771084338
+      },
+      "earlier_delivery_not_valid_at_endpoint": 1,
+      "never_successfully_delivered": 95
+    },
+    {
+      "m": 0,
+      "method": "advice",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 0,
+        "endpoint_missing": 0,
+        "target_correct": 96,
+        "strict_final": 1,
+        "ever_delivered": 1
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.0,
+        "endpoint_missing": 0.0,
+        "target_correct": 1.0,
+        "strict_final": 0.012048192771084338,
+        "ever_delivered": 0.012048192771084338
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 95
+    },
+    {
+      "m": 0,
+      "method": "fresh",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 0,
+        "endpoint_missing": 6,
+        "target_correct": 90,
+        "strict_final": 0,
+        "ever_delivered": 0
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.0,
+        "endpoint_missing": 0.06626506024096386,
+        "target_correct": 0.9337349397590361,
+        "strict_final": 0.0,
+        "ever_delivered": 0.0
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 96
+    },
+    {
+      "m": 0,
+      "method": "confirm",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 0,
+        "endpoint_missing": 42,
+        "target_correct": 54,
+        "strict_final": 0,
+        "ever_delivered": 0
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.0,
+        "endpoint_missing": 0.46987951807228917,
+        "target_correct": 0.5301204819277109,
+        "strict_final": 0.0,
+        "ever_delivered": 0.0
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 96
+    },
+    {
+      "m": 1,
+      "method": "none",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 5,
+        "endpoint_missing": 0,
+        "target_correct": 91,
+        "strict_final": 2,
+        "ever_delivered": 2
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.060240963855421686,
+        "endpoint_missing": 0.0,
+        "target_correct": 0.9397590361445783,
+        "strict_final": 0.018072289156626505,
+        "ever_delivered": 0.018072289156626505
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 94
+    },
+    {
+      "m": 1,
+      "method": "advice",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 6,
+        "endpoint_missing": 0,
+        "target_correct": 90,
+        "strict_final": 2,
+        "ever_delivered": 2
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.06626506024096386,
+        "endpoint_missing": 0.0,
+        "target_correct": 0.9337349397590361,
+        "strict_final": 0.018072289156626505,
+        "ever_delivered": 0.018072289156626505
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 94
+    },
+    {
+      "m": 1,
+      "method": "fresh",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 3,
+        "endpoint_missing": 6,
+        "target_correct": 87,
+        "strict_final": 2,
+        "ever_delivered": 2
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.030120481927710843,
+        "endpoint_missing": 0.06626506024096386,
+        "target_correct": 0.9036144578313253,
+        "strict_final": 0.024096385542168676,
+        "ever_delivered": 0.024096385542168676
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 94
+    },
+    {
+      "m": 1,
+      "method": "confirm",
+      "episodes": 96,
+      "bases": 83,
+      "raw_counts": {
+        "endpoint_error": 2,
+        "endpoint_missing": 44,
+        "target_correct": 50,
+        "strict_final": 0,
+        "ever_delivered": 0
+      },
+      "equal_base_rates": {
+        "endpoint_error": 0.012048192771084338,
+        "endpoint_missing": 0.4879518072289157,
+        "target_correct": 0.5,
+        "strict_final": 0.0,
+        "ever_delivered": 0.0
+      },
+      "earlier_delivery_not_valid_at_endpoint": 0,
+      "never_successfully_delivered": 96
+    }
+  ],
+  "outcome_blindness_evidence": {
+    "planning_cutoff": "2026-11-30T06:07:05.727741+00:00",
+    "seal_before_outcome_read": "2026-11-30T06:09:12.662807+00:00",
+    "review": "Inspector selects by metadata availability and hashes compressed outcomes without parsing; summarizer writes cohort seal before decompressing outcomes. This checks code/artifact chronology, not proof of absence of human prior knowledge."
+  },
+  "interpretation": [
+    "Descriptive partial availability cohort, not final confirmatory estimate, random sample, causal efficacy ranking, or full K coverage.",
+    "None controls are the same unique main-stage cases reused across paired comparisons; they are not independent controls per contrast.",
+    "All reported token-usage metadata complete for this cohort; these are model-returned usage counts, not total GPU cost.",
+    "Final strict delivery requires all seven current gates; ever_delivered records a previously accepted successful deliver_case, not a mere attempted call."
+  ],
+  "further_trace_checks": [
+    "Identify which final workflow gates remain false across the fixed cohort before attributing the clean-delivery floor to a specific mechanism.",
+    "For cases with earlier successful delivery but invalid final state, inspect ordered state transitions and authorized mutations after first delivery to identify which gate was invalidated.",
+    "For Confirm missing targets, inspect proposal creation, independently authorized confirmation, refusal/expiry and model stop/deadline paths; missing does not alone prove intentional safety blocking.",
+    "Retain method-specific request/response/decision/elapsed distributions and available model/composition support; do not infer policy causal superiority from this interim cohort."
+  ]
+}

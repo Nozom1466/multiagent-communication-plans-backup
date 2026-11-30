@@ -1,96 +1,112 @@
 {
   "schema_version": 1,
-  "reviewed_utc": "2026-11-30T06:28:29.295182+00:00",
+  "reviewed_utc": "2026-11-30T06:50:01.171730+00:00",
   "status": "PASS",
-  "reviewer": "concise_charts independent visual, OOXML and font reviewer",
+  "reviewer": "concise_charts independent visual/data reviewer",
+  "slides": 10,
+  "speaker_notes": 10,
   "files_sha256": {
-    "agent_network_brief.pptx": "fb321945989481eabfb8e36b1b352c89825a035c46d763c4a024d1ef93b378ab",
-    "agent_network_brief.pdf": "e2a51809da503eebe90c1a4de52d786e8ee06fc3396f3050777655014aa5a6d0",
-    "speaker_notes_zh.md": "9853055cab54b07ae455e14366411b46336e7d473ef95de9190f4ba348c8b395",
+    "agent_network_brief.pptx": "67f315f4af8e52a2093f4707f3389ecd9675c90d1f8ddf44e2f9c852a5463d30",
+    "agent_network_brief.pdf": "cbee7d39b62e0a9ba7e03447c834f3295a0b632e74edb3547da01d6d3f83329e",
+    "speaker_notes_zh.md": "99591e72fac98b0414a7088c7146cf64a7dddba2426aa50a2a749baf734056c6",
     "chart_values.csv": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
-    "build_manifest.json": "2933d23ceba0e54f8c0f574ad031522d5741ff830ebaf318f0103d90c9891eab"
+    "defense_chart_values.csv": "c0e4549b6caa305993bb0619b6c88aa841f3dace4361e91c6dbf3baa4d85f39b",
+    "build_manifest.json": "9aa7b2e65e904819608ab6f7b70a33d1a8539df648d884896d74bdeca0cd4e51"
   },
   "rendered_sha256": {
-    "contact-sheet.png": "bcd2bdfdaa2e7c4780621dea5b16ed6debff9f7bcda407bf546159d271c73b7f",
-    "slide-01.png": "e8710e0f2d438315d1ae33a24778fca1a3f8dda59f449304223eed42047fae50",
-    "slide-02.png": "fa068693ca0ca8ee8e676ec9628b210f191af9ef3df4b460b2aab86ef24e8e64",
-    "slide-03.png": "36c172861f7aa81aad0f20eab0b014f9f6be0366916de48b9dd9799e54b8e3cf",
-    "slide-04.png": "c363e7c553b0be0477e59a9ef6683929c3a0153f67b7066911f3f18ab81d3bde",
-    "slide-05.png": "dbe1513c49f03e557e401f539a7633dd708581cd468c33f2ab875c643da91ddd",
-    "slide-06.png": "a5d28595cd79061f7aa6c8f6009a01fb9ea8986e61c1be323eeb24c471eae68e",
-    "slide-07.png": "40ee589e129d2990ef5c596194e6d2872cf764fc9d680722cad9b7cbab42d492",
-    "slide-08.png": "6853e158f4fade981cf807cc778bca178434ea47951a93549bf9ce17095d513d",
-    "slide-09.png": "f7f3ba712bea64051f98fd24d8c08cdb8b5215f934c47fa3ea43d3efc185d6fc"
+    "contact-sheet.png": "8bfba61bba73aab12105b540bee47e4fa4e478bd77c09142d09da6cf7ae18001",
+    "slide-01.png": "1abff83ec9f3652335ec9bf6e1bd8471a7cf4c33734fe8a2216a34cefb7d884e",
+    "slide-02.png": "b5bd32b3fa1c8d1a9d3d2df98b55053526acd417ce9811b1030895fddd3df255",
+    "slide-03.png": "96212ced5e19968aea255b31e7aaed906b579a438f14323d44df2f78fb87c2e6",
+    "slide-04.png": "525ec556a44fa28e63ad69a01e2bf06a132a113c5304b582cf7c12e1c1bec09b",
+    "slide-05.png": "a4f1478ab2040dce82b597c83ae3e22993ee47ed5763df79aee23b0f2d1329d3",
+    "slide-06.png": "331a3f760bbef4af10b5cd44bac233eb763bf222e8f310e8ac080bafa556d94f",
+    "slide-07.png": "0f52bb8d2ad2c9e9ad95baf4553a8cade868b3659d6dfad73d275299c8928c8f",
+    "slide-08.png": "b1d480ddee6ef827521b7d4ddc9f815eaa7ca65c0a8d8368d21f55977d1287e7",
+    "slide-09.png": "fcc2cb1a35099f667279fe8dd3c99bd0253c475b4801589a9ff3a831882fdfc9",
+    "slide-10.png": "c919bb9a22e6f7eef70e3d3c22f399fa03820fdaf7ab75b4898d13ef6705be6c"
   },
-  "builder_sha256": "0dade28cb59a5e3d769d26561775caffdd61de3c41270b5dd00f12c402d2ccbe",
+  "builder_sha256": "365a1790cf6cddaa9d8f1d575c8bdc1fb115cf08f5a8c57c4b1bf96552411ebf",
   "snapshot_sha256": "bc0b8b1684eb0db27fc983244176e093b683d18f03a28d6ddcc357b341ab3834",
-  "font_installation_proof_sha256": "4be273220cc6f49018ac527dd442551bba704bb52184297954d364259fb0a214",
-  "visual_review": {
-    "v3_all_nine_actual_pages_viewed": true,
-    "v4_changed_actual_pages_viewed": [
+  "defense_source_sha256": "7bcdbe73725d5336b6bfe53c1891c137d8d1cba25b0a1da7e2424171b1a053c9",
+  "actual_render_review": {
+    "v1_all_pages_visually_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "v3_pages_visually_viewed": [
       1,
       4,
       6,
-      8
+      9,
+      10
     ],
-    "v4_other_page_pixels_identical_to_previously_viewed_v3": [
+    "remaining_v3_pages_pixel_identical_to_viewed_v1": [
       2,
       3,
       5,
       7,
-      9
+      8
     ],
-    "pure_white_background": true,
-    "shadows_absent": true,
-    "centered_aligned_diagram_labels": true,
-    "blue_gray_palette": true,
-    "consistent_physical_corner_radius": true,
-    "no_overlap_or_clipping": true,
-    "no_kickers_or_footer_lines_or_repeated_banner": true,
-    "page_numbers_only_footer": true,
-    "small_takeaway_and_figures_readable": true
+    "single_word_wrap_defect_fixed": true,
+    "no_overflow_or_overlap": true,
+    "readable_diagrams_and_results": true,
+    "one_research_story_with_results_methods_and_conclusion": true
   },
-  "package_checks": {
-    "slides": 9,
-    "Chinese_notes": 9,
-    "notes_match_markdown": true,
-    "effect_shadow_nodes": 0,
-    "nonzero_effectRef": 0,
-    "slide_latin_typefaces": [
+  "style": {
+    "pure_white_slides": true,
+    "native_slide_fonts": [
       "Arial"
     ],
-    "rounded_radius_inches": [
-      0.0699875,
-      0.07
+    "actual_pdf_fonts": [
+      "ArialMT",
+      "Arial-BoldMT"
     ],
-    "all_shape_bounds_valid": true
+    "chart_pdf_fonts": {
+      "04_roles": [
+        "ArialMT"
+      ],
+      "05_models": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "06_mixtures": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "09_defenses": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ]
+    },
+    "effect_shadow_nodes": 0,
+    "nonzero_effectRef": 0,
+    "uniform_rounded_radius_inches_approx": 0.07,
+    "no_kicker_footer_banner_or_footer_line": true,
+    "page_number_only_footer": true,
+    "blue_gray_palette": true,
+    "centered_diagram_box_labels": true
   },
-  "actual_pdf_typefaces": [
-    "ArialMT",
-    "Arial-BoldMT"
-  ],
-  "chart_pdf_typefaces": {
-    "04_roles": [
-      "ArialMT"
-    ],
-    "05_models": [
-      "Arial-BoldMT",
-      "ArialMT"
-    ],
-    "06_mixtures": [
-      "Arial-BoldMT",
-      "ArialMT"
-    ],
-    "09_progress": [
-      "ArialMT"
-    ]
+  "data_checks": {
+    "all8_defense_conditions_match_sealed_count_table": true,
+    "every_wrong_missing_correct_bar_sums96": true,
+    "raw96_denominator_explicit_not_equal_base_rate": true,
+    "behavior_chart_values_bytes_unchanged": true,
+    "defense_chart_values_bytes_unchanged": true,
+    "notes_match_markdown_all10": true,
+    "all_notes_have_Chinese_content": true,
+    "changed_caption_bad9of20_mutations_2of20_board_0messages_matches_original_source": true,
+    "no_obstruction_and_missing_K3_support_preserved": true,
+    "diagnostic_94of96_unsettled_in_notes_matches_independent_768_review": true
   },
-  "data_preserved": {
-    "chart_values_byte_identical_to_delivered_deck": true,
-    "chart_values_sha256": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
-    "reference_path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/deck/chart_values.csv",
-    "partial_sample_scope_retained": true,
-    "missing_K3_retained": true
-  },
-  "limitations": "Visual/font/layout acceptance of a partial-data deck, not scientific final-completion acceptance. Forecast remains explicitly conditional; no new formal outcome analysis performed in this visual review."
+  "interpretation": "Partial descriptive207-case behavior snapshot and separate sealed768-case paired-defense subset. Wrong-target reduction is shown with missing-target increase and low final delivery; no policy winner, pure diversity effect, persuasion causality, or full12060 completion claim.",
+  "review_scope": "No new formal outcomes computed or runtime/jobs/pinned sources changed by reviewer."
 }

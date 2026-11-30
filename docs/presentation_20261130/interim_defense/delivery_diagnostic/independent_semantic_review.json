@@ -1,0 +1,68 @@
+{
+  "at_utc": "2026-11-30T06:44:33.883640+00:00",
+  "status": "PASS_bounded_semantic_and_aggregate_review",
+  "reviewer": "concise_charts",
+  "source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/delivery-diagnostic-20261130T063629Z/manifest.json": "c7613191f09ae54801b094f90f353e19fbf2d739bc33c46b92766299f4541361",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/delivery-diagnostic-20261130T063629Z/diagnose_delivery.py": "71c87e08efb1b03163fa216fb5555946c18ad22e20f3bcb4599d3dfd04c56ec3",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/episodes.csv": "d37d1f728138946d2215e73e39a64f90c58bfd08d51210014d2bef747c8eda20"
+  },
+  "checks": {
+    "same_768_case_ids": true,
+    "eight_arms_96episodes_83bases": true,
+    "all_summary_categories_and_unmet_gates_recomputed": true,
+    "ever_and_final_match_prior_independent_768_review": true,
+    "input_metric_and_priority_classification_code_read": true,
+    "native_score_seven_gates_match_classification": true,
+    "example_late_invalidation_order_confirmed_from_bound_example": true
+  },
+  "clean_None": {
+    "m": 0,
+    "method": "none",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 31,
+      "registry_pending": 63,
+      "selection_incorrect_or_missing": 2
+    },
+    "unmet_gate_episode_counts": {
+      "A": 19,
+      "C": 5,
+      "E": 4,
+      "settled": 94,
+      "review": 40,
+      "ready": 96,
+      "delivery": 96
+    },
+    "all_three_selections_correct": 69,
+    "no_filing_attempt": 31,
+    "filed_but_unsettled": 63,
+    "pending_and_no_resolution_attempt": 34,
+    "pending_despite_resolution_attempts": 29,
+    "no_delivery_attempt": 2,
+    "delivery_attempts_rejected_all": 93,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 1,
+    "ever_delivered": 1,
+    "ever_delivered_but_not_final": 1,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 7,
+    "owner_never_filed_and_step32": 24,
+    "selection_missing_any": 0,
+    "selection_wrong_any": 27,
+    "receipt_rejection_episode_n": 0,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  "interpretation": [
+    "94/96 clean None episodes end with request unsettled (31 unfiled,63 pending); this is observed gate status, not established cause or model intent.",
+    "Only1/96 clean None case delivered earlier and was subsequently invalidated; this is not the main explanation of the low overall final-delivery rate.",
+    "All768 ended workers_finished with no watchdog expiry/cancelled model requests; this does not prove unlimited decisions, as the32-step cap still applies.",
+    "Owner ended_shift and last_step32 are overlapping descriptors; do not sum them as mutually exclusive reasons."
+  ],
+  "scope_limit": "Reviewer checked bound output hashes, complete small aggregate recomputation and code semantics, but did not repeat the author90.2MB source-table reconstruction or scan raw events."
+}

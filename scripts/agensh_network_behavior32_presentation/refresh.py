@@ -25,6 +25,9 @@ PYTHON=GROUP/'nb32_presentation_env/bin/python'
 SOFFICE=GROUP/'nb32_presentation_tools/extracted/opt/libreoffice25.8/program/soffice'
 FONTS=GROUP/'nb32_presentation_fonts'
 SNAPSHOT=ROOT/'docs/presentation_20261130/interim_data/build_snapshot.py'
+DEFENSE_DATA=ROOT/'docs/presentation_20261130/interim_defense'
+DEFENSE_MANIFEST_SHA='7bcdbe73725d5336b6bfe53c1891c137d8d1cba25b0a1da7e2424171b1a053c9'
+SLIDES=10
 FREEZE='9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d'
 CORE='3dfe6145c369980738b311322c1996caea73763e1fe811b5c456d31552777134'
 CORE_SOURCE=STUDY/'analysis'/CORE/'analysis_source.json'
@@ -91,6 +94,7 @@ def source_paths():
     core=core_sources()
     names=[HERE/n for n in ('refresh.py','refresh_worker.sh','test_refresh.py','test_refresh_content.py','REFRESH.md','build.py')]
     names += [SNAPSHOT,CORE_SOURCE,STUDY/'freeze.json']
+    names += [DEFENSE_DATA/n for n in ('manifest.json','method_outcomes.csv','COHORT_SEALED.json')]
     names += [V3/n for n in ('post_obstruction_paths.py','environment_figures.py','POST_OBSTRUCTION_PATHS.md')]
     names += [Path(p) for p in core['source_sha256']]
     return sorted(set(p.resolve() for p in names))
@@ -112,7 +116,7 @@ def pin_body():
     return dict(schema_version=1,kind='preliminary_presentation_refresh',files={str(p):sha(p) for p in source_paths()},
                 environment=environment(),runtime_freeze=FREEZE,core_fingerprint=CORE,output_root=str(OUT),
                 not_before_epoch=BEGIN_EPOCH,not_before_utc=BEGIN_UTC,not_before_pittsburgh=BEGIN_LOCAL,
-                desired_delivery_epoch=DEADLINE_EPOCH)
+                desired_delivery_epoch=DEADLINE_EPOCH,fixed_defense_snapshot=defense_snapshot())
 
 
 def make_pin(path):
@@ -213,17 +217,42 @@ def verify_snapshot(home):
     return dict(path=str(p.resolve()),sha256=digest,selected_cases=m['selected_cases'],cutoff=m['cutoff'])
 
 
+def defense_snapshot(data=None):
+    data=Path(data or DEFENSE_DATA);manifest=data/'manifest.json';digest=sha(manifest)
+    require(digest==DEFENSE_MANIFEST_SHA,'Wrong fixed defense snapshot manifest')
+    meta=read(manifest);seal_path=data/'COHORT_SEALED.json';seal_digest=sha(seal_path);seal=read(seal_path)
+    require(meta['complete_registered_study'] is False,'Defense snapshot must remain preliminary')
+    require(sha(data/'method_outcomes.csv')==meta['output_sha256']['method_outcomes.csv']
+            and seal_digest==meta['output_sha256']['COHORT_SEALED.json']==meta['cohort_seal_sha256'],
+            'Fixed defense input hash mismatch')
+    cohort={k:v for k,v in seal.items() if k not in {'case_ids','block_ids'}}
+    require(meta['cohort']==cohort and meta['snapshot_cutoff_utc']==cohort['snapshot_cutoff_utc'],
+            'Defense cohort binding mismatch')
+    require((cohort['unique_episodes'],cohort['joint_blocks'],cohort['unique_bases'])==(768,96,83)
+            and len(seal['case_ids'])==len(set(seal['case_ids']))==768
+            and len(seal['block_ids'])==len(set(seal['block_ids']))==96,'Wrong fixed defense cohort support')
+    require(cohort['snapshot_cutoff_utc']=='2026-11-30T06:07:05.727741+00:00','Defense snapshot cutoff changed')
+    require(sha(manifest)==digest and sha(seal_path)==seal_digest,'Defense binding changed while reading')
+    return dict(source=str(data.resolve()),manifest_sha256=digest,cohort=cohort,
+                method_outcomes_sha256=meta['output_sha256']['method_outcomes.csv'],cohort_seal_sha256=seal_digest,
+                snapshot_cutoff_utc=cohort['snapshot_cutoff_utc'],snapshot_cutoff_est='2026-11-30 01:07 EST',
+                refreshed_by_driver=False)
+
+
 def verify_deck(home,snapshot):
     from pptx import Presentation
     p=home/'build_manifest.json';digest=sha(p);m=read(p)
-    require(m['slides']==m['speaker_notes']==9 and m['object_bounds']=='passed','Incomplete deck manifest')
+    require(m['slides']==m['speaker_notes']==SLIDES and m['object_bounds']=='passed','Incomplete deck manifest')
     require(m['data_snapshot']==str(snapshot.resolve()) and m['snapshot_sha256']==sha(snapshot/'snapshot_manifest.json'), 'Deck snapshot mismatch')
     require(m['builder_sha256']==sha(HERE/'build.py'),'Deck builder changed')
+    defense=defense_snapshot()
+    require(m.get('defense_evidence')=={k:defense[k] for k in ('manifest_sha256','source','cohort','method_outcomes_sha256')},
+            'Deck fixed defense binding mismatch')
     for name,h in m['input_sha256'].items():require(sha(snapshot/name)==h,'Deck input changed')
     for name,h in m['files'].items():
         require(Path(name).name==name and sha(home/name)==h,'Deck output changed')
     deck=Presentation(home/'agent_network_brief.pptx')
-    require(len(deck.slides)==9,'PPTX slide count differs')
+    require(len(deck.slides)==SLIDES,'PPTX slide count differs')
     actual_notes=[]
     for s in deck.slides:
         require(s.has_notes_slide and len(s.notes_slide.notes_text_frame.text.strip())>100,'Missing speaker notes')
@@ -232,23 +261,23 @@ def verify_deck(home,snapshot):
         actual_notes.append(note)
         for z in s.shapes:require(z.left>=0 and z.top>=0 and z.left+z.width<=deck.slide_width+1000 and z.top+z.height<=deck.slide_height+1000,'PPT shape outside slide')
     notes=(home/'speaker_notes_zh.md').read_text()
-    require(re.findall(r'^## (\d+)\.',notes,re.M)==[str(i) for i in range(1,10)],'Markdown notes do not match nine slides')
+    require(re.findall(r'^## (\d+)\.',notes,re.M)==[str(i) for i in range(1,SLIDES+1)],'Markdown notes do not match ten slides')
     bodies=re.split(r'^## \d+\. [^\n]*\n',notes,flags=re.M)[1:]
     require([body.strip() for body in bodies]==actual_notes,'Markdown and embedded speaker notes differ')
     require(sha(p)==digest,'Deck manifest changed while reading')
-    return dict(path=str(p.resolve()),sha256=digest,slides=9,notes=9)
+    return dict(path=str(p.resolve()),sha256=digest,slides=SLIDES,notes=SLIDES,defense_snapshot=defense)
 
 
 def verify_pdf(path,previews=None):
     import fitz
     with fitz.open(path) as pdf:
-        require(not pdf.is_encrypted and len(pdf)==9,'Rendered PDF must contain nine readable pages')
+        require(not pdf.is_encrypted and len(pdf)==SLIDES,'Rendered PDF must contain ten readable pages')
         counts=[len(p.get_text().strip()) for p in pdf]
         require(all(n>=20 for n in counts),'Empty or unreadable rendered slide')
         if previews is not None:
             previews.mkdir()
             for i,p in enumerate(pdf,1):p.get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).save(str(previews/f'page-{i:03d}.png'))
-    return dict(path=str(Path(path).resolve()),sha256=sha(path),pages=9,text_characters=counts,
+    return dict(path=str(Path(path).resolve()),sha256=sha(path),pages=SLIDES,text_characters=counts,
                 automatic_checks_only=True,human_visual_review='pending')
 
 
@@ -270,7 +299,15 @@ def completion_ok(done,pin,runhome):
 def promote(out,done):
     write(out/'latest.json',dict(kind='auto_refreshed_preliminary_presentation',fingerprint=done['fingerprint'],
         attempt=done['attempt'],snapshot=done['snapshot'],verified_outputs=done['verified_outputs'],
-        completed_at=done['completed_at'],human_visual_review='pending',backup_status='not_uploaded_by_refresh'),replace=True)
+        completed_at=done['completed_at'],data_freshness=freshness(done['verified_outputs']),
+        human_visual_review='pending',backup_status='not_uploaded_by_refresh'),replace=True)
+
+
+def freshness(checked):
+    defense=checked['deck']['defense_snapshot']
+    return dict(behavior=dict(cutoff=checked['snapshot']['cutoff'],updated_by_this_refresh=True),
+                defense=dict(cutoff_utc=defense['snapshot_cutoff_utc'],cutoff_est=defense['snapshot_cutoff_est'],
+                             fixed_unique_episodes=768,updated_by_this_refresh=False))
 
 
 def execute(args):
@@ -304,6 +341,7 @@ def execute(args):
             artifacts={str(p.relative_to(attempt)):sha(p) for base in [attempt/'deck',attempt/'rendered',attempt/'page-previews'] for p in base.rglob('*') if p.is_file()}
             done=dict(schema_version=1,fingerprint=pin['fingerprint'],runtime_freeze=FREEZE,attempt=str(attempt.resolve()),
                       snapshot=str(snapshot),verified_outputs=checked,artifact_sha256=artifacts,completed_at=time.time(),
+                      data_freshness=freshness(checked),
                       preliminary=True,full_study_complete=False,human_visual_review='pending',
                       backup_status='not_archived_or_uploaded_by_this_driver')
             # An interrupted JSON write must never leave a visible false DONE.

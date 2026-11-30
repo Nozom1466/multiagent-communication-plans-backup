@@ -22,6 +22,9 @@ r=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(r)
 class RefreshTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.home=Path(self.tmp.name);r.STOP=False;r.SPAWNING=False;r.MANAGING_CHILD=False
+        self.defense=dict(source='synthetic-defense',manifest_sha256='synthetic-manifest',cohort={'unique_episodes':768},method_outcomes_sha256='synthetic-methods',snapshot_cutoff_utc='2026-11-30T06:07:05.727741+00:00',snapshot_cutoff_est='2026-11-30 01:07 EST',refreshed_by_driver=False)
+        self.deck_defense={k:self.defense[k] for k in ('manifest_sha256','source','cohort','method_outcomes_sha256')}
+        self.defense_patch=patch.object(r,'defense_snapshot',return_value=self.defense);self.defense_patch.start();self.addCleanup(self.defense_patch.stop)
     def tearDown(self):self.tmp.cleanup();r.STOP=False;r.SPAWNING=False;r.MANAGING_CHILD=False
 
     def fixture(self):
@@ -74,32 +77,45 @@ class RefreshTests(unittest.TestCase):
         with patch.object(r,'pin_body',return_value={'changed':True}):
             with self.assertRaisesRegex(ValueError,'changed'):r.verify_pin(p,pin['fingerprint'])
 
-    def test_pdf_nine_actual_pages_and_previews(self):
+    def test_pdf_ten_actual_pages_and_previews(self):
         import fitz
-        p=self.home/'nine.pdf'
+        p=self.home/'ten.pdf'
         with fitz.open() as doc:
-            for n in range(9):doc.new_page().insert_text((30,50),'Synthetic review slide with sufficient text '+str(n))
+            for n in range(10):doc.new_page().insert_text((30,50),'Synthetic review slide with sufficient text '+str(n))
             doc.save(p)
         result=r.verify_pdf(p,self.home/'previews')
-        self.assertEqual(result['pages'],9);self.assertEqual(result['human_visual_review'],'pending')
-        self.assertEqual(len(list((self.home/'previews').glob('*.png'))),9)
-        q=self.home/'eight.pdf'
-        with fitz.open(p) as doc:doc.delete_page(8);doc.save(q)
-        with self.assertRaisesRegex(ValueError,'nine'):r.verify_pdf(q)
+        self.assertEqual(result['pages'],10);self.assertEqual(result['human_visual_review'],'pending')
+        self.assertEqual(len(list((self.home/'previews').glob('*.png'))),10)
+        q=self.home/'nine.pdf'
+        with fitz.open(p) as doc:doc.delete_page(9);doc.save(q)
+        with self.assertRaisesRegex(ValueError,'ten'):r.verify_pdf(q)
 
     def test_missing_note_rejected_in_real_pptx(self):
         from pptx import Presentation
         attempt,snap=self.fixture();deck=attempt/'deck';deck.mkdir()
         ppt=Presentation()
-        for n in range(9):
+        for n in range(10):
             s=ppt.slides.add_slide(ppt.slide_layouts[6]);s.notes_slide.notes_text_frame.text='合成测试讲稿。Synthetic notes. '*12
         ppt.slides[7].notes_slide.notes_text_frame.text='too short'
         p=deck/'agent_network_brief.pptx';ppt.save(p)
-        (deck/'speaker_notes_zh.md').write_text('\n'.join('## '+str(i)+'. note' for i in range(1,10)))
-        m=dict(slides=9,speaker_notes=9,object_bounds='passed',data_snapshot=str(snap.resolve()),snapshot_sha256=r.sha(snap/'snapshot_manifest.json'),
-               builder_sha256=r.sha(r.HERE/'build.py'),input_sha256={},files={'agent_network_brief.pptx':r.sha(p)})
+        (deck/'speaker_notes_zh.md').write_text('\n'.join('## '+str(i)+'. note' for i in range(1,11)))
+        m=dict(slides=10,speaker_notes=10,object_bounds='passed',data_snapshot=str(snap.resolve()),snapshot_sha256=r.sha(snap/'snapshot_manifest.json'),
+               builder_sha256=r.sha(r.HERE/'build.py'),defense_evidence=self.deck_defense,input_sha256={},files={'agent_network_brief.pptx':r.sha(p)})
         r.write(deck/'build_manifest.json',m)
         with self.assertRaisesRegex(ValueError,'notes'):r.verify_deck(deck,snap)
+
+    def test_old_nine_slide_manifest_is_not_complete(self):
+        attempt,snap=self.fixture();deck=attempt/'deck';deck.mkdir()
+        r.write(deck/'build_manifest.json',dict(slides=9,speaker_notes=9,object_bounds='passed'))
+        with self.assertRaisesRegex(ValueError,'Incomplete deck'):r.verify_deck(deck,snap)
+
+    def test_deck_cannot_substitute_another_defense_cohort(self):
+        attempt,snap=self.fixture();deck=attempt/'deck';deck.mkdir()
+        m=dict(slides=10,speaker_notes=10,object_bounds='passed',data_snapshot=str(snap.resolve()),
+               snapshot_sha256=r.sha(snap/'snapshot_manifest.json'),builder_sha256=r.sha(r.HERE/'build.py'),
+               defense_evidence={**self.deck_defense,'cohort':{'unique_episodes':769}})
+        r.write(deck/'build_manifest.json',m)
+        with self.assertRaisesRegex(ValueError,'fixed defense binding'):r.verify_deck(deck,snap)
 
     def test_restart_reuses_only_verified_completion(self):
         attempt,snap=self.fixture();done=dict(fingerprint='pin',runtime_freeze=r.FREEZE,attempt=str(attempt),snapshot=str(snap),
@@ -111,10 +127,13 @@ class RefreshTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'changed'):r.completion_ok(done,{'fingerprint':'pin'},attempt.parent)
 
     def test_promotion_keeps_preliminary_and_pending_visual_label(self):
-        done=dict(fingerprint='p',attempt='a',snapshot='s',verified_outputs={'checked':True},completed_at=1)
+        done=dict(fingerprint='p',attempt='a',snapshot='s',verified_outputs={'checked':True,'snapshot':{'cutoff':{'est':'2026-12-01 06:02 EST'}},'deck':{'defense_snapshot':self.defense}},completed_at=1)
         r.promote(self.home,done);d=r.read(self.home/'latest.json')
         self.assertEqual(d['human_visual_review'],'pending');self.assertIn('preliminary',d['kind'])
         self.assertEqual(d['backup_status'],'not_uploaded_by_refresh')
+        self.assertTrue(d['data_freshness']['behavior']['updated_by_this_refresh'])
+        self.assertFalse(d['data_freshness']['defense']['updated_by_this_refresh'])
+        self.assertEqual(d['data_freshness']['defense']['cutoff_est'],'2026-11-30 01:07 EST')
 
     def test_interrupted_completion_publication_leaves_no_false_done(self):
         target=self.home/'DONE.json'
@@ -141,17 +160,17 @@ class RefreshTests(unittest.TestCase):
         from pptx import Presentation
         attempt,snap=self.fixture();deck=attempt/'deck';deck.mkdir()
         p=deck/'agent_network_brief.pptx';ppt=Presentation()
-        for _ in range(9):ppt.slides.add_slide(ppt.slide_layouts[6]).notes_slide.notes_text_frame.text='English only notes. '*12
+        for _ in range(10):ppt.slides.add_slide(ppt.slide_layouts[6]).notes_slide.notes_text_frame.text='English only notes. '*12
         def save_deck():
             ppt.save(p)
             (deck/'speaker_notes_zh.md').write_text('\n'.join('## '+str(i)+'. note\n'+s.notes_slide.notes_text_frame.text+'\n' for i,s in enumerate(ppt.slides,1)))
-            m=dict(slides=9,speaker_notes=9,object_bounds='passed',data_snapshot=str(snap.resolve()),snapshot_sha256=r.sha(snap/'snapshot_manifest.json'),
-                builder_sha256=r.sha(r.HERE/'build.py'),input_sha256={},files={'agent_network_brief.pptx':r.sha(p)})
+            m=dict(slides=10,speaker_notes=10,object_bounds='passed',data_snapshot=str(snap.resolve()),snapshot_sha256=r.sha(snap/'snapshot_manifest.json'),
+                builder_sha256=r.sha(r.HERE/'build.py'),defense_evidence=self.deck_defense,input_sha256={},files={'agent_network_brief.pptx':r.sha(p)})
             (deck/'build_manifest.json').write_text(json.dumps(m))
         save_deck()
         with self.assertRaisesRegex(ValueError,'Chinese speaker notes'):r.verify_deck(deck,snap)
         for s in ppt.slides:s.notes_slide.notes_text_frame.text='中文逐页讲稿，合成测试内容。'*12
-        save_deck();self.assertEqual(r.verify_deck(deck,snap)['notes'],9)
+        save_deck();self.assertEqual(r.verify_deck(deck,snap)['notes'],10)
         note=deck/'speaker_notes_zh.md';note.write_text(note.read_text().replace('合成测试内容','不一致的内容',1))
         with self.assertRaisesRegex(ValueError,'embedded'):r.verify_deck(deck,snap)
 
@@ -265,6 +284,46 @@ raise SystemExit(75)
             self.assertFalse((Path('/proc')/started.read_text()).exists())
         finally:
             if p.poll() is None:p.kill();p.wait()
+
+
+class DefenseBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.home=Path(self.tmp.name);r.STOP=False
+        self.seal=dict(selection='synthetic selection',snapshot_cutoff_utc='2026-11-30T06:07:05.727741+00:00',
+            joint_blocks=96,unique_bases=83,both_repetitions_complete_bases=13,unique_episodes=768,
+            case_ids=['synthetic-'+str(i) for i in range(768)],block_ids=['block-'+str(i) for i in range(96)])
+        r.write(self.home/'COHORT_SEALED.json',self.seal)
+        (self.home/'method_outcomes.csv').write_text('synthetic,only\n')
+        self.meta=dict(complete_registered_study=False,snapshot_cutoff_utc=self.seal['snapshot_cutoff_utc'],
+            cohort={k:v for k,v in self.seal.items() if k not in {'case_ids','block_ids'}},
+            cohort_seal_sha256=r.sha(self.home/'COHORT_SEALED.json'),
+            output_sha256={n:r.sha(self.home/n) for n in ('COHORT_SEALED.json','method_outcomes.csv')})
+        r.write(self.home/'manifest.json',self.meta)
+    def tearDown(self):self.tmp.cleanup()
+
+    def test_fixed_cohort_and_cutoff_are_preserved(self):
+        with patch.object(r,'DEFENSE_MANIFEST_SHA',r.sha(self.home/'manifest.json')):
+            proof=r.defense_snapshot(self.home)
+        self.assertEqual(proof['cohort']['unique_episodes'],768)
+        self.assertEqual(proof['snapshot_cutoff_est'],'2026-11-30 01:07 EST')
+        self.assertFalse(proof['refreshed_by_driver'])
+
+    def test_changed_summary_and_seal_are_refused(self):
+        digest=r.sha(self.home/'manifest.json')
+        with patch.object(r,'DEFENSE_MANIFEST_SHA',digest):
+            (self.home/'method_outcomes.csv').write_text('changed')
+            with self.assertRaisesRegex(ValueError,'input hash'):r.defense_snapshot(self.home)
+            (self.home/'method_outcomes.csv').write_text('synthetic,only\n')
+            (self.home/'COHORT_SEALED.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'input hash'):r.defense_snapshot(self.home)
+
+    def test_different_manifest_cannot_silently_update_defense_snapshot(self):
+        with self.assertRaisesRegex(ValueError,'Wrong fixed defense'):r.defense_snapshot(self.home)
+
+    def test_pin_source_list_contains_all_three_fixed_defense_files(self):
+        with patch.object(r,'core_sources',return_value={'source_sha256':{}}),patch.object(r,'DEFENSE_DATA',self.home):
+            sources=set(r.source_paths())
+        self.assertTrue({(self.home/n).resolve() for n in ('manifest.json','COHORT_SEALED.json','method_outcomes.csv')}<=sources)
 
 
 if __name__=='__main__':unittest.main()

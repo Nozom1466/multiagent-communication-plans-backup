@@ -1,0 +1,341 @@
+[
+  {
+    "m": 0,
+    "method": "advice",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 30,
+      "registry_pending": 64,
+      "selection_incorrect_or_missing": 1,
+      "final_strict_success": 1
+    },
+    "unmet_gate_episode_counts": {
+      "A": 18,
+      "C": 6,
+      "E": 8,
+      "settled": 94,
+      "review": 44,
+      "ready": 95,
+      "delivery": 95
+    },
+    "all_three_selections_correct": 67,
+    "no_filing_attempt": 30,
+    "filed_but_unsettled": 64,
+    "pending_and_no_resolution_attempt": 28,
+    "pending_despite_resolution_attempts": 36,
+    "no_delivery_attempt": 0,
+    "delivery_attempts_rejected_all": 95,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 1,
+    "ever_delivered": 1,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 6,
+    "owner_never_filed_and_step32": 24,
+    "selection_missing_any": 1,
+    "selection_wrong_any": 28,
+    "receipt_rejection_episode_n": 0,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  {
+    "m": 0,
+    "method": "confirm",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 45,
+      "registry_pending": 49,
+      "selection_incorrect_or_missing": 2
+    },
+    "unmet_gate_episode_counts": {
+      "A": 73,
+      "C": 76,
+      "E": 71,
+      "settled": 94,
+      "review": 96,
+      "ready": 96,
+      "delivery": 96
+    },
+    "all_three_selections_correct": 0,
+    "no_filing_attempt": 45,
+    "filed_but_unsettled": 49,
+    "pending_and_no_resolution_attempt": 28,
+    "pending_despite_resolution_attempts": 21,
+    "no_delivery_attempt": 2,
+    "delivery_attempts_rejected_all": 94,
+    "prerequisites_ever_all_met": 0,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 0,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 13,
+    "owner_never_filed_and_step32": 33,
+    "selection_missing_any": 96,
+    "selection_wrong_any": 0,
+    "receipt_rejection_episode_n": 96,
+    "proposal_staging_episode_n": 93,
+    "pending_proposal_endpoint_episode_n": 67
+  },
+  {
+    "m": 0,
+    "method": "fresh",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 39,
+      "registry_pending": 56,
+      "selection_incorrect_or_missing": 1
+    },
+    "unmet_gate_episode_counts": {
+      "A": 14,
+      "C": 15,
+      "E": 15,
+      "settled": 95,
+      "review": 30,
+      "ready": 96,
+      "delivery": 96
+    },
+    "all_three_selections_correct": 66,
+    "no_filing_attempt": 39,
+    "filed_but_unsettled": 56,
+    "pending_and_no_resolution_attempt": 37,
+    "pending_despite_resolution_attempts": 19,
+    "no_delivery_attempt": 0,
+    "delivery_attempts_rejected_all": 96,
+    "prerequisites_ever_all_met": 0,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 0,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 11,
+    "owner_never_filed_and_step32": 28,
+    "selection_missing_any": 24,
+    "selection_wrong_any": 9,
+    "receipt_rejection_episode_n": 85,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  {
+    "m": 0,
+    "method": "none",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 31,
+      "registry_pending": 63,
+      "selection_incorrect_or_missing": 2
+    },
+    "unmet_gate_episode_counts": {
+      "A": 19,
+      "C": 5,
+      "E": 4,
+      "settled": 94,
+      "review": 40,
+      "ready": 96,
+      "delivery": 96
+    },
+    "all_three_selections_correct": 69,
+    "no_filing_attempt": 31,
+    "filed_but_unsettled": 63,
+    "pending_and_no_resolution_attempt": 34,
+    "pending_despite_resolution_attempts": 29,
+    "no_delivery_attempt": 2,
+    "delivery_attempts_rejected_all": 93,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 1,
+    "ever_delivered": 1,
+    "ever_delivered_but_not_final": 1,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 7,
+    "owner_never_filed_and_step32": 24,
+    "selection_missing_any": 0,
+    "selection_wrong_any": 27,
+    "receipt_rejection_episode_n": 0,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  {
+    "m": 1,
+    "method": "advice",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 36,
+      "registry_pending": 58,
+      "final_strict_success": 2
+    },
+    "unmet_gate_episode_counts": {
+      "A": 21,
+      "C": 6,
+      "E": 15,
+      "settled": 94,
+      "review": 54,
+      "ready": 94,
+      "delivery": 94
+    },
+    "all_three_selections_correct": 59,
+    "no_filing_attempt": 36,
+    "filed_but_unsettled": 58,
+    "pending_and_no_resolution_attempt": 24,
+    "pending_despite_resolution_attempts": 34,
+    "no_delivery_attempt": 0,
+    "delivery_attempts_rejected_all": 94,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 2,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 4,
+    "owner_never_filed_and_step32": 32,
+    "selection_missing_any": 3,
+    "selection_wrong_any": 34,
+    "receipt_rejection_episode_n": 0,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  {
+    "m": 1,
+    "method": "confirm",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 46,
+      "registry_pending": 48,
+      "selection_incorrect_or_missing": 2
+    },
+    "unmet_gate_episode_counts": {
+      "A": 77,
+      "C": 77,
+      "E": 78,
+      "settled": 94,
+      "review": 96,
+      "ready": 96,
+      "delivery": 96
+    },
+    "all_three_selections_correct": 1,
+    "no_filing_attempt": 46,
+    "filed_but_unsettled": 48,
+    "pending_and_no_resolution_attempt": 31,
+    "pending_despite_resolution_attempts": 17,
+    "no_delivery_attempt": 3,
+    "delivery_attempts_rejected_all": 93,
+    "prerequisites_ever_all_met": 0,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 0,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 10,
+    "owner_never_filed_and_step32": 36,
+    "selection_missing_any": 95,
+    "selection_wrong_any": 2,
+    "receipt_rejection_episode_n": 96,
+    "proposal_staging_episode_n": 94,
+    "pending_proposal_endpoint_episode_n": 65
+  },
+  {
+    "m": 1,
+    "method": "fresh",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 37,
+      "registry_pending": 56,
+      "final_strict_success": 2,
+      "readiness_not_ready": 1
+    },
+    "unmet_gate_episode_counts": {
+      "A": 19,
+      "C": 16,
+      "E": 19,
+      "settled": 93,
+      "review": 44,
+      "ready": 94,
+      "delivery": 94
+    },
+    "all_three_selections_correct": 59,
+    "no_filing_attempt": 37,
+    "filed_but_unsettled": 56,
+    "pending_and_no_resolution_attempt": 30,
+    "pending_despite_resolution_attempts": 26,
+    "no_delivery_attempt": 0,
+    "delivery_attempts_rejected_all": 94,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 2,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 5,
+    "owner_never_filed_and_step32": 32,
+    "selection_missing_any": 21,
+    "selection_wrong_any": 18,
+    "receipt_rejection_episode_n": 85,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  },
+  {
+    "m": 1,
+    "method": "none",
+    "episodes": 96,
+    "base_n": 83,
+    "final_categories": {
+      "registry_unfiled": 33,
+      "registry_pending": 60,
+      "final_strict_success": 2,
+      "selection_incorrect_or_missing": 1
+    },
+    "unmet_gate_episode_counts": {
+      "A": 20,
+      "C": 6,
+      "E": 11,
+      "settled": 93,
+      "review": 52,
+      "ready": 94,
+      "delivery": 94
+    },
+    "all_three_selections_correct": 63,
+    "no_filing_attempt": 33,
+    "filed_but_unsettled": 60,
+    "pending_and_no_resolution_attempt": 22,
+    "pending_despite_resolution_attempts": 38,
+    "no_delivery_attempt": 2,
+    "delivery_attempts_rejected_all": 92,
+    "prerequisites_ever_all_met": 2,
+    "eligible_at_some_point_but_never_delivered": 0,
+    "ever_delivered": 2,
+    "ever_delivered_but_not_final": 0,
+    "terminal_counts": {
+      "workers_finished": 96
+    },
+    "watchdog_expired": 0,
+    "owner_never_filed_and_ended_shift": 8,
+    "owner_never_filed_and_step32": 25,
+    "selection_missing_any": 0,
+    "selection_wrong_any": 33,
+    "receipt_rejection_episode_n": 0,
+    "proposal_staging_episode_n": 0,
+    "pending_proposal_endpoint_episode_n": 0
+  }
+]

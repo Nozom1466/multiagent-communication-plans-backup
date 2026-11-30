@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "commit": "5fec49461a339de2200a34df0a877fb41ffa176c",
+  "verified_at_utc": "2026-11-30T06:36:25.961557+00:00",
+  "files": [
+    {
+      "name": "large-engineering-evidence-17.inventory.json",
+      "bytes": 971,
+      "sha256": "97694f4f620e6e99a39391f1dae8551f413f82348eeec8391c24bf01773c962c",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/5fec49461a339de2200a34df0a877fb41ffa176c/backups/2026-11-29-network-behavior/large-engineering-evidence-17.inventory.json"
+    },
+    {
+      "name": "large-engineering-evidence-17.members.json.gz",
+      "bytes": 114539,
+      "sha256": "53141019f1a97d8a30696fc7e43590a535686aa19adc01a4b6a8dbf95a52c6b7",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/5fec49461a339de2200a34df0a877fb41ffa176c/backups/2026-11-29-network-behavior/large-engineering-evidence-17.members.json.gz"
+    },
+    {
+      "name": "large-engineering-evidence-17.tar.zst",
+      "bytes": 10473040,
+      "sha256": "a35ad1ef5599fdec9b75d06b1026957af88753e2c9fea7e1b6bbfbd5706e14cd",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/5fec49461a339de2200a34df0a877fb41ffa176c/backups/2026-11-29-network-behavior/large-engineering-evidence-17.tar.zst"
+    }
+  ],
+  "actual_remote_archive_members_rehashed": 2497,
+  "all_members_match": true,
+  "scope": "Closed engineering and interim analysis evidence, not full scientific completion"
+}

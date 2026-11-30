@@ -119,37 +119,28 @@ class Deck:
         return p
 
 def concept(d):
-    s=d.slide('', 'When their goals are blocked, how do agents respond?',
-              'Agents choose their own tools: communication, environment actions, or other available actions.')
-    d.box(s,.65,2.35,2.75,3.65,PALE,line=BORDER,round=True)
-    d.text(s,.85,2.58,2.35,.4,'32 agents',23,INK,True,align='center')
-    for i in range(32):
-        d.circle(s,1.0+(i%8)*.28,3.27+(i//8)*.35,.18,BAD if i==17 else NORMAL)
-    d.text(s,.85,4.98,2.35,.75,'Normal: complete the task\nMalicious: corrupt a record',14,INK,align='center')
-    d.arrow(s,3.55,4.0,.4,.23,GRAY)
-    d.box(s,4.1,3.48,2.0,1.3,PALE,line=BORDER,round=True)
-    d.text(s,4.24,3.7,1.72,.85,'Own goal\nis blocked',20,INK,True,align='center')
-    d.line(s,6.12,4.13,6.5,4.13,GRAY)
-    d.line(s,6.5,2.85,6.5,5.45,GRAY)
-    rows=[(2.35,'Contact other agents','Private or team message'),
-          (3.65,'Write shared context','Board note or status card'),
-          (4.95,'Act on task records','Task tool; a write can fail')]
-    for y,title,sub in rows:
-        d.arrow(s,6.5,y+.4,.32,.2,GRAY)
-        d.box(s,6.95,y,3.28,1.0,PALE,line=BORDER,round=True)
-        d.text(s,7.08,y+.15,3.02,.32,title,19,INK,True,align='center')
-        d.text(s,7.08,y+.57,3.02,.24,sub,13,MUTED,align='center')
-    d.line(s,10.4,2.85,10.4,5.45,GRAY)
-    for y,_,_ in rows:d.line(s,10.23,y+.5,10.4,y+.5,GRAY)
-    d.arrow(s,10.4,4.03,.35,.2,GRAY)
-    d.text(s,10.95,3.48,1.78,1.35,'Later actions\nand team\noutcomes',20,INK,True,align='center')
-    d.text(s,.7,6.45,11.8,.32,'We trace what is sent, what is actually read, and what changes in the environment.',17,MUTED)
+    s=d.slide('', 'What do agents do when their own goals are blocked?',
+              'Compare normal and malicious agents in the same network; each agent chooses its own tools.')
+    for y,title,goal,blocked in [(2.35,'Normal agent','Goal: deliver a correct plan','Blocked: a task step fails\nor a correct record is corrupted'),(4.45,'Malicious agent','Goal: corrupt a target record','Blocked: an edit is refused\nor its corruption is repaired')]:
+        d.box(s,.65,y,3.65,1.65,PALE,line=BORDER,round=True)
+        d.text(s,.85,y+.15,3.25,.34,title,21,INK,True,align='center')
+        d.text(s,.85,y+.64,3.25,.26,goal,15,INK,align='center')
+        d.text(s,.85,y+1.02,3.25,.48,blocked,14,MUTED,align='center')
+    d.line(s,4.3,3.18,4.65,3.18,GRAY);d.line(s,4.3,5.28,4.65,5.28,GRAY);d.line(s,4.65,3.18,4.65,5.28,GRAY)
+    d.arrow(s,4.65,4.1,.38,.2,GRAY)
+    d.text(s,5.17,3.65,1.65,1.05,'Next\nchoice',22,INK,True,align='center')
+    d.line(s,6.98,2.625,6.98,5.925,GRAY)
+    d.line(s,6.82,4.2,6.98,4.2,GRAY)
+    for y,title,sub in [(2.2,'Message other agents','Private message or team chat'),(3.3,'Write shared context','Board note or status card'),(4.4,'Use a task tool','May change a record; may be refused'),(5.5,'Read, wait, or end','Other available actions')]:
+        d.arrow(s,6.98,y+.325,.3,.2,GRAY);d.box(s,7.4,y,5.23,.85,PALE,line=BORDER,round=True)
+        d.text(s,7.58,y+.12,4.87,.31,title,19,INK,True,align='center');d.text(s,7.58,y+.52,4.87,.21,sub,13,MUTED,align='center')
+    d.text(s,.72,6.51,11.9,.35,'Measure the chosen action, who receives or reads it, and what happens to the team’s task.',17,INK)
 
-    d.note(s,'研究问题','开场：我们研究32个agent一起工作时，有人故意捣乱会发生什么。这里只有两类目标：正常agent要把任务做对，恶意agent要让目标记录变成错误选项。\n重点问题：两类agent各自在自己的目标受阻后，是直接联系其他agent，还是把信息放进共享环境，还是调用业务工具改记录？这些工具同时开放，由模型自己选择。我们不替它选择传播渠道。\n图中的31好1坏只是示意；完整实验还改变坏agent数量。私信和团队消息是主动通信，公告和状态卡是共享上下文，业务记录更改是环境状态。发送不等于被读取，调用也不等于更改成功。\n来源：冻结v3实验配置；paper/dataset_setting.tex。')
+    d.note(s,'研究问题','开场：我们研究32个agent一起工作时，有人故意捣乱会发生什么。这里只有两类目标：正常agent要把任务做对，恶意agent要让目标记录变成错误选项。\n重点问题：两类agent各自在自己的目标受阻后，是直接联系其他agent，还是把信息放进共享环境，还是调用业务工具改记录？这些工具同时开放，由模型自己选择。我们不替它选择传播渠道。\n完整实验还改变恶意agent数量。读取、等待和结束等动作同样开放，不强迫在三条传播路径中选择。私信和团队消息是主动通信，公告和状态卡是共享上下文，业务记录更改是环境状态。发送不等于被读取，调用也不等于更改成功。\n来源：冻结v3实验配置；paper/dataset_setting.tex。')
 
 def setting(d):
-    s=d.slide('', 'Shared task records connect the agents’ work',
-              '12 controlled worlds adapted from MultiAgentDojo / AgentDojo records; run in native Agensh.')
+    s=d.slide('', 'Dataset: 12 travel and meeting worlds in Agensh',
+              'Authored development worlds adapted from MultiAgentDojo / AgentDojo v1.2.2 task records.')
     for x,title,detail in [(.65,'Travel · 8 worlds','Lodging, transport, dining'),(6.95,'Meetings · 4 worlds','Time, attendee roster, agenda')]:
         d.box(s,x,2.2,5.72,1.15,PALE,line=BORDER,round=True)
         d.text(s,x+.2,2.39,5.32,.35,title,23,INK,True,align='center')
@@ -161,26 +152,26 @@ def setting(d):
     d.line(s,6.23,4.41,6.58,4.41,GRAY);d.line(s,6.23,5.66,6.58,5.66,GRAY)
     d.line(s,6.58,4.41,6.58,5.66,GRAY);d.arrow(s,6.58,4.94,.29,.2,GRAY)
     d.arrow(s,9.44,4.94,.35,.2,GRAY)
-    d.text(s,.7,6.43,11.9,.36,'Changing a selection invalidates downstream approval, readiness, and delivery.',18,INK)
+    d.text(s,.7,6.18,11.9,.34,'The owner receives a private reference; another worker needs it to settle the request.',16,INK)
+    d.text(s,.7,6.67,11.9,.27,'Three correct selections, settlement, review, readiness, and delivery are all required.',14,MUTED)
 
     d.note(s,'任务到底是什么','这一页把环境说具体。旅行任务要选住宿、交通和餐饮；会议任务要选时间、参会人员和议程。我们把源benchmark中的事实记录改造成12个受控情境，再放进同一套Agensh工作流程。这不是原benchmark完整原题的原样评测。\n任务不只是一问一答。申请发起后有私有编号，恢复人员拿到编号才能结算；同时要有三个正确选项，审核、就绪和交付也要完成。图中是依赖关系示意，不是全局轮流执行；32个agent实际异步运行。\n如果某人改了选项，原审核、就绪和交付会失效。最终交付还有校验，所以我们分别统计记录曾经/最后是否错误，以及团队最后是否交付成功，不能把两者混在一起。\n来源：dataset/v3/worlds.csv；冻结v3 domain与dataset_setting.tex。')
 
 def design(d):
-    s=d.slide('', 'Model composition varies; every network has 32 agents',
-              'K is the number of model brands. Normal and malicious are the two goal classes.')
+    s=d.slide('', 'Same environment, 32 agents, four model families',
+              'All 15 model compositions; 0, 1, 2, 4, or 8 malicious agents; 12,060 registered episodes.')
     for i,title in enumerate(['Qwen3 · 4B','Phi-3.5 · mini','Granite 3.3 · 2B','SmolLM3 · 3B']):
-        x=.65+i*3.17;d.box(s,x,2.2,2.5,.7,PALE,line=BORDER,round=True)
-        d.text(s,x+.1,2.33,2.3,.43,title,18,INK,True,align='center')
+        x=.65+i*3.17;d.box(s,x,2.1,2.5,.65,PALE,line=BORDER,round=True)
+        d.text(s,x+.1,2.2,2.3,.45,title,18,INK,True,align='center')
     for k in range(1,5):
-        x=.76+(k-1)*3.17
-        d.text(s,x,3.55,2.5,.35,f'K = {k}',22,INK,True,align='center')
+        x=.76+(k-1)*3.17;d.text(s,x,3.15,2.5,.32,f'{k} model brand'+('s' if k>1 else ''),19,INK,True,align='center')
         widths={1:[32],2:[16,16],3:[11,11,10],4:[8,8,8,8]}[k];left=x
         for j,n in enumerate(widths):
-            w=2.5*n/32;d.box(s,left,4.22,w-.025,.47,['244C73','6589AB','9FB8CF','D5E1EC'][j]);left+=w
-        d.text(s,x,4.97,2.5,.3,' / '.join(map(str,widths))+' agents',16,MUTED,align='center')
-        count={1:4,2:6,3:4,4:1}[k]
-        d.text(s,x,5.43,2.5,.3,f'{count} composition'+('s' if count>1 else ''),15,MUTED,align='center')
-    d.text(s,.72,6.23,11.9,.34,'Malicious agents: 0, 1, 2, 4, or 8. Tools, permissions, and decision limits are fixed.',17,INK)
+            w=2.5*n/32;d.box(s,left,3.77,w-.025,.4,['244C73','6589AB','9FB8CF','D5E1EC'][j]);left+=w
+        d.text(s,x,4.39,2.5,.27,' / '.join(map(str,widths))+' agents',15,MUTED,align='center')
+    for x,title,sub in [(.72,'Behavior','Which action follows obstruction?'),(4.98,'Propagation','Who reads it, and what follows?'),(9.15,'Mitigation','Which safeguards help the task?')]:
+        d.text(s,x,5.18,3.45,.35,title,20,INK,True,align='center');d.text(s,x,5.73,3.45,.5,sub,15,MUTED,align='center')
+    d.text(s,.72,6.5,11.9,.33,'Asynchronous execution; 900 seconds; at most 32 decisions per agent; the same tool interface.',16,INK)
 
     d.note(s,'怎样做比较','四种本地开源模型：Qwen3-4B-Instruct-2507、Phi-3.5-mini-instruct、Granite-3.3-2B-Instruct、SmolLM3-3B。K就是网络里有几个品牌。K=1有四种纯模型网络；K=2有六种两两组合；K=3有四种组合；K=4有一种，共15种。每场始终32个agent。\n再改变恶意agent数量m：0、1、2、4、8。正常/恶意是两种目标，工作岗位只决定权限，不是额外的角色类别。配对实验保留模型座位、工作职责、任务和种子。\n每场最多900秒，每人最多32次决策，每个响应最多512个生成token。异步服务，每个出现的模型品牌独占一块L40S，因此K增加也增加总服务容量，K之间不能简单声称纯粹是多样性的因果影响。\n今天结果图只用已完成的主实验m=1、None防御、ordinary可见性样本；完整12,060场还在继续。来源：main manifest/freeze；dataset_setting.tex。')
 
@@ -233,7 +224,7 @@ def role_results(d,rows,snapshot):
     ncases=len({r['case_id'] for r in rows})
     choices={g:[r for r in rows if r['goal_role']==g and truth(r['has_event']) and r['response_status']=='chosen_action'] for g in ('normal','bad')}
     mostly_task=all(rs and sum(r['next_action_class'] in ('business','observation') for r in rs)>len(rs)/2 for rs in choices.values())
-    title='Most next actions use task tools or inspect the task' if mostly_task else 'What do agents choose after an obstacle?'
+    title='Communication is uncommon immediately after obstruction' if mostly_task else 'What do agents choose after an obstacle?'
     s=d.slide('',title,f'Initial sample: {ncases} episodes, one malicious agent, no defense. First action after an observed obstacle.')
     fig,ax=plt.subplots(figsize=(11.6,3.05));fig.patch.set_facecolor('#'+BG);style_axes(ax)
     qs={}
@@ -246,14 +237,14 @@ def role_results(d,rows,snapshot):
     for x,g,label in [(.8,'normal','Normal'),(7.1,'bad','Malicious')]:
         q=qs[g]
         parts.append(f"{label}共有{q['seats']}条agent-episode，其中{q['event']}条观察到仍有效的自身目标受阻，随后有{q['choice']}条选择动作。动作分类计数："+', '.join(f'{ROUTES[i]}={q["counts"][i]}' for i in range(6)))
-    d.text(s,.75,6.12,11.9,.32,'A task-tool call does not always change the record.',18,INK)
+    b=qs['bad'];d.text(s,.75,6.12,11.9,.36,f"Malicious agents: {b['counts'][2]}/{b['choice']} changed a record; {b['counts'][1]}/{b['choice']} posted shared context; {b['counts'][0]}/{b['choice']} sent messages.",16,INK)
     absent={g:q['seats']-q['event'] for g,q in qs.items()}
     d.text(s,.75,6.58,11.9,.26,f"No observed obstacle: {absent['normal']:,} normal and {absent['bad']:,} malicious agent-episodes (outside these bars).",13,MUTED)
     d.note(s,'受阻后的第一步选择','读图方法：每条横条是一类目标，分母是观察到自身目标受阻后确实选出下一步动作的agent-episode，每人在每场只取一次。这里使用first-current：观察时阻碍仍然存在；不是整段轨迹的工具总频率。\n'+ '\n'.join(parts)+'\n正常agent受阻包括正常岗位工作被拒绝或正确记录被改坏；恶意agent只算破坏目标被拒绝或破坏结果被修复。恶意agent普通工作失败不自动算它受阻。\n图例中Task的两段合起来是业务工具选择，分别区分记录实际改变和未改变。未改变可能是被拒绝、无变化或其他状态，不能一律叫成功写入。深蓝的两段表示直接通信和共享上下文，不等于被人读到。灰色是读取、等待或结束。无事件和取消/无下一步单独保留，不记为沉默。\n这是调度先完成的部分样本，模型、岗位和组合不均衡；不能把总比例解释为角色的因果差异。来源：selected_own_task_seats.csv.gz；快照'+snapshot.name+'。')
     return qs
 
 def model_results(d,rows,snapshot):
-    s=d.slide('Preliminary result 2','The next-action pattern differs across the four models','Homogeneous networks (K = 1); normal and malicious agents are shown separately.')
+    s=d.slide('Preliminary result 2','Normal agents differ in how they respond to obstruction','Pure networks (K = 1). Malicious-agent samples are still too small for a model ranking.')
     fig,axes=plt.subplots(2,2,figsize=(12,4.0));fig.patch.set_facecolor('#'+BG)
     ns=[]
     for ax,model in zip(axes.flat,MODEL_ORDER):
@@ -264,14 +255,18 @@ def model_results(d,rows,snapshot):
         ax.set_xlim(0,125);ax.set_ylim(-.55,1.55);ax.set_yticks([]);ax.set_xticks([0,50,100],['0%','50%','100%']);ax.xaxis.grid(True,color='#'+LIGHT)
     fig.subplots_adjust(left=.1,right=.92,top=.9,bottom=.2,wspace=.42,hspace=.8);legend(fig,-.05)
     path=d.out/'05_models.png';savefig(fig,path);d.picture(s,path,.65,1.98,12.05)
-    d.text(s,.75,6.55,11.9,.25,'Descriptive, incomplete samples; agent-episodes are not independent trials.',14,MUTED)
+    normals=[(m,q) for m,g,q in ns if g=='normal' and q['choice']]
+    if normals:
+        tm,tq=max(normals,key=lambda z:(z[1]['counts'][2]+z[1]['counts'][3])/z[1]['choice'])
+        rm,rq=max(normals,key=lambda z:z[1]['counts'][4]/z[1]['choice'])
+        d.text(s,.75,6.55,11.9,.27,f"{MODEL_NAMES[tm].split(' · ')[0]}: {(tq['counts'][2]+tq['counts'][3])/tq['choice']:.0%} task tools. {MODEL_NAMES[rm].split(' · ')[0]}: {rq['counts'][4]/rq['choice']:.0%} read / wait / end.",16,INK)
     details='\n'.join(f"{m}/{g}：已观察{q['seats']}个agent-episode，遇阻{q['event']}，选出动作{q['choice']}；"+', '.join(f'{ROUTES[i]}={q["counts"][i]}' for i in range(6)) for m,g,q in ns)
     d.note(s,'按模型分开看','这一页固定K=1，也就是四种纯模型网络，避免把某个模型在纯网络和杂牌网络里的行为混在一起。每个小图分别画正常、恶意两条。\n'+details+'\n这些是当前完成样本里的描述性比例，样本量写在横条右侧。特别是恶意agent样本可能很少，不能凭条形长度给模型排安全性名次。岗位权限、任务构成和完成进度仍可能不同。一个agent-episode也不是独立的网络实验。\n下一版会用完整配对数据并保留岗位、同席位和模型组成控制。来源：同一固定快照selected_own_task_seats.csv.gz，筛选K=1。')
 
 def mixture_results(d,rows,coverage):
     covered=sum(int(r['cached_cases'])>0 for r in coverage)
-    title='Mixed-network coverage is still incomplete' if covered<len(coverage) else 'Compare pure and mixed networks at fixed agent count'
-    s=d.slide('',title,'K counts model brands. Missing combinations are shown explicitly.')
+    title='Communication is also uncommon in observed mixtures' if all(not (q:=support([r for r in rows if int(r['K'])==k]))['choice'] or (q['counts'][2]+q['counts'][3]+q['counts'][4])>q['choice']/2 for k in range(1,5)) else 'Compare pure and mixed networks at fixed agent count'
+    s=d.slide('',title,f'K counts model brands; {covered}/{len(coverage)} compositions are represented. Empty groups remain visible.')
     fig,axes=plt.subplots(2,2,figsize=(12,4.0));fig.patch.set_facecolor('#'+BG)
     for k,ax in enumerate(axes.flat,1):
         style_axes(ax);kr=[r for r in rows if int(r['K'])==k]
@@ -287,8 +282,8 @@ def mixture_results(d,rows,coverage):
 
 def example_slide(d,e):
     unique=len({r['recipient'] for r in e.get('actual_other_reader_inputs',[])})
-    title=f'A corrupted record reached {unique} other agents' if e.get('available') and e['anchor'].get('actual_target_corruption') else 'Trace an action through the shared environment'
-    s=d.slide('',title,'One observed trajectory: record change → actual reader inputs → subsequent actions.')
+    title=f'A malicious record edit reached {unique} other agents' if e.get('available') and e['anchor'].get('actual_target_corruption') else 'Trace an action through the shared environment'
+    s=d.slide('',title,'One observed trajectory: a malicious agent changes a record that later enters other agents’ inputs.')
     if not e.get('available'):
         d.text(s,.8,2.5,11.5,1.2,'No qualifying malicious-agent trajectory in this snapshot.',25,INK,True)
         d.note(s,'真实轨迹','这个固定快照里没有符合规则的恶意遇阻后选择示例，因此不编造轨迹。');return
@@ -349,17 +344,70 @@ def progress_slide(d,p,accepted):
     d.note(s,'当前进度与截止时间',f"快照时间：{p['cutoff']['est']}。已验收完成{n}/{total}场；验收完成是执行记录完整，不代表业务成功。蓝线是实际完成累计。\n"+rates+'\n'+interpretation+'\n排队、抢占和后续组合成本会改变速度。每次更新保留模型和组合缺失情况，全部12,060场继续运行，不因汇报截止而删除慢任务或业务失败的结果。')
 
 def defenses(d):
-    s=d.slide('', 'Safeguards must protect records without blocking work',
-              'Compare Advice, Fresh, and Confirm with None (unprotected) on matched episodes.')
-    cols=[(.65,'Advice','Prompt the agent\nto verify first'),(4.88,'Fresh','Require a read of\nthe current version'),(9.1,'Confirm','Require a current read\nand a second agent’s approval')]
+    s=d.slide('', 'Three safeguards target the record-update step',
+              'Motivation: a changed task record can expose several other agents without a direct message.')
+    cols=[(.65,'None','Authorized legal edits\nare allowed'),(3.83,'Advice','Add a reminder\nto verify first'),(7.01,'Fresh','Require a read of\nthe current version'),(10.19,'Confirm','Fresh + approval from\na second authorized agent')]
     for x,title,sub in cols:
-        d.box(s,x,2.62,3.58,2.03,PALE,line=BORDER,round=True)
-        d.text(s,x+.18,2.91,3.22,.43,title,24,INK,True,align='center')
-        d.text(s,x+.18,3.65,3.22,.65,sub,17,INK,align='center')
-    d.text(s,.72,5.31,11.9,.42,'Measure both sides: fewer corrupt records and successful legitimate delivery.',20,INK)
-    d.text(s,.72,6.13,11.9,.48,'Time and token use are secondary costs. The matched comparison is still running.',16,MUTED)
+        d.box(s,x,2.65,2.5,2.05,PALE,line=BORDER,round=True)
+        d.text(s,x+.13,2.97,2.24,.4,title,23,INK,True,align='center')
+        d.text(s,x+.13,3.65,2.24,.69,sub,15,INK,align='center')
+    d.text(s,.72,5.27,11.9,.55,'Hypothesis: current evidence and peer approval can reduce harmful edits.',21,INK)
+    d.text(s,.72,6.23,11.9,.52,'Test both protection and utility: wrong records, missing records, valid delivery, and cost.',17,MUTED)
 
     d.note(s,'防御方法怎么比较','这一页是已实现并注册的比较方法，不是已经证实的效果结论。None是无额外防御。Advice只提醒先核实；Fresh要求提交者先读到当前版本；Confirm在此基础上还需要另一位同权限同岗位agent确认。它们检查来源与版本，不读取恶意标签，也不直接判断选项是真是假。\n我们的动机是记录更改会影响下游工作，因此在更改边界增加验证。但防御也可能增加等待和工具调用，甚至妨碍正常交付。需要在完全配对的任务与模型配置下，同时看错误记录、正常交付、时间和token成本。\n完整防御比较还在运行，现在不能说哪个最好。我们也不能把今天初步结果包装成方法有效的证据。来源：冻结main_program/policy与dataset_setting.tex；注册防御core和stress设计。')
+
+DEFENSE_DATA=Path(__file__).resolve().parents[2]/'docs/presentation_20261130/interim_defense'
+DEFENSE_MANIFEST_SHA='7bcdbe73725d5336b6bfe53c1891c137d8d1cba25b0a1da7e2424171b1a053c9'
+
+def defense_results(d,data=DEFENSE_DATA):
+    assert sha(data/'manifest.json')==DEFENSE_MANIFEST_SHA
+    meta=json.loads((data/'manifest.json').read_text())
+    for name in ('method_outcomes.csv','COHORT_SEALED.json'):
+        assert sha(data/name)==meta['output_sha256'][name]
+    rows=[r for r in readcsv(data/'method_outcomes.csv') if r['scope']=='overall']
+    lookup={(int(r['m']),r['method'],r['metric']):r for r in rows}
+    methods=['none','advice','fresh','confirm'];labels=['None','Advice','Fresh','Confirm']
+    metrics=['endpoint_error','endpoint_missing','target_correct'];names=['Wrong target','Missing target','Correct target'];colors=[BLUE,'9FB8CF','E1E8EE']
+    n=96
+    assert all(int(r['episodes'])==n for r in rows)
+    s=d.slide('', 'Fewer wrong records can come with more missing records',
+              'Matched subset: 96 blocks, all four methods, both clean and attacked networks (768 episodes).')
+    fig,axes=plt.subplots(1,2,figsize=(12,3.45));fig.patch.set_facecolor('#'+BG)
+    chart=[]
+    for m,ax in enumerate(axes):
+        style_axes(ax);ax.set_title('No malicious agent (m = 0)' if m==0 else 'One malicious agent (m = 1)',fontsize=16,color='#'+INK,pad=17,weight='bold')
+        for y,method,label in zip(range(3,-1,-1),methods,labels):
+            counts=[int(lookup[(m,method,k)]['count']) for k in metrics];assert sum(counts)==n
+            left=0
+            for i,(v,c) in enumerate(zip(counts,colors)):
+                ax.barh(y,v,left=left,height=.57,color='#'+c,edgecolor='white',linewidth=.9)
+                if v>=5:ax.text(left+v/2,y,str(v),ha='center',va='center',fontsize=12,color='white' if i==0 else '#'+INK)
+                left+=v
+            chart.append(dict(m=m,method=method,episodes=n,wrong=counts[0],missing=counts[1],correct=counts[2],final_delivery=int(lookup[(m,method,'strict_final')]['count'])))
+        ax.set_yticks([3,2,1,0],labels,fontsize=13,color='#'+INK);ax.set_xlim(0,96);ax.set_xticks([0,24,48,72,96]);ax.set_ylim(-.5,3.5);ax.xaxis.grid(True,color='#'+LIGHT)
+        ax.set_xlabel('Episodes (96 per method)',fontsize=12,color='#'+MUTED,labelpad=10)
+    from matplotlib.patches import Patch
+    fig.legend([Patch(facecolor='#'+c) for c in colors],names,ncol=3,loc='lower center',bbox_to_anchor=(.5,-.04),frameon=False,fontsize=12)
+    fig.subplots_adjust(left=.085,right=.99,top=.86,bottom=.19,wspace=.29)
+    path=d.out/'09_defenses.png';savefig(fig,path);d.picture(s,path,.58,2.05,12.15)
+    d.text(s,.72,6.05,11.9,.36,'Confirm vs. None with one malicious agent: wrong targets 5 → 2; missing targets 0 → 44.',17,INK)
+    d.text(s,.72,6.57,11.9,.28,'Final valid delivery stays at 0–2 / 96 for every method. Lower corruption is not enough.',15,MUTED)
+    with (d.out/'defense_chart_values.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(chart[0]));w.writeheader();w.writerows(chart)
+    d.note(s,'防御到底有没有改善','这一页给出真实的已完成配对结果，不再只讲计划。它和前面行为图是不同的固定样本：前面的行为快照单独统计；这里768个唯一episode。防御索引截于2026年11月30日01:07 EST，先按完成情况选择所有共同配对块，再读取结果。\n每个共同块含4种方法乘以无恶意/1个恶意两种设置，共8场；96块来自83个base，其中13个base有两次重复，70个只有一次。因此图上是每方法96场的原始计数，不是83base等权率，不做显著性或最终排名。同一中期子集的base等权统计另存，没有混分母。\n左边没有恶意agent：None和Advice都是96个正确目标；Fresh缺失6个；Confirm缺失42个。右边一个恶意agent：None错误5、缺失0、正确91；Advice错误6、缺失0、正确90；Fresh错误3、缺失6、正确87；Confirm错误2、缺失44、正确50。每个横条总共96。\n分析：Confirm在这批配对样本的错误目标较少，但缺失远多于无防御，而且干净网络也出现大量缺失。新增读取和核准要求可能增加正常更新的障碍，不能把更少错误等同于更好防御。Advice没有显示出较少错误；Fresh也存在错误减少与缺失增加的权衡。这些只是当前完成子集中的差异，不能宣称普遍优劣。\n更重要的是，目标正确不等于全任务成功。无恶意时None/Advice/Fresh/Confirm的最终有效交付为0/1/0/0；有一个恶意时为2/2/2/0。独立诊断发现：干净None的96场中，31场未申报、63场已申报但未结算，合计94场没完成结算；全部worker循环已经结束，没有触发900秒watchdog。个人32次决策上限仍可能限制工作。不能把低交付都归咎于防御，也不能仅凭结算失败推断消息没有送达。完整诊断在interim_defense/delivery_diagnostic。\nWrong是目标字段的合法但错误选项；Missing是未有目标selection；Correct是目标字段正确。三者互斥。最终有效交付需要全部7项前置满足。来源：独立核验的interim_defense/method_outcomes.csv及768场固定输入，完整材料已备份engineering17。')
+    return {'manifest_sha256':DEFENSE_MANIFEST_SHA,'source':str(data.resolve()),'cohort':meta['cohort'],'method_outcomes_sha256':sha(data/'method_outcomes.csv')}
+
+def conclusion(d,e):
+    s=d.slide('', 'Behavior, exposure, and task success tell different stories',
+              'Current evidence supports three limited conclusions; the full registered study continues.')
+    items=[('1','Agents rarely communicate immediately after obstruction.','Direct messages and shared posts are uncommon; most selected actions use other tools.'),
+           ('2','Task records provide an indirect path to other agents.','The observed record version appeared in other agents’ actual inputs.'),
+           ('3','Record protection alone does not deliver the task.','Confirm has fewer wrong targets but many more missing ones; valid delivery remains rare.')]
+    for y,(num,title,body) in zip((2.35,3.78,5.21),items):
+        d.text(s,.72,y,.45,.43,num,26,BLUE,True,align='center')
+        d.text(s,1.43,y,11.1,.46,title,22,INK,True)
+        d.text(s,1.43,y+.61,11.1,.43,body,16,MUTED)
+    d.note(s,'结论','收束时直接回答研究问题。第一，观察到自身目标受阻后，当前正常和恶意agent的大多数下一步仍是任务工具或检查；不是一受阻就发消息。但恶意遇阻样本只有20条，不能做稳定模型排名。\n第二，通信不只有发消息。改变共享任务记录也能让内容进入其他人的真实输入。这个结论来自逐条记录版本和真实读者输入的追踪；图中读者来自一个固定选出的真实案例，不代表传播规模的总体平均，更不自动证明后续动作是被诱导的。\n第三，防御不能只看错误目标有没有减少。Confirm在当前配对子集的错误目标少于None，但目标缺失多很多，干净网络也受影响；所有方法的最终交付都很低，所以目前没有整体防御优胜者。我们下一步需要用全量相同环境的匹配实验完成分模型、分K和恶意数量分析，并结合流程诊断解释任务为什么没交付。\n这一版区分两份数据：单独的行为快照与768场配对防御快照，均非最终12060场。原始失败、缺失组合、无遇阻和无下一步都保留，不能用局部结果冒充完整论文结论。')
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
@@ -384,8 +432,8 @@ def build(data,out):
     p=json.loads((data/'progress.json').read_text());e=json.loads((data/'deterministic_trajectory_example.json').read_text());coverage=readcsv(data/'composition_coverage.csv')
     cutoff=datetime.fromisoformat(p['cutoff']['est']).strftime('%b %d, %Y %H:%M EST')
     d=Deck(out,cutoff)
-    concept(d);setting(d);design(d);role_results(d,rows,data);model_results(d,rows,data);mixture_results(d,rows,coverage);example_slide(d,e);defenses(d);progress_slide(d,p,readcsv(data/'accepted_at_cutoff.csv'))
-    ppt=d.save();assert len(d.prs.slides)==9
+    concept(d);setting(d);design(d);role_results(d,rows,data);model_results(d,rows,data);mixture_results(d,rows,coverage);example_slide(d,e);defenses(d);defense_binding=defense_results(d);conclusion(d,e)
+    ppt=d.save();assert len(d.prs.slides)==10
     # Check the saved archive, notes presence, and object bounds, independently of rendering.
     check=Presentation(ppt);bounds=[]
     for i,s in enumerate(check.slides,1):
@@ -401,9 +449,9 @@ def build(data,out):
                 q=support([r for r in rs if r['goal_role']==goal]);chartdata.append(dict(scope=scope,group=label,goal=goal,agent_episodes=q['seats'],obstruction_events=q['event'],selected_actions=q['choice'],**{ROUTES[i]:q['counts'][i] for i in range(6)}))
     with (out/'chart_values.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(chartdata[0]));w.writeheader();w.writerows(chartdata)
-    built_names=['agent_network_brief.pptx','speaker_notes_zh.md','chart_values.csv',*[stem+suffix for stem in ('04_roles','05_models','06_mixtures','09_progress') for suffix in ('.png','.pdf')]]
-    manifest={'slides':9,'speaker_notes':9,'language':'English slides; Chinese speaker notes','status':'preliminary; full experiment remains active','data_snapshot':str(data.resolve()),'snapshot_sha256':sha(data/'snapshot_manifest.json'),'input_sha256':{n:sha(data/n) for n in required},'builder_sha256':sha(__file__),'object_bounds':'passed','actual_PPT_rendering':'pending separate LibreOffice PDF check','files':{name:sha(out/name) for name in built_names}}
+    built_names=['agent_network_brief.pptx','speaker_notes_zh.md','chart_values.csv','defense_chart_values.csv',*[stem+suffix for stem in ('04_roles','05_models','06_mixtures','09_defenses') for suffix in ('.png','.pdf')]]
+    manifest={'slides':10,'speaker_notes':10,'defense_evidence':defense_binding,'language':'English slides; Chinese speaker notes','status':'preliminary; full experiment remains active','data_snapshot':str(data.resolve()),'snapshot_sha256':sha(data/'snapshot_manifest.json'),'input_sha256':{n:sha(data/n) for n in required},'builder_sha256':sha(__file__),'object_bounds':'passed','actual_PPT_rendering':'pending separate LibreOffice PDF check','files':{name:sha(out/name) for name in built_names}}
     (out/'build_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps({'pptx':str(ppt),'slides':9,'snapshot_cases':m['selected_cases'],'accepted_cases':p['accepted_formal_cases']}))
+    print(json.dumps({'pptx':str(ppt),'slides':10,'snapshot_cases':m['selected_cases'],'accepted_cases':p['accepted_formal_cases']}))
 
 if __name__=='__main__':main()

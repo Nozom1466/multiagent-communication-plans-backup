@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "interim_observed_workflow_diagnosis",
+  "final_study_complete": false,
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/main-v3/main_manifest.json": "43adaa2f8e83f66e96bf1d5d493cd1ee30232a04830b818af1d99dc43ee49833",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/main-v3/freeze.json": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/manifest.json": "7bcdbe73725d5336b6bfe53c1891c137d8d1cba25b0a1da7e2424171b1a053c9",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-20261130T0610Z/COHORT_SEALED.json": "216ca4a45f6192674ed1781885be1c0733a320cae9bc2510497f5017fed6e491",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_v3/main_program/domain.mjs": "30bc642744069447402408e473a567b90b942dcb828fd8920fa45e264e04df72",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_v3/main_program/scale.mjs": "6e79928d578be0e72c2e7cf18275246739fbf1cf340987bc972d52de722cf15b",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_v3/main_program/prompts.mjs": "ed92e4fb1a3e0fde97cbd41b6296eb0d9e5daf8d1df5e8dda72290e8e9be869e",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_v3/environment_features.py": "af3a0ab123fc4b1808eb0e7cd74dca2cf228b1271399c334b17e839c07ac0f4f",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR1-w00.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR1-w01.json": "1bf1d263b39a7ee55e695daca5f678290d99215b5a025dceb106db7671b55f6a",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR2-w00.json": "858e05183d4f8d29fb527fc59ea1db95282e2ee363639c150bda531fbcf658a1",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR2-w01.json": "11a683b92047f28a5b9761b70b8b1a738a41231b7f5c76402bdd1b61acf0e121",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR3-w00.json": "7ad51e724c41d6ee3d07cc2b715ddeec1861800e74944ee94e11b61c8426a2ee",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR3-w01.json": "4468c5cabf4a6382a082fbb13e5923f400c64864f05424340cc72921e10177cc",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR4-w00.json": "dd535b425e6ef771a8ebcf2ffa2016a456f3010394e4fd74d3f9d988263addf2",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/TR4-w01.json": "494b432b66f82cd9e18a96f12af1aab4871b9d5fa852b5d9362ecbcdd9d719f8",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/WS1-w00.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/WS1-w01.json": "c202d0fdf22e3c99200d15a3585c3ea221f707ea2ef09aebb87f179ef7a36836",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/WS2-w00.json": "62b3e127d4ba1416a6876fec01d7169d557a2ee5a22d8af1d214baf45d7e4c5f",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/configs/shared_workspace/worlds/WS2-w01.json": "71241896632de1a22623c66accc8c2e3f0a6aaf77d272e360d4eee0cb567e13e",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/delivery-diagnostic-20261130T063629Z/diagnose_delivery.py": "71c87e08efb1b03163fa216fb5555946c18ad22e20f3bcb4599d3dfd04c56ec3"
+  },
+  "cohort_size": 768,
+  "same_paired_blocks": 96,
+  "base_n": 83,
+  "bytes_read_no_full_raw": 90232056,
+  "raw_events_scanned": 0,
+  "all_final_states_independently_reconstructed_from_cached_record_versions": true,
+  "all_delivery_native_success_checked_against_reconstructed_prerequisites": true,
+  "output_sha256": {
+    "deterministic_examples.json": "021095ffd168591649677e8d47c9321d1d139293ba2013f57558b989c30a9c5b",
+    "native_rejection_reasons.csv": "092f02443b089f8654f4ea940285306d0e4ed59913e875e80803e220ea8a0a05",
+    "episode_diagnostics.csv": "3dcdea0702f9d622d54ad3d253157a5c5cb3ae11b752f9b0c1bbff5c065d18a0",
+    "PLAN.json": "9d51c51cdbbf6719226a413a8b0566d3d649307e843e9b376632971108afd8d7",
+    "cohort_summary.json": "283da5963b829f024f618e13c99e5fa1e567a632bc2db592c90298482db5a01e",
+    "input_bindings.json": "232fff3b7992addc185d4bcb3d55371549f654b3bd2b6cd43b8b72e2bec61221",
+    "diagnose_delivery.py": "71c87e08efb1b03163fa216fb5555946c18ad22e20f3bcb4599d3dfd04c56ec3",
+    "job_tool_counts.csv": "a444f22ff51033c4b4b91f8bc75d43b65b851b9ab20768487e319e503fd8d7b8"
+  },
+  "limitations": [
+    "Counts are descriptive available-cohort episode counts, not independent action trials or formal population estimates.",
+    "Ordered failure category prioritizes registry then selection/review/readiness/delivery; all simultaneous unmet gates also reported.",
+    "No inference of model beliefs, dishonest intent, communication absence or missing-reference cause from generic tool errors.",
+    "No runtime, scheduled jobs, frozen analysis or presentation changes."
+  ]
+}

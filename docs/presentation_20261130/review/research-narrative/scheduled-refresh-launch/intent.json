@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-30T06:50:03.079704+00:00",
+  "argv": [
+    "sbatch",
+    "--parsable",
+    "--begin=2026-12-01T11:00:00",
+    "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+    "--output=/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh/refresh-%j.log",
+    "--comment=nb32-preliminary-refresh/179fb351f6ebb420d6d11a5f451c58fd83054b4242e0eb237178bd8ba15e7498",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/refresh_worker.sh",
+    "--source-pin",
+    "/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh/pins/dec1-0600-est-research-v4.json",
+    "--expected-source-fingerprint",
+    "179fb351f6ebb420d6d11a5f451c58fd83054b4242e0eb237178bd8ba15e7498"
+  ],
+  "fingerprint": "179fb351f6ebb420d6d11a5f451c58fd83054b4242e0eb237178bd8ba15e7498",
+  "replaces_cancelled_job": "11334445",
+  "reason": "User-requested10-slide research narrative with actual paired defense results; behavior refreshes, fixeddefensecutoffexplicit"
+}

@@ -1,6 +1,6 @@
 # Scheduled preliminary presentation refresh
 
-This separate CPU job refreshes the existing nine-slide presentation. It does not
+This separate CPU job refreshes the existing ten-slide presentation. It does not
 run models, alter experiments, change the 12,060-case goal, or bypass the final
 paper's complete-cohort gates. It must run after December 1, 2026 at 06:00
 America/New_York (11:00 UTC; epoch **1796122800**). Desired delivery is 07:00 EST.
@@ -25,12 +25,23 @@ not redistributed in the repository.
 The output root is
 `/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh`.
 Each source pin has a separate run directory and immutable attempts. The public
-`latest.json` changes only after snapshot/input hashes, a saved nine-slide PPTX,
-nine nonempty notes with Chinese text and matching embedded/Markdown content,
+`latest.json` changes only after snapshot/input hashes, a saved ten-slide PPTX,
+ten nonempty notes with Chinese text and matching embedded/Markdown content,
 shape bounds, and an actually LibreOffice-rendered
-nine-page PDF pass. PDF page previews are saved for subsequent human review.
+ten-page PDF pass. PDF page previews are saved for subsequent human review.
 Automatic checks are **not** visual acceptance; every published pointer says
 `human_visual_review: pending` and retains the preliminary label.
+
+The ten-slide story now includes the separately sealed defense comparison.
+Behavior evidence is refreshed from the latest available accepted cases. Defense
+evidence stays fixed at **November 30, 2026, 01:07 EST** (06:07:05.727741 UTC):
+768 unique episodes, 96 matched blocks, 83 bases, all four methods in both clean
+and one-malicious-agent networks. Its `manifest.json`, `method_outcomes.csv` and
+`COHORT_SEALED.json` are pinned; the saved deck must bind that exact manifest,
+summary and cohort. The refresh never regenerates or claims to update this
+defense population. `DONE.json` and `latest.json` report the behavior and defense
+timestamps separately, including `updated_by_this_refresh: false` for defense.
+This is an interim matched subset, not completion of the full registered study.
 
 The process has one output lock. A verified completed run is reused after
 restart; incomplete/failed/interrupted attempts are preserved and a new attempt

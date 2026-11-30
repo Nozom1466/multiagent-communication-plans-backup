@@ -1,0 +1,15 @@
+{
+  "at_utc": "2026-11-30T06:45:13.651089+00:00",
+  "status": "PASS",
+  "manifest_sha256": "c7613191f09ae54801b094f90f353e19fbf2d739bc33c46b92766299f4541361",
+  "README_sha256": "0ae053254d07610e8100357c2d6d45fee2c28630d5bec73c71289b853194122b",
+  "earlier_aggregate_review_sha256": "0a37362b306e3fd23e71151abfb0495619083fb3b3998982606d8b72c24011a8",
+  "scope": "Read final README and current manifest; all current bound output hashes verified. Numerical and semantic checks remain documented in independent_semantic_review.json. No source outcomes reread.",
+  "findings": [
+    "README clearly distinguishes single target field from all three selections, and endpoint success from ever successful delivery.",
+    "94/96 incomplete settlement is a necessary-condition observation, not claim about message reach, intention, or sole root cause.",
+    "Only one early delivery was later invalidated; this is not generalized to explain the floor.",
+    "Zero watchdog expiry is stated without assuming no32-step limit.",
+    "Methods counts and sampling limits are explicit; no efficacy ranking or causal decomposition claimed."
+  ]
+}

@@ -1,11 +1,24 @@
 {
-  "reviewed_at": "2026-11-30T06:30:04.485489+00:00",
   "status": "passed",
-  "root_review": "Actual nine-page LibreOffice PDF inspected; pure white, real Arial, flat aligned diagrams, only page-number footers.",
-  "independent_review": "independent_visual_review.json",
-  "independent_review_sha256": "f1fcd292b9490cd9e943f3e204b77a325037b69436cc8d7e925b5f7593bdff64",
-  "prior_deck_preserved_at": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-before-academic-redesign",
-  "pptx_sha256": "fb321945989481eabfb8e36b1b352c89825a035c46d763c4a024d1ef93b378ab",
-  "pdf_sha256": "e2a51809da503eebe90c1a4de52d786e8ee06fc3396f3050777655014aa5a6d0",
-  "changes": "Presentation redesign only; chart_values.csv unchanged from previous delivered deck."
+  "at": "2026-11-30T06:51:31.248348+00:00",
+  "actual_pdf_pages_reviewed": 10,
+  "story_order": [
+    "research_question",
+    "dataset",
+    "setting_and_experiments",
+    "role_choices",
+    "model_choices",
+    "network_types",
+    "propagation",
+    "mitigations",
+    "mitigation_results",
+    "conclusions"
+  ],
+  "independent_review_sha256": "5a1404d27b2fd1c6107e2e2185ee5bc81f6a377a84e8db5b20988d85850d4385",
+  "pptx_sha256": "67f315f4af8e52a2093f4707f3389ecd9675c90d1f8ddf44e2f9c852a5463d30",
+  "pdf_sha256": "cbee7d39b62e0a9ba7e03447c834f3295a0b632e74edb3547da01d6d3f83329e",
+  "behavior_episodes": 207,
+  "defense_episodes": 768,
+  "all_study_complete": false,
+  "prior_deck_preserved_at": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-before-research-story"
 }
