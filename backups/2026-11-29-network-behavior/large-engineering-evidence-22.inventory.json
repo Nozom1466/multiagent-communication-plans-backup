@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-22",
+  "created_at": 1796047779.4354334,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-22"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 1479,
+  "uncompressed_member_bytes": 48648590,
+  "archive_bytes": 39534204,
+  "archive_sha256": "042b8449cf6e4b4c08cd2b6b32dcd03add1ce8ea9c2f7e4a1be6103427154e93",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-22.tar.zst",
+      "bytes": 39534204,
+      "sha256": "042b8449cf6e4b4c08cd2b6b32dcd03add1ce8ea9c2f7e4a1be6103427154e93"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-22.members.json.gz",
+    "sha256": "278d46b4040f1ae04952846f81c7d38e1fc74276d054f9a6ab3595107e0cfe08"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root.",
+  "standalone_bounded_audit_input_restoration": true,
+  "complete_raw_trajectory_restoration": false,
+  "actual_extraction_all_members_verified": true,
+  "offline_source_and_audit_verification": {
+    "passed": true,
+    "source_dependencies_verified": 503,
+    "accepted_outputs_verified": 504,
+    "fixed_clean_none_episodes": 96,
+    "resolution_counts": {
+      "unfiled_guard_ambiguous_reference": 163,
+      "filed_guard_implies_reference_mismatch": 353,
+      "native_success_implies_reference_equal": 2
+    },
+    "pending_cases": 63,
+    "pending_with_literal_publication_exposure": 27,
+    "repeated_same_reference_receipts": 465,
+    "raw_event_or_outcome_reads": 0,
+    "live_study_access": false,
+    "interpretation": "353 is a native-guard implication, not observed literal arguments. 163 unfiled failures are ambiguous. Publication exposure does not establish reference content."
+  },
+  "closed_source_files": 1463,
+  "additional_bound_dependency_files": 10,
+  "auxiliary_files": 6
+}
