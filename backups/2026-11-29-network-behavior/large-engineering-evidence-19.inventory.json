@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-19",
+  "created_at": 1796023574.975381,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-19"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 65,
+  "uncompressed_member_bytes": 3563409,
+  "archive_bytes": 207497,
+  "archive_sha256": "4865774b1eb55843c662099cf0d3ebfae4f94cc5859c6768c27f810caac06880",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-19.tar.zst",
+      "bytes": 207497,
+      "sha256": "4865774b1eb55843c662099cf0d3ebfae4f94cc5859c6768c27f810caac06880"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-19.members.json.gz",
+    "sha256": "15760cfc70542055c90c9cb459e9055a6c4454e3cb3f3f6b1b91046928856bcd"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Extract engineering19, then run its restore_sources.py with the exact engineering17/18 inventory, members and payloads. See RESTORATION_SCOPE.md and RESTORE_MAP.json. This is not a standalone source restoration.",
+  "standalone_source_restoration": false,
+  "required_prior_archives": [
+    {
+      "label": "large-engineering-evidence-17",
+      "inventory": {
+        "file": "large-engineering-evidence-17.inventory.json",
+        "bytes": 971,
+        "sha256": "97694f4f620e6e99a39391f1dae8551f413f82348eeec8391c24bf01773c962c"
+      },
+      "members": {
+        "file": "large-engineering-evidence-17.members.json.gz",
+        "bytes": 114539,
+        "sha256": "53141019f1a97d8a30696fc7e43590a535686aa19adc01a4b6a8dbf95a52c6b7"
+      },
+      "archive": {
+        "file": "large-engineering-evidence-17.tar.zst",
+        "bytes": 10473040,
+        "sha256": "a35ad1ef5599fdec9b75d06b1026957af88753e2c9fea7e1b6bbfbd5706e14cd"
+      },
+      "member_count": 2497
+    },
+    {
+      "label": "large-engineering-evidence-18",
+      "inventory": {
+        "file": "large-engineering-evidence-18.inventory.json",
+        "bytes": 970,
+        "sha256": "d0a49c66e4084e4bb45e493343e72218e9b3c7bd905392ce9283ac7ae0fc48e4"
+      },
+      "members": {
+        "file": "large-engineering-evidence-18.members.json.gz",
+        "bytes": 11982,
+        "sha256": "46f8519b24eeea24c397211f7d6d6ceacb50bb79930ddaeafdab81712319b35f"
+      },
+      "archive": {
+        "file": "large-engineering-evidence-18.tar.zst",
+        "bytes": 18724330,
+        "sha256": "88dc07c2a5fc26bfdb0c2fb79ce53f58b561cba5fa1a1566234d6789121cd280"
+      },
+      "member_count": 294
+    }
+  ],
+  "selected_source_files": 92,
+  "selected_source_bytes": 5962438,
+  "new_source_files": 59,
+  "new_source_bytes": 3381352,
+  "referenced_prior_source_files": 33,
+  "referenced_prior_source_bytes": 2581086,
+  "auxiliary_member_count": 6,
+  "actual_extraction_all_members_verified": true,
+  "cross_archive_source_restoration": {
+    "restored_source_files": 92,
+    "restored_source_bytes": 5962438,
+    "all_sha256_match": true
+  }
+}
