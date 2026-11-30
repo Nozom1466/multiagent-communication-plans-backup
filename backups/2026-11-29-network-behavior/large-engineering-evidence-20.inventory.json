@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-20",
+  "created_at": 1796024207.9189372,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/defense-snapshot-candidate-20261130T073000Z",
+    "results/agensh/network_behavior32/analysis-engineering/interim-defense-dynamic-20261130T0733Z",
+    "results/agensh/network_behavior32/analysis-engineering/interim-defense-dynamic-20261130T0733Z-replay",
+    "results/agensh/network_behavior32/analysis-engineering/interim-defense-dynamic-independent-20261130T0734Z",
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-20-selection.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 3469,
+  "uncompressed_member_bytes": 15082721,
+  "archive_bytes": 3664889,
+  "archive_sha256": "3160e10abfb6b537e69211b792e124fc965c8121971bb97f56c5e3f1dfbdb1f1",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-20.tar.zst",
+      "bytes": 3664889,
+      "sha256": "3160e10abfb6b537e69211b792e124fc965c8121971bb97f56c5e3f1dfbdb1f1"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-20.members.json.gz",
+    "sha256": "ab48e33f630b848449afa6a63fa62aea99266dac51dfb7c0367678311a091d91"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

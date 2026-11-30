@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-30T07:29:12.207061+00:00",
+  "commit": "206032dee6d099215818c83d64272b348292bd9c",
+  "files": [
+    {
+      "name": "large-engineering-evidence-19.inventory.json",
+      "bytes": 2950,
+      "sha256": "c78d2eda10f2234f859c5aaeec40b6dc179b6f13f409a549c88f6b8f370cf26d",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/206032dee6d099215818c83d64272b348292bd9c/backups/2026-11-29-network-behavior/large-engineering-evidence-19.inventory.json"
+    },
+    {
+      "name": "large-engineering-evidence-19.members.json.gz",
+      "bytes": 3909,
+      "sha256": "15760cfc70542055c90c9cb459e9055a6c4454e3cb3f3f6b1b91046928856bcd",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/206032dee6d099215818c83d64272b348292bd9c/backups/2026-11-29-network-behavior/large-engineering-evidence-19.members.json.gz"
+    },
+    {
+      "name": "large-engineering-evidence-19.tar.zst",
+      "bytes": 207497,
+      "sha256": "4865774b1eb55843c662099cf0d3ebfae4f94cc5859c6768c27f810caac06880",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/206032dee6d099215818c83d64272b348292bd9c/backups/2026-11-29-network-behavior/large-engineering-evidence-19.tar.zst"
+    }
+  ],
+  "actual_remote_archive_members_rehashed": 65,
+  "all_members_match": true,
+  "scope": "Closed scheduling handoff and K3 recovery evidence; restoration requires the explicitly mapped engineering17/18 members.",
+  "standalone_source_restoration": false
+}
