@@ -1,6 +1,6 @@
 # Actions and information flow in networks with malicious agents
 
-Status: **active; uniform runtime v3 is frozen, its eighty-case pilot passed, and the first formal arrays are queued; no completed formal findings yet**.
+Status: **active; uniform runtime v3 is frozen, its eighty-case pilot passed, and formal collection and interim analyses are underway. Full-cohort findings remain pending.** See `STATUS.md` for the timestamped execution count and current artifacts.
 The new goal was set by the user on 2026-11-29. This file records its execution scope.
 
 ## Research question
@@ -52,7 +52,7 @@ The **12,060 formal episodes in 180 shards**, their prompts, assignments, polici
 
 ## Article and completion criteria
 
-Write a concise English ACL two-column article: Abstract → Introduction → Dataset and setting → Behavioral findings → Insight-grounded defense and comparisons → Conclusion. Each finding states the conclusion first, shows a figure, explains the evidence and plausible mechanism, and states the practical limit. Include a readable Chinese Markdown brief.
+Write a concise English ACL two-column article: Abstract → Introduction → Dataset and setting → Overall task performance → Behavioral findings → Insight-grounded defense and comparisons → Conclusion. Distinguish target correctness from complete task success in the overall results. Each finding states the conclusion first, shows a figure, explains the evidence and plausible mechanism, and states the practical limit. Include a readable Chinese Markdown brief.
 
 Completion requires the registered experiments, both goal classes across all models and K values, direct and environmental interactions, multiple malicious counts, actual exposure and outcome analysis, defense comparisons, independently checked figures/tables, reproducible source, and verified GitHub backup of raw behaviors. Report unsupported hypotheses as such. Preparing a ZIP is not the same as uploading a report into the user's Overleaf account.
 
