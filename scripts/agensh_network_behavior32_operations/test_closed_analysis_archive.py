@@ -16,6 +16,19 @@ import closed_analysis_archive as a
 import final_analysis_publisher as p
 
 class CompletionTests(unittest.TestCase):
+    def test_final_scheduler_uses_shared_strict_purge_recognizer(self):
+        task='11326340';name='nb32-main-v3-analysis'
+        r=dict(zip(a.raw.FIELDS,[task,task,name,'COMPLETED','0:0','2026-11-29T18:47:03','2026-12-01T18:00:00','1','node','123','2026-11-29T18:46:00']))
+        text='|'.join(r[k] for k in a.raw.FIELDS)+'\n'
+        reply=subprocess.CompletedProcess(['scontrol','--oneliner','show','job',task],1,'',f'Job {task} not found\n')
+        with patch.object(a.raw,'run',side_effect=['',text]),patch.object(a.subprocess,'run',return_value=reply),patch.object(a.raw,'is_purged_controller_record',wraps=a.raw.is_purged_controller_record) as helper:
+            rows,proof=a.scheduler({task:name})
+            helper.assert_called_once_with(reply,task)
+        self.assertEqual(rows,[r]);self.assertEqual(proof['controller'],[{'job_id':task,'purged':True}])
+        for stderr in ['Job 11326341 not found\n',f'Job {task} not found\nextra\n']:
+            bad=subprocess.CompletedProcess(reply.args,1,'',stderr)
+            with patch.object(a.raw,'run',side_effect=['',text]),patch.object(a.subprocess,'run',return_value=bad):
+                with self.assertRaises(subprocess.CalledProcessError):a.scheduler({task:name})
     def test_no_certificates_no_big_source_or_cache_reads(self):
         with tempfile.TemporaryDirectory() as t,patch.object(a.raw,'OUTBOX',Path(t)/'out'),patch.object(a,'cert_paths',return_value={'core':Path(t)/'absent'}),patch.object(a.raw,'SourceGuard') as guard,patch.object(a,'certify') as cert:
             with self.assertRaises(a.raw.NotReady):a.package(a.sha(a.__file__))

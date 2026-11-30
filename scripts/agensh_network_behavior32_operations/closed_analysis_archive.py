@@ -19,7 +19,7 @@ import uuid
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RAW_PATH=HERE/'closed_shard_archive.py'
-RAW_SHA='9e3791bce555948fc3d7078392204dcf2f0f2367bb6195588d43f5bef912a83c'
+RAW_SHA='e7eac37559722872876694b389940dc4b247a19857216bf38157370205d0f36a'
 assert hashlib.sha256(RAW_PATH.read_bytes()).hexdigest()==RAW_SHA,'Raw archive dependency differs from reviewed version'
 spec=importlib.util.spec_from_file_location('closed_analysis_raw_dependency',RAW_PATH)
 raw=importlib.util.module_from_spec(spec);sys.modules[spec.name]=raw;spec.loader.exec_module(raw)
@@ -67,7 +67,7 @@ def scheduler(tasks):
     for task in tasks:
         p=subprocess.run(['scontrol','--oneliner','show','job',task],capture_output=True,text=True,timeout=30)
         if p.returncode:
-            if 'Invalid job id specified' not in p.stderr:raise subprocess.CalledProcessError(p.returncode,p.args,p.stdout,p.stderr)
+            if not raw.is_purged_controller_record(p,task):raise subprocess.CalledProcessError(p.returncode,p.args,p.stdout,p.stderr)
             controller.append(dict(job_id=task,purged=True));continue
         lines=[x for x in p.stdout.splitlines() if x.startswith('JobId=')];check(len(lines)==1,'Ambiguous CPU job')
         pairs=re.findall(r'(?:^|\s)([A-Za-z][A-Za-z0-9_]*)=([^\s]*)',lines[0].split(' SubmitLine=',1)[0]);check(len(dict(pairs))==len(pairs),'Duplicate CPU job metadata')

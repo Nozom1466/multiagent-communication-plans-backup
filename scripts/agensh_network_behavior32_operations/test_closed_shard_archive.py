@@ -39,6 +39,40 @@ class ClosureTests(unittest.TestCase):
         self.assertTrue(set(d['cases']))
         r=row();self.assertEqual(m.assert_closed({r['JobID']:r['JobName']},'11325718_49|RUNNING',[r])[0]['JobIDRaw'],files[0].parent.name.split('-')[0])
 
+class PurgedControllerTests(unittest.TestCase):
+    task='11328056_7'
+    def result(self,stderr,stdout='',returncode=1):
+        return m.subprocess.CompletedProcess(['scontrol','--oneliner','show','job',self.task],returncode,stdout,stderr)
+    def accounting(self):
+        r=row(task=self.task,numeric='11329691');r['JobName']='nb32-main-v3-main-c0'
+        return r,'|'.join(r[k] for k in m.FIELDS)+'\n'
+    def test_known_purged_forms_only(self):
+        for message in [f'Job {self.task} not found','Invalid job id specified','slurm_load_jobs error: Invalid job id specified']:
+            for ending in ['', '\n']:
+                self.assertTrue(m.is_purged_controller_record(self.result(message+ending),self.task))
+    def test_ambiguous_wrong_id_stdout_and_other_failures_refused(self):
+        actual=f'Job {self.task} not found\n'
+        replies=[self.result('Job 11328056_8 not found\n'),self.result('Job 11328056 not found\n'),
+                 self.result(actual+'Slurm controller unavailable\n'),self.result('warning\n'+actual),
+                 self.result(actual+'\n'),self.result('prefix '+actual),self.result('Invalid job id specified: disconnected\n'),
+                 self.result(actual,stdout='JobId=11329691 JobState=RUNNING\n'),
+                 self.result(actual,returncode=0),self.result(actual,returncode=2),self.result('Connection refused\n')]
+        r,text=self.accounting()
+        for reply in replies:
+            with self.subTest(stdout=reply.stdout,stderr=reply.stderr,returncode=reply.returncode):
+                self.assertFalse(m.is_purged_controller_record(reply,self.task))
+                with patch.object(m,'run',side_effect=['',text]),patch.object(m.subprocess,'run',return_value=reply):
+                    with self.assertRaises(m.subprocess.CalledProcessError if reply.returncode else ValueError):m.scheduler({self.task:r['JobName']})
+    def test_actual_array_reply_accepts_only_after_closed_accounting(self):
+        r,text=self.accounting();reply=self.result(f'Job {self.task} not found\n')
+        with patch.object(m,'run',side_effect=['',text]),patch.object(m.subprocess,'run',return_value=reply):
+            rows,proof=m.scheduler({self.task:r['JobName']})
+        self.assertEqual(rows,[r]);self.assertEqual(proof['controller'],[{'task_id':self.task,'controller_record_purged':True}])
+        for queue,accounting in [(self.task+'|RUNNING\n',text),('', '')]:
+            with patch.object(m,'run',side_effect=[queue,accounting]),patch.object(m.subprocess,'run',return_value=reply) as query:
+                with self.assertRaises(m.NotReady):m.scheduler({self.task:r['JobName']})
+                query.assert_not_called()
+
 class FullRegistrationTests(unittest.TestCase):
     def test_all_185_actual_shards_equal_frozen_launch_derivation(self):
         import sys

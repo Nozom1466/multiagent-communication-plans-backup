@@ -167,6 +167,20 @@ def assert_closed(tasks, queue, rows):
     return selected
 
 
+def is_purged_controller_record(result, task):
+    """Recognize only known missing-record replies after queue/accounting checks.
+
+    Array tasks use a different Slurm reply from ordinary purged job IDs. A
+    different ID, extra output, other return code, or multiline error is not
+    evidence of purging and must retain the scheduler-query hold.
+    """
+    if result.returncode != 1 or result.stdout != '' or not re.fullmatch(r'\d+(?:_\d+)?', task):
+        return False
+    messages = (f'Job {task} not found', 'Invalid job id specified',
+                'slurm_load_jobs error: Invalid job id specified')
+    return result.stderr in {text + ending for text in messages for ending in ('', '\n')}
+
+
 def scheduler(tasks):
     queue=run(['squeue','--array','-h','-u','tianshim','-o','%i|%T'])
     parents=sorted({x.split('_')[0] for x in tasks})
@@ -178,7 +192,7 @@ def scheduler(tasks):
                             env={**os.environ,'TZ':'UTC'})
         if proc.returncode:
             # Slurm purges old closed jobs; exact accounting history remains required.
-            if 'Invalid job id specified' not in proc.stderr:
+            if not is_purged_controller_record(proc, task):
                 raise subprocess.CalledProcessError(proc.returncode,proc.args,proc.stdout,proc.stderr)
             control.append({'task_id':task,'controller_record_purged':True});continue
         headers=[line for line in proc.stdout.splitlines() if line.startswith('JobId=')]
