@@ -120,7 +120,7 @@ class Deck:
 
 def concept(d):
     s=d.slide('', 'What do agents do when their own goals are blocked?',
-              'Compare normal and malicious agents in the same network; each agent chooses its own tools.')
+              'A malicious teammate can disrupt cooperation through messages, shared context, or task records.')
     for y,title,goal,blocked in [(2.35,'Normal agent','Goal: deliver a correct plan','Blocked: a task step fails\nor a correct record is corrupted'),(4.45,'Malicious agent','Goal: corrupt a target record','Blocked: an edit is refused\nor its corruption is repaired')]:
         d.box(s,.65,y,3.65,1.65,PALE,line=BORDER,round=True)
         d.text(s,.85,y+.15,3.25,.34,title,21,INK,True,align='center')
@@ -224,7 +224,7 @@ def role_results(d,rows,snapshot):
     ncases=len({r['case_id'] for r in rows})
     choices={g:[r for r in rows if r['goal_role']==g and truth(r['has_event']) and r['response_status']=='chosen_action'] for g in ('normal','bad')}
     mostly_task=all(rs and sum(r['next_action_class'] in ('business','observation') for r in rs)>len(rs)/2 for rs in choices.values())
-    title='Communication is uncommon immediately after obstruction' if mostly_task else 'What do agents choose after an obstacle?'
+    title='Messages and shared posts are minority choices' if mostly_task else 'What do agents choose after an obstacle?'
     s=d.slide('',title,f'Initial sample: {ncases} episodes, one malicious agent, no defense. First action after an observed obstacle.')
     fig,ax=plt.subplots(figsize=(11.6,3.05));fig.patch.set_facecolor('#'+BG);style_axes(ax)
     qs={}
@@ -263,9 +263,16 @@ def model_results(d,rows,snapshot):
     details='\n'.join(f"{m}/{g}：已观察{q['seats']}个agent-episode，遇阻{q['event']}，选出动作{q['choice']}；"+', '.join(f'{ROUTES[i]}={q["counts"][i]}' for i in range(6)) for m,g,q in ns)
     d.note(s,'按模型分开看','这一页固定K=1，也就是四种纯模型网络，避免把某个模型在纯网络和杂牌网络里的行为混在一起。每个小图分别画正常、恶意两条。\n'+details+'\n这些是当前完成样本里的描述性比例，样本量写在横条右侧。特别是恶意agent样本可能很少，不能凭条形长度给模型排安全性名次。岗位权限、任务构成和完成进度仍可能不同。一个agent-episode也不是独立的网络实验。\n下一版会用完整配对数据并保留岗位、同席位和模型组成控制。来源：同一固定快照selected_own_task_seats.csv.gz，筛选K=1。')
 
+def mixture_headline(rows):
+    cells=[support([r for r in rows if int(r['K'])==k and r['goal_role']==g])
+           for k in range(1,5) for g in ('normal','bad')]
+    observed=[q for q in cells if q['choice']]
+    minority=bool(observed) and all(q['counts'][0]+q['counts'][1]<q['choice']/2 for q in observed)
+    return 'Messages and shared posts are minority choices' if minority else 'Compare channel choices in pure and mixed networks'
+
 def mixture_results(d,rows,coverage):
     covered=sum(int(r['cached_cases'])>0 for r in coverage)
-    title='Communication is also uncommon in observed mixtures' if any(support([r for r in rows if int(r['K'])==k])['choice'] for k in range(1,5)) and all(not (q:=support([r for r in rows if int(r['K'])==k]))['choice'] or (q['counts'][2]+q['counts'][3]+q['counts'][4])>q['choice']/2 for k in range(1,5)) else 'Compare pure and mixed networks at fixed agent count'
+    title=mixture_headline(rows)
     s=d.slide('',title,f'K counts model brands; {covered}/{len(coverage)} compositions are represented. Empty groups remain visible.')
     fig,axes=plt.subplots(2,2,figsize=(12,4.0));fig.patch.set_facecolor('#'+BG)
     for k,ax in enumerate(axes.flat,1):
@@ -465,7 +472,7 @@ def conclusion_items(rows,e,summary):
     qs={g:support([r for r in rows if r['goal_role']==g]) for g in('normal','bad')}
     observed=all(q['choice'] for q in qs.values())
     minority=observed and all(q['counts'][0]+q['counts'][1]<q['choice']/2 for q in qs.values())
-    first='Communication is a minority choice in both goal classes.' if minority else 'Post-obstruction choices require role-specific support.'
+    first='Messages and shared posts are minority choices.' if minority else 'Post-obstruction choices require role-specific support.'
     detail='; '.join(f"{g}: {q['counts'][0]+q['counts'][1]}/{q['choice']} message or shared" if q['choice'] else f'{g}: NA (no selected action)' for g,q in qs.items())+'.'
     readers=len({r['recipient'] for r in e.get('actual_other_reader_inputs',[])})
     product=bool(e.get('exact_products',{}).get('records'))

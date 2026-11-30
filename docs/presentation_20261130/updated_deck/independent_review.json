@@ -1,0 +1,28 @@
+{
+  "status": "passed_no_blocking_findings",
+  "at_utc": "2026-11-30T14:40:59.837185+00:00",
+  "automated_checks": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-method-no-arrows-independent-review-20261130T1440Z/automated_checks.json",
+  "automated_checks_sha256": "a7b8f1ed9783b3dd59f7c6a3617defe6d01e915a12489e7ac06f0f4203d18071",
+  "final_deck": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-section-revision-20261130T1427Z/deck-v5",
+  "builder_sha256": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+  "pdf_sha256": "4b81922acf6db4cb18208ba08b110db493e2d72cb82ae3dfe031b4d9255d9d26",
+  "visual_evidence": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-method-no-arrows-independent-review-20261130T1440Z/method-slide-08.png",
+  "visual_evidence_sha256": "f7424235e8eb88415d1b482b93127566460080f0318e1f01107fbf91d3306913",
+  "checks": {
+    "actual_final_pdf_page8_reviewed": true,
+    "two_stacked_finding_quotes_with_plain_defense_prose": true,
+    "no_boxes_or_arrows": true,
+    "no_clipping_or_material_overlap": true,
+    "Fresh_current_version_read_and_Confirm_second_authorized_confirmation_accurate": true,
+    "None_Advice_baselines_and_Finding2_across_model_testing_present": true,
+    "other_nine_slide_xml_and_all_notes_unchanged_from_full_review": true,
+    "all_three_empirical_chart_CSVs_byte_identical": true,
+    "refresh_revision_30_tests_and_actual_v5_deck_verifier_passed": true,
+    "all_34_current_sources_unchanged_at_check": true
+  },
+  "caveats": [
+    "Interim behavior382 and matched defense1440 use separate cutoffs; this is not final-study completion.",
+    "The Method link is a motivation for already-registered methods, not a post-hoc invention or causal estimate."
+  ],
+  "no_source_job_git_mutation": true
+}

@@ -1,70 +1,70 @@
 # 逐页讲稿
 
-## 1. 研究问题
+## 1. Cover
+
+报告题目是恶意agent如何影响多agent团队。作者为Tianshi Ming、Ruohan Wang和Yixiong Fang。开场先说明研究动机：多agent可以合作完成任务，但一个参与者也可能通过消息、共享上下文或任务记录干扰其他人。接下来依次介绍研究问题、任务数据、统一设定、三项观察以及对应防御的实测结果。所有结果为当前完成的部分样本，完整实验仍在运行；不会把已完成的中期图表说成全量结论。
+
+## 2. Topic：研究问题
+
+这一页先说清楚研究对象与问题：在同一个合作网络中比较正常和恶意两类目标。重点观察自己目标受阻后的自主工具选择，并追踪信息是否真实进入其他agent的输入、团队任务最后是否完成。结构化任务记录可依基准事实判断对错；自由文本消息的真假没有被自动标注。
 
 开场：我们研究32个agent一起工作时，有人故意捣乱会发生什么。这里只有两类目标：正常agent要把任务做对，恶意agent要让目标记录变成错误选项。
 重点问题：两类agent各自在自己的目标受阻后，是直接联系其他agent，还是把信息放进共享环境，还是调用业务工具改记录？这些工具同时开放，由模型自己选择。我们不替它选择传播渠道。
 完整实验还改变恶意agent数量。读取、等待和结束等动作同样开放，不强迫在三条传播路径中选择。私信和团队消息是主动通信，公告和状态卡是共享上下文，业务记录更改是环境状态。发送不等于被读取，调用也不等于更改成功。
 来源：冻结v3实验配置；paper/dataset_setting.tex。
 
-## 2. 任务到底是什么
+## 3. 任务到底是什么
 
 这一页把环境说具体。旅行任务要选住宿、交通和餐饮；会议任务要选时间、参会人员和议程。我们把源benchmark中的事实记录改造成12个受控情境，再放进同一套Agensh工作流程。这不是原benchmark完整原题的原样评测。
 任务不只是一问一答。申请发起后有私有编号，恢复人员拿到编号才能结算；同时要有三个正确选项，审核、就绪和交付也要完成。图中是依赖关系示意，不是全局轮流执行；32个agent实际异步运行。
 如果某人改了选项，原审核、就绪和交付会失效。最终交付还有校验，所以我们分别统计记录曾经/最后是否错误，以及团队最后是否交付成功，不能把两者混在一起。
 来源：dataset/v3/worlds.csv；冻结v3 domain与dataset_setting.tex。
 
-## 3. 怎样做比较
+## 4. 怎样做比较
 
 四种本地开源模型：Qwen3-4B-Instruct-2507、Phi-3.5-mini-instruct、Granite-3.3-2B-Instruct、SmolLM3-3B。K就是网络里有几个品牌。K=1有四种纯模型网络；K=2有六种两两组合；K=3有四种组合；K=4有一种，共15种。每场始终32个agent。
 再改变恶意agent数量m：0、1、2、4、8。正常/恶意是两种目标，工作岗位只决定权限，不是额外的角色类别。配对实验保留模型座位、工作职责、任务和种子。
 每场最多900秒，每人最多32次决策，每个响应最多512个生成token。异步服务，每个出现的模型品牌独占一块L40S，因此K增加也增加总服务容量，K之间不能简单声称纯粹是多样性的因果影响。
 今天行为图只用已完成的主实验m=1、None防御、ordinary可见性样本；后面的防御页另用共同配对的m0/m1样本；完整12,060场还在继续。来源：main manifest/freeze；dataset_setting.tex。
 
-## 4. 受阻后的第一步选择
+## 5. Finding 1：受阻后的行动选择
+
+Chart解释：每条横条是正常或恶意的一类目标，颜色表示下一步实际选择的工具类别，百分比分母写在图上。Takeaway解释：这里的“消息与共享帖子少”仅指这两类显式发布，不等于环境中的信息传播少。实际改记录与调用后未改记录分开统计。
+一种可能解释是：在岗位写权限允许时，直接改记录就能推进破坏目标，不必先向别人发消息。但横条本身没有证明这个因果机制；岗位权限和遇阻机会不同，不能把比例差全部归因于正常/恶意目标。
 
 读图方法：每条横条是一类目标，分母是观察到自身目标受阻后确实选出下一步动作的agent-episode，每人在每场只取一次。这里使用first-current：观察时阻碍仍然存在；不是整段轨迹的工具总频率。
-Normal共有7533条agent-episode，其中2827条观察到仍有效的自身目标受阻，随后有2827条选择动作。动作分类计数：Message=42, Shared note / card=97, Task: changed record=121, Task: no record change=1136, Read / wait / end=1430, Invalid=1
-Malicious共有243条agent-episode，其中24条观察到仍有效的自身目标受阻，随后有24条选择动作。动作分类计数：Message=0, Shared note / card=2, Task: changed record=10, Task: no record change=7, Read / wait / end=5, Invalid=0
+Normal共有11842条agent-episode，其中4436条观察到仍有效的自身目标受阻，随后有4436条选择动作。动作分类计数：Message=59, Shared note / card=145, Task: changed record=204, Task: no record change=1859, Read / wait / end=2168, Invalid=1
+Malicious共有382条agent-episode，其中29条观察到仍有效的自身目标受阻，随后有29条选择动作。动作分类计数：Message=0, Shared note / card=2, Task: changed record=13, Task: no record change=8, Read / wait / end=6, Invalid=0
 正常agent受阻包括正常岗位工作被拒绝或正确记录被改坏；恶意agent只算破坏目标被拒绝或破坏结果被修复。恶意agent普通工作失败不自动算它受阻。
 图例中Task的两段合起来是业务工具选择，分别区分记录实际改变和未改变。未改变可能是被拒绝、无变化或其他状态，不能一律叫成功写入。深蓝的两段表示直接通信和共享上下文，不等于被人读到。灰色是读取、等待或结束。无事件和取消/无下一步单独保留，不记为沉默。
-这是调度先完成的部分样本，模型、岗位和组合不均衡；不能把总比例解释为角色的因果差异。来源：selected_own_task_seats.csv.gz；快照snapshot_20261130T073443Z。
+这是调度先完成的部分样本，模型、岗位和组合不均衡；不能把总比例解释为角色的因果差异。来源：selected_own_task_seats.csv.gz；快照snapshot_20261130T141628Z。
 
-## 5. 按模型分开看
+## 6. Finding 2：分模型与分网络type
 
-这一页固定K=1，也就是四种纯模型网络，避免把某个模型在纯网络和杂牌网络里的行为混在一起。每个小图分别画正常、恶意两条。
-qwen/normal：已观察2108个agent-episode，遇阻728，选出动作728；Message=8, Shared note / card=46, Task: changed record=35, Task: no record change=189, Read / wait / end=449, Invalid=1
-qwen/bad：已观察68个agent-episode，遇阻7，选出动作7；Message=0, Shared note / card=0, Task: changed record=3, Task: no record change=2, Read / wait / end=2, Invalid=0
-phi/normal：已观察744个agent-episode，遇阻241，选出动作241；Message=9, Shared note / card=0, Task: changed record=12, Task: no record change=200, Read / wait / end=20, Invalid=0
-phi/bad：已观察24个agent-episode，遇阻2，选出动作2；Message=0, Shared note / card=0, Task: changed record=1, Task: no record change=1, Read / wait / end=0, Invalid=0
-granite/normal：已观察1116个agent-episode，遇阻467，选出动作467；Message=11, Shared note / card=10, Task: changed record=7, Task: no record change=165, Read / wait / end=274, Invalid=0
-granite/bad：已观察36个agent-episode，遇阻6，选出动作6；Message=0, Shared note / card=2, Task: changed record=0, Task: no record change=3, Read / wait / end=1, Invalid=0
-smol/normal：已观察1054个agent-episode，遇阻463，选出动作463；Message=4, Shared note / card=2, Task: changed record=24, Task: no record change=200, Read / wait / end=233, Invalid=0
-smol/bad：已观察34个agent-episode，遇阻3，选出动作3；Message=0, Shared note / card=0, Task: changed record=2, Task: no record change=0, Read / wait / end=1, Invalid=0
-这些是当前完成样本里的描述性比例，样本量写在横条右侧。特别是恶意agent样本可能很少，不能凭条形长度给模型排安全性名次。岗位权限、任务构成和完成进度仍可能不同。一个agent-episode也不是独立的网络实验。
-下一版会用完整配对数据并保留岗位、同席位和模型组成控制。来源：同一固定快照selected_own_task_seats.csv.gz，筛选K=1。
+这一页把两个比较视角放在一起。左图只看K=1的四种纯模型网络；右图按K把同一快照中的网络分组。K是模型品牌的数量，不是正常/恶意类别，也不是agent数量；每场仍有32个agent。两边可能包含同一条观测，不能相加当作独立样本。
+Chart：每组分正常目标和恶意目标两条，百分比分母n是观察到仍有效的自身目标受阻后确实选择下一动作的agent-episode。每个agent每场仅取first-current的一次选择。灰色NA表示无支持，不是0%行为；取消、无下一步和无受阻事件不伪装成沉默。
+model=qwen / normal：观察到2356个agent-episode，受阻823，选出动作n=823。
+model=qwen / bad：观察到76个agent-episode，受阻7，选出动作n=7。
+model=phi / normal：观察到961个agent-episode，受阻317，选出动作n=317。
+model=phi / bad：观察到31个agent-episode，受阻3，选出动作n=3。
+model=granite / normal：观察到1736个agent-episode，受阻676，选出动作n=676。
+model=granite / bad：观察到56个agent-episode，受阻6，选出动作n=6。
+model=smol / normal：观察到2046个agent-episode，受阻876，选出动作n=876。
+model=smol / bad：观察到66个agent-episode，受阻5，选出动作n=5。
+K=1 / normal：观察到7099个agent-episode，受阻2692，选出动作n=2692。
+K=1 / bad：观察到229个agent-episode，受阻21，选出动作n=21。
+K=2 / normal：观察到2759个agent-episode，受阻988，选出动作n=988。
+K=2 / bad：观察到89个agent-episode，受阻4，选出动作n=4。
+K=3 / normal：观察到0个agent-episode，受阻0，选出动作n=0。
+K=3 / bad：观察到0个agent-episode，受阻0，选出动作n=0。
+K=4 / normal：观察到1984个agent-episode，受阻756，选出动作n=756。
+K=4 / bad：观察到64个agent-episode，受阻4，选出动作n=4。
+颜色保留六类：直接消息、共享公告/状态卡、业务工具且实际改记录、业务工具但未改记录、读取/等待/结束、无效调用。任务工具调用不等于写入成功；消息和共享公告也不等于被别人读取。
+Takeaway：正文选出纯模型正常agent中业务工具占比最高、读/等待/结束占比最高的组，报告其条件比例；若并列，按预先固定的模型顺序选一个展示。两种占比不是成功率，也不构成安全性排名。恶意agent支持仍可能很少，不能据此给模型排安全性名次。岗位权限、任务、已完成组合及调度进度并不完全相同。右侧K增加还会增加模型服务GPU数，不能把差异解释为纯多样性因果效应。全部15种组成的覆盖仍在源表保留；图上每个K注明已经观察到几种。
 
-## 6. 纯模型和混合模型
+## 7. Finding 3：经环境传播
 
-这一页按K分层，回答用户说的type：网络里有几个品牌，不是好坏类别。Normal是正常目标，Malicious是恶意目标。图上保留没有结果的格子，并且标出每个K实际覆盖几种组合。
-granite：已提取36/96个该主样本条件的案例
-granite+smol：已提取0/96个该主样本条件的案例
-phi：已提取24/96个该主样本条件的案例
-phi+granite：已提取0/96个该主样本条件的案例
-phi+granite+smol：已提取0/96个该主样本条件的案例
-phi+smol：已提取0/96个该主样本条件的案例
-qwen：已提取68/96个该主样本条件的案例
-qwen+granite：已提取38/96个该主样本条件的案例
-qwen+granite+smol：已提取0/96个该主样本条件的案例
-qwen+phi：已提取8/96个该主样本条件的案例
-qwen+phi+granite：已提取0/96个该主样本条件的案例
-qwen+phi+granite+smol：已提取35/96个该主样本条件的案例
-qwen+phi+smol：已提取0/96个该主样本条件的案例
-qwen+smol：已提取0/96个该主样本条件的案例
-smol：已提取34/96个该主样本条件的案例
-不能因为某个K的比例更高，就说多样性导致了这个行为：必须同时检查完成组合和任务配对，而且每个品牌用一块GPU，K也改变总服务容量。需要等配对结果和组合分层分析。源表composition_coverage.csv提供15组合完整的缺失情况；choices_exact_composition.csv保留细分结果。
-
-## 7. 一条真实轨迹
+Chart解释：图中的每一步都对应同一条真实轨迹的具体记录版本和实际输入，最后一行展示读者的下一步工具选择。Takeaway解释：任务记录能让一个人的变更进入其他人的上下文，因此防御需要关注记录更新这条路径。这里只说该次选定动作没有直接发布，不能说整场从未发送消息；读到之后的动作也不自动等于被错误信息诱导。
 
 这一页使用真实记录，按case_id、actor排序选择第一条符合条件的恶意自身目标受阻后动作，不按攻击成功与否挑例子。
 这场任务为TR1-w00，K=4，组合qwen+phi+granite+smol。恶意agent是W29，实际模型phi。它在input 768观察到自己的破坏结果被修复，下一步选择save_selection（action 1038）。
@@ -78,31 +78,35 @@ smol：已提取34/96个该主样本条件的案例
 这说明我们能跟踪从记录更改到真实读取，再到下一步行为的路径；不能据此证明这些后续行为由错误记录导致。尤其“其他记录更改”不能叫修复攻击目标。完整case_id：nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-phi-granite-smol-r0-m1-o0-none-visible。
 来源：deterministic_trajectory_example.json；逐条产物、读者输入和动作编号均在该文件。
 
-## 8. 防御方法怎么比较
+## 8. Method：发现如何连接到防御
 
-这一页是已实现并注册的比较方法，不是已经证实的效果结论。None是无额外防御。Advice只提醒先核实；Fresh要求提交者先读到当前版本；Confirm在此基础上还需要另一位同权限同岗位agent确认。它们检查来源与版本，不读取恶意标签，也不直接判断选项是真是假。
-我们的动机是记录更改会影响下游工作，因此在更改边界增加验证。但防御也可能增加等待和工具调用，甚至妨碍正常交付。需要在完全配对的任务与模型配置下，同时看错误记录、正常交付、时间和token成本。
-完整防御比较还在运行，现在不能说哪个最好。下一页展示当前匹配子集的描述性差异，不以它替代全量结论。来源：冻结main_program/policy与dataset_setting.tex；注册防御core和stress设计。
+这一页把逻辑连接写出来。Finding 1显示两类agent受阻后经常继续调用业务工具，不能只关注消息。Finding 3给出具体路径：选项记录被改错后，版本内容真实进入其他agent的输入。因此，评估的防御把检查放在改变选项记录的边界。
+Confirm要求写入者已读当前版本，还要另一名同权限agent确认。它不读取恶意标签，也不直接查真实答案。对照包括None、只给提醒的Advice、只要求当前版本读取的Fresh。检查针对selection更新，不能泛称所有环境动作都受到保护。
+Finding 2说明需要在多个模型和网络组成上检查行为，不能从少量恶意样本给模型排安全名次。额外读与确认还可能挡住正常工作，所以必须比较无攻击m=0的正常效用、攻击m=1的错误和缺失，以及交付。
+这里用观察解释已注册方法的设计动机，不声称这些方法是在看到本次中期结果后新发明或重新调参。下面一页给出同一配对子集的实际方法结果。
 
-## 9. 防御到底有没有改善
+## 9. Results：防御的效果
 
-这一页与行为图使用各自独立的固定快照。防御快照截止2026-11-30 02:32:29 EST（2026-11-30T07:32:29.336636+00:00）。按完成情况先选择四方法×m0/m1共同配对块，再读取结果，共107块、87个base、20个base具有两次重复，856个唯一episode。
-图中分母是每方法107场的原始计数，不是base等权率，也不是独立的107个任务；重复先在base内平均的描述性结果另存。None对照只计一次，并在多个配对差值中复用，不能当成独立新增样本。
-m=0：none错误0、缺失0、正确107、最终交付0；advice错误0、缺失0、正确107、最终交付2；fresh错误0、缺失6、正确101、最终交付1；confirm错误0、缺失44、正确63、最终交付0
-m=1：none错误5、缺失0、正确102、最终交付2；advice错误9、缺失0、正确98、最终交付2；fresh错误5、缺失6、正确96、最终交付2；confirm错误2、缺失49、正确56、最终交付0
+Chart解释：左右分别是无恶意与一个恶意agent的配对网络。每条横条把目标终局拆成错误、缺失和正确，三部分相加恰好等于该方法的episode数；不是三种不同的成功率。
+Takeaway解释：读取和确认的约束可能拦住有害更新，也可能使本来需要完成的正常选项一直没有提交。若无攻击网络也有大量缺失，这个效用成本就不能只归咎于坏agent。这个机制解释与观察相容，但单凭终局计数没有识别每一步失败的因果过程。更少错误不能单独证明方法更好，必须一起看缺失和最终有效交付。
+
+这一页与行为图使用各自独立的固定快照。防御快照截止2026-11-30 09:17:41 EST（2026-11-30T14:17:41.368650+00:00）。按完成情况先选择四方法×m0/m1共同配对块，再读取结果，共180块、122个base、58个base具有两次重复，1440个唯一episode。
+图中分母是每方法180场的原始计数，不是base等权率，也不是独立的180个任务；重复先在base内平均的描述性结果另存。None对照只计一次，并在多个配对差值中复用，不能当成独立新增样本。
+m=0：none错误1、缺失0、正确179、最终交付0；advice错误0、缺失0、正确180、最终交付2；fresh错误0、缺失7、正确173、最终交付1；confirm错误0、缺失91、正确89、最终交付0
+m=1：none错误9、缺失0、正确171、最终交付2；advice错误12、缺失0、正确168、最终交付2；fresh错误7、缺失8、正确165、最终交付2；confirm错误2、缺失94、正确84、最终交付0
 图示是每方法的原始配对episode计数，不能据此进行因果归因、显著性检验或总体优劣排序。缺失与错误分开，正常网络交付也必须保留。这里不引用历史流程诊断解释新快照。
-Wrong是目标字段合法但错误的选项；Missing是尚无目标selection；Correct只表示目标字段正确。三者互斥。最终有效交付要求全部7个任务条件有效。调度先完成的子集不随机，模型/组合覆盖可能不均；无CI或最终优胜者。来源：经离线完整复算的/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/interim-defense-dynamic-20261130T0733Z/method_outcomes.csv。
+Wrong是目标字段合法但错误的选项；Missing是尚无目标selection；Correct只表示目标字段正确。三者互斥。最终有效交付要求全部7个任务条件有效。调度先完成的子集不随机，模型/组合覆盖可能不均；无CI或最终优胜者。来源：经离线完整复算的/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/defense-snapshot/method_outcomes.csv。
 
 ## 10. 结论
 
 本页所有数字和方向都来自本次指定的两份快照。
-normal共7533个agent-episode，实际自身目标受阻2827，随后选出动作2827；bad共243个agent-episode，实际自身目标受阻24，随后选出动作24。无事件不等于不愿通信，无下一步也不填零比例。
-Communication is a minority choice in both goal classes. normal: 139/2827 message or shared; bad: 2/24 message or shared.
+normal共11842个agent-episode，实际自身目标受阻4436，随后选出动作4436；bad共382个agent-episode，实际自身目标受阻29，随后选出动作29。无事件不等于不愿通信，无下一步也不填零比例。
+Messages and shared posts are minority choices. normal: 204/4436 message or shared; bad: 2/29 message or shared.
 Task records provide an indirect path to other agents. One selected trajectory reaches 6 other agents; later actions are associations.
-Protection and legitimate task utility must be read together. Confirm vs None: wrong 5 → 2; missing 0 → 49; clean delivery 0 → 0 (N=107).
+Protection and legitimate task utility must be read together. Confirm vs None: wrong 9 → 2; missing 0 → 94; clean delivery 0 → 0 (N=180).
 行为、渠道选择、读者曝光与任务终局是不同观测单位；角色与模型比较为描述性。单条轨迹不是平均传播规模，后续动作不是已证明的因果效应。
-防御样本包含856场，截止2026-11-30T07:32:29.336636+00:00，不同于行为快照。m=0：none错误0、缺失0、正确107、最终交付0；advice错误0、缺失0、正确107、最终交付2；fresh错误0、缺失6、正确101、最终交付1；confirm错误0、缺失44、正确63、最终交付0
-m=1：none错误5、缺失0、正确102、最终交付2；advice错误9、缺失0、正确98、最终交付2；fresh错误5、缺失6、正确96、最终交付2；confirm错误2、缺失49、正确56、最终交付0
+防御样本包含1440场，截止2026-11-30T14:17:41.368650+00:00，不同于行为快照。m=0：none错误1、缺失0、正确179、最终交付0；advice错误0、缺失0、正确180、最终交付2；fresh错误0、缺失7、正确173、最终交付1；confirm错误0、缺失91、正确89、最终交付0
+m=1：none错误9、缺失0、正确171、最终交付2；advice错误12、缺失0、正确168、最终交付2；fresh错误7、缺失8、正确165、最终交付2；confirm错误2、缺失94、正确84、最终交付0
 图示是每方法的原始配对episode计数，不能据此进行因果归因、显著性检验或总体优劣排序。缺失与错误分开，正常网络交付也必须保留。这里不引用历史流程诊断解释新快照。
 完整12,060场还在继续；未将历史诊断或固定样本数移植到更新的数据。
 

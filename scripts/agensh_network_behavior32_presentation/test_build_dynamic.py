@@ -61,4 +61,11 @@ class DynamicTests(unittest.TestCase):
   self.assertNotIn('minority',items[0][1]);self.assertIn('bad: 3/3',items[0][2]);self.assertNotIn('20',items[0][2])
  def test_original_builder_not_imported(self):
   self.assertEqual(Path(b.__file__).name,'build_dynamic.py');self.assertIn("ap.add_argument('--defense-data'",Path(b.__file__).read_text())
+ def test_mixture_headline_does_not_hide_malicious_message_choices_in_normal_majority(self):
+  def row(goal,action):return dict(K=2,goal_role=goal,has_event=True,response_status='chosen_action',next_action_class=action,actual_environment_write=False)
+  rows=[row('normal','business') for _ in range(20)]+[row('bad','direct')]
+  self.assertNotIn('minority',b.mixture_headline(rows))
+  rows[-1]=row('bad','business')
+  self.assertIn('Messages and shared posts',b.mixture_headline(rows))
+  self.assertNotIn('minority',b.mixture_headline([]))
 if __name__=='__main__':unittest.main()

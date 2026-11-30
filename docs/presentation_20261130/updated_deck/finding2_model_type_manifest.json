@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "preliminary": true,
+  "two_views_not_independent": true,
+  "denominator": "Selected first-current post-own-goal-obstruction actions per agent-episode",
+  "rows": 16,
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/revision_model_type.py": "8146569259a6a42c5400be86ede537b8c8d988e28655109b73dd9fa45fbae602",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_dynamic.py": "4abd90982dc18d7a1c66871e7ed115a76dbbad8c39d7b68b0cb9968aaedd4ec2"
+  },
+  "files": {
+    "finding2_model_type.png": "5cd0d867e9199dbb501b4e90038e2340a6041625ba93bfdb54bddb5bd49e6283",
+    "finding2_model_type.pdf": "3f01885b9d17b75b51ae3df40fc4bc8501ca1705e392ada443fa4fe156f80ed5",
+    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c"
+  },
+  "missing_support": "NA when no selected action; n=0 retained",
+  "title": "Finding 2: Action profiles vary across observed groups",
+  "takeaway": "Takeaway: Normal Phi-3.5 agents choose task tools (89%); normal Qwen3 agents choose read/wait/end (61%)."
+}
