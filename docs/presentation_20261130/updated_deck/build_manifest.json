@@ -2,18 +2,26 @@
   "slides": 10,
   "speaker_notes": 10,
   "authors": "Tianshi Ming, Ruohan Wang, Yixiong Fang",
+  "status": "partial preliminary; full experiment remains active",
   "section_order": [
     "Cover",
     "Topic",
-    "Dataset",
-    "Setting",
+    "Dataset & setting",
     "Finding 1",
     "Finding 2",
     "Finding 3",
+    "Finding 4",
     "Method",
     "Results",
     "Conclusion"
   ],
+  "data_snapshot": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z",
+  "snapshot_sha256": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b",
+  "input_sha256": {
+    "selected_own_task_seats.csv.gz": "57ffe06794d10f4398625e79963c047dcfa9a56b4b20adcffef8d6e391fd9265",
+    "composition_coverage.csv": "c6d42f7bda2fec5961afc045b2c04a1081b139c1f882448c08f07d32d437ac03",
+    "deterministic_trajectory_example.json": "5d62c7342ecc021d8f990761dab6e0923e62ebe48cc2307405522ae61e2a8f47"
+  },
   "defense_evidence": {
     "manifest_sha256": "ace0b6d5941d6626e7eb476da2097e6db3263713c38d9262757e1a32ccfa584a",
     "source": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/defense-snapshot",
@@ -38,19 +46,28 @@
     "verifier_sha256": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f",
     "offline_replay_passed": true
   },
-  "language": "English slides; Chinese speaker notes",
-  "status": "preliminary; full experiment remains active",
-  "data_snapshot": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z",
-  "snapshot_sha256": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b",
-  "input_sha256": {
-    "selected_own_task_seats.csv.gz": "57ffe06794d10f4398625e79963c047dcfa9a56b4b20adcffef8d6e391fd9265",
-    "composition_coverage.csv": "c6d42f7bda2fec5961afc045b2c04a1081b139c1f882448c08f07d32d437ac03",
-    "deterministic_trajectory_example.json": "5d62c7342ecc021d8f990761dab6e0923e62ebe48cc2307405522ae61e2a8f47",
-    "progress.json": "a4b2bc6c41cd2dbaadef0103c099ed6303e3279a7834e67deed5cd7fd619d5b8",
-    "accepted_at_cutoff.csv": "d402ad0ab5db8fb0df7fa7182ae70612e34cc047758d7c022e9f134573939ce3"
+  "broad_evidence": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json",
+    "sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "input_sha256": {
+      "whole_behavior_m1_overall.csv": "330836cd0be97d33d8a98160c05f2d185ee24a96d42ed033b46e9c7dccc99f77",
+      "density_matched_summary.csv": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e",
+      "whole_reach_m1.csv": "7bc3580f35e17e4707f28441b3a3ffab1a08ce2776213c9cf80b96a956d8d2d4",
+      "inputs/agents.csv": "b35c30beafdc80b4ddf209f38b220b461d7ffe8fba52260033f5cd1cb818cb0f",
+      "publication_input_bindings.json": "3ed6292ccc8da3900c529e9ecb0eba3587886a18ffe7b4c909c2c610c440f6bd"
+    },
+    "whole_episodes": 391
   },
-  "builder_sha256": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+  "cohorts": {
+    "whole_trajectory_episodes": 391,
+    "obstruction_episodes": 382,
+    "defense_episodes": 1440,
+    "density_bases": 126,
+    "density_blocks": 186
+  },
+  "builder_sha256": "a802b55e3321fa13f479120746dfea46681d8450bc36b9f30e227767bfdb5cd4",
   "builder_dependency_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_story.py": "a802b55e3321fa13f479120746dfea46681d8450bc36b9f30e227767bfdb5cd4",
     "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
     "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_dynamic.py": "4abd90982dc18d7a1c66871e7ed115a76dbbad8c39d7b68b0cb9968aaedd4ec2",
     "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/revision_model_type.py": "8146569259a6a42c5400be86ede537b8c8d988e28655109b73dd9fa45fbae602",
@@ -59,17 +76,19 @@
   "object_bounds": "passed",
   "actual_PPT_rendering": "pending separate LibreOffice PDF check",
   "files": {
-    "04_roles.png": "f0fc3f786283fe7e95a5de8d95380b1696d2dc45d8ecd83bbd9abbb8418a8242",
-    "04_roles.pdf": "55e8e6b462299b2adf36d27b780305610f9aaaa1827c1cd5c2f2860a9807caa1",
-    "finding2_model_type.pdf": "3f01885b9d17b75b51ae3df40fc4bc8501ca1705e392ada443fa4fe156f80ed5",
-    "finding2_model_type.png": "5cd0d867e9199dbb501b4e90038e2340a6041625ba93bfdb54bddb5bd49e6283",
+    "story_behavior.png": "626c133f4a35ea9c4351b06de9d153ae80730caae1a1f2a191311f04e06c4031",
+    "story_behavior.pdf": "6f7b4f27b7afa8c35b9968eb44d0fbf4fc9a3ced21958d90cf5be2db051f1c18",
+    "speaker_notes_zh.md": "9030e6b96c5f8ccdda95f6e27c9619f2695d0efcf8c147301db1211b12d9ffe0",
     "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
-    "chart_values.csv": "9857f04e4688a94859b445f90405cca48a03171301cc6f3df2551b4777efbff2",
-    "speaker_notes_zh.md": "6f5477f43177fc3f214298b2b758237f6447c20f0a7ed485b0691448930d1618",
-    "finding2_model_type_manifest.json": "8abfb1f3df8b193afe8a102b07b23dfa55fecf50104eb155f1991dc72cda1afc",
-    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
-    "09_defenses.pdf": "e7cf92c15cd6234848aed57dc4573c35a7c24ca7ebb00dfa17bbb59775a48cfb",
+    "09_defenses.pdf": "846c6046384727c0e49716104a9c8a30216235f581829af9925f682b33c2baa8",
     "09_defenses.png": "f5a93afd25af4c2dbe794ec7af284ac0b4ffcd8a7b882af9ac4ed7be416ed31f",
-    "agent_network_brief.pptx": "e09cdf1100fcd5d4ff4afdcf5a60bf130a3b0cfae85b511c3b91d513839939c2"
+    "finding2_model_type_manifest.json": "d16eb26f05e51683859f644339514f3b3eb268f1dfab29dc2834ac0c604a0485",
+    "story_density.pdf": "0449bb4e45157d5adf5fc2d845e65ac23faecc7883d76e00a5ee282847150797",
+    "story_density.png": "e4fdd4d7f7f37db1cb2c9f3d7a3695f6884f61257e20cda1ce1ce9a365557fb8",
+    "agent_network_brief.pptx": "47c8a26359f3d133f60dd4d0febd5c7503c7982ace05df8d6f5e4795b58399a4",
+    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
+    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
+    "finding2_model_type.pdf": "3c04a7ba0375053eca906cae33d07c25765f90c4f524d28a600bb5d3476ac349",
+    "finding2_model_type.png": "5cd0d867e9199dbb501b4e90038e2340a6041625ba93bfdb54bddb5bd49e6283"
   }
 }

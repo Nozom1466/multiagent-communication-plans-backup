@@ -1,0 +1,9 @@
+\subsection{More malicious agents leave more wrong records}
+
+We compare $m=0,1,2,4,8$ on 186 completed five-arm blocks spanning 126 base configurations. Each block has the same world, model composition, staffing, and request seed; only malicious membership varies. We average available paired repetitions within each base, then give bases equal weight.
+
+The wrong-target rate rises from 0.4\% without a malicious agent to 6.0\%, 12.7\%, 21.4\%, and 39.3\% as malicious membership increases (Figure~\ref{fig:density}). No matched run has a missing target. In this observed subset, the larger attacking groups are more effective at leaving an incorrect selection in the environment. Repeated corruption, additional writers, and interference with repairs are possible explanations; endpoint rates alone do not distinguish them or establish collusion.
+
+\paperfigure{density}{Wrong target records and valid final delivery as malicious membership increases. Rates average matched repetitions within base and then 126 bases equally. All five counts share the same 186-block support; target-missing rates are zero.}{fig:density}
+
+Final delivery remains below 1\% at every malicious count and does not decrease monotonically. The environment rejects incorrect selections at delivery, and other workflow steps can fail even when a selection is correct. Consequently, the evidence for increased record corruption is clearer than the evidence for an additional loss of delivery performance. The matched subset covers seven of 15 compositions and has no $K=3$ bases; it does not yet establish a general density curve for every model mixture.

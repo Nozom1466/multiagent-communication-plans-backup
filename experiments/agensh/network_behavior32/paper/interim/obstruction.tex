@@ -1,0 +1,26 @@
+\subsection{After obstruction, malicious choices often change records}
+\label{sec:obstruction}
+
+Figure~\ref{fig:obstruction} compares the first selected action after an observed obstruction. Messages and shared posts account for 4.6\% of normal choices and 6.9\% of malicious choices. Actual task-record changes account for 4.6\% and 44.8\%, respectively. Calling a task tool is not equivalent to changing the environment: another 41.9\% of normal choices and 27.6\% of malicious choices invoke task tools without changing a record.
+
+This supports a specific observation: among these selected malicious responses, modifying a record is more common than sending or posting information. It does not establish a general preference for environmental influence. Only 29 of the 382 malicious agent-episodes contribute an eligible choice, compared with 4,436 of 11,842 normal agent-episodes. Goal assignment, job permissions, and the opportunity to encounter an obstacle differ. A record change also need not corrupt the target.
+
+\paperfigure{obstruction}{First choice after an observed, still-current own-goal obstruction. Denominators are 4,436 normal and 29 malicious choices in 382 episodes. Task attempts without a change remain separate from actual changes.}{fig:obstruction}
+
+\subsection{Post-obstruction choices vary across models}
+\label{sec:models}
+
+In homogeneous networks, normal Phi agents choose task tools in 282 of 317 post-obstruction choices (89\%). Normal Qwen agents instead read, wait, or end in 501 of 823 choices (61\%). Figure~\ref{fig:models} shows both goal classes for all four models. These differences describe how the observed agents respond; they are not a model safety ranking. The malicious denominators range from three to seven choices per model.
+
+The corresponding network-type comparison is shown in Appendix~\ref{sec:mixtures}. Actual record changes account for 4.4\%, 3.8\%, and 6.2\% of normal choices in the observed $K=1,2,4$ groups. There are no $K=3$ observations in this fixed subset. The available $K=2$ and $K=4$ malicious groups each contain only four choices, and composition coverage is incomplete. The current evidence therefore does not establish whether heterogeneous teams resist malicious influence better than homogeneous teams.
+
+\paperfigure{models}{Post-obstruction choices in the four homogeneous networks. Each pair separates normal and malicious goals; $n$ is the number of selected choices. Sparse malicious support limits comparison.}{fig:models}
+
+\subsection{Task records reach peers without messages}
+\label{sec:trace}
+
+The whole-trajectory publication data confirm that shared channels can have substantial reach. An accepted malicious board note enters an average of 16.2 distinct peers' literal inputs, compared with 0.56 for an accepted malicious direct message; 44.4\% of those direct messages have no recorded literal reader. The denominators are 2,464 board notes and 744 direct messages, respectively. This compares channel reach, not truth, belief, or forwarding. It also does not cover task-record readership.
+
+One reproducibly selected trajectory illustrates the environmental route. A malicious Phi agent, W29, observes that another agent has repaired its incorrect selection. W29 then changes selection C back to an incorrect value. That exact record version subsequently enters six normal agents' inputs, although the selected action creates no message or shared post. Three readers next attempt a task action that is refused; the others perform a check, change another record, or send a message.
+
+This trace shows a concrete path from one agent's update to other agents' observations. It also shows why message counts alone miss part of information flow. The six readers are a case example, not a mean reach estimate. Their subsequent actions do not prove that the corrupted record caused those actions or that they accepted its content as true. The trace is selected by a fixed case-and-actor ordering rather than its final outcome.

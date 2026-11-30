@@ -1,23 +1,20 @@
 {
-  "at": "2026-11-30T14:40:27.685230+00:00",
   "pages": 10,
-  "unchanged_pages_identical_render_to_v2": [
+  "notes": 10,
+  "four_findings_chart_and_takeaway": true,
+  "method_no_arrows_or_cards": true,
+  "unchanged_render_except_dataset": [
     1,
     2,
-    3,
     4,
     5,
     6,
     7,
+    8,
     9,
     10
   ],
-  "method_no_arrows_or_cards": true,
-  "authors": "Tianshi Ming, Ruohan Wang, Yixiong Fang",
-  "behavior_cases": 382,
-  "defense_cases": 1440,
-  "pptx_sha256": "e09cdf1100fcd5d4ff4afdcf5a60bf130a3b0cfae85b511c3b91d513839939c2",
-  "pdf_sha256": "4b81922acf6db4cb18208ba08b110db493e2d72cb82ae3dfe031b4d9255d9d26",
-  "visual_review": "PASS: final page8 image inspected; quote blocks and prose have no overlap or clipping; no arrows or cards. Remaining nine pages pixel-identical to independently reviewed v2.",
-  "prior_independent_review": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-section-revision-independent-review-20261130T1432Z/independent_review.json"
+  "pptx_sha256": "47c8a26359f3d133f60dd4d0febd5c7503c7982ace05df8d6f5e4795b58399a4",
+  "pdf_sha256": "7e887357997db7dddc2205e735244e6b1c3959c0fabac1a0a5350a953cfe3a2c",
+  "visual_review": "PASS: ten rendered pages checked; final dataset model list and K allocation shown separately. No clipping, shadows or method arrows."
 }

@@ -1,18 +1,21 @@
-# Research presentation
+# How Malicious Agents Influence Multi-Agent Teams
 
-10 slides, with English text and Chinese speaker notes. White background, Arial, no shadows.
+10 slides; English text and Chinese speaker notes. Authors: **Tianshi Ming, Ruohan Wang, Yixiong Fang**. White background, Arial, blue and gray figures, no shadows. The Method page uses finding quotations followed by prose, with no arrows or cards.
 
 - [View PDF](agent_network_brief.pdf)
 - [Download PowerPoint](agent_network_brief.pptx?raw=1)
 - [Speaker notes](speaker_notes_zh.md)
-- [All slides at a glance](slide_overview.png)
+- [All slides](slide_overview.png)
 
-Cover authors: **Tianshi Ming, Ruohan Wang, Yixiong Fang**.
+The sequence is research question, dataset and setting, four findings, safeguards, measured effects, and conclusion. Each Finding explains its chart and states its takeaway.
 
-Topic, Dataset, Setting, Finding 1–3, Method, Results, and Conclusion are explicit title prefixes. Each finding includes a chart explanation and takeaway. The Method page quotes each relevant finding and gives the corresponding defense in prose, without arrows or boxes.
+## Evidence in this version
 
-![Method page](method_preview.png)
+| Comparison | Fixed observed support | Unit |
+|---|---|---|
+| Whole-trajectory behavior | 391 episodes; 12,121 normal and 391 malicious agent-episodes | Equal active-agent action shares |
+| First choice after own-goal obstruction | Separate 382 episodes; 4,436 normal and 29 malicious choices | One selected choice per eligible agent-episode |
+| Malicious membership 0/1/2/4/8 | 186 complete five-arm blocks; 126 bases | Repetitions averaged within base, then equal bases |
+| Four safeguards, clean and attacked | 1,440 episodes; 180 complete eight-arm blocks | Raw episode counts, 180 per method and condition |
 
-Behavior snapshot: **382 episodes**, November 30, 2026 at 09:16:28 EST (Pittsburgh). Defense snapshot: **1,440 episodes**, 180 matched eight-arm blocks, at 09:17:41 EST. These are separate partial cohorts; the full 12,060-episode experiment remains active. No K=3 behavior observations are represented in this snapshot.
-
-The build manifest binds data inputs and builder sources; chart CSVs preserve plotted counts. The visual review records exact PPT/PDF hashes and verifies the final no-arrow Method page. Existing versions remain in Git history.
+These independently fixed partial cohorts are not one pooled sample. Model-composition coverage remains incomplete, including no K=3 observations. The full 12,060-episode experiment remains active. The whole-trajectory/density evidence and paper-chart inputs are preserved in engineering23; the current files bind the exact plotted tables and builder sources.

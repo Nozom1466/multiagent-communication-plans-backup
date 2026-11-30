@@ -1,28 +1,59 @@
 {
   "status": "passed_no_blocking_findings",
-  "at_utc": "2026-11-30T14:40:59.837185+00:00",
-  "automated_checks": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-method-no-arrows-independent-review-20261130T1440Z/automated_checks.json",
-  "automated_checks_sha256": "a7b8f1ed9783b3dd59f7c6a3617defe6d01e915a12489e7ac06f0f4203d18071",
-  "final_deck": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-section-revision-20261130T1427Z/deck-v5",
-  "builder_sha256": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
-  "pdf_sha256": "4b81922acf6db4cb18208ba08b110db493e2d72cb82ae3dfe031b4d9255d9d26",
-  "visual_evidence": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-method-no-arrows-independent-review-20261130T1440Z/method-slide-08.png",
-  "visual_evidence_sha256": "f7424235e8eb88415d1b482b93127566460080f0318e1f01107fbf91d3306913",
-  "checks": {
-    "actual_final_pdf_page8_reviewed": true,
-    "two_stacked_finding_quotes_with_plain_defense_prose": true,
-    "no_boxes_or_arrows": true,
-    "no_clipping_or_material_overlap": true,
-    "Fresh_current_version_read_and_Confirm_second_authorized_confirmation_accurate": true,
-    "None_Advice_baselines_and_Finding2_across_model_testing_present": true,
-    "other_nine_slide_xml_and_all_notes_unchanged_from_full_review": true,
-    "all_three_empirical_chart_CSVs_byte_identical": true,
-    "refresh_revision_30_tests_and_actual_v5_deck_verifier_passed": true,
-    "all_34_current_sources_unchanged_at_check": true
+  "at_utc": "2026-11-30T14:59:58.210010+00:00",
+  "deck": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/slides-broad-story-20261130T1500Z/deck-v3",
+  "manifest_sha256": "590c60320f5da3f130e33333e1842f598cbbe3319441d20f4b3bb732c9f69e3e",
+  "pptx_sha256": "47c8a26359f3d133f60dd4d0febd5c7503c7982ace05df8d6f5e4795b58399a4",
+  "pdf_sha256": "7e887357997db7dddc2205e735244e6b1c3959c0fabac1a0a5350a953cfe3a2c",
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_story.py": "a802b55e3321fa13f479120746dfea46681d8450bc36b9f30e227767bfdb5cd4",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_dynamic.py": "4abd90982dc18d7a1c66871e7ed115a76dbbad8c39d7b68b0cb9968aaedd4ec2",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/revision_model_type.py": "8146569259a6a42c5400be86ede537b8c8d988e28655109b73dd9fa45fbae602",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
   },
-  "caveats": [
-    "Interim behavior382 and matched defense1440 use separate cutoffs; this is not final-study completion.",
-    "The Method link is a motivation for already-registered methods, not a post-hoc invention or causal estimate."
+  "output_files_verified": 14,
+  "cohorts": {
+    "whole_trajectory_episodes": 391,
+    "obstruction_episodes": 382,
+    "defense_episodes": 1440,
+    "density_bases": 126,
+    "density_blocks": 186
+  },
+  "checks": [
+    "Actual10-pagePDF contact sheet reviewed; pages3/4/7/8/10 inspected at full size; no clipping/overlap observed.",
+    "Dataset now lists four model brands on one row, independently of K seat distributions.",
+    "Six whole-trajectory bins independently recomputed from391 bound agent cases with exact Fraction arithmetic; equal-agent weights, not pooled calls.",
+    "Whole391 and conditional382 views explicitly separated; no obstruction-caused-transition claim.",
+    "Density186blocks126bases independently verified in separate review, same five arms per block, paired repeats before equal-base means; delivery zoom labelled and nonmonotonicity retained.",
+    "Conditional model/K and all8defense rows equal previously verified source tables.",
+    "Method is text quotations plus prose, no boxes/arrows; rules scoped to selection updates and preregistration retained in notes.",
+    "All10embeddedChinese notes exactly match Markdown; cover now says4findings.",
+    "Four Findings each contain Chart and Takeaway; true zero-supportK3 retained."
   ],
-  "no_source_job_git_mutation": true
+  "whole_six_bin_fractions": {
+    "normal": [
+      0.043127662427981085,
+      0.08649040895728713,
+      0.01770029998618037,
+      0.3288606741927963,
+      0.5236800144693049,
+      0.00014093996644941285
+    ],
+    "bad": [
+      0.11523180474698795,
+      0.26774419162065555,
+      0.09014704608545972,
+      0.1954368805596865,
+      0.33080069079795194,
+      0.0006393861892583121
+    ]
+  },
+  "limitations": [
+    "Partial cohorts remain incomplete and are not pooled into one independent sample.",
+    "Business mutations are not automatically wrong target writes; arbitrary message truth unclassified.",
+    "No deployment or scheduled-refresh compatibility claim is made for this separate new story builder."
+  ],
+  "upstream_independent_review": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-independent-review-20261130T1450Z/independent_review.json",
+  "no_source_runtime_job_git_mutation": true
 }

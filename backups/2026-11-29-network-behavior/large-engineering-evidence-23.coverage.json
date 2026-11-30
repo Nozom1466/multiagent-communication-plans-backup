@@ -1,0 +1,31 @@
+{
+  "all_archive_members_actually_extracted_and_verified": true,
+  "archive_member_count": 864,
+  "archiver_source_sha256": "665a0dca918269cede65d4962067bea41de297e5b53a67cd33c9eb7430c8c1fe",
+  "at": "2026-11-30T14:58:56.619840+00:00",
+  "closed_snapshot_only": true,
+  "engine_sha256": "77911713a9e816c4daf33425104725f56cd5d7d7ccd509c98b7ba014d79a1112",
+  "extraction_root": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering23-build-20261130T145706Z/actual-extraction/results/agensh/network_behavior32/analysis-engineering/engineering-evidence-23",
+  "label": "large-engineering-evidence-23",
+  "no_git_or_scheduler_mutation": true,
+  "offline_reproduction": {
+    "ast_remapping": "Only independent reviewer P/OUT filesystem roots and sha resolver; all numerical/membership code unchanged",
+    "frozen_behavior_tables_byte_identical": 11,
+    "independent_density_reach_behavior_review": "passed",
+    "live_study_access": false,
+    "network_access": false,
+    "paper_figures_rerendered_from_archived_fonts_and_inputs": 4,
+    "paper_tables_byte_identical": 4,
+    "passed": true,
+    "source_map_sha256": "28f7327214ee69e75cff8d14a89c8fe90eb894a604a342da9c025ea7c5a5ef1a",
+    "verifier_sha256": "6c01ced79bc9f09f018fc4a490466e96b1ac6ffc798758598d04c3dff0a73a1a",
+    "whole_files_verified": 818
+  },
+  "original_paper_manifest_sha256": "8d2dbf0f8d236540ad3cd5c028d3f9719459c7649b0522d9f6bad0c27a3ecbf5",
+  "original_whole_bound_files": 818,
+  "original_whole_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+  "source_before_after_hash_and_stat_unchanged": true,
+  "source_inventory_sha256": "1fcdeb48d8dff9180bd61d93ca7f794fc464a5bef947ffec2f28783ed4f5b5b9",
+  "source_root": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering23-build-20261130T145706Z/replica/results/agensh/network_behavior32/analysis-engineering/engineering-evidence-23",
+  "study_complete": false
+}

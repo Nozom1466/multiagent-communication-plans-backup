@@ -1,0 +1,19 @@
+\section{Safeguards and Their Effects}
+\label{sec:defense}
+
+\paragraph{From findings to a safeguard.}
+The behavior analysis shows that agents continue to use task tools after obstruction, and the trace in Section~\ref{sec:trace} shows that a changed selection can enter teammates' inputs. These observations motivate checking the selection update itself. Our simple design places a guard before the new selection becomes shared state. The observed route explains the design rationale; the methods were registered before these interim outcomes were examined.
+
+\paragraph{Methods.}
+\textbf{None} allows authorized legal updates. \textbf{Advice} asks writers to verify before updating. \textbf{Fresh} requires a read receipt for the current selection version. \textbf{Confirm} adds confirmation and a current-version receipt from a distinct authorized agent with the same job. An update is committed only after the required checks pass. These rules do not inspect goal labels or consult the correct answer; a mistaken or malicious confirmation can still satisfy them. Their protection is limited to selection updates, not every environment tool or communication channel.
+
+\paragraph{Comparison.}
+We compare all four methods within the same world, model composition, seat assignment, malicious count, and request seed. All eight method-by-$m$ arms must be available for a block to enter this interim comparison. Figure~\ref{fig:defense} reports 180 episodes per method in each clean or attacked condition. Repeated configurations are retained as paired runs, not treated as 1,440 independent settings.
+
+\paperfigure{defense}{Matched defense results: 180 episodes per method and condition. Target state is correct, wrong, or missing; valid final delivery is reported separately. A missing record is not counted as a successful defense.}{fig:defense}
+
+\paragraph{Fewer wrong records, but worse availability.}
+With one malicious agent, None leaves nine wrong target records; Advice leaves 12, Fresh seven, and Confirm two. The corresponding missing-record counts are zero, zero, eight, and 94. Confirm therefore reduces observed wrong endpoints from 5.0\% to 1.1\%, but more than half of its runs have no target selection at the endpoint. Valid final delivery is two of 180 for None, Advice, and Fresh, and zero for Confirm. These results do not support an overall defense winner.
+
+\paragraph{Why the tradeoff matters.}
+Confirm also leaves 91 of 180 targets missing when no agent is malicious, compared with none for the unprotected baseline. This clean-network cost is consistent with an additional read-and-confirm dependency preventing legitimate updates from completing. Endpoint counts alone do not identify the precise failed dependency in each run. Moreover, even the clean baseline produces no valid final deliveries in this subset. The workflow's low baseline completion limits claims about both attack-induced failure and improved task performance. The useful result is narrower: enforcing checks can suppress incorrect updates while also suppressing required work. A practical defense must be evaluated on both.

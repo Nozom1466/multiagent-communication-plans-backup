@@ -1,0 +1,70 @@
+{
+  "status": "passed_as_interim_report",
+  "at_utc": "2026-11-30T14:57:24.012265+00:00",
+  "paper": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-narrative-report-20261130T1455Z-v3/paper.pdf",
+  "paper_sha256": "ff2024e580a73df99f54a63febcbb0c4ebd7e5e0266dc8e938132c5021293b9c",
+  "manifest_sha256": "962444efa467c423da86b3218610eab03184bb3ad3cd8677570a9a71152c8095",
+  "source_files_verified": 37,
+  "output_files_verified": 50,
+  "actual_pages_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "layout": "ACL two-column; actual figures and table legible; no clipping or large empty trailing page after v3 fixes",
+  "findings_checks": [
+    "Whole391: equal-active-agent percentages and count1063/3450 mutations correctly distinct from target corruption.",
+    "Conditional382: denominators4436normal/29malicious, unequal event opportunities, no claim that obstruction causes whole-vs-conditional difference.",
+    "Density186five-arm blocks/126bases: repeated means then equal bases, seven compositions/noK3, no missing target, non-monotone delivery kept separate.",
+    "Literal publication reach16.2board and0.56DM are cached accepted-publication averages, not deception/persuasion/forwarding claims.",
+    "Deterministic selected target corruption reaches six actual normal-agent inputs; subsequent actions explicitly noncausal.",
+    "Defense1440:180eight-armblocks/122bases/58secondreps; raw episode counts distinct from density weighting; wrong/missing/delivery and clean cost all retained.",
+    "Method precedes outcomes in registration; guard requires source/version/second-authorized actor, not goal identity or hidden answer.",
+    "Abstract now names confirmation rather than implying Advice also reduced attack errors; same-seat text correctly calls choices not accepted publications."
+  ],
+  "same_seat_independent_from_copied_agents_and_registry": [
+    {
+      "model": "granite",
+      "pairs": 57,
+      "bases": 21,
+      "bad_shared": 0.23251488095238096,
+      "normal_shared": 0.07531855545248402
+    },
+    {
+      "model": "phi",
+      "pairs": 29,
+      "bases": 12,
+      "bad_shared": 0.16222774621212122,
+      "normal_shared": 0.05577256944444445
+    },
+    {
+      "model": "qwen",
+      "pairs": 75,
+      "bases": 24,
+      "bad_shared": 0.30104373187613825,
+      "normal_shared": 0.15781376774269362
+    },
+    {
+      "model": "smol",
+      "pairs": 66,
+      "bases": 22,
+      "bad_shared": 0.1786221590909091,
+      "normal_shared": 0.03622159090909091
+    }
+  ],
+  "numerical_basis": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-independent-review-20261130T1450Z/independent_review.json",
+  "prior_issues_resolved": [
+    "Fig1 100 tick clipped in v1",
+    "Overbroad abstract safeguard wording",
+    "Shared-publication versus choice wording",
+    "Near-empty seventh page in v2"
+  ],
+  "limitations": [
+    "Not a final completed-study paper; complete model/K/density/recipient-response/cost evidence still pending.",
+    "No new full raw trajectory verification; audited frozen copied input tables and exact source manifests used."
+  ],
+  "no_source_runtime_job_git_mutation": true
+}
