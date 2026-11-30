@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-30T06:28:45.140683+00:00",
+  "argv": [
+    "sbatch",
+    "--parsable",
+    "--begin=2026-12-01T11:00:00",
+    "--chdir=/home/tianshim/capstone/multiagent-communication-plans-backup",
+    "--output=/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh/refresh-%j.log",
+    "--comment=nb32-preliminary-refresh/acfa7a592265b4d19295dc39fc41bbfbb9817b3b0a29829baba580030def0fe2",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/refresh_worker.sh",
+    "--source-pin",
+    "/data/group_data/cx_group/tianshim/network_behavior32_presentation_refresh/pins/dec1-0600-est-academic-v3.json",
+    "--expected-source-fingerprint",
+    "acfa7a592265b4d19295dc39fc41bbfbb9817b3b0a29829baba580030def0fe2"
+  ],
+  "fingerprint": "acfa7a592265b4d19295dc39fc41bbfbb9817b3b0a29829baba580030def0fe2",
+  "replaces_pending_cancelled_job": "11334250",
+  "reason": "User-requested white Arial academic redesign and explicit font binding"
+}

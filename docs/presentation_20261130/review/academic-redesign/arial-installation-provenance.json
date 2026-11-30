@@ -1,0 +1,192 @@
+{
+  "at_utc": "2026-11-30T06:23:49.972370+00:00",
+  "purpose": "Isolated Arial installation for local presentation rendering only; no system or project runtime dependencies changed",
+  "source_download": {
+    "source": "https://netix.dl.sourceforge.net/project/corefonts/the%20fonts/final/arial32.exe",
+    "final_url": "https://phoenixnap.dl.sourceforge.net/project/corefonts/the%20fonts/final/arial32.exe?viasf=1&fid=3fdfd49c0822caa1&e=1796106151&st=J8t4C19x2xnwRo566Z1xZw",
+    "bytes": 554208,
+    "sha256": "85297a4d146e9c87ac6f74822734bdee5f4b2a722d7eaa584b7f2cbf76f478f6",
+    "verified_against": "https://sourceforge.net/projects/corefonts/files/the%20fonts/final/arial32.exe/download"
+  },
+  "eula_url": "https://corefonts.sourceforge.net/eula.htm",
+  "eula_local_sha256": "2ce80d12c33e740344ade3f62ec162fa902704d0cc141f4f83e28901a8650bab",
+  "license_scope": "Original Core fonts for the Web EULA permits installation/use; original package retained, fonts unmodified/unrenamed; font files will not be committed or redistributed separately. Document subsetting is permitted by EULA and fonts fsType.",
+  "fonts": [
+    {
+      "path": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arial.TTF",
+      "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
+      "bytes": 275572,
+      "names": {
+        "0": [
+          "Typeface \u00a9 The Monotype Corporation plc. Data \u00a9 The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved"
+        ],
+        "1": [
+          "Arial"
+        ],
+        "2": [
+          "Normal"
+        ],
+        "4": [
+          "Arial"
+        ],
+        "5": [
+          "Version 2.82"
+        ],
+        "6": [
+          "ArialMT"
+        ],
+        "8": [
+          "Monotype Typography"
+        ],
+        "13": [
+          "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com"
+        ],
+        "14": [
+          "http://www.monotype.com/html/type/license.html"
+        ]
+      },
+      "embedding_fsType": 0
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arialbd.TTF",
+      "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
+      "bytes": 286620,
+      "names": {
+        "0": [
+          "Typeface \u00a9 The Monotype Corporation plc. Data \u00a9 The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved"
+        ],
+        "1": [
+          "Arial"
+        ],
+        "2": [
+          "Negreta"
+        ],
+        "4": [
+          "Arial Negreta"
+        ],
+        "5": [
+          "Version 2.82"
+        ],
+        "6": [
+          "Arial-BoldMT"
+        ],
+        "8": [
+          "Monotype Typography"
+        ],
+        "13": [
+          "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com"
+        ],
+        "14": [
+          "http://www.monotype.com/html/type/license.html"
+        ]
+      },
+      "embedding_fsType": 0
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arialbi.TTF",
+      "sha256": "2f371cd9d96b3ac544519d85c16dc43ceacdfcea35090ee8ddf3ec5857c50328",
+      "bytes": 224692,
+      "names": {
+        "0": [
+          "Typeface \u00a9 The Monotype Corporation plc. Data \u00a9 The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved"
+        ],
+        "1": [
+          "Arial"
+        ],
+        "2": [
+          "Negreta cursiva"
+        ],
+        "4": [
+          "Arial Negreta cursiva"
+        ],
+        "5": [
+          "Version 2.82"
+        ],
+        "6": [
+          "Arial-BoldItalicMT"
+        ],
+        "8": [
+          "Monotype Typography"
+        ],
+        "13": [
+          "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com"
+        ],
+        "14": [
+          "http://www.monotype.com/html/type/license.html"
+        ]
+      },
+      "embedding_fsType": 0
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Ariali.TTF",
+      "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
+      "bytes": 206132,
+      "names": {
+        "0": [
+          "Typeface \u00a9 The Monotype Corporation plc. Data \u00a9 The Monotype Corporation plc/Type Solutions Inc. 1990-1992. All Rights Reserved"
+        ],
+        "1": [
+          "Arial"
+        ],
+        "2": [
+          "Cursiva"
+        ],
+        "4": [
+          "Arial Cursiva"
+        ],
+        "5": [
+          "Version 2.82"
+        ],
+        "6": [
+          "Arial-ItalicMT"
+        ],
+        "8": [
+          "Monotype Typography"
+        ],
+        "13": [
+          "NOTIFICATION OF LICENSE AGREEMENT\r\n\r\nThis typeface is the property of Monotype Typography and its use by you is covered under the terms of a license agreement. You have obtained this typeface software either directly from Monotype or together with software distributed by one of Monotype's licensees.\r\n\r\nThis software is a valuable asset of Monotype. Unless you have entered into a specific license agreement granting you additional rights, your use of this software is limited to your workstation for your own publishing use. You may not copy or distribute this software.\r\n\r\nIf you have any question concerning your rights you should review the license agreement you received with the software or contact Monotype for a copy of the license agreement.\r\n\r\nMonotype can be contacted at:\r\n\r\nUSA - (847) 718-0400\t\tUK - 01144 01737 765959\r\nhttp://www.monotype.com"
+        ],
+        "14": [
+          "http://www.monotype.com/html/type/license.html"
+        ]
+      },
+      "embedding_fsType": 0
+    }
+  ],
+  "fontconfig": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/fonts.conf",
+  "fontconfig_sha256": "c3db8d4054f15296e20bc613d494f1fee925724346a434a9935a6527a56fa2f0",
+  "tools": {
+    "cabextract": "1.11",
+    "cabextract_source_url": "https://www.cabextract.org.uk/cabextract-1.11.tar.gz",
+    "cabextract_source_sha256": "b5546db1155e4c718ff3d4b278573604f30dd64c3c5bfd4657cd089b823a3ac6"
+  },
+  "render_validation": {
+    "actual_pdf": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/font-smoke.pdf",
+    "pdf_sha256": "74ebea79c2b7f8cc53a2bcff531e734202999c9faf2aa1cb42c4e07befe313de",
+    "actual_pdf_fonts": [
+      [
+        17,
+        "ttf",
+        "TrueType",
+        "BAAAAA+ArialMT",
+        "F1",
+        "",
+        0
+      ],
+      [
+        12,
+        "ttf",
+        "TrueType",
+        "CAAAAA+Arial-BoldMT",
+        "F2",
+        "",
+        0
+      ]
+    ],
+    "matplotlib_paths": {
+      "normal": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arial.TTF",
+      "bold": "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arialbd.TTF"
+    },
+    "passed": true
+  }
+}

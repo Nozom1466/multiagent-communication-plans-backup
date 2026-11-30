@@ -1,6 +1,8 @@
 # 汇报 PPT：agent 受阻以后选择怎么做？
 
-**9 页，英文页面、中文 speaker notes。** 今天先审这一版；明早继续更新数据。所有结果都标为初步结果，完整实验继续运行。
+**9 页，英文页面、中文 speaker notes。** 已按学术汇报样式重排：纯白背景、Arial、蓝灰配色，无阴影、无左上角标签和装饰页脚，仅保留页码。流程图圆角与对齐统一。
+
+本次修改排版和表达，图表数值与原稿一致，仍是下述固定快照的初步结果；明早更新继续采用这套样式。完整实验继续运行。
 
 - [下载 PowerPoint](deck/agent_network_brief.pptx?raw=1)
 - [查看 PDF](deck/agent_network_brief.pdf)
@@ -41,3 +43,5 @@ python scripts/agensh_network_behavior32_presentation/build.py \
 ```
 
 需要 `python-pptx`、`matplotlib`、`numpy`、`Pillow`。实际 PPT 由 LibreOffice 导出 PDF 后逐页检查；speaker notes 直接写入 PPTX，同时导出可读 Markdown。
+
+本次重排的实际 PPT/PDF 已逐页检查，详见[独立检查记录](deck/independent_visual_review.json)。明早自动刷新已重新排程，并绑定这版生成器和真实 Arial 字体：[调度记录](review/academic-redesign/scheduled-refresh-launch/verified.json)。

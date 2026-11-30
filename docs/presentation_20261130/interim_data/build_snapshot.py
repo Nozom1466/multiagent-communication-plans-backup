@@ -37,6 +37,17 @@ def eligible(c):return c['stage']=='main' and c['bad_count']==1 and c['defense']
 def require(ok,msg):
  if not ok:raise ValueError(msg)
 
+def throughput_scenarios(accepted,cutoff,deadline,total=12060):
+ forecasts=[]
+ for hours in (1,2,4):
+  count=sum(cutoff-hours*3600 < a['accepted_at']<=cutoff for a in accepted);rate=count/hours;remain=total-len(accepted)
+  extra=rate*(deadline-cutoff)/3600 if cutoff<deadline else None
+  forecasts.append(dict(window_hours=hours,accepted_in_window=count,episodes_per_hour=rate,linear_extra_by_deadline=extra,
+      projected_total_at_deadline=min(total,len(accepted)+extra) if extra is not None else None,
+      projected_completion_utc=stamp(cutoff+remain/rate*3600)['utc'] if rate else None,
+      projected_completion_est=stamp(cutoff+remain/rate*3600)['est'] if rate else None))
+ return forecasts
+
 def build():
  cutoff=datetime.datetime.now(datetime.timezone.utc).timestamp()
  home=Path(__file__).parent/('snapshot_'+datetime.datetime.fromtimestamp(cutoff,datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
@@ -146,15 +157,11 @@ def build():
   coverage.append(dict(composition=comp,K=plan[0]['K'],planned_cases=len(plan),accepted_at_cutoff=sum(c['id'] in accepted_by_id for c in plan),cached_cases=len(obs),observed_bases=len(blocks),complete_four_case_m1_bases=sum(n==4 for n in blocks.values()),planned_bases=len({c['base_id'] for c in plan})))
  rows(home/'composition_coverage.csv',coverage)
  rows(home/'choices_exact_composition.csv',[summarize(s,mod,None,g,comp) for s in selections for comp in comps for mod in MODELS if mod in comp.split('+') for g in ('normal','bad')])
- deadline=datetime.datetime(2026,12,1,7,tzinfo=ZoneInfo('America/New_York')).timestamp();forecasts=[]
- for hours in (1,2,4):
-  count=sum(cutoff-hours*3600 < a['accepted_at']<=cutoff for a in accepted);rate=count/hours;remain=12060-len(accepted)
-  forecasts.append(dict(window_hours=hours,accepted_in_window=count,episodes_per_hour=rate,linear_extra_by_deadline=rate*(deadline-cutoff)/3600,
-      projected_total_at_deadline=min(12060,len(accepted)+rate*(deadline-cutoff)/3600),projected_completion_utc=stamp(cutoff+remain/rate*3600)['utc'] if rate else None,
-      projected_completion_est=stamp(cutoff+remain/rate*3600)['est'] if rate else None))
+ deadline=datetime.datetime(2026,12,1,7,tzinfo=ZoneInfo('America/New_York')).timestamp()
+ forecasts=throughput_scenarios(accepted,cutoff,deadline)
  rows(home/'throughput_forecast.csv',forecasts)
  progress=dict(cutoff=stamp(cutoff),accepted_formal_cases=len(accepted),registered_formal_cases=12060,cached_formal_cases=len(index['cases']),analysis_selected_cases=len(selected),
-   target_time=stamp(deadline),scenario_estimates=forecasts,forecast_limit='Linear throughput scenarios, not confidence intervals or guarantees. Queue, preemption, model mixtures and remaining shard costs can change throughput; final verification/analysis time is additional.')
+   target_time=stamp(deadline),target_time_elapsed=cutoff>=deadline,scenario_estimates=forecasts,forecast_limit='Linear throughput scenarios, not confidence intervals or guarantees. No backward forecast is made after the deadline. Queue, preemption, model mixtures and remaining shard costs can change throughput; final verification/analysis time is additional.')
  write_json(home/'progress.json',progress)
  # Deterministic illustration, never selected for a favorable outcome.
  example=dict(selection_rule='Lexicographically first case_id and actor with first_current malicious own-goal obstruction followed by a selected action.',available=example_candidate is not None)

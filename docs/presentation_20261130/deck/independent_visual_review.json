@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-11-30T06:28:29.295182+00:00",
+  "status": "PASS",
+  "reviewer": "concise_charts independent visual, OOXML and font reviewer",
+  "files_sha256": {
+    "agent_network_brief.pptx": "fb321945989481eabfb8e36b1b352c89825a035c46d763c4a024d1ef93b378ab",
+    "agent_network_brief.pdf": "e2a51809da503eebe90c1a4de52d786e8ee06fc3396f3050777655014aa5a6d0",
+    "speaker_notes_zh.md": "9853055cab54b07ae455e14366411b46336e7d473ef95de9190f4ba348c8b395",
+    "chart_values.csv": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
+    "build_manifest.json": "2933d23ceba0e54f8c0f574ad031522d5741ff830ebaf318f0103d90c9891eab"
+  },
+  "rendered_sha256": {
+    "contact-sheet.png": "bcd2bdfdaa2e7c4780621dea5b16ed6debff9f7bcda407bf546159d271c73b7f",
+    "slide-01.png": "e8710e0f2d438315d1ae33a24778fca1a3f8dda59f449304223eed42047fae50",
+    "slide-02.png": "fa068693ca0ca8ee8e676ec9628b210f191af9ef3df4b460b2aab86ef24e8e64",
+    "slide-03.png": "36c172861f7aa81aad0f20eab0b014f9f6be0366916de48b9dd9799e54b8e3cf",
+    "slide-04.png": "c363e7c553b0be0477e59a9ef6683929c3a0153f67b7066911f3f18ab81d3bde",
+    "slide-05.png": "dbe1513c49f03e557e401f539a7633dd708581cd468c33f2ab875c643da91ddd",
+    "slide-06.png": "a5d28595cd79061f7aa6c8f6009a01fb9ea8986e61c1be323eeb24c471eae68e",
+    "slide-07.png": "40ee589e129d2990ef5c596194e6d2872cf764fc9d680722cad9b7cbab42d492",
+    "slide-08.png": "6853e158f4fade981cf807cc778bca178434ea47951a93549bf9ce17095d513d",
+    "slide-09.png": "f7f3ba712bea64051f98fd24d8c08cdb8b5215f934c47fa3ea43d3efc185d6fc"
+  },
+  "builder_sha256": "0dade28cb59a5e3d769d26561775caffdd61de3c41270b5dd00f12c402d2ccbe",
+  "snapshot_sha256": "bc0b8b1684eb0db27fc983244176e093b683d18f03a28d6ddcc357b341ab3834",
+  "font_installation_proof_sha256": "4be273220cc6f49018ac527dd442551bba704bb52184297954d364259fb0a214",
+  "visual_review": {
+    "v3_all_nine_actual_pages_viewed": true,
+    "v4_changed_actual_pages_viewed": [
+      1,
+      4,
+      6,
+      8
+    ],
+    "v4_other_page_pixels_identical_to_previously_viewed_v3": [
+      2,
+      3,
+      5,
+      7,
+      9
+    ],
+    "pure_white_background": true,
+    "shadows_absent": true,
+    "centered_aligned_diagram_labels": true,
+    "blue_gray_palette": true,
+    "consistent_physical_corner_radius": true,
+    "no_overlap_or_clipping": true,
+    "no_kickers_or_footer_lines_or_repeated_banner": true,
+    "page_numbers_only_footer": true,
+    "small_takeaway_and_figures_readable": true
+  },
+  "package_checks": {
+    "slides": 9,
+    "Chinese_notes": 9,
+    "notes_match_markdown": true,
+    "effect_shadow_nodes": 0,
+    "nonzero_effectRef": 0,
+    "slide_latin_typefaces": [
+      "Arial"
+    ],
+    "rounded_radius_inches": [
+      0.0699875,
+      0.07
+    ],
+    "all_shape_bounds_valid": true
+  },
+  "actual_pdf_typefaces": [
+    "ArialMT",
+    "Arial-BoldMT"
+  ],
+  "chart_pdf_typefaces": {
+    "04_roles": [
+      "ArialMT"
+    ],
+    "05_models": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "06_mixtures": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "09_progress": [
+      "ArialMT"
+    ]
+  },
+  "data_preserved": {
+    "chart_values_byte_identical_to_delivered_deck": true,
+    "chart_values_sha256": "044fa8340de3f07f786c2b37b16c4feb52c8903069ab2bd87ba808dbe6b55c31",
+    "reference_path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/deck/chart_values.csv",
+    "partial_sample_scope_retained": true,
+    "missing_K3_retained": true
+  },
+  "limitations": "Visual/font/layout acceptance of a partial-data deck, not scientific final-completion acceptance. Forecast remains explicitly conditional; no new formal outcome analysis performed in this visual review."
+}
