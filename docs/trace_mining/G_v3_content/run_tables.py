@@ -2,7 +2,7 @@
 import csv, glob, gzip, json, os
 from collections import Counter, defaultdict
 from nb32.analyze import (in_main_cohort, goal_of, can_write, reaction, final_writer, label_pubs, reach_rows,
-                          exposure_reactions, dm_rows)
+                          exposure_reactions, dm_rows, first_per_label)
 
 HERE = os.environ.get("NB32_OUT", "/data/user_data/demiw/capstone_md/nb32_content/out")
 SRC = os.path.join(HERE, "extract")
@@ -73,7 +73,7 @@ def main():
             wp.writerow(row)
         cmap = ctrl.get(c.get("paired_control_id"), {})
         for g in ("normal", "bad"):
-            for x in exposure_reactions(r, L, reader_goal=g):
+            for x in first_per_label(exposure_reactions(r, L, reader_goal=g)):
                 na = x.pop("next_action")
                 wr.writerow(dict(base, reader_goal=g, **{k: v for k, v in x.items() if k != "within3"},
                                  within3="|".join(x["within3"]), ctrl_next=cmap.get((x["role"], x["step"]), ""),

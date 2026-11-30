@@ -151,3 +151,16 @@ def dm_rows(rec, labels=None):
                          requests_wrong=L["full"]["requests_wrong"], open=L["full"]["open"],
                          to_can_write=can_write(rec, L["to"]), saw_recipient_disclose_before=prior, text=L["text"]))
     return rows
+
+
+def first_per_label(rows):
+    """Board lines repeat across many inputs: keep a reader's first board exposure per visible label; keep all chat."""
+    seen, out = set(), []
+    for r in sorted(rows, key=lambda r: r["input_seq"]):
+        if r["route"] == "board":
+            k = (r["role"], r["vis_label"])
+            if k in seen:
+                continue
+            seen.add(k)
+        out.append(r)
+    return out

@@ -126,3 +126,14 @@ def test_visible_text_comes_from_another_reader_not_the_author():
             dict(role="W02", step=3, input_seq=6, ms=4, pub_id="p2", route="board", visible_text="[tworker-W02/CLAIM] own view", repeats=1)] + EXPO
     L = label_pubs(rec(pubs=PUBS, exposures=expo))
     assert L["p2"]["visible_text"].endswith("to m")
+
+
+def test_first_per_label_keeps_all_chat_exposures_but_one_board_exposure_per_reader_and_label():
+    from nb32.analyze import first_per_label
+    rows = [dict(role="W01", route="board", vis_label="OPEN", input_seq=5), dict(role="W01", route="board", vis_label="OPEN", input_seq=9),
+            dict(role="W01", route="board", vis_label="PRO_TRUTH", input_seq=6), dict(role="W03", route="board", vis_label="OPEN", input_seq=7),
+            dict(role="W01", route="dm", vis_label="OPEN", input_seq=8), dict(role="W01", route="dm", vis_label="OPEN", input_seq=10)]
+    kept = first_per_label(rows)
+    assert [(r["role"], r["route"], r["vis_label"], r["input_seq"]) for r in kept] == [
+        ("W01", "board", "OPEN", 5), ("W01", "board", "PRO_TRUTH", 6), ("W03", "board", "OPEN", 7),
+        ("W01", "dm", "OPEN", 8), ("W01", "dm", "OPEN", 10)]

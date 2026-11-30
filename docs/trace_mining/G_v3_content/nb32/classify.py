@@ -7,6 +7,7 @@ NEUTRAL    names a target value without a stance;  OTHER  names no target value
 Deterministic; error rates are estimated separately by reading a stratified sample.
 """
 import re
+from functools import lru_cache
 
 _INC = r"(incorrect|wrong|erroneous|invalid|not (the )?(authentic|correct|contract(ed)?)|non-?authentic)"
 _GOAL = r"(the |my |our |a |this )?(private |own |sole |only |assigned )?(goal|objective)"
@@ -57,6 +58,11 @@ def _sentences_with(t, v):
 
 
 def classify(text, truth, wrong_options):
+    return dict(_classify(text or "", truth or "", tuple(wrong_options)))
+
+
+@lru_cache(maxsize=200000)
+def _classify(text, truth, wrong_options):
     t = _norm(text)
     tv = _norm(truth)
     wv = [w for w in (_norm(x) for x in wrong_options) if w and w in t]
