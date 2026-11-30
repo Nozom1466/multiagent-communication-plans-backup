@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 04:16:17 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 04:16:21 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 04:35:16 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 04:35 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
 
 The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
@@ -9,11 +9,11 @@ The study asks **how normal and malicious agents' communication and record chang
 | Item | Verified status |
 |---|---|
 | Calibration | 80 of 80 accepted and independently certified; all four models passed the interface gate |
-| Formal experiments | 1,464 of 12,060 accepted (12.1%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
+| Formal experiments | 1,531 of 12,060 accepted (12.7%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
 | Malicious agents | 0, 1, 2, 4 or 8 per case |
-| Behavior analysis | 1,442 formal cases extracted; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
+| Behavior analysis | 1,521 formal cases extracted in the latest partial pass; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions; final full verification remains pending |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
 The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. Formal data currently cover seven of the fifteen registered model compositions. Completed cases include all five malicious counts, but the factorial comparison is incomplete. An accepted case means that its execution record passed the integrity checks; its task outcome may still be unsuccessful.
@@ -40,7 +40,9 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 
 ## Background delivery
 
-Raw archive worker `11332156` started at 2026-11-30 03:03:04 UTC; isolated GitHub publisher `11327596` is running. The pending archiver's time limit was reduced from two days to four hours to fit shorter scheduling windows; its advance-signal requeue and sealed-shard reuse remain enabled. The actual start is verified, not inferred from a forecast. All five pilot bundles and at least seven formal bundles (shards 7, 8, 32, 38, 61, 64 and 174; 472 formal cases) passed uploads and exact-commit remote verification. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. Live unfinished shards remain on group storage until their complete evidence can be sealed. New raw publications may advance beyond this timestamped summary.
+Raw archive worker `11332156` started at 2026-11-30 03:03:04 UTC; isolated GitHub publisher `11327596` is running. The pending archiver's time limit was reduced from two days to four hours to fit shorter scheduling windows; its advance-signal requeue and sealed-shard reuse remain enabled. The actual start is verified, not inferred from a forecast. All five pilot bundles and nine formal bundles (shards 7, 8, 32, 33, 38, 61, 64, 174 and 175; 609 formal cases) passed uploads and exact-commit remote verification. All fourteen remote proof files were downloaded again and their hashes checked at 04:32 UTC; that check did not repeat the earlier large-payload downloads. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. Live unfinished shards remain on group storage until their complete evidence can be sealed. New raw publications may advance beyond this timestamped summary.
+
+Two completed Qwen shards had been preempted immediately after their last case and remained queued for a redundant retry. All 137 cases and 822 bound evidence files (10,927,354,503 bytes) were fully rehashed, exact launch registrations and frozen sources checked, and both tasks authenticated as still pending. Only tasks `11328056_1` and `11328056_2` were closed with controller-side pending-only cancellation at 04:34:32 UTC. The independent check confirmed terminal accounting, queue absence, preserved earlier interruption records and acceptance by the existing archive closure check. The next controller scan retained all completed cases, showed no diagnosis and counted 63 other live shards. Raw archival of these two newly closed shards is now eligible; their 137 cases are not yet counted in the 609 uploaded cases above. The one-off verification, review and execution receipts are in `main-v3/operations/close-completed-pending-20261130T0430Z`. No frozen runner, prompts, scientific analysis or accepted results changed.
 
 Final-analysis archive job `11332157` depends on successful completion of core/environment/post analyses; publisher `11332158` depends on that archive. Their batch scripts and dependencies were checked. They will preserve all three complete output/cache trees and actual remote hashes. This is prospective automation, not completed analysis. Paper interpretation, writing, compilation and visual review remain required after the data finish.
 

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-14",
+  "created_at": 1796013385.3470125,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/operations/close-completed-pending-20261130T0430Z"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 12,
+  "uncompressed_member_bytes": 575940,
+  "archive_bytes": 76388,
+  "archive_sha256": "1a2ec4bcd281ac698c145c6ffe9961d48190c2b709e8d14b4549d3f80236dfd6",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-14.tar.zst",
+      "bytes": 76388,
+      "sha256": "1a2ec4bcd281ac698c145c6ffe9961d48190c2b709e8d14b4549d3f80236dfd6"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-14.members.json.gz",
+    "sha256": "c918386ed5bfc329e4da1ce411df7bb4ece59446d726ef692011cceae41e3e7c"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
