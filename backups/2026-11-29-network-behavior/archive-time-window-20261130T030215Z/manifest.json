@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-30T03:05:19.930308+00:00",
+  "job_id": "11332156",
+  "snapshot_only": true,
+  "study_complete": false,
+  "files": [
+    {
+      "file": "execution.json",
+      "source": "results/agensh/network_behavior32/main-v3/operations/archive-time-window-20261130T030215Z/execution.json",
+      "bytes": 2638,
+      "sha256": "391b764eae3401b9df15e193bc74f22691ddf8d93470868da424d25fd4409274"
+    },
+    {
+      "file": "independent-post-override-receipt.json",
+      "source": "results/agensh/network_behavior32/main-v3/operations/archive-time-window-20261130T030215Z/independent-post-override-receipt.json",
+      "bytes": 2369,
+      "sha256": "2788c1fcfc0144c871ac157d97426b8439ca53b2a7fa92dd498dadf5b8b9c4fc"
+    },
+    {
+      "file": "plan.json",
+      "source": "results/agensh/network_behavior32/main-v3/operations/archive-time-window-20261130T030215Z/plan.json",
+      "bytes": 2953,
+      "sha256": "c2c3be8a63751455c9970bd7bb3707c4fad198ed941ced4e53c03f89d19af635"
+    }
+  ]
+}

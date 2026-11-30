@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-30T03:02:15.846394+00:00",
+  "job": "11332156",
+  "before": "JobId=11332156 JobName=nb32-main-v3-controller UserId=tianshim(2720229) GroupId=tianshim(2720229) MCS_label=N/A Priority=14145 Nice=0 Account=cx QOS=brisket_qos JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=2-00:00:00 TimeMin=N/A SubmitTime=2026-11-29T21:55:08 EligibleTime=2026-11-29T21:55:08 AccrueTime=2026-11-29T21:55:08 StartTime=2026-12-03T13:45:00 EndTime=2026-12-05T13:45:00 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-29T22:02:13 Scheduler=Main Partition=brisket AllocNode:Sid=babel-t9-20:3374112 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=babel-t9-20 NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=2,mem=12G,node=1,billing=5 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=2 MinMemoryNode=12G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_operations/archive_worker.sh SubmitLine=/usr/bin/sbatch --parsable --job-name=nb32-main-v3-controller --account=cx --partition=brisket --qos=brisket_qos --cpus-per-task=2 --mem=12G --time=2-00:00:00 --requeue --signal=B:USR1@300 --chdir=/home/tianshim/capstone/multiagent-communication-plans-backup --export=ALL,ARCHIVE_SELF_REQUEUE=1 --comment=nb32-main-v3/archive/210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d --output=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/raw-archive-%j.log /home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_operations/archive_worker.sh --expected-source-sha256 210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d --mode all --watch WorkDir=/home/tianshim/capstone/multiagent-communication-plans-backup Comment=nb32-main-v3/archive/210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d StdErr= StdIn=/dev/null StdOut=/home/tianshim/capstone/multiagent-communication-plans-backup/results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/raw-archive-11332156.log TresPerTask=cpu=2\n",
+  "before_forecast": "JOBID|STATE|START_TIME|NODELIST(REASON)\n11332156|PENDING|2026-12-03T13:45:00|(Priority)\n",
+  "command": [
+    "scontrol",
+    "update",
+    "JobId=11332156",
+    "TimeLimit=04:00:00"
+  ],
+  "reason": "Shorter backfill window for a resumable auxiliary CPU archiver; sealed shards are reused and advance-signal exit75 requeues this same job. Original expected start was multiple days away.",
+  "scientific_jobs_or_sources_changed": false,
+  "other_jobs_changed": false
+}

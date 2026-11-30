@@ -1,0 +1,61 @@
+{
+  "at": "2026-11-30T03:03:31.003573+00:00",
+  "earlier_start_not_yet_evidenced": false,
+  "forecast_is_estimate_not_start_commitment": true,
+  "forecast_utc": "",
+  "identity_and_time_limit_passed": true,
+  "job": 11332156,
+  "original_ledger": "results/agensh/network_behavior32/main-v3/controller/submission-raw-archive-20261130T025507Z.json",
+  "original_ledger_sha256": "bd2daf4c49eefb1afd27fbf492ac86aae2c2f9d9dcffa3b86ec7c4f8bd4d516b",
+  "override_execution_sha256": "391b764eae3401b9df15e193bc74f22691ddf8d93470868da424d25fd4409274",
+  "override_plan_sha256": "c2c3be8a63751455c9970bd7bb3707c4fad198ed941ced4e53c03f89d19af635",
+  "read_only": true,
+  "reviewer": "/root/concise_fact_check",
+  "reviewer_scheduler_mutations": 0,
+  "scheduler": {
+    "array_job_id": {
+      "infinite": false,
+      "number": 0,
+      "set": true
+    },
+    "command": "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_operations/archive_worker.sh",
+    "comment": "nb32-main-v3/archive/210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d",
+    "current_working_directory": "/home/tianshim/capstone/multiagent-communication-plans-backup",
+    "dependency": "",
+    "end_time": {
+      "infinite": false,
+      "number": 1796022184,
+      "set": true
+    },
+    "job_id": 11332156,
+    "job_state": [
+      "RUNNING"
+    ],
+    "name": "nb32-main-v3-controller",
+    "partition": "brisket",
+    "qos": "brisket_qos",
+    "requeue": true,
+    "restart_cnt": 0,
+    "start_time": {
+      "infinite": false,
+      "number": 1796007784,
+      "set": true
+    },
+    "state_reason": "None",
+    "time_limit": {
+      "infinite": false,
+      "number": 240,
+      "set": true
+    },
+    "tres_req_str": "cpu=2,mem=12G,node=1,billing=5",
+    "user_id": 2720229,
+    "user_name": "tianshim"
+  },
+  "schema_version": 1,
+  "source_edits": 0,
+  "source_sha256": {
+    "scripts/agensh_network_behavior32_operations/archive_worker.sh": "a0699a23178ef12181c3036b4a772a0f1a80895f1126fdc09832fca956ca4343",
+    "scripts/agensh_network_behavior32_operations/closed_shard_archive.py": "210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d"
+  },
+  "verified_effect": "Only the requested auxiliary job is confirmed with a4hour active scheduling limit; original48hour SubmitLine is submission history, not the current limit."
+}
