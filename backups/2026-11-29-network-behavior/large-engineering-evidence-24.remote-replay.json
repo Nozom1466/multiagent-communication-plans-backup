@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "at": "2026-11-30T15:51:02.881192+00:00",
+  "commit": "5d4b039125fe0eb21f195b3ad7a56171c78dc102",
+  "actual_remote_archive_members_extracted_rehashed": 3624,
+  "payload_sha256": "cf98db75973809d4c1bb4bbaa962a8dbd201a5077b58d90727732105f649698d",
+  "remote_download_verification_sha256": "1c4e2bc24e196509141ef7cd9bb0747517dbddf8acce0a32a0f55676748f946a",
+  "oracle_replay": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering24-remote-verification-20261130T154531Z/offline-replay/offline-verification.json",
+    "sha256": "8cf9085b67c2c255d4134503f2137b4c1a33769a9be85f9310a311b39ab5ccb3",
+    "result": {
+      "passed": true,
+      "at": "2026-11-30T15:51:02.271614+00:00",
+      "environment_bound_files": 2764,
+      "independent_oracle": true,
+      "copied_accepted_done_and_launches": 391,
+      "unchanged_typed_path_replay_cases": 391,
+      "all_four_evidence_tables_match": true,
+      "all_six_support_summary_tables_match": true,
+      "live_study_access": false,
+      "network_access": false,
+      "source_map_sha256": "0a54227f7e34dcad410e670f7b4205a6ec466864244e55c316acd186a09836ae",
+      "verifier_sha256": "d424cfec507b27e4c97e199e04a8251f05999af49436e601af375bfddb60885f",
+      "path_remapping": "Only oracle P/O and sha/j resolvers; original arithmetic and joins unchanged"
+    }
+  },
+  "pooled_tables": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering24-remote-verification-20261130T154531Z/pooled-recheck.json",
+    "sha256": "af50bc6392ef91d94f0d4712136e98b7e72090cea694eda5e2ffa0cb33d8d7dc",
+    "table_sha256": {
+      "overall.csv": "f56fc41e44f92443f53dc202f0d3074e604d220058508074e607ed1ab2cab449",
+      "reach_overall.csv": "e22e5711df1bfd6df92a57b8f4e1910148dcba8d7608155d08bfe41bcd5371a6"
+    }
+  },
+  "source_sha256": "d40653e952f854000e1ee1c3c49631b99e7d6f9c63cc23cd290dee70731865e8",
+  "scope": "Exact-commit GitHub/LFS download, actual extraction,391-case typed oracle and frozen helper,4 evidence tables+4 frozen aggregates+2pooled tables; no live scientific files read.",
+  "path_remapping": "Archive oracle uses its packaged P/O/hash/json resolver. Pooled addendum changes only OUT target path; numerical code unchanged.",
+  "no_git_or_scheduler_mutation": true
+}

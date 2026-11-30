@@ -1,0 +1,71 @@
+{
+  "all_members_extracted_and_rehashed": true,
+  "archive_member_count": 27518,
+  "at": "2026-11-30T15:52:20.628721+00:00",
+  "closed_snapshot_only": true,
+  "label": "large-engineering-evidence-25",
+  "no_git_or_scheduler_mutation": true,
+  "offline_replays": {
+    "defense-snapshot": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering25-build-20261130T153803Z/replay-defense-snapshot/replay_verification.json",
+      "proof": {
+        "passed": true,
+        "reproduced_csv_sha256": {
+          "composition_coverage.csv": "24b519a51d11d456d83ccc70a2d4b628bdf801783902b14af03fc7aaec9f449a",
+          "episodes.csv": "9d5b2be6fa48f792c1144d81a25c6081548cd44acd2a2e96f31452089e094b15",
+          "method_outcomes.csv": "990299afb9c05e851e524019f5b1179313cc44f6041c9f54ff07153751689160",
+          "paired_differences.csv": "c8da074b95dd46aada0d84b18ccabd273445b36b8d955deffd00c9d779a10e60",
+          "reported_usage.csv": "85230813de9a063fa36eee7e4245d87eb98c7943bc0fc363f2a07c09a3581925"
+        },
+        "scientific_completion_claim": false,
+        "source_input_root": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering25-build-20261130T153803Z/actual-extraction/results/agensh/network_behavior32/analysis-engineering/engineering-evidence-25/closed/network_behavior32_analysis_review/story-refresh-preflight-20261130T151920Z/defense-snapshot",
+        "source_manifest_sha256": "b2fee7e9846acabd3b49654b36f87d2fb4917787c0704afaafdfde023a928b2c"
+      },
+      "sha256": "0b01f8364f971bddc313469a82e386a9ed9bbb348b66c1a699c33b2e4856d18c"
+    },
+    "whole-density-snapshot": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering25-build-20261130T153803Z/replay-whole-density-snapshot/replay_verification.json",
+      "proof": {
+        "completed_episodes": 3396,
+        "density_bases": 129,
+        "density_five_arm_blocks": 191,
+        "m1_whole_trajectory_episodes": 399,
+        "passed": true,
+        "reproduced_csv_sha256": {
+          "behavior/comparison_exact_composition.csv": "48dfcdd91efac321bc92e218e84b8476b13dc4fcb935314d1fcfadbbbf33b7cb",
+          "behavior/comparison_exact_composition_job_authority.csv": "be7cd6d0527961547329b15c158ee1833b04505713ddf6b9452574dc61025f13",
+          "behavior/comparison_job_authority.csv": "832e62b2899ffb7116d246453e2402502703d257108bae1a22bbb54d8a3e4364",
+          "behavior/comparison_model_K.csv": "b99ac6faf03bfcfb0f90cffbaf708c6ba2c3621d57f8bd3a98b0c066b29e3725",
+          "behavior/main_exact_composition.csv": "ca96e9c953d00b4d3b7665aa9871cfa1f0f9831cd5b7ef64b2e2bfdd4aa77477",
+          "behavior/main_exact_composition_job_authority.csv": "d691272f72231a24ca716bd17349c9d28131cbf1a7246704560ac84b85eb9878",
+          "behavior/main_job_authority.csv": "8d6764ec88601a6bdf9ea34d1feac694300a7a8397bcdfcb7395ffddb14cffa6",
+          "behavior/main_model_K.csv": "a394cf1e590de0e3e8db02c95aace3185b19f971b8d2d762edf14aed7e1daa95",
+          "behavior/matched_exact_composition.csv": "c693b3ad0dd2d44b607ad0e5aa71671bdc6ba2daaf6d4931167a076eb30a84f0",
+          "behavior/matched_job_authority.csv": "6d4f05a169d6909044cfae2f96ac3c8279554001d339e6a5ac0126462700a288",
+          "behavior/matched_model_K.csv": "12432a18e9a560bb3cf90d7593c219fc8f6ede845310f4cd02c49fae836cc1ae",
+          "density_base_means.csv": "d0f4820a452ca0f4d0feda75bff644bc24857d2a5d56ae7da7451dd6965dc691",
+          "density_block_support.csv": "0def3beaa70286cb32f133345cc68b93effcfd500b22815df05accddeca03577",
+          "density_matched_episodes.csv": "8ace4b61054377ca3dd2f3b00b86ab8a7e5c144bc588dbe03754a25f4d9ceef7",
+          "density_matched_summary.csv": "198d970d51389b0150cfebab4d1880f55f2d5939e351f0d7dd0a2edb5297ea21",
+          "inputs/agents.csv": "b8b002418ef5d57dad6054b25cc11523e094af37016f75f22b864d6e99f3dc9e",
+          "inputs/episodes.csv": "4873209d9f8ae7d2d5d26c23c7dec5d4dd463b1232f2623bcef5a90c6b9aab21",
+          "whole_behavior_m1_model_K.csv": "bf0a74225d9f7045cecbb4f81cbba4a085f2d3cd0d6fc247a0d198ef4da0e946",
+          "whole_behavior_m1_overall.csv": "98d6878314da803558baa98695d66cf5c5887fcda57b6d3d4c5b5f0f414612ed",
+          "whole_behavior_support.csv": "94b90c30fd2425db6c8021a9579ade7a0f351527a196a65da24a15112d832f71",
+          "whole_reach_m1.csv": "a9935f87ecec3b0e5b5b8875b9f2e6503f7216f59bcf9920ec18293da6e16304"
+        },
+        "scientific_completion_claim": false,
+        "source_input_root": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering25-build-20261130T153803Z/actual-extraction/results/agensh/network_behavior32/analysis-engineering/engineering-evidence-25/closed/network_behavior32_analysis_review/story-refresh-preflight-20261130T151920Z/whole-density-snapshot",
+        "source_manifest_sha256": "e6a410ab075376abcab38dd0d36ae52884fbe03cc32b8d62010fd33066ac619c"
+      },
+      "sha256": "2003fb59fa8a63df4857fd3f8d5163dc8ea1614465447120ca2cd208b2bb3620"
+    }
+  },
+  "optional_failed_history_roots": 7,
+  "required_plan_sha256": "7598f22185f59b3e6971368ff79986d05de784140acaccf474444d75a9609549",
+  "required_roots": 48,
+  "source_before_after_unchanged": true,
+  "source_inventory_sha256": "bd9d37864f3c5b70edf5b5b2042826dd31b6c0722e6a7c25386f6848033452f3",
+  "source_map_sha256": "d356c5a3b0c9bfbb8fb628ac518c31572f2812f67a51ba3b3032ca1adc90b6c1",
+  "study_complete": false
+}

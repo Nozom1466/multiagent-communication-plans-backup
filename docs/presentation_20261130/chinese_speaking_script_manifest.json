@@ -1,0 +1,44 @@
+{
+  "kind": "reviewed_chinese_speaking_script",
+  "slides": 10,
+  "pdf_pages": 11,
+  "suggested_minutes": [
+    12,
+    15
+  ],
+  "version_date": "2026-11-30",
+  "deck": {
+    "path": "updated_deck/agent_network_brief.pptx",
+    "sha256": "47c8a26359f3d133f60dd4d0febd5c7503c7982ace05df8d6f5e4795b58399a4"
+  },
+  "files": {
+    "chinese_speaking_script.md": "6a7379b304e0f7d8172bdccc5ef6f7fecb80c74b8b06f04ab163ef4902e3db10",
+    "chinese_speaking_script.pdf": "28efd9716e44e521782513c06a1ee5ff38b83ba6bb229240b243067a0f5465c0",
+    "chinese_speaking_script.docx": "e486b6323a0eb56a1949a78fc3ca72444ef68ec22014c5a0a07537a67ad7cfa5"
+  },
+  "evidence_populations": {
+    "whole_trajectory_episodes": 391,
+    "post_obstruction_episodes": 382,
+    "defense_episodes": 1440,
+    "density_blocks": 186,
+    "density_bases": 126
+  },
+  "actual_pdf_pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "review": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-independent-review-20261130T1542Z/v3-actual-visual-acceptance.json",
+    "sha256": "a7b9e18ac0cd87402ec0992a1ef59b10b5a27ea14ae81cbb2d0ed2d7603145cf"
+  },
+  "refresh_requirement": "When the slides or their cohorts change, regenerate and review this manuscript before presenting it as aligned with the new deck. The scheduled slide refresh does not regenerate this standalone manuscript."
+}
