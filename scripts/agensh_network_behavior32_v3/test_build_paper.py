@@ -551,4 +551,136 @@ class RequiredOutcomeEvidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'contrasts missing'):b.defense_uncertainty_table(proof)
 
 
+class BroadFindingsEvidence(unittest.TestCase):
+    """Presentation coverage; invented support is confined to unit fixtures."""
+
+    def panel(self,name):return '\\paperfigure{'+name+'}{Fixture caption}{fig:'+name+'}'
+
+    def fixture(self,wrong=0,exposed=0,communication=False):
+        _,env=PaperGates().support(wrong=wrong,exposed=exposed)
+        main={'action_mix_normal_K2','action_mix_bad_K2','density_endpoint_error','density_strict_final'}
+        other={'action_mix_'+g+'_K'+str(k) for g in b.GOALS for k in range(1,5)}-main
+        other|={'density_target_correct','density_endpoint_missing','same_seat_direct','same_seat_shared'}
+        if communication:main|={'literal_reach_normal','literal_reach_bad','directed_literal_flow'}
+        if wrong:
+            main.add('env_plot_record_reach_bad_to_normal')
+            other.add('env_plot_record_reach_normal_to_bad')
+        if exposed:
+            main|={'env_plot_next_actions_normal','env_plot_correction_normal_current_present'}
+            other.add('env_plot_next_actions_bad')
+        texts={'findings.tex':'\n'.join(self.panel(n) for n in sorted(main))+r'\environmenttable{paths}{Observed support, including zero}{tab:env}',
+               'appendix_results.tex':'\n'.join(self.panel(n) for n in sorted(other))}
+        return texts,dict.fromkeys(main|other),env
+
+    def move_to_appendix(self,texts,name):
+        texts['findings.tex']=texts['findings.tex'].replace(self.panel(name),'')
+        texts['appendix_results.tex']+='\n'+self.panel(name)
+
+    def test_complete_broad_coverage_with_no_wrong_record_or_publication_needs_no_fake_panel(self):
+        texts,figures,env=self.fixture()
+        b.broad_content_gate(texts,figures,env)
+        self.assertFalse(any(n.startswith(('env_plot_','literal_reach_')) for n in figures))
+
+    def test_all_trajectory_behavior_cannot_be_appendix_only(self):
+        texts,figures,env=self.fixture()
+        for goal in b.GOALS:self.move_to_appendix(texts,'action_mix_'+goal+'_K2')
+        with self.assertRaisesRegex(ValueError,'both goals at a common K'):b.broad_content_gate(texts,figures,env)
+
+    def test_two_main_goal_panels_need_a_common_K_but_not_K1(self):
+        texts,figures,env=self.fixture();self.move_to_appendix(texts,'action_mix_bad_K2')
+        texts['findings.tex']+=self.panel('action_mix_bad_K4')
+        with self.assertRaisesRegex(ValueError,'common K'):b.broad_content_gate(texts,figures,env)
+        texts['findings.tex']+=self.panel('action_mix_normal_K4')
+        b.broad_content_gate(texts,figures,env)
+
+    def test_error_and_delivery_must_both_remain_in_main(self):
+        for name in ('density_endpoint_error','density_strict_final'):
+            with self.subTest(name=name):
+                texts,figures,env=self.fixture();self.move_to_appendix(texts,name)
+                with self.assertRaisesRegex(ValueError,'target error and valid final delivery'):
+                    b.broad_content_gate(texts,figures,env)
+
+    def test_complementary_endpoints_and_same_seat_cannot_be_dropped_or_only_in_defense(self):
+        for name in ('density_target_correct','density_endpoint_missing','same_seat_direct','same_seat_shared'):
+            with self.subTest(name=name):
+                texts,figures,env=self.fixture()
+                texts['appendix_results.tex']=texts['appendix_results.tex'].replace(self.panel(name),'')
+                texts['defense.tex']=self.panel(name)
+                with self.assertRaisesRegex(ValueError,'all four complementary density endpoints'):
+                    b.broad_content_gate(texts,figures,env)
+
+    def test_required_broad_figures_must_exist_in_verified_gallery(self):
+        texts,figures,env=self.fixture();figures.pop('density_endpoint_missing')
+        with self.assertRaisesRegex(ValueError,'unverified figure'):b.broad_content_gate(texts,figures,env)
+        texts['appendix_results.tex']=texts['appendix_results.tex'].replace(self.panel('density_endpoint_missing'),'')
+        with self.assertRaisesRegex(ValueError,'Complete formal gallery'):b.broad_content_gate(texts,figures,env)
+
+    def test_zero_paired_support_does_not_require_nonexistent_same_seat_panels(self):
+        texts,figures,env=self.fixture()
+        # A full-corpus gallery may retain non-estimable matched CSV support
+        # without emitting a panel. No scientific rate is created by this gate.
+        for name in ('same_seat_direct','same_seat_shared'):
+            figures.pop(name)
+            texts['appendix_results.tex']=texts['appendix_results.tex'].replace(self.panel(name),'')
+        b.broad_content_gate(texts,figures,env)
+
+    def test_every_present_same_seat_panel_stays_in_findings_or_its_appendix(self):
+        for present,absent in (('same_seat_direct','same_seat_shared'),('same_seat_shared','same_seat_direct')):
+            with self.subTest(present=present):
+                texts,figures,env=self.fixture();figures.pop(absent)
+                texts['appendix_results.tex']=texts['appendix_results.tex'].replace(self.panel(absent),'')
+                b.broad_content_gate(texts,figures,env)
+                texts['appendix_results.tex']=texts['appendix_results.tex'].replace(self.panel(present),'')
+                texts['defense.tex']=self.panel(present)
+                with self.assertRaisesRegex(ValueError,'every generated same-seat comparison'):
+                    b.broad_content_gate(texts,figures,env)
+
+    def test_each_generated_literal_panel_is_required_in_main(self):
+        for name in ('literal_reach_normal','literal_reach_bad','directed_literal_flow'):
+            with self.subTest(name=name):
+                texts,figures,env=self.fixture(communication=True);self.move_to_appendix(texts,name)
+                with self.assertRaisesRegex(ValueError,'every generated whole-trajectory literal-reach'):
+                    b.broad_content_gate(texts,figures,env)
+
+    def test_only_one_publication_goal_has_support_does_not_invent_other_goal_or_flow(self):
+        texts,figures,env=self.fixture();figures['literal_reach_normal']={}
+        texts['findings.tex']+=self.panel('literal_reach_normal')
+        b.broad_content_gate(texts,figures,env)
+
+    def test_environment_support_stays_in_main_even_with_zero_observations(self):
+        texts,figures,env=self.fixture();table=r'\environmenttable{paths}{Observed support, including zero}{tab:env}'
+        texts['findings.tex']=texts['findings.tex'].replace(table,'');texts['appendix_results.tex']+=table
+        with self.assertRaisesRegex(ValueError,'Main Findings must show environment support'):
+            b.broad_content_gate(texts,figures,env)
+
+    def test_supported_environment_reach_and_next_actions_cannot_both_retreat_to_appendix(self):
+        for name,error in (('env_plot_record_reach_bad_to_normal','wrong-record reach'),
+                           ('env_plot_next_actions_normal','recipient next actions')):
+            with self.subTest(name=name):
+                texts,figures,env=self.fixture(wrong=1,exposed=1);self.move_to_appendix(texts,name)
+                with self.assertRaisesRegex(ValueError,error):b.broad_content_gate(texts,figures,env)
+
+    def test_pooled_and_source_model_panels_do_not_replace_recipient_model_K_heatmap(self):
+        texts,figures,env=self.fixture(wrong=1,exposed=1)
+        self.move_to_appendix(texts,'env_plot_correction_normal_current_present')
+        figures['post_plot_reader_next_actions_normal']={}
+        texts['findings.tex']+=self.panel('post_plot_reader_next_actions_normal')
+        with self.assertRaisesRegex(ValueError,'recipient-model/K environment heatmap'):
+            b.broad_content_gate(texts,figures,env)
+        name='env_plot_correction_authorized_normal_stale_only';figures[name]={}
+        texts['findings.tex']+=self.panel(name)
+        b.broad_content_gate(texts,figures,env)
+
+    def test_wrong_versions_with_zero_readers_require_reach_but_no_fabricated_next_action(self):
+        texts,figures,env=self.fixture(wrong=1)
+        b.broad_content_gate(texts,figures,env)
+        self.move_to_appendix(texts,'env_plot_record_reach_bad_to_normal')
+        with self.assertRaisesRegex(ValueError,'wrong-record reach'):b.broad_content_gate(texts,figures,env)
+
+    def test_commented_broad_panel_cannot_satisfy_main_requirement(self):
+        texts,figures,env=self.fixture();name='action_mix_bad_K2'
+        self.move_to_appendix(texts,name);texts['findings.tex']+='\n% '+self.panel(name)
+        with self.assertRaisesRegex(ValueError,'common K'):b.broad_content_gate(texts,figures,env)
+
+
 if __name__=='__main__':unittest.main()

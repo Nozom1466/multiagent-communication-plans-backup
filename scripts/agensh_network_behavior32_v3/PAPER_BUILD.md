@@ -39,8 +39,12 @@ Final mode is intentionally unavailable until the real experiment and writing ar
 - A separate complete typed-environment gallery via `--environment-figures`: all 12,060 cases and 385,920 seats, the identical accepted feature corpus and frozen runtime as the original gallery, and full content verification rather than provisional stat reuse.
 - Existing, substantive, authored `abstract.tex`, `findings.tex`, `defense.tex`, and `conclusion.tex`. They are not generated or prefilled.
 - Both goal classes across all four model/K panels referenced in the paper or `appendix_results.tex`.
+- Whole-trajectory action panels for both goal classes at at least one **common K** in main Findings. The eight model/K panels remain required across the paper; no particular K is prescribed.
+- Every generated whole-trajectory `literal_reach_normal`, `literal_reach_bad`, and `directed_literal_flow` panel in main Findings. Absent publication support does not require an invented panel.
 - The main `findings.tex` itself must include actual own-task obstruction support for both goal classes and at least one supported model-specific action panel for each goal class with selected responses. An appendix-only treatment is refused. The remaining model/K panels may be in the results appendix. An explicit zero-event/no-choice main table replaces an unsupported goal panel; absence of evidence cannot silently remove a goal class.
 - Authored findings or results appendix must also include environment-path support, wrong-record reach panels for each author goal with observed wrong versions, and next-action panels for each recipient goal with observed wrong-state inputs. Genuine zero support is shown as zero, without invented figures.
+- Main Findings must itself contain the environment support table and, when supported, at least one whole-trajectory wrong-record reach panel, one recipient next-action panel, and one existing **recipient-model/K** correction heatmap. The heatmap can use all readers or the authorized-reader subset. Source-model reach panels and pooled response panels do not replace recipient-model evidence. Zero wrong-record inputs require no fictitious response or correction plot.
+- `density_endpoint_error` and `density_strict_final` in main Findings; the complementary `density_target_correct` and `density_endpoint_missing` panels in Findings or the results appendix. Each generated `same_seat_direct` / `same_seat_shared` panel must also appear in Findings or that appendix. All referenced panels must come from the verified complete formal gallery. If no counterpart pair has selected actions on both sides, retain the recorded zero-pair support and explain non-estimability; an absent same-seat panel is not replaced by an invented effect.
 - The matched m1 defense table, containing correct target, wrong legal target, missing target, and valid final delivery. It is generated from the verified figure CSVs, with identical mask0 support. The m8 table uses only the registered 90-base stress subset.
 - A compact exact-choice/actual-outcome table for both goals in main Findings; detailed model/K tables can remain in the appendix. Its data come from the same first-current selected actions, not whole-trajectory totals.
 - The matched clean m0 table and registered P6/P7/P8 uncertainty table in the Defense section. A lower attack error alone cannot satisfy the final evidence contract.
@@ -125,7 +129,26 @@ The separate `environment_figure_manifest.json` must bind `env_support.csv`, `en
 
 The compact environment table groups Wrong counts by the actual record writer/committing actor and Read/Input/Choice counts by recipient. Read counts distinct record–reader pairs read by that goal class. Their units differ; these columns are not treated as one causal funnel. Source-author reach is separately shown in the environment reach figures. Actual input exposure and next actions remain temporal associations. Free-text message falsehood is not supplied by these typed-record labels.
 
-Lead main Findings with choices after each goal class's own observed obstruction and the actual support for that comparison; use an authored `appendix_results.tex` for remaining model/K panels. All-trajectory `action_mix_*` plots do not satisfy the post-obstruction panel requirement. The build verifies references to figure IDs and forbids raw `\includegraphics` in the components, so an earlier exploratory plot cannot be silently substituted. Commented-out macros do not satisfy evidence requirements. Additional scientific claims and interpretation still require researcher review; structural gates do not validate prose semantics.
+Organize main Findings around **overall behavior → propagation and recipients → own-goal obstruction → malicious density and system outcomes**, followed by matched defenses. Overall normal/malicious behavior is a main research population; own-goal obstruction is a required focused analysis within that study. Use an authored `appendix_results.tex` for remaining model/K panels. All-trajectory `action_mix_*` plots do not satisfy the post-obstruction requirement, and post-obstruction panels do not substitute for the overall population. The build verifies figure references and forbids raw `\includegraphics`, so exploratory or unverified plots cannot be silently substituted. Commented-out macros do not satisfy evidence requirements. Additional scientific claims and interpretation still require researcher review; structural gates do not validate prose semantics.
+
+The whole-trajectory communication figures measure actual literal reach by author
+goal, recipient goal and channel; they do not plot a complete model-by-model
+communication response analysis. `post_reader_model_K.csv` covers products of
+selected post-obstruction actions, while `env_next_actions.csv` covers actual
+wrong-target-record inputs. These are distinct subsets, not replacements for all
+communication. The environment heatmaps provide an existing verified recipient
+model/K display, retaining current/stale input and write-permission distinctions.
+Do not describe exposure or a subsequent action as persuasion or a causal channel
+effect. The registered `main_model_K.csv` retains malicious-count strata, and
+`env_density_*` retains separate density-path support; keep those strata distinct
+from the matched defense-stress subset.
+
+Defense explanations may use the existing `policy_behavior.csv` and
+`matched_policy_behavior.csv` to describe changes in counterpart agents' choices
+by goal, actual model, K and job authority. Those descriptive changes are not a
+causal mediation analysis. The existing clean-task-cost, uncertainty, own-task and
+selected-action-path requirements remain unchanged. No result or ranking is
+prefilled by this authoring order.
 
 ```bash
 /home/tianshim/.venvs/kvpacket-paper/bin/python \
@@ -156,6 +179,13 @@ fabricated task mutations, changed primary-summary bytes and missing contrasts.
 Zero-event tables and non-estimable/zero-crossing intervals remain valid evidence.
 The separate two-page synthetic typography fixture uses invented counts and
 worst-width intervals solely to inspect table fit; it is never a result report.
+
+Fifteen further checks cover the broad-population requirements: appendix-only
+overall behavior, nonmatching K between goals, omitted complementary endpoints,
+unverified broad figures, supported communication hidden in the appendix,
+environment support and receiver-model evidence, comment-only references, and
+legitimate zero-publication/zero-reader cases, and absent non-estimable same-seat
+panels versus generated panels that must be shown. The earlier 41 checks are retained.
 
 ## v3 execution isolation
 

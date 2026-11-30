@@ -486,6 +486,49 @@ def authoring_evidence_gate(texts):
             'Defense section must display registered P6/P7/P8 uncertainty, including unsupported estimates')
 
 
+def broad_content_gate(texts,figures,environment):
+    """Keep whole-trajectory questions in main Findings, alongside own-task paths.
+
+    Called only after the three full-formal gallery proofs and existing content
+    gates. Figure names refer to their verified artifacts, never new estimates.
+    """
+    main=active_tex(texts.get('findings.tex',''))
+    findings=main+'\n'+active_tex(texts.get('appendix_results.tex',''))
+    main_refs=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',main))
+    refs=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',findings))
+    available=set(figures)
+    require(refs<=available,'Broad findings refer to an unverified figure')
+    require(any({'action_mix_'+goal+'_K'+str(k) for goal in GOALS}<=main_refs for k in range(1,5)),
+            'Main Findings must compare whole-trajectory actions of both goals at a common K')
+    required={'density_'+metric for metric in ('endpoint_error','strict_final','target_correct','endpoint_missing')}
+    require(required<=available,'Complete formal gallery lacks required density evidence')
+    required|={'same_seat_direct','same_seat_shared'} & available
+    require({'density_endpoint_error','density_strict_final'}<=main_refs,
+            'Main Findings must display malicious-count target error and valid final delivery')
+    require(required<=refs,'Findings/appendix must retain all four complementary density endpoints and every generated same-seat comparison')
+    communication={'literal_reach_normal','literal_reach_bad','directed_literal_flow'} & available
+    require(communication<=main_refs,'Main Findings must show every generated whole-trajectory literal-reach and goal-flow panel')
+    require(environment is not None,'Broad Findings require verified environment support')
+    require(re.search(r'\\environmenttable\s*\{paths\}',main),
+            'Main Findings must show environment support, including genuine zero observations')
+    totals={goal:{field:sum(count(environment['aggregate'][goal,k],field) for k in range(1,5))
+                  for field in ('wrong_target_versions_authored','first_wrong_inputs')} for goal in GOALS}
+    writers={goal for goal in GOALS if totals[goal]['wrong_target_versions_authored']}
+    recipients={goal for goal in GOALS if totals[goal]['first_wrong_inputs']}
+    reach={name for name in available if any(re.fullmatch('env_plot_record_reach_'+goal+'_to_(normal|bad)',name)
+                                           for goal in writers)}
+    if writers:
+        require(bool(reach & main_refs),'Main Findings must show supported whole-trajectory wrong-record reach')
+    if recipients:
+        require(bool({'env_plot_next_actions_'+goal for goal in recipients} & main_refs),
+                'Main Findings must show supported whole-trajectory wrong-record recipient next actions')
+        recipient_model={name for name in available if any(re.fullmatch(
+            'env_plot_correction_(?:authorized_)?'+goal+'_(?:current_present|stale_only)',name) for goal in recipients)}
+        require(bool(recipient_model & main_refs),
+                'Main Findings must show an existing recipient-model/K environment heatmap; pooled or source-model panels do not substitute')
+    return main_refs
+
+
 def post_action_counts(support,goal,model,k):
     rows={route:support['source']['first_current',goal,model,k,route] for route in POST_ROUTES}
     denominators={count(r,'selected_anchor_views') for r in rows.values()}
@@ -758,6 +801,7 @@ def main():
         used=final_content_gate(texts,figures,own_support,environment_support)
         post_content_gate(texts,figures,post_support,own_support)
         authoring_evidence_gate(texts)
+        broad_content_gate(texts,figures,environment_support)
         sources[str((args.figures/'figure_manifest.json').resolve())]=sha(args.figures/'figure_manifest.json')
         sources[str((args.environment_figures/'environment_figure_manifest.json').resolve())]=sha(args.environment_figures/'environment_figure_manifest.json')
         sources[str((args.post_obstruction_figures/'post_obstruction_figure_manifest.json').resolve())]=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json')
