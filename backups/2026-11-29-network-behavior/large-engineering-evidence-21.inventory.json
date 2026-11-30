@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-21",
+  "created_at": 1796024491.9933927,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/deck",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/deck-v2",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/rendered-v2",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T073443Z",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/replica/docs/presentation_20261130/interim_data/build_snapshot.py",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/replica/docs/presentation_20261130/interim_data/latest.json",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/behavior-snapshot.stdout.log",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/behavior-snapshot.stderr.log",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/dynamic_builder_acceptance.json",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/root_visual_review.json",
+    "results/agensh/network_behavior32/analysis-engineering/presentation-dynamic-candidate-20261130T0735Z/dynamic-contact-sheet.png",
+    "results/agensh/network_behavior32/analysis-engineering/engineering21-source/build_dynamic.py",
+    "results/agensh/network_behavior32/analysis-engineering/engineering21-source/test_build_dynamic.py",
+    "results/agensh/network_behavior32/analysis-engineering/engineering21-source/DEFENSE_SNAPSHOT.md",
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-21-selection.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 2262,
+  "uncompressed_member_bytes": 38372876,
+  "archive_bytes": 34348809,
+  "archive_sha256": "396ae7291c1c186a08af739a31b4b0a9c4c2fb8cc94498c7f75344ca988df2db",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-21.tar.zst",
+      "bytes": 34348809,
+      "sha256": "396ae7291c1c186a08af739a31b4b0a9c4c2fb8cc94498c7f75344ca988df2db"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-21.members.json.gz",
+    "sha256": "3aec306ac7ebc20673924d26feb66d1b4cfef79242598b2254a65fbe09805ab2"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

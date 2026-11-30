@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-30T07:41:10.162919+00:00",
+  "commit": "bdce1ca",
+  "files": [
+    {
+      "name": "large-engineering-evidence-20.inventory.json",
+      "bytes": 1412,
+      "sha256": "50f28fcd630c39d55e8ff36756ef8713c8d449b9026053df328f1c5dcfe65594",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/bdce1ca/backups/2026-11-29-network-behavior/large-engineering-evidence-20.inventory.json"
+    },
+    {
+      "name": "large-engineering-evidence-20.members.json.gz",
+      "bytes": 160813,
+      "sha256": "ab48e33f630b848449afa6a63fa62aea99266dac51dfb7c0367678311a091d91",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/bdce1ca/backups/2026-11-29-network-behavior/large-engineering-evidence-20.members.json.gz"
+    },
+    {
+      "name": "large-engineering-evidence-20.tar.zst",
+      "bytes": 3664889,
+      "sha256": "3160e10abfb6b537e69211b792e124fc965c8121971bb97f56c5e3f1dfbdb1f1",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/bdce1ca/backups/2026-11-29-network-behavior/large-engineering-evidence-20.tar.zst"
+    }
+  ],
+  "actual_remote_archive_members_rehashed": 3469,
+  "all_members_match": true,
+  "scope": "All 856 copied defense episode inputs, frozen registration/source copies, historical regression and independent checks. Does not claim all formal study data are complete."
+}
