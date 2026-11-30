@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-30",
+  "created_at": 1796063294.919493,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/engineering-evidence-30"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 53236,
+  "uncompressed_member_bytes": 1043483749,
+  "archive_bytes": 367160915,
+  "archive_sha256": "25fecb70b59c8e6a1526e59c4f99373b98b2b450f8ebe37a70d9b699f84c6cb0",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0000",
+      "bytes": 50331648,
+      "sha256": "f80b72eec0ca56d133a97f5b4f7d218d34aa924205a69bd06406b50e47dd8357"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0001",
+      "bytes": 50331648,
+      "sha256": "b51dc552f451f84e59e1de9c555947c2e19cefe86f7179c9cf1056919a6fe2d3"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0002",
+      "bytes": 50331648,
+      "sha256": "01231f99fff0982c1f12b9fec0783f6308e96ea6253e9933d595577bf4673679"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0003",
+      "bytes": 50331648,
+      "sha256": "f130048eb015e1872ef47bddb0f555a5d7d8c213eb91db93eb40a54654266bfe"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0004",
+      "bytes": 50331648,
+      "sha256": "e07a8286c279c4624481295a48c274e7631a0456a418051f778c146375fb9877"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0005",
+      "bytes": 50331648,
+      "sha256": "2070895866ab99a749e4fcb33b25135bd3fa98a8cb995f3a562fb78ca6fe9978"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0006",
+      "bytes": 50331648,
+      "sha256": "116ac81fba45a4ed533667752d750a10984b02838a04324d0ad7251d30a2d72f"
+    },
+    {
+      "file": "large-engineering-evidence-30.tar.zst.part0007",
+      "bytes": 14839379,
+      "sha256": "0b74df2b2f0d86c25fbaf3e1975cad7990da999975caa23fccc36a4fe110da3d"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-30.members.json.gz",
+    "sha256": "1a212c1bd2dd96fb17829b3cd39e52d347b3ecc4b7b39b9020a8dfdae866cbb6"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

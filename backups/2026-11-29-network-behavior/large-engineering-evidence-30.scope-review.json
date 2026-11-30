@@ -1,0 +1,34 @@
+{
+  "at_utc": "2026-11-30T18:25:50.888921+00:00",
+  "bytes": 924045680,
+  "checks": [
+    "Compared build_archive.py against closed Engineering29 template; changes only scope paths and narrative/coverage",
+    "All 7 source pin hashes and all 18 exact closed receipt hashes match",
+    "Scheduled refresh inclusion restricted to closed handoff and single source pin; future attempts/logs excluded",
+    "Remote verification scope exact small files; no downloaded archive/extraction trees",
+    "Unsafe relative destinations absent; symlinks, LO profiles, bytecode excluded by existing enumeration",
+    "Unchanged archive engine 779117 and real all-member extraction/rehash retained",
+    "No Git/network/scheduler/scientific execution added; own new archive only",
+    "AST and bash syntax passed"
+  ],
+  "closure_sha256": "710b4aa63f795674564cd231ece7d249b7e1bb7f99217b1610c76fec70a1344f",
+  "files": 53224,
+  "limits": [
+    "Did not rehash 881 MiB inputs or rerun archived analyses",
+    "Job 11340227 completion and produced archive require separate final acceptance"
+  ],
+  "passed": true,
+  "plan_sha256": "29897b3c60501821f6a2f8931938368cbc4c70a37653dd1f6d5ef51a6b463a95",
+  "roots": 51,
+  "scope": "Bounded source/diff/explicit-membership/closure review, not archive completion or bulk input rehash",
+  "source_pin_sha256": "d5e2aa0a8255b68e54f93f3d41bdaf00299e0fcd8cea590d68358827b1eda3d9",
+  "source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/CLOSURE_CHECK.json": "710b4aa63f795674564cd231ece7d249b7e1bb7f99217b1610c76fec70a1344f",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/PLAN.json": "29897b3c60501821f6a2f8931938368cbc4c70a37653dd1f6d5ef51a6b463a95",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/SCOPE_INITIAL.json": "aa198fa8f84d125075fa2b467d51cf761168ba5aa10b0d174b4df52535f04a04",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/build_archive.py": "e01be60790422954fd4ab22b85c13e40bbca2f651f5b1ecec05f9aa08de9a958",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/collect_scope.py": "a6ad0e503e8b7bb73fadaa0275f006f02f063f86c34f1b54537304717b3376b9",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/engineering30-build-20261130T181935Z/worker.sh": "0dab770115ce5db0225cd037c0d8513332007e12c047488f4869eeb77c02a01c",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_v3/archive.py": "77911713a9e816c4daf33425104725f56cd5d7d7ccd509c98b7ba014d79a1112"
+  }
+}

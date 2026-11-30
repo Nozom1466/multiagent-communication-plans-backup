@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-11-30T18:13:09.787688+00:00",
+  "controller_state_sha256": "edb147c1e52341eb4a04b8583c918534d790a61b11ab413a1828ec69a6eda827",
+  "controller_state_bytes": 1901012,
+  "controller_state_mtime_ns": 1796062365493293396,
+  "last_observation": {
+    "admission_source_fingerprint": "e905187910bad307c386cb9718afef5ecfa7dadd6f570cad813d49665098fd45",
+    "at": 1796062341.6216657,
+    "counts": {
+      "main": {
+        "accepted_markers": 3692,
+        "pending": 8368,
+        "registered": 12060
+      },
+      "pilot": {
+        "accepted_markers": 80,
+        "pending": 0,
+        "registered": 80
+      }
+    },
+    "counts_are_cached_observations": true,
+    "diagnosis_shards": {
+      "main": [],
+      "pilot": []
+    },
+    "execute": true,
+    "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+    "pending_is_normal": true,
+    "phase": "main",
+    "scheduling_validation": {
+      "analysis_cache_stat_reuse": 15088
+    },
+    "status": "pending_or_running",
+    "submission_preview": {
+      "active_shards": 82,
+      "diagnosis_shards": [],
+      "existing_own_committed_gpu": 23,
+      "new_available_gpu": 1,
+      "other_running_user_gpu_estimate": 0,
+      "planned_concurrent_gpu": 0,
+      "unsubmitted_pending_shards": 59
+    }
+  },
+  "scientific_gpu_running": 0,
+  "scheduler_output": "squeue.txt",
+  "scope": "Cached accepted-marker observation plus current scheduler state; not independent full-corpus revalidation."
+}
