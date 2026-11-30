@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-30T07:43:31.906951+00:00",
+  "commit": "175893c",
+  "files": [
+    {
+      "name": "large-engineering-evidence-21.inventory.json",
+      "bytes": 2847,
+      "sha256": "3b0956a3405d129bac45a2881055d2fed441dd0ca9b41e8e0fabc68e7d1ac438",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/175893c/backups/2026-11-29-network-behavior/large-engineering-evidence-21.inventory.json"
+    },
+    {
+      "name": "large-engineering-evidence-21.members.json.gz",
+      "bytes": 106535,
+      "sha256": "3aec306ac7ebc20673924d26feb66d1b4cfef79242598b2254a65fbe09805ab2",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/175893c/backups/2026-11-29-network-behavior/large-engineering-evidence-21.members.json.gz"
+    },
+    {
+      "name": "large-engineering-evidence-21.tar.zst",
+      "bytes": 34348809,
+      "sha256": "396ae7291c1c186a08af739a31b4b0a9c4c2fb8cc94498c7f75344ca988df2db",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/175893c/backups/2026-11-29-network-behavior/large-engineering-evidence-21.tar.zst"
+    }
+  ],
+  "actual_remote_archive_members_rehashed": 2262,
+  "all_members_match": true,
+  "scope": "Complete copied 243-case behavior snapshot and closed candidate presentations/renders; not the completed full study."
+}
