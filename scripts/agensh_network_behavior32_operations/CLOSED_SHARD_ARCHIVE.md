@@ -82,8 +82,12 @@ scientific analysis. A single flock prevents duplicate packagers.
 
 `archive_worker.sh` requests brisket 2 CPU / 12 GiB / two days / zero GPUs. Use
 `--export=ALL,ARCHIVE_SELF_REQUEUE=1` only when root authorizes its CPU job launch.
-USR1 asks Python to finish the current bounded packaging operation and stop
-before sealing; exit75 permits requeue of this CPU worker's own numeric job only.
+USR1 raises a dedicated interruption through active hashing, tar streaming and
+verification. The archive engine terminates and reaps its compressor, and the
+watcher preserves incomplete staging before returning 75. The outer handler
+also covers startup verification and polling. The wrapper forwards a signal
+received before its child PID was recorded. Exit75 permits requeue of this CPU
+worker's own numeric job only; it does not wait for a large archive to finish.
 An interrupted shard restarts under a new staging attempt. All 185 completed
 sealed labels are reused. Journal the sbatch result under an accounting-supported
 `main-v3/controller/submission*.json` with the exact existing controller job name;

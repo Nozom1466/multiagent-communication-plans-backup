@@ -1,7 +1,12 @@
 import importlib.util
 import json
+import os
 from pathlib import Path
+import signal
+import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -72,6 +77,95 @@ class PurgedControllerTests(unittest.TestCase):
             with patch.object(m,'run',side_effect=[queue,accounting]),patch.object(m.subprocess,'run',return_value=reply) as query:
                 with self.assertRaises(m.NotReady):m.scheduler({self.task:r['JobName']})
                 query.assert_not_called()
+
+class InterruptionTests(unittest.TestCase):
+    def test_outer_initialization_and_polling_interrupt_return75(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            for point in ('initialization','verification','polling'):
+                old=m.STOP;m.STOP=False
+                try:
+                    def interrupt(*args,**kwargs):m.on_signal(signal.SIGUSR1,None)
+                    with patch.object(m,'OUTBOX',p/'out'),patch.object(m,'STAGING',p/'stage'),patch.object(m,'SourceGuard') as guard,patch.object(m,'package',side_effect=m.NotReady('not ready')),patch.object(m.time,'sleep') as sleep,patch.object(m.signal,'signal'),patch.object(m.sys,'argv',['watcher','--expected-source-sha256','x','--mode','pilot','--shard','0','--watch']):
+                        if point=='initialization':guard.side_effect=interrupt
+                        elif point=='verification':guard.return_value.verify.side_effect=interrupt
+                        else:sleep.side_effect=interrupt
+                        self.assertEqual(m.main(),75)
+                finally:m.STOP=old
+
+    def test_real_usr1_unwinds_streaming_reaps_zstd_and_preserves_raw(self):
+        # Actual engine and actual zstd; only scheduler/registration use a tiny
+        # synthetic fixture. Slow each tar read after data starts flowing so
+        # the parent can signal during compression, not before it begins.
+        script=r'''
+import hashlib,importlib.util,json,os,sys,time
+from pathlib import Path
+from types import SimpleNamespace
+root=Path(sys.argv[1]);path=Path(sys.argv[2])
+spec=importlib.util.spec_from_file_location('signal_raw_fixture',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+original_module=m.module;engine=original_module(m.ENGINE,'real_engine_fixture')
+m.ROOT=root;m.OUT=root/m.REL;m.OUTBOX=root/'outbox';m.STAGING=root/'staging'
+source=m.OUT/'pilot/episodes/fixture/raw.bin';source.parent.mkdir(parents=True);source.write_bytes(os.urandom(4*1024*1024));(source.parent/'DONE.json').write_text('{}')
+(root/'source-before.sha256').write_text(m.sha(source))
+lock=m.OUT/'pilot/shards/0/lock';lock.parent.mkdir(parents=True);lock.touch()
+for n in ('main_manifest.json','pilot_manifest.json','allocation_plan.json'):(m.OUT/n).write_text('{}')
+guard=SimpleNamespace(verify=lambda:None,pilot=lambda:None,hashes={})
+m.SourceGuard=lambda expected:guard;m.registered=lambda mode,shard:({'id':0},[{'id':'fixture'}])
+m.submissions=lambda *args:({'1_0':'fixture'},[]);m.scheduler=lambda *args:([],{})
+m.collect=lambda *args:([str(source.relative_to(root))],{})
+m.safe_members=lambda *args:None;m.module=lambda *args:engine
+real_popen=engine.subprocess.Popen
+def record_popen(*args,**kwargs):
+    child=real_popen(*args,**kwargs)
+    if args[0][0]=='zstd' and '-8' in args[0]:(root/'compressor.pid').write_text(str(child.pid))
+    return child
+engine.subprocess.Popen=record_popen
+real_copy=engine.tarfile.copyfileobj
+def slow_copy(src,dst,length=None,*args,**kwargs):
+    if length is None:return real_copy(src,dst,length,*args,**kwargs)
+    class Slow:
+        def __init__(self):self.read_bytes=0
+        def read(self,n=-1):
+            b=src.read(n);self.read_bytes+=len(b)
+            if self.read_bytes>=1024*1024 and not (root/'streaming.ready').exists():(root/'streaming.ready').write_text(str(self.read_bytes))
+            time.sleep(.005);return b
+    return real_copy(Slow(),dst,length,*args,**kwargs)
+engine.tarfile.copyfileobj=slow_copy
+package=m.package;m.package=lambda mode,shard,guard:package(mode,shard,guard,m.OUTBOX,m.STAGING)
+sys.argv=['watcher','--expected-source-sha256','fixture','--mode','pilot','--shard','0','--watch']
+raise SystemExit(m.main())
+'''
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t);process=subprocess.Popen([sys.executable,'-c',script,t,str(P)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            try:
+                deadline=time.monotonic()+15
+                while not (p/'streaming.ready').exists() and process.poll() is None and time.monotonic()<deadline:time.sleep(.01)
+                self.assertTrue((p/'streaming.ready').exists(),'Compressor never reached controlled streaming stage')
+                pid=int((p/'compressor.pid').read_text());self.assertTrue(Path('/proc',str(pid)).exists())
+                started=time.monotonic();process.send_signal(signal.SIGUSR1);stdout,stderr=process.communicate(timeout=5);elapsed=time.monotonic()-started
+                self.assertEqual(process.returncode,75,(stdout,stderr));self.assertLess(elapsed,5)
+                self.assertFalse(Path('/proc',str(pid)).exists(),'Compressor survived watcher shutdown')
+                self.assertFalse(list(p.rglob('*.SEALED.json')))
+                failed=list((p/'staging').rglob('FAILED.json'));self.assertEqual(len(failed),1)
+                self.assertEqual(json.loads(failed[0].read_text())['error_type'],'ArchiveInterrupted')
+                raw=p/m.REL/'pilot/episodes/fixture/raw.bin';self.assertEqual(m.sha(raw),(p/'source-before.sha256').read_text())
+                print(json.dumps(dict(real_signal_fixture=True,exit_status=75,signal_to_exit_seconds=elapsed,compressor_pid=pid,compressor_reaped=True,source_bytes=raw.stat().st_size,source_unchanged=True,sealed_files=0,failed_stage_preserved=True)),flush=True)
+            finally:
+                if process.poll() is None:process.kill();process.communicate()
+
+    def test_wrapper_forwards_signal_received_before_pid_assignment(self):
+        worker=P.with_name('archive_worker.sh').read_text()
+        # The test-only command replaces Python, never a scheduler command.
+        # A signal is delivered synchronously after launch but before $! is
+        # assigned. The child waits until the forwarded signal arrives.
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t);child=p/'child.py';child.write_text('import signal,time,sys\nsignal.signal(signal.SIGUSR1,lambda *a:sys.exit(75))\nopen(sys.argv[1],"w").close()\nwhile True:time.sleep(.1)\n')
+            original='/home/tianshim/.venvs/kvpacket-paper/bin/python scripts/agensh_network_behavior32_operations/closed_shard_archive.py "$@" &'
+            self.assertIn(original,worker)
+            replacement=f'{sys.executable} {child} {p/"ready"} &\nwhile [[ ! -f {p/"ready"} ]]; do sleep .01; done\nkill -USR1 "$$"'
+            script=p/'worker.sh';script.write_text(worker.replace(original,replacement))
+            result=subprocess.run(['bash',str(script)],capture_output=True,text=True,timeout=5,env={**os.environ,'ARCHIVE_SELF_REQUEUE':'0'})
+            self.assertEqual(result.returncode,75,result.stderr)
 
 class FullRegistrationTests(unittest.TestCase):
     def test_all_185_actual_shards_equal_frozen_launch_derivation(self):

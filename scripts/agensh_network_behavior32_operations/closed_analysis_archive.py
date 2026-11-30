@@ -19,7 +19,7 @@ import uuid
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RAW_PATH=HERE/'closed_shard_archive.py'
-RAW_SHA='e7eac37559722872876694b389940dc4b247a19857216bf38157370205d0f36a'
+RAW_SHA='210fa4dc3038931076657b974e54e1d6570b2fa2f1def735759c4e69322b6f9d'
 assert hashlib.sha256(RAW_PATH.read_bytes()).hexdigest()==RAW_SHA,'Raw archive dependency differs from reviewed version'
 spec=importlib.util.spec_from_file_location('closed_analysis_raw_dependency',RAW_PATH)
 raw=importlib.util.module_from_spec(spec);sys.modules[spec.name]=raw;spec.loader.exec_module(raw)

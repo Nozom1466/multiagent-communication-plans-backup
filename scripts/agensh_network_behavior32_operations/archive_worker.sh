@@ -20,6 +20,7 @@ archive_stop() {
 trap archive_stop USR1
 /home/tianshim/.venvs/kvpacket-paper/bin/python scripts/agensh_network_behavior32_operations/closed_shard_archive.py "$@" &
 archive_pid=$!
+if [[ "$archive_signal" == 1 ]]; then kill -USR1 "$archive_pid" 2>/dev/null || true; fi
 set +e
 wait "$archive_pid"
 archive_status=$?

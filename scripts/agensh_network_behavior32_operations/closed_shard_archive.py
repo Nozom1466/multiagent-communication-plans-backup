@@ -34,6 +34,10 @@ STOP = False
 class NotReady(Exception):
     pass
 
+class ArchiveInterrupted(BaseException):
+    """Unwind active hashing/streaming so the worker can requeue before expiry."""
+    pass
+
 def check(value, message):
     if not value:
         raise ValueError(message)
@@ -369,9 +373,10 @@ def package(mode,shard,guard,outbox=OUTBOX,staging=STAGING):
 def on_signal(signum,frame):
     global STOP
     STOP=True
+    raise ArchiveInterrupted('Archive allocation ending; preserve incomplete staging')
 
 
-def main():
+def _main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-source-sha256',required=True)
     parser.add_argument('--mode',choices=['pilot','main','all'],default='all')
@@ -411,6 +416,15 @@ def main():
             for _ in range(args.poll_seconds):
                 if STOP:break
                 time.sleep(1)
+        return 75
+
+def main():
+    # Also covers initialization, SourceGuard/pilot verification and polling.
+    # package() preserves an interrupted stage; the engine's finally blocks
+    # terminate and reap any active compressor/decompressor before we return.
+    try:
+        return _main()
+    except ArchiveInterrupted:
         return 75
 
 if __name__=='__main__':sys.exit(main())
