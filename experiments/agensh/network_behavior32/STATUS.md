@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest verified check: 2026-11-29 21:09:02 UTC. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller check: 2026-11-30 02:35:40 UTC. This file is an operational summary, outside the frozen experiment and analyses.
 
 The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
@@ -9,14 +9,16 @@ The study asks **how normal and malicious agents' communication and record chang
 | Item | Verified status |
 |---|---|
 | Calibration | 80 of 80 accepted and independently certified; all four models passed the interface gate |
-| Formal experiments | 0 of 12,060 accepted; first 84 of 180 shards submitted and waiting for GPUs |
+| Formal experiments | 963 of 12,060 accepted (8.0%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
 | Malicious agents | 0, 1, 2, 4 or 8 per case |
-| Behavior analysis | Both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
+| Behavior analysis | 942 formal cases extracted; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
-The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. The controller entered the formal phase and submitted seven arrays covering 84 shards. A further array submission reached the cluster's per-user queue limit; successful submissions remain queued, and later capacity changes allow the controller to add the remaining 96 shards. There are no scientific diagnosis shards. After verifying all sixteen mixed cases and the full pilot certificate, only the mixed group's redundant pending retry was canceled; its interrupted attempts remain preserved.
+The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. Formal data currently cover seven of the fifteen registered model compositions. Completed cases include all five malicious counts, but the factorial comparison is incomplete. An accepted case means that its execution record passed the integrity checks; its task outcome may still be unsuccessful.
+
+Ten shards failed before any episode began on `babel-v9-28`, where the administrator subsequently recorded a GPU-count fault and drained the node. All 667 affected cases had no attempt directories. Their complete startup evidence was copied and checked, then only the ten explained diagnostic holds were released under submission and shard locks. The unchanged controller now reports zero diagnosis shards. These cases are eligible for normal submission when capacity permits; releasing a hold does not itself allocate a GPU. Eight recovery tests and an independent evidence review passed. No accepted cases, model settings or scientific sources changed.
 
 All conditions use runtime **v3**, frozen as `9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d`. It removes an unintended client timeout at about 300 seconds while preserving the registered 900-second episode budget. Case payloads, model assignments, prompts, tools and allocations are unchanged. The 159 accepted v2 formal cases and all interrupted attempts remain backed up separately; versions will not be pooled.
 
@@ -30,7 +32,7 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 
 ## Reproduction and history
 
-- Capacity helper `11327122` is running on one CPU with no GPU, waiting for the full pilot certificate. It can then raise only authenticated existing main-array concurrency when submission limits would leave capacity idle. Its source SHA is `0f4f08852f8b5a5fbdbc5bdc861a7b773405babd4be0cfb308f3c9694a587416`. Twenty tests and live read-only scheduler checks passed. The auxiliary parser correction did not restart any model experiment or change frozen sources.
+- Capacity helper `11327122` is running on one CPU with no GPU. It can raise only authenticated existing main-array concurrency when submission limits would leave capacity idle. Its source SHA is `0f4f08852f8b5a5fbdbc5bdc861a7b773405babd4be0cfb308f3c9694a587416`. Twenty tests and live read-only scheduler checks passed. Resource limits and preemption still govern actual allocations.
 - Controller `11326329`; calibration arrays `11326331`–`11326335`; core analysis `11326340`; environment analysis `11326341`; post-obstruction analysis `11326342`. The last two depend on completed core analysis.
 - Execution and evidence: `results/agensh/network_behavior32/main-v3` → `/data/group_data/cx_group/tianshim/network_behavior32_main_v3`. Read the current controller/analysis records before quoting a newer count.
 - The [full earlier execution history](STATUS_HISTORY_20261129_1904.md) is preserved unchanged, including source fingerprints, validation, version transitions, resource estimates and backup proofs. Its older job states and counts are historical.
@@ -38,11 +40,13 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 
 ## Background delivery
 
-Raw archive worker `11327542` and isolated GitHub publisher `11327596` are running independently. All four closed homogeneous pilot bundles passed real uploads and exact-commit downloads. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. It does not change experiment sources or the working repository.
+Raw archive worker `11331906` and isolated GitHub publisher `11327596` are running independently. All five pilot bundles passed real uploads and exact-commit downloads. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. It does not change experiment sources or the working repository.
 
-Final-analysis archive job `11327664` depends on successful completion of core/environment/post analyses; publisher `11327665` depends on that archive. Their batch scripts and dependencies were checked. They will preserve all three complete output/cache trees and actual remote hashes. This is prospective automation, not completed analysis. Paper interpretation, writing, compilation and visual review remain required after the data finish.
+Final-analysis archive job `11331907` depends on successful completion of core/environment/post analyses; publisher `11331908` depends on that archive. Their batch scripts and dependencies were checked. They will preserve all three complete output/cache trees and actual remote hashes. This is prospective automation, not completed analysis. Paper interpretation, writing, compilation and visual review remain required after the data finish.
 
 The first auxiliary raw archive worker `11327476` exited after sealing the four pilot groups because it incorrectly expected a formal-case shard field. Its source and failure log are preserved. The corrected helper was checked against all 185 frozen allocations and 12,140 exact launch payloads, and the replacement worker completed its first full scan. No model run or frozen scientific source changed.
+
+The next archive worker did not recognize Slurm's exact `Job <task> not found` response after old controller records expired. Four completed formal shards (271 cases) were therefore awaiting archival. The response parser now recognizes that exact form only after queue absence and terminal accounting checks. Wrong IDs, extra output and unrelated scheduler errors still defer archival. All 34 archive tests and the four real task-closure checks passed. Only the affected auxiliary workers were replaced; the original publisher and all model jobs were left running. First formal publication is still being checked, so this status does not claim that all live formal results are already on GitHub.
 
 ## Measured planning estimate
 

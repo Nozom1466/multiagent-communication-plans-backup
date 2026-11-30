@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-09",
+  "created_at": 1796006245.7161086,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/archive-before-purged-record-fix-20261130T022435Z",
+    "results/agensh/network_behavior32/analysis-engineering/prelaunch-bad-node-20261130T023000Z",
+    "results/agensh/network_behavior32/analysis-engineering/prelaunch-bad-node-20261130T023000Z-v2",
+    "results/agensh/network_behavior32/analysis-engineering/prelaunch-bad-node-20261130T023000Z-v2-resolution",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/candidate-validation.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/launch-plan.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/relaunch-execution.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/relaunch-identity-receipt.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/stop-execution.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/stop-plan.json",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/terminal-before-edits.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-purged-record-fix-independent-20261130T0233Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-prelaunch-recovery-independent-20261130T0237Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/recovery-postcheck-20261130T023641Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-20261130T023123Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-archive-20261130T023334Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-publication-20261130T023334Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-raw-archive-20261130T023334Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/archive/worker-v2-20261129T203343Z/slurm-11327542.log"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 175,
+  "uncompressed_member_bytes": 121187136,
+  "archive_bytes": 1031217,
+  "archive_sha256": "44af705a735e4f1564ba6bfb534703ab468772ec2a0e60b8768945d1dbf65649",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-09.tar.zst",
+      "bytes": 1031217,
+      "sha256": "44af705a735e4f1564ba6bfb534703ab468772ec2a0e60b8768945d1dbf65649"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-09.members.json.gz",
+    "sha256": "8b2c6b208457a7aa8e9318da4fe543e78cbfd65753eb4257959e520400b44a7e"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
