@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-16",
+  "created_at": 1796015487.6847012,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/citations-provenance-20261130T0500Z",
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-references-20261130T0500Z"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 48,
+  "uncompressed_member_bytes": 943403,
+  "archive_bytes": 668029,
+  "archive_sha256": "da0df5dc7cecc842bf85c4521dade308e1f1afa93dad6343ce4fd839024da54c",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-16.tar.zst",
+      "bytes": 668029,
+      "sha256": "da0df5dc7cecc842bf85c4521dade308e1f1afa93dad6343ce4fd839024da54c"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-16.members.json.gz",
+    "sha256": "90e58c499192d8d9326bdc53c77113f5372534c67b3c133aedbf5be2ae071ea0"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

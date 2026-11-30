@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 04:48:51 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 04:49 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 05:08:59 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 05:09 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
 
 The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
@@ -9,11 +9,11 @@ The study asks **how normal and malicious agents' communication and record chang
 | Item | Verified status |
 |---|---|
 | Calibration | 80 of 80 accepted and independently certified; all four models passed the interface gate |
-| Formal experiments | 1,591 of 12,060 accepted (13.2%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
+| Formal experiments | 1,675 of 12,060 accepted (13.9%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
 | Malicious agents | 0, 1, 2, 4 or 8 per case |
-| Behavior analysis | 1,577 formal cases extracted in the latest partial pass; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions; final full verification remains pending |
+| Behavior analysis | 1,663 formal cases extracted in the latest partial pass; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions; final full verification remains pending |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
 The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. Formal data currently cover seven of the fifteen registered model compositions. Completed cases include all five malicious counts, but the factorial comparison is incomplete. An accepted case means that its execution record passed the integrity checks; its task outcome may still be unsuccessful.
@@ -55,6 +55,10 @@ A later durability check found that large packaging operations could outlast the
 ## Writing preparation
 
 The main report now requires both whole-trajectory behavior and the focused own-obstruction chain. Main Findings must show the two goal classes at a common K, actual communication reach, supported environment/recipient behavior, and malicious-count error and delivery results. Existing model/K, same-seat, clean-defense-cost and uncertainty requirements remain. All 69 current paper-builder tests passed. The revised introduction and methods explicitly describe the authored dataset, model seat distribution, observed-obstruction coverage, four record-update policies and reused controls. An independent review checked these against the frozen registration without reading formal outcomes. The five-page ACL two-column layout passed inspection of every page. The initial three-pass build needed another reference pass; the corrected builder settled on pass four while retaining all overflow, reference and scientific-data checks. The initial build and its source are preserved. This methods-only artifact contains no findings and is not the finished report.
+
+The [current dataset provenance](dataset/README.md) now explicitly binds the v3 manifest and freeze. The old generator had still selected v2; its source and output records are retained. The revised metadata-only audit checks the manifest, every fixture against both case and freeze hashes, the ten upstream source files, 32-seat assignments and the common runtime. All 23 tests and the actual v3 audit passed. Independent checks confirmed that the world table is byte-identical to the old table and all 12,060 registered case payloads match; execution versions remain separate. The first publication attempt exposed an unsupported filesystem rename operation, preserved with its source; exclusive publication now writes the provenance completion record last when that operation is unavailable.
+
+Primary-source checks confirmed the three main paper citations and all four pinned model-card README hashes. The bibliography now links each model card at its exact revision and gives the data-repository snapshot its 2026 year. The new five-page methods layout was visually reviewed throughout, and the actual PDF hyperlink targets were checked. These checks validate sources and presentation, not formal findings.
 
 A review found that latency and inference use were recorded but absent from final policy summaries. The separate [cost-reporting supplement](../../../scripts/agensh_network_behavior32_reporting/README.md) now retains all episodes, distinguishes program/business elapsed time from delivery-conditioned latency, and displays incomplete token accounting rather than treating unreturned usage as zero cost. Its 32 reporting tests and independent synthetic numerical/interface checks passed. Three watermarked synthetic chart layouts were inspected at actual ACL column width; no formal cost outcomes have been analyzed.
 
