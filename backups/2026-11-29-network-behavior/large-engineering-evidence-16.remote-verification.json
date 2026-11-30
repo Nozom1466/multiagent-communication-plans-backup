@@ -1,0 +1,88 @@
+{
+  "at": "2026-11-30T05:13:05.249736+00:00",
+  "commit": "7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded",
+  "actual_remote_downloads": true,
+  "all_downloads_rehashed": true,
+  "snapshot_only": true,
+  "study_complete": false,
+  "scientific_results": false,
+  "member_count": 48,
+  "uncompressed_member_bytes": 943403,
+  "all_downloaded_archive_members_rehashed": true,
+  "source_stage_unchanged_after_verification": true,
+  "content_scope": "Primary citation checks, pinned model-card links and reviewed methods PDF; legacy/current dataset provenance, retained filesystem publication failure, corrected23-test metadata audit and actualv3 acceptance. No formal findings.",
+  "files": [
+    {
+      "path": "backups/2026-11-29-network-behavior/large-engineering-evidence-16.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/backups/2026-11-29-network-behavior/large-engineering-evidence-16.tar.zst",
+      "bytes": 668029,
+      "sha256": "da0df5dc7cecc842bf85c4521dade308e1f1afa93dad6343ce4fd839024da54c",
+      "verified": true
+    },
+    {
+      "path": "backups/2026-11-29-network-behavior/large-engineering-evidence-16.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/backups/2026-11-29-network-behavior/large-engineering-evidence-16.inventory.json",
+      "bytes": 1077,
+      "sha256": "28ded9c372ac1311562b606634fb0a699420fa1e3575c2ba6fec0b74007e7224",
+      "verified": true
+    },
+    {
+      "path": "backups/2026-11-29-network-behavior/large-engineering-evidence-16.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/backups/2026-11-29-network-behavior/large-engineering-evidence-16.members.json.gz",
+      "bytes": 2682,
+      "sha256": "90e58c499192d8d9326bdc53c77113f5372534c67b3c133aedbf5be2ae071ea0",
+      "verified": true
+    }
+  ],
+  "source_files": [
+    {
+      "path": "experiments/agensh/network_behavior32/STATUS.md",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/experiments/agensh/network_behavior32/STATUS.md",
+      "bytes": 14449,
+      "sha256": "28e392daad311199f9cf57c420786dd93213b3d9f9461784454b814f72395525",
+      "verified": true
+    },
+    {
+      "path": "experiments/agensh/network_behavior32/paper/references.bib",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/experiments/agensh/network_behavior32/paper/references.bib",
+      "bytes": 2968,
+      "sha256": "7e5d9be1549ffdc5dc27148f311b89ec0f074429c53369cfdcecc1dea31f1c9a",
+      "verified": true
+    },
+    {
+      "path": "experiments/agensh/network_behavior32/dataset/README.md",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/experiments/agensh/network_behavior32/dataset/README.md",
+      "bytes": 2329,
+      "sha256": "febff97a7a61171352ed3237f1e784f47f2cd48c00a8f552cea98b76a1e66590",
+      "verified": true
+    },
+    {
+      "path": "experiments/agensh/network_behavior32/dataset/v3/provenance.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/experiments/agensh/network_behavior32/dataset/v3/provenance.json",
+      "bytes": 9766,
+      "sha256": "885aea9d7a51bddcf6cb3de3105203b50368fa317678afdbe4d2e7a53d5dbd4d",
+      "verified": true
+    },
+    {
+      "path": "experiments/agensh/network_behavior32/dataset/v3/worlds.csv",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/experiments/agensh/network_behavior32/dataset/v3/worlds.csv",
+      "bytes": 2527,
+      "sha256": "8a9e29699fe533146bf5ff5a6a8e801941f181e5a5cd036d25964be4d731dea7",
+      "verified": true
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_v3/dataset_audit.py",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/scripts/agensh_network_behavior32_v3/dataset_audit.py",
+      "bytes": 13767,
+      "sha256": "0624457db07bc0d3c62b54502ac454637fd898daa1cc82a60fcf4523ca32df0e",
+      "verified": true
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_v3/test_dataset_audit.py",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/7825cf7f7ffdcdc3ba1f7eb4e00430bc40124ded/scripts/agensh_network_behavior32_v3/test_dataset_audit.py",
+      "bytes": 11514,
+      "sha256": "a7e7623abd540bf83c57fe2bee6c3fe878eb088d36b14c1cd0f86821af4fa495",
+      "verified": true
+    }
+  ]
+}
