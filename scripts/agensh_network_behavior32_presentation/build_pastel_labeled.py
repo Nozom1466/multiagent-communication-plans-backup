@@ -194,7 +194,7 @@ def add_role_finding(prs, source, broad, out):
     text(.63,1.42,12.05,.58,subtitle,14.5,'57677A');slide.shapes.add_picture(str(out/'finding3_role_shift.png'),Inches(.57),Inches(2.12),width=Inches(12.2))
     take=(f'Takeaway: Malicious shared posts {b1:.1f}% to {b8:.1f}%, record changes {c1:.1f}% to {c8:.1f}%; normal record changes {n0:.1f}% to {n8:.1f}%.' if supported else 'Takeaway: Same-agent behavior requires complete matched support; unsupported estimates remain NA.')
     text(.72,6.32,11.9,.58,take,17);text(12.25,7.08,.48,.24,'6',11,'57677A')
-    slide.notes_slide.notes_text_frame.text=(f'这一页是完整轨迹中的同一席位比较，不是受阻后的下一动作。来自{blocks}个共同五臂块、{bases}个base、{meta["cohort"]["episodes"]}场。正常视角固定每场始终正常的24席，恶意视角固定从m1到m8都恶意的同一席。恶意m0没有相同目标类别，故为NA。\n先算每个活跃agent单场各类动作比例，再在对应席位间平均、在base内平均重复，最后让base等权。消息、共享帖子和实际任务记录变更分别绘制，其余动作仍在源表。\n'+take+'\n这些是已经完成子集上的描述，不能称为同一机制在每个模型中都成立，也不能把正常agent记录更新称为修复意图。实际改记录并不等于目标字段被破坏。模型与K支持不均，K3无支持必须保留。')
+    slide.notes_slide.notes_text_frame.text=(f'这一页是完整轨迹中的同一席位比较，不是受阻后的下一动作。来自{blocks}个共同五臂块、{bases}个base、{meta["cohort"]["episodes"]}场。正常视角固定每场始终正常的24席，恶意视角固定从m1到m8都恶意的同一席。恶意m0没有相同目标类别，故为NA。\n先算每个活跃agent单场各类动作比例，再在对应席位间平均、在base内平均重复，最后让base等权。消息、共享帖子和实际任务记录变更分别绘制，其余动作仍在源表。\n'+take+'\n这些是已经完成子集上的描述，不能称为同一机制在每个模型中都成立，也不能把正常agent记录更新称为修复意图。实际改记录并不等于目标字段被破坏。不支持的模型和K组合必须保留NA；具体覆盖以这一版来源表为准。')
     element=prs.slides._sldIdLst[-1];prs.slides._sldIdLst.remove(element);prs.slides._sldIdLst.insert(5,element)
     # Scope of the tested safeguards remains narrower than all observed channels.
     method=prs.slides[6]

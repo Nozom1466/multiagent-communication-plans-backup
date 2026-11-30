@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "analysis": "presentation_post_obstruction_extension",
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_pastel_obstruction.py": "441aeb124d04c1790eb9f6bb64f3b34b6e58dbfbf824264d6748e6b470a1dbec",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_pastel_labeled.py": "f8ae9c6570c1bbd1e9f77dd77f840e6f1230f26839ed0582b50a94f8728df8cc"
+  },
+  "input_deck": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck",
+  "base_nine_evidence": {
+    "path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck",
+    "sha256": {
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/build_manifest.json": "e11d8158f8fd4fbc49898d668e55ec313aa7e7bcc2857c3dad55b847344638d8",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/palette_manifest.json": "9eaa831cac3349b63e2b8314c3d540047bc2f21591f60964d3e77daf6bdf17f7",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/labels_manifest.json": "fdac8c58f0c74074932263bd99dc84363d5d9417a232625eb6bcdfb7b0962b98",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/agent_network_brief.pptx": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
+      "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/speaker_notes_zh.md": "cba9a814de8d8bcfa8f1315880023364657958b6b2cf4e6716758330213eefd3"
+    }
+  },
+  "density_obstruction_evidence": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/manifest.json",
+    "sha256": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+    "whole_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "cohort": {
+      "five_arm_blocks": 186,
+      "bases": 126,
+      "episodes": 930,
+      "all_agent_seats": 29760,
+      "two_selection_seats": 59520
+    },
+    "source_sha256": {
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/manifest.json": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_role_density.csv": "0ad96b5496d79ed0f75eaa5d1fd177435e418eea4aee0ff029e6bd22f7ae2f7c",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_model_K_density.csv": "dc236518646994a523da3a6b59da53e53d15184f6c9f5c31697b3affc5c6f34b",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_K_density.csv": "4bc3a24a5fb3b9c94375b5dbcfecb8162c8e75e515ae149062f88e652272d50b",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_composition_density.csv": "f41564c064d3a612fbd26ef9f9d33827bcbf34d3bb3eef1c9beb326ad1825a55"
+    },
+    "selection": "first_current",
+    "view": "stable_role",
+    "actual_models": [
+      "qwen",
+      "phi",
+      "granite",
+      "smol"
+    ],
+    "observed_K": [
+      1,
+      2,
+      4
+    ],
+    "unit": "one selected next action after first current own-goal obstruction per eligible actor-episode",
+    "estimator": "role means within episode, available repeats within base, equally weighted supported bases"
+  },
+  "structure": {
+    "base_slides": 9,
+    "output_slides": 9,
+    "inserted_index": 6,
+    "main_findings": 3,
+    "removed_base_indices": [
+      6,
+      7,
+      8
+    ],
+    "inserted_pages": [
+      "Finding 3 (continued)",
+      "Future defense 1",
+      "Future defense 2"
+    ],
+    "new_safeguards_implemented": false,
+    "new_safeguards_evaluated": false,
+    "proposals_not_implemented_or_evaluated": true,
+    "historical_defense_results_shown": false,
+    "section_order": [
+      "Cover",
+      "Topic",
+      "Dataset & setting",
+      "Finding 1",
+      "Finding 2",
+      "Finding 3",
+      "Finding 3 (continued)",
+      "Future defense 1",
+      "Future defense 2"
+    ]
+  },
+  "cover_scope_rewritten": true,
+  "unchanged_base_note_indices": [],
+  "build_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-post-obstruction-20261130T1715Z/deck-notes/build_manifest.json",
+    "sha256": "39fd7bdf6b1cb3f6e00820e4ae52843145aa014ea60142e8683f78caa09c70c4"
+  },
+  "output_sha256": {
+    "agent_network_brief.pptx": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "speaker_notes_zh.md": "a8d17930222995d468bc6663490596eb24e7ba4331d9ba96fe8e6de6fd9dfd0f",
+    "finding3_post_obstruction.png": "89532cb43597baf908a99091cc747d5df546219bab1f9bc9b5f2e120f0501230",
+    "finding3_post_obstruction.pdf": "2dd93c444c088556adc5d12b4ad6ed3873c7dd1e40710940c51c9fac4b225f5e",
+    "finding3_post_obstruction_values.csv": "37f8f709fd3679f3ec132803a3a5e0c04605bc61aefd82cd28c7bca6a33a5f72",
+    "agent_network_brief.pdf": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+    "slide_overview.png": "8f5f8d0121a47905c6f3a0975e743b99f2f864bb3f692a7aafcb9dd7396ea8e3",
+    "current_chinese_speaking_script.md": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69"
+  },
+  "current_speaking_script": {
+    "at_utc": "2026-11-30T17:20:14.814931+00:00",
+    "source_markdown": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+    "input_pptx_sha256": "ff4d6d3b7c421e8c3c87591c9a8acc1672577bc695b8159a1fd0fd3bd91af4b7",
+    "output_pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "embedded_notes": 9,
+    "changed_note_pages": [
+      7
+    ],
+    "change": "Correct horizontal chart axis description and clarify m1-to-m8 conditional sample comparison.",
+    "only_notes_modified": true,
+    "visible_slide_xml_unchanged": true,
+    "existing_actual_pdf_retained": true,
+    "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+    "prior_receipt_sha256": "81df3f4492678fe9995f7926bd11bd45206c254e1060ed864d873d519f369fda"
+  },
+  "base_note_preservation_scope": "Builder output before this explicit user-approved manuscript override"
+}

@@ -1,25 +1,17 @@
 {
-  "created_utc": "2026-11-30T16:42:38.654808+00:00",
-  "passed": true,
-  "notes_override": {
-    "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
-    "source_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
-    "copied_source": "current_chinese_speaking_script.md",
-    "normalization": "First nine 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
-    "sections": 9,
-    "normalized_notes_sha256": "cba9a814de8d8bcfa8f1315880023364657958b6b2cf4e6716758330213eefd3",
-    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/inject_current_notes_nine.py",
-    "postprocessor_sha256": "f6be712924ce0eaa912d4064eed5b2bba0a7dac8f977115fe05d10688cfcf41d",
-    "visible_slide_text_unchanged": true,
-    "all_embedded_notes_equal_normalized_markdown": true,
-    "explicit_current_artifact_only": true,
-    "future_default_dynamic_notes_unchanged": true
-  },
-  "original_pptx_sha256": "2ac7b68d0bf2cd78b0770000d2e9214f0dd1bdf612000296e34bdce5ad41c988",
-  "final_pptx_sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
-  "data_csv_sha256": {
-    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
-    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
-    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5"
-  }
+  "at_utc": "2026-11-30T17:20:14.814931+00:00",
+  "source_markdown": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+  "source_markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+  "input_pptx_sha256": "ff4d6d3b7c421e8c3c87591c9a8acc1672577bc695b8159a1fd0fd3bd91af4b7",
+  "output_pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+  "embedded_notes": 9,
+  "changed_note_pages": [
+    7
+  ],
+  "change": "Correct horizontal chart axis description and clarify m1-to-m8 conditional sample comparison.",
+  "only_notes_modified": true,
+  "visible_slide_xml_unchanged": true,
+  "existing_actual_pdf_retained": true,
+  "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+  "prior_receipt_sha256": "81df3f4492678fe9995f7926bd11bd45206c254e1060ed864d873d519f369fda"
 }
