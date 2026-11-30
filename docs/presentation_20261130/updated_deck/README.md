@@ -5,6 +5,7 @@
 - [View PDF](agent_network_brief.pdf)
 - [Download PowerPoint](agent_network_brief.pptx?raw=1)
 - [Speaker notes](speaker_notes_zh.md)
+- [中文完整讲稿（可直接讲，约12–15分钟）](../chinese_speaking_script.md) · [PDF](../chinese_speaking_script.pdf) · [Word](../chinese_speaking_script.docx?raw=1)
 - [All slides](slide_overview.png)
 
 The sequence is research question, dataset and setting, four findings, safeguards, measured effects, and conclusion. Each Finding explains its chart and states its takeaway.
