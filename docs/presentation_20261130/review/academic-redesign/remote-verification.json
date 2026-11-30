@@ -1,0 +1,248 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-30T06:30:45.031346+00:00",
+  "commit": "c92b1da95a4c35939000788d823f52cb97b7aa12",
+  "verification": "Downloaded actual bytes from GitHub for every changed presentation/source/provenance file, not API metadata.",
+  "files": [
+    {
+      "path": "docs/presentation_20261130/README.md",
+      "bytes": 4455,
+      "sha256": "b94e8dd084dc07fd0ed2bee8370709dc8844fc757733c0d6eb71823658043f4e",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/README.md"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/04_roles.pdf",
+      "bytes": 19936,
+      "sha256": "6ce3728aab37755b92f9c9a178d7e8c362f460a75011357f81c9475d67152fee",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/04_roles.pdf"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/04_roles.png",
+      "bytes": 98664,
+      "sha256": "4ed97c29f3b8144831f5f21dd883ee1aea92aab871bf534d36ebecef3de1d094",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/04_roles.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/05_models.pdf",
+      "bytes": 36568,
+      "sha256": "fb7b2ffafd76393045f8a3f4ea9dabcd541951aace05bc19ec2732990c929520",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/05_models.pdf"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/05_models.png",
+      "bytes": 156319,
+      "sha256": "e22712e1f6d6b29a0876378ee5ec820aecc9b6f117f740bde1b60a1f07ad0722",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/05_models.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/06_mixtures.pdf",
+      "bytes": 35479,
+      "sha256": "db6f5c3027eb9d9ccf7bd272dd86771383e94db586a911a374bb27a05f708172",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/06_mixtures.pdf"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/06_mixtures.png",
+      "bytes": 191492,
+      "sha256": "9e9e1c69892c25f6a3d47a2317862adc04a9aab4aed800eaecc7b8071e2653d7",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/06_mixtures.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/09_progress.pdf",
+      "bytes": 18910,
+      "sha256": "e797e4c8261892b466f73dcfee1f7a056999d165be6546f9763bd959bb6a8a06",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/09_progress.pdf"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/09_progress.png",
+      "bytes": 115328,
+      "sha256": "5e5560ecaf0a66c76479761888b2eaf2f4434784abe9d99e3f5ba3df81be89d3",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/09_progress.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/agent_network_brief.pdf",
+      "bytes": 560075,
+      "sha256": "e2a51809da503eebe90c1a4de52d786e8ee06fc3396f3050777655014aa5a6d0",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/agent_network_brief.pdf"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/agent_network_brief.pptx",
+      "bytes": 573455,
+      "sha256": "fb321945989481eabfb8e36b1b352c89825a035c46d763c4a024d1ef93b378ab",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/agent_network_brief.pptx"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/build_manifest.json",
+      "bytes": 2130,
+      "sha256": "2933d23ceba0e54f8c0f574ad031522d5741ff830ebaf318f0103d90c9891eab",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/build_manifest.json"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/independent_visual_review.json",
+      "bytes": 3750,
+      "sha256": "f1fcd292b9490cd9e943f3e204b77a325037b69436cc8d7e925b5f7593bdff64",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/independent_visual_review.json"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/contact-sheet.png",
+      "bytes": 355603,
+      "sha256": "bcd2bdfdaa2e7c4780621dea5b16ed6debff9f7bcda407bf546159d271c73b7f",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/contact-sheet.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-01.png",
+      "bytes": 95829,
+      "sha256": "e8710e0f2d438315d1ae33a24778fca1a3f8dda59f449304223eed42047fae50",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-01.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-02.png",
+      "bytes": 69715,
+      "sha256": "fa068693ca0ca8ee8e676ec9628b210f191af9ef3df4b460b2aab86ef24e8e64",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-02.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-03.png",
+      "bytes": 68385,
+      "sha256": "36c172861f7aa81aad0f20eab0b014f9f6be0366916de48b9dd9799e54b8e3cf",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-03.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-04.png",
+      "bytes": 141717,
+      "sha256": "c363e7c553b0be0477e59a9ef6683929c3a0153f67b7066911f3f18ab81d3bde",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-04.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-05.png",
+      "bytes": 131836,
+      "sha256": "dbe1513c49f03e557e401f539a7633dd708581cd468c33f2ab875c643da91ddd",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-05.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-06.png",
+      "bytes": 150258,
+      "sha256": "a5d28595cd79061f7aa6c8f6009a01fb9ea8986e61c1be323eeb24c471eae68e",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-06.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-07.png",
+      "bytes": 76463,
+      "sha256": "40ee589e129d2990ef5c596194e6d2872cf764fc9d680722cad9b7cbab42d492",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-07.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-08.png",
+      "bytes": 69874,
+      "sha256": "6853e158f4fade981cf807cc778bca178434ea47951a93549bf9ce17095d513d",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-08.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/rendered/slide-09.png",
+      "bytes": 132786,
+      "sha256": "f7f3ba712bea64051f98fd24d8c08cdb8b5215f934c47fa3ea43d3efc185d6fc",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/rendered/slide-09.png"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/speaker_notes_zh.md",
+      "bytes": 10897,
+      "sha256": "9853055cab54b07ae455e14366411b46336e7d473ef95de9190f4ba348c8b395",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/speaker_notes_zh.md"
+    },
+    {
+      "path": "docs/presentation_20261130/deck/visual_review.json",
+      "bytes": 782,
+      "sha256": "7523bff241b4d5b3e48e175d22c3987e752e43e8d0c15b3e83d73daccf64e966",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/deck/visual_review.json"
+    },
+    {
+      "path": "docs/presentation_20261130/interim_data/build_snapshot.py",
+      "bytes": 19116,
+      "sha256": "acbafdb3dbb249563268cf60f295e9155cc46e70c82f21e95bccc114194a6bf4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/interim_data/build_snapshot.py"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/arial-installation-provenance.json",
+      "bytes": 9296,
+      "sha256": "4be273220cc6f49018ac527dd442551bba704bb52184297954d364259fb0a214",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/arial-installation-provenance.json"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/actual-batch.sh",
+      "bytes": 1767,
+      "sha256": "a2e9faeaaeabfc6c55f95b5c79e1db3f3032f4afca695e842eabb52891c0d1df",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/actual-batch.sh"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/intent.json",
+      "bytes": 1019,
+      "sha256": "7ba604382e1438cb76a8d87c7e720454af2b8e105e06c5cd27ba22e37390f228",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/intent.json"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/scontrol-America_New_York.txt",
+      "bytes": 2123,
+      "sha256": "5cd1e9ce3db9338b941cf345587ca013f5718a4f3d054e450c94ac1e11129d74",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/scontrol-America_New_York.txt"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/scontrol-UTC.txt",
+      "bytes": 2123,
+      "sha256": "2230bc1ab3e9067fc76788ec67333fea969d8590ba08b5bf977fc18787be848e",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/scontrol-UTC.txt"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/submission.json",
+      "bytes": 63,
+      "sha256": "c2da85bd7fe82fe95388c4636fa8701b6e0d001d0ff11b1a2221c289c8851871",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/submission.json"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/verified.json",
+      "bytes": 350,
+      "sha256": "989318f6827e74825c75e14905beac46d5817e9c757d8f97cd097a0c690bcc44",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-launch/verified.json"
+    },
+    {
+      "path": "docs/presentation_20261130/review/academic-redesign/scheduled-refresh-source-pin.json",
+      "bytes": 7731,
+      "sha256": "e0326e63fd60d007fd35732f28407523bcc298d99ffc984557beb3fa1681b666",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/docs/presentation_20261130/review/academic-redesign/scheduled-refresh-source-pin.json"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/REFRESH.md",
+      "bytes": 5304,
+      "sha256": "52f15bab74cb4a4fd1d6a08c42ec0b99b1f469578e6adc088fb7d6e8a1c57597",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/REFRESH.md"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/build.py",
+      "bytes": 35861,
+      "sha256": "0dade28cb59a5e3d769d26561775caffdd61de3c41270b5dd00f12c402d2ccbe",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/build.py"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/refresh.py",
+      "bytes": 17550,
+      "sha256": "ebf08090c4f9faa08eae3ea1ed8952a3704383d6bf1a47a9b659dd01a94a4435",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/refresh.py"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/refresh_worker.sh",
+      "bytes": 1767,
+      "sha256": "a2e9faeaaeabfc6c55f95b5c79e1db3f3032f4afca695e842eabb52891c0d1df",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/refresh_worker.sh"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/test_refresh.py",
+      "bytes": 16577,
+      "sha256": "49f0b3c61ad9d74a1de6d9bdaf23d1a4fe1eef132f478188b70098e11a2f954a",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/test_refresh.py"
+    },
+    {
+      "path": "scripts/agensh_network_behavior32_presentation/test_refresh_content.py",
+      "bytes": 2981,
+      "sha256": "4e9aac270c589debb2d57c35a4256b0b169a93e2558287f256c7a630cb645fc3",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/c92b1da95a4c35939000788d823f52cb97b7aa12/scripts/agensh_network_behavior32_presentation/test_refresh_content.py"
+    }
+  ]
+}
