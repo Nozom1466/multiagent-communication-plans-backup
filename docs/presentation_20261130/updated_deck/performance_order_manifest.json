@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "analysis": "presentation_performance_and_finding_order",
+  "source": {
+    "path": "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_performance_order.py",
+    "sha256": "bab8082538148f0a7581b0823a4c5f1afd7f2bdeb41f61628d4e3fc3300848d3"
+  },
+  "input_deck": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck",
+  "preserved_base_nine": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-performance-order-20261130T1741Z/deck.base-nine",
+  "base_nine_sha256": {
+    "build_manifest.json": "39fd7bdf6b1cb3f6e00820e4ae52843145aa014ea60142e8683f78caa09c70c4",
+    "agent_network_brief.pptx": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "speaker_notes_zh.md": "a8d17930222995d468bc6663490596eb24e7ba4331d9ba96fe8e6de6fd9dfd0f"
+  },
+  "performance_evidence": {
+    "manifest": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json",
+      "sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5"
+    },
+    "table": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/density_matched_summary.csv",
+      "sha256": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e"
+    },
+    "scope": "all",
+    "matched_blocks": 186,
+    "matched_bases": 126,
+    "episodes": 930,
+    "metrics": [
+      "target_correct_mean",
+      "strict_final_mean"
+    ],
+    "y_limits_percent": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "missing_target_means": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "estimator": "available repetitions within base, then equal matched-base means"
+  },
+  "section_order": [
+    "Cover",
+    "Topic",
+    "Dataset & setting",
+    "Performance",
+    "Finding 1",
+    "Finding 2",
+    "Finding 2 (continued)",
+    "Finding 3",
+    "Possible safeguards 1",
+    "Possible safeguards 2"
+  ],
+  "source_slide_order_with_appended_performance": [
+    0,
+    1,
+    2,
+    9,
+    3,
+    5,
+    6,
+    4,
+    7,
+    8
+  ],
+  "speaking_script_override": {
+    "path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "sha256": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
+    "prior_format_sha256": "ff6495545e17f56d5cc8d9b41d680a4c26001a700f82a329743ced85c3107b77",
+    "ten_note_bodies_unchanged": true
+  },
+  "new_safeguards_implemented_or_evaluated": false,
+  "build_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-performance-order-20261130T1741Z/deck/build_manifest.json",
+    "sha256": "d7a87eba9311dd869a4108fdc126692c5e4f3cbb12bf63abe6c0fc5f8addf426"
+  },
+  "output_sha256": {
+    "agent_network_brief.pptx": "f66adeb84c46a35cc06352d0be2530de69813ebb425f04de6a07ba2001879600",
+    "speaker_notes_zh.md": "096abf3e184c8a2e08a49b3b5bc11b3f8d5e72b3ae86ab988fc68e6de1f4b9ea",
+    "overall_performance.png": "6952d6b692ae121a3c95c3c672f6cacd8804e4ba6fd48e51e529cbc286d09018",
+    "overall_performance.pdf": "f7c72f25da67ebd5741c52603baa34c7bb9cefa452b41fac0c60c1cf4e07926d",
+    "performance_source.csv": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e",
+    "agent_network_brief.pdf": "ef52ea7d23adaec38dfa87ac3b12dae07d7fce2dc5a2ec2cb9c9f6033bcf0766",
+    "current_chinese_speaking_script.md": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
+    "slide_overview.png": "7acd6b8d424c850d3423ed2106904c13612d540ce8f422fb9e79482dfeed6c98",
+    "performance_independent_review.json": "c5413adeba62d92ec4fd9a818dca5329e49d39ef6cdde3f7932d15c35ff5c4f0"
+  }
+}

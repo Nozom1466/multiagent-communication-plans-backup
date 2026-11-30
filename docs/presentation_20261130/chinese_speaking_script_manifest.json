@@ -1,52 +1,11 @@
 {
-  "kind": "reviewed_chinese_speaking_script",
-  "slides": 9,
-  "pdf_pages": 10,
-  "suggested_minutes": [
-    13,
-    15
-  ],
-  "version_date": "2026-11-30",
-  "deck": {
-    "path": "updated_deck/agent_network_brief.pptx",
-    "sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9"
-  },
-  "files": {
-    "chinese_speaking_script.md": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
-    "chinese_speaking_script.pdf": "658f8a49595f294526d6dab678cfd659da4cc0e481848228a6acc5370e7ac42e",
-    "chinese_speaking_script.docx": "f477bfed4e6510c0d5ed2c88fc730e1c430ba83730904bb985b3d0a4fe522e9f"
-  },
-  "evidence_populations": {
-    "whole_trajectory_episodes": 391,
-    "post_obstruction_episodes": 382,
-    "defense_episodes": 1440,
-    "density_blocks": 186,
-    "density_bases": 126,
-    "density_role_episodes": 930,
-    "density_role_blocks": 186,
-    "density_role_bases": 126
-  },
-  "actual_pdf_pages_visually_reviewed": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10
-  ],
-  "review": {
-    "path": "chinese_speaking_script_review.json",
-    "sha256": "18f2be520bdd22cb079ac7906e17b93b15d1e657fab24ad27bd4fa76bbcbbc60"
-  },
-  "refresh_requirement": "When the slides or their cohorts change, regenerate and review this manuscript before presenting it as aligned with the new deck. The scheduled slide refresh does not regenerate this standalone manuscript.",
-  "version": "nine-slides-new-behavior-finding-20261130T1647Z",
-  "actual_render": {
-    "directory": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-labeled-20261130T1650Z-v2",
-    "pages": 10,
-    "font": "NB32 Chinese"
-  }
+  "slides": 10,
+  "markdown_sha256": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
+  "pptx_sha256": "f66adeb84c46a35cc06352d0be2530de69813ebb425f04de6a07ba2001879600",
+  "docx_sha256": "d09a5ca98a495c9900cd425cc5ba83a0d3b81519c739923b9ba9b3bc92a8cb51",
+  "pdf_sha256": "e7be13a245d9b949d82fec41a9ec4643cc5cd02f1984bf4d89c649ef833eb510",
+  "actual_pdf_pages": 11,
+  "notes_match_markdown": true,
+  "review_sha256": "fbd6d31cb55fd55b06d2f284d13ec41249bfde4394a56d6d9343ae9f364ecb3f",
+  "cohort_note": "Performance and same-identity whole/post-obstruction comparisons reuse the same 930 episodes; first behavioral and model comparisons use separate 391/382 subsets."
 }

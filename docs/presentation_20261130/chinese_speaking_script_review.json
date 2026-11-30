@@ -1,12 +1,14 @@
 {
   "passed": true,
-  "notes": 9,
+  "notes": 10,
   "docx_text_matches_markdown": true,
-  "markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
-  "pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
-  "docx_sha256": "5c132472017cf26a2e075abc6c2358129e50910b12ece4cf4e3b4f6a025ffc79",
+  "markdown_sha256": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
+  "pptx_sha256": "f66adeb84c46a35cc06352d0be2530de69813ebb425f04de6a07ba2001879600",
+  "docx_sha256": "d09a5ca98a495c9900cd425cc5ba83a0d3b81519c739923b9ba9b3bc92a8cb51",
+  "pdf_sha256": "e7be13a245d9b949d82fec41a9ec4643cc5cd02f1984bf4d89c649ef833eb510",
+  "pdf_pages": 11,
   "visual_acceptance_pending": false,
-  "accepted_at_utc": "2026-11-30T17:22:30.756148+00:00",
+  "accepted_at_utc": "2026-11-30T17:40:47.996987+00:00",
   "actual_visual_review": {
     "pages_viewed": [
       1,
@@ -18,31 +20,33 @@
       7,
       8,
       9,
-      10
+      10,
+      11
     ],
     "chinese_glyphs_readable": true,
     "no_clipping_or_orphan_pages": true,
-    "page7_horizontal_axis_correct": true,
-    "page4_and_page7_fit_single_page": true,
-    "scope": "Actual rendered PNGs; not extracted-text-only acceptance"
+    "ten_slide_sections_each_one_page": true,
+    "FAQ_separate_page": true,
+    "page4_performance_axes_explained": true,
+    "page5_and_page7_fit_one_page": true,
+    "scope": "Actual rendered PNGs, not text-only acceptance"
   },
-  "pdf_sha256": "044c30eb1c7ac959123898e2ce826b1c12bfcbac15d352fc940fbb169410d0f4",
-  "pdf_pages": 10,
-  "source_layout_sha256": "552ce132275795757be58dcffd97c1fc46f35432690de3afc52110dcbbf4fdaf",
+  "source_layout_sha256": "d2c4d3527870043b013444e4472627bc41b8594d623e7229c0e3ae84322ec307",
   "page_sha256": {
-    "page-01.png": "2e438de2673c3bbc5a437356adbf58e4f8942221c51b335008a9d578eb125b7d",
+    "page-01.png": "9f49ff594a7a7aefa10162eb3290463a8a4af240a8ce683926bbef8f0c05a714",
     "page-02.png": "254bebfc9f81b0b3513a022c2e9c5af5eb1eae329b124e5516c873e358d3b20c",
-    "page-03.png": "26b9c748172b82b1e49001bf1a72de1f99404e246dbd311b72e22ec2387ccce4",
-    "page-04.png": "a9de2e67fb45b260d1f4261a4c3e290945944f0ef74e702ad52a64c324e7d23e",
-    "page-05.png": "c0455b649ffc7138a1641647fdd705a788b1a0e25871aeef1ed743a3f1a4ed8e",
-    "page-06.png": "c6b8cb791dea3e4c461136c1d4db074fac075de520f1cc2a6db3a21163c6c311",
-    "page-07.png": "2347c1be1d5bf14e760d271d190d22741cf46406dcddcba154b9d3e2c2a2ab39",
-    "page-08.png": "b3758bc81679e8ca36380fb850e14c78bfcd2f743c314d99c29c2361a3884160",
-    "page-09.png": "aa44254902a96ff659e60f14b99ec25a5706836d7d14396df859ca54b93266f4",
-    "page-10.png": "e6578c59a451e75cd0fa76ea84926bec948ab5fdd66de4e219f54f03ec3f85c1"
+    "page-03.png": "d943eeea142075403e45e94cb7d50816a007f5028a2af9fe0f86c779ffe974df",
+    "page-04.png": "02decdc16ccd40eac9aaeb0a598c1e215af184c5168d8498cc58762acb064e3f",
+    "page-05.png": "576d6a7040270f3753563564498046d6bcb58cbda09557d0d298c8ede8765442",
+    "page-06.png": "728f78bec8d55a95d5d502f57c904d4dfa12d7ac0b860555cdb4ef67a07c0bce",
+    "page-07.png": "58c6e02f588b56f7c8945b3c16b3fe373719814227d2d8cfb19d9d277dc86f9c",
+    "page-08.png": "d9c58b482ee579a8a948f5e9daa730d87cd8be0451d8ea304202b78e593ab4ea",
+    "page-09.png": "7bf703d5b260f9cfa0d44ee3c92d227335b63dea0f2effa8025abf78c05d2541",
+    "page-10.png": "c0854278d467c26ccf1b657f8619cc24e165b8a9e27dd33068f1c3e3a9238048",
+    "page-11.png": "4b63fd71539ee7977e2a9ec8f56aca1138958423c16cced50feb1f811ccb20cd"
   },
   "limitations": [
-    "This is manuscript/deck fidelity and visual acceptance, not completion of the full scientific study.",
-    "Old b3285 candidate in sibling unsuffixed root is superseded because its page7 axis description was wrong."
+    "This is manuscript/deck fidelity and visual acceptance, not full scientific study completion.",
+    "The unsuffixed sibling first export is superseded due missing blank line before the FAQ heading. Slide note bodies did not change."
   ]
 }

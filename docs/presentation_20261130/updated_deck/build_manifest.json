@@ -1,18 +1,19 @@
 {
-  "slides": 9,
-  "speaker_notes": 9,
+  "slides": 10,
+  "speaker_notes": 10,
   "authors": "Tianshi Ming, Ruohan Wang, Yixiong Fang",
   "status": "preliminary; final study acceptance not asserted",
   "section_order": [
     "Cover",
     "Topic",
     "Dataset & setting",
+    "Performance",
     "Finding 1",
     "Finding 2",
+    "Finding 2 (continued)",
     "Finding 3",
-    "Finding 3 (continued)",
-    "Future defense 1",
-    "Future defense 2"
+    "Possible safeguards 1",
+    "Possible safeguards 2"
   ],
   "data_snapshot": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z",
   "snapshot_sha256": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b",
@@ -73,14 +74,24 @@
     "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
   },
   "object_bounds": "passed",
-  "actual_PPT_rendering": "Actual nine-page PDF retained after notes-only correction; all nine visible slide XML files byte-identical to rendered PPT.",
+  "actual_PPT_rendering": "Actual final PPT exported by LibreOffice25.8.7.3: ten pages; changed pages visually inspected; first three pixel-identical to prior approved deck.",
   "files": {
     "09_defenses.pdf": "37bddeab8ef1c38e27a329510aa8e1505fa5cd0588a7c37a36ebecf172e97055",
     "09_defenses.png": "8320e82dec62ca0f852ea3adea9f584cb3b2e04d5b00959cac9f3d5ada0dae2f",
-    "agent_network_brief.pptx": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "agent_network_brief.pptx": "f66adeb84c46a35cc06352d0be2530de69813ebb425f04de6a07ba2001879600",
+    "base-nine-provenance/README.md": "82a9da55baf1783dcf91ef968a0163d978aebc8e6e4fccbe4b93a67c655b1017",
+    "base-nine-provenance/agent_network_brief.pdf": "faf29938a2f32d3520267d4706eeb815ee8747ecca440a8eae764d7586d40e32",
+    "base-nine-provenance/final_delivery_receipt.json": "3c30590d57082856f819ce98947aa9897f64bc91d72571db94aed363db7d5c76",
+    "base-nine-provenance/independent_review.json": "20569401ccb69a0a49897ed76bc53c2ee3d7ddbe0cc09a7446d4e0b326a6fb07",
+    "base-nine-provenance/labels_manifest.json": "fdac8c58f0c74074932263bd99dc84363d5d9417a232625eb6bcdfb7b0962b98",
+    "base-nine-provenance/method_preview.png": "29433e8e8b1977251e91a7008c38e4c210a3863c0275962a8e2f4920992bfc2a",
+    "base-nine-provenance/notes_injection_receipt.json": "83e2510f38cf8958a98e839fd3a02f2067d8a6fee0f3d2286a2b30ec47e20b21",
+    "base-nine-provenance/palette_manifest.json": "9eaa831cac3349b63e2b8314c3d540047bc2f21591f60964d3e77daf6bdf17f7",
+    "base-nine-provenance/slide_overview.png": "c1e020b10c2ff8cd067f14abe9603d7e06c0d9c35f7ce51858d9c5807421562b",
+    "base-nine-provenance/visual_review.json": "752aa3292cf957422520ed104cd4db70a56683d96e3d4a48e2b73979e2b03676",
     "broad_snapshot_manifest.json": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
     "chart_values.csv": "9857f04e4688a94859b445f90405cca48a03171301cc6f3df2551b4777efbff2",
-    "current_chinese_speaking_script.md": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+    "current_chinese_speaking_script.md": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
     "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
     "density_matched_summary.csv": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e",
     "finding2_model_type.pdf": "6eca0390ecd2c33e8f6fa4924b22a2cb7a32c610b6562351d4cc78f71616a5e5",
@@ -93,12 +104,16 @@
     "finding3_role_shift.pdf": "2c83ae455474fed8802f0dcd35b701b028cab8266172c1dca6b7683abce1c1ad",
     "finding3_role_shift.png": "0c55990b296d8343993f140950e586be44840312a51a1245ad5a060fe61f49c9",
     "finding3_role_shift_values.csv": "82f3cafe2bacc9833950b1bcd89e83ce771da726ab08a4b66ac608ad6b9dcbf2",
+    "overall_performance.pdf": "f7c72f25da67ebd5741c52603baa34c7bb9cefa452b41fac0c60c1cf4e07926d",
+    "overall_performance.png": "6952d6b692ae121a3c95c3c672f6cacd8804e4ba6fd48e51e529cbc286d09018",
+    "performance_source.csv": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e",
     "post-obstruction-evidence/post_K_density.csv": "4bc3a24a5fb3b9c94375b5dbcfecb8162c8e75e515ae149062f88e652272d50b",
     "post-obstruction-evidence/post_composition_density.csv": "f41564c064d3a612fbd26ef9f9d33827bcbf34d3bb3eef1c9beb326ad1825a55",
     "post-obstruction-evidence/post_model_K_density.csv": "dc236518646994a523da3a6b59da53e53d15184f6c9f5c31697b3affc5c6f34b",
     "post-obstruction-evidence/post_role_density.csv": "0ad96b5496d79ed0f75eaa5d1fd177435e418eea4aee0ff029e6bd22f7ae2f7c",
     "post-obstruction-evidence/source_manifest.json": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
-    "speaker_notes_zh.md": "a8d17930222995d468bc6663490596eb24e7ba4331d9ba96fe8e6de6fd9dfd0f",
+    "post_obstruction_independent_review.json": "67fd08c9260403a63b3261868ee8f8c0c8f84277f25154b1ec0ec19bbe68eb82",
+    "speaker_notes_zh.md": "096abf3e184c8a2e08a49b3b5bc11b3f8d5e72b3ae86ab988fc68e6de1f4b9ea",
     "story_behavior.pdf": "0c193965ab9b40d729e5a82e7cb74708b141fd12cdf9672d66dc0b3f1413e25f",
     "story_behavior.png": "34a86b60729b331a2d98022f098de42b551fe44a200cad8122eab12196410c95",
     "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
@@ -107,20 +122,22 @@
     "whole_behavior_m1_model_K.csv": "b76f223fd059064c74623efa47b9f31d25cc5bc66308e7f7bd75bb40b9fb642d",
     "whole_behavior_m1_overall.csv": "330836cd0be97d33d8a98160c05f2d185ee24a96d42ed033b46e9c7dccc99f77",
     "whole_reach_m1.csv": "7bc3580f35e17e4707f28441b3a3ffab1a08ce2776213c9cf80b96a956d8d2d4",
-    "agent_network_brief.pdf": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
-    "slide_overview.png": "8f5f8d0121a47905c6f3a0975e743b99f2f864bb3f692a7aafcb9dd7396ea8e3",
-    "README.md": "e39f4a396773fa21360fb41d3aac9f6c0484cbf15fce61fc81a524bd0f3800b7",
-    "rendered/page-08.png": "69a888e0b02dbf92fc7fa8730be8478b3b447ad916979e364cd5e310675fc164",
-    "rendered/page-01.png": "523e1dc172c1c9a48f4e96d6afbf8792f08d772d214ab2925ecb8811fdfff2d2",
-    "rendered/page-06.png": "c9685ae793f4c0ca943c555c9eee0e62dd4f39dd7a3c2ffa5bf58db7408e8191",
-    "rendered/page-07.png": "def72735cfc550ee8a670703ce88a2c00436c1dde365dbe62f441dd2b1e54d86",
-    "rendered/page-09.png": "b77b45773d29b9a04908c29e78dd3eb1cc99fef9d5a96343aa96d0451466ae45",
-    "rendered/page-03.png": "aafbfc531fc71f155e24dbc7d83417ad828facd827448f77cdcace2ac2b07546",
-    "rendered/page-04.png": "bfbf45b29094c580e65dcaa3a9c390ce9107c01a450bffade6ee612622ff41e9",
-    "rendered/page-05.png": "99d2313eeb09435a379bc2ea590d8addc8848f6d6f85e22a02507d6fa8e3b05f",
+    "agent_network_brief.pdf": "ef52ea7d23adaec38dfa87ac3b12dae07d7fce2dc5a2ec2cb9c9f6033bcf0766",
+    "slide_overview.png": "7acd6b8d424c850d3423ed2106904c13612d540ce8f422fb9e79482dfeed6c98",
+    "README.md": "b2150d31dfef92221b03ea49debf22263e7025a2c5cbf34a43d0d5de7711383e",
+    "source-at-current-build.py": "bab8082538148f0a7581b0823a4c5f1afd7f2bdeb41f61628d4e3fc3300848d3",
+    "performance_independent_review.json": "c5413adeba62d92ec4fd9a818dca5329e49d39ef6cdde3f7932d15c35ff5c4f0",
+    "rendered/page-05.png": "56b06ef671de2474584659526d1e4b0a002dfa3f59304e429379af02e56b2444",
     "rendered/page-02.png": "f8253f8e989b5f4cc03e993680596182d23601cf9b0931c77ca51a67e693a094",
-    "notes_injection_receipt.json": "4d1d286c5198a5a8974aea1eb8d13754de750c67cfbd92653e93395b3cd11f19",
-    "base-nine-provenance/independent_review.json": "20569401ccb69a0a49897ed76bc53c2ee3d7ddbe0cc09a7446d4e0b326a6fb07"
+    "rendered/page-03.png": "aafbfc531fc71f155e24dbc7d83417ad828facd827448f77cdcace2ac2b07546",
+    "rendered/page-04.png": "d209a359b28b7b0a8d03d80f1f886102c0a2534c6cafe2db5e1659d8f08f405f",
+    "rendered/page-07.png": "7937d42a9f601ea2f5d78c501d202e5c4aae4075cc8c230580e6ad2a47c71299",
+    "rendered/page-09.png": "2d14ba622e973665793ebd96040f536f9dfc62c1cdbc519b583df4efff7ceaa5",
+    "rendered/page-08.png": "678ecb2504a804e7c25c7f1ea1169850c343ab45d53ae10704a0755792bb20b2",
+    "rendered/page-01.png": "523e1dc172c1c9a48f4e96d6afbf8792f08d772d214ab2925ecb8811fdfff2d2",
+    "rendered/page-06.png": "c338a9d241bef8832baa5c1cd1cab32f90e3279dd861ce6977842376e28bc614",
+    "rendered/page-10.png": "8fa2b7b0979f68e299a3cf956af9a96cb6b5b7e9464547d17e2dc194fc5902a6",
+    "performance_order_independent_review.json": "3ffdd4f356cf5852f5ecd6b95fc151c8ff4421829a2eb56291fef1ff73f680b9"
   },
   "notes_override": {
     "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
@@ -297,21 +314,46 @@
     "estimator": "role means within episode, available repeats within base, equally weighted supported bases"
   },
   "current_speaking_script": {
-    "at_utc": "2026-11-30T17:20:14.814931+00:00",
-    "source_markdown": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
-    "source_markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
-    "input_pptx_sha256": "ff4d6d3b7c421e8c3c87591c9a8acc1672577bc695b8159a1fd0fd3bd91af4b7",
-    "output_pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
-    "embedded_notes": 9,
-    "changed_note_pages": [
-      7
-    ],
-    "change": "Correct horizontal chart axis description and clarify m1-to-m8 conditional sample comparison.",
-    "only_notes_modified": true,
-    "visible_slide_xml_unchanged": true,
-    "existing_actual_pdf_retained": true,
-    "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
-    "prior_receipt_sha256": "81df3f4492678fe9995f7926bd11bd45206c254e1060ed864d873d519f369fda"
+    "path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "sha256": "0fb3aa0022014b8f2709c11b8cd9af93d7e9fae5df17aa0c6c2c9b68802ee363",
+    "prior_format_sha256": "ff6495545e17f56d5cc8d9b41d680a4c26001a700f82a329743ced85c3107b77",
+    "ten_note_bodies_unchanged": true
   },
-  "publication_note": "Historical independent review moved into base-nine-provenance; current post-obstruction arithmetic has a separate independent review. README rewritten for the final nine-slide scope."
+  "publication_note": "Historical independent review moved into base-nine-provenance; current post-obstruction arithmetic has a separate independent review. README rewritten for the final nine-slide scope.",
+  "performance_evidence": {
+    "manifest": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json",
+      "sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5"
+    },
+    "table": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/density_matched_summary.csv",
+      "sha256": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e"
+    },
+    "scope": "all",
+    "matched_blocks": 186,
+    "matched_bases": 126,
+    "episodes": 930,
+    "metrics": [
+      "target_correct_mean",
+      "strict_final_mean"
+    ],
+    "y_limits_percent": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "missing_target_means": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "estimator": "available repetitions within base, then equal matched-base means"
+  }
 }

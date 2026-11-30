@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "directory": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-post-obstruction-20261130T1715Z/deck-notes",
+  "slides": 9,
+  "source_markdown": {
+    "at_utc": "2026-11-30T17:20:14.814931+00:00",
+    "source_markdown": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+    "input_pptx_sha256": "ff4d6d3b7c421e8c3c87591c9a8acc1672577bc695b8159a1fd0fd3bd91af4b7",
+    "output_pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "embedded_notes": 9,
+    "changed_note_pages": [
+      7
+    ],
+    "change": "Correct horizontal chart axis description and clarify m1-to-m8 conditional sample comparison.",
+    "only_notes_modified": true,
+    "visible_slide_xml_unchanged": true,
+    "existing_actual_pdf_retained": true,
+    "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+    "prior_receipt_sha256": "81df3f4492678fe9995f7926bd11bd45206c254e1060ed864d873d519f369fda"
+  },
+  "files": {
+    "agent_network_brief.pptx": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "agent_network_brief.pdf": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+    "speaker_notes_zh.md": "a8d17930222995d468bc6663490596eb24e7ba4331d9ba96fe8e6de6fd9dfd0f",
+    "build_manifest.json": "39fd7bdf6b1cb3f6e00820e4ae52843145aa014ea60142e8683f78caa09c70c4",
+    "post_obstruction_manifest.json": "a5b4c75cf7b6dc60f70770de60f49b98bd308eccd8b743f166f1fe8f2b2112ab",
+    "slide_overview.png": "8f5f8d0121a47905c6f3a0975e743b99f2f864bb3f692a7aafcb9dd7396ea8e3",
+    "visual_review.json": "21f07c6a1bef7cfc74f02784b66d67257031d29c0af0a571ed220b550add4620",
+    "notes_injection_receipt.json": "4d1d286c5198a5a8974aea1eb8d13754de750c67cfbd92653e93395b3cd11f19",
+    "current_chinese_speaking_script.md": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+    "README.md": "e39f4a396773fa21360fb41d3aac9f6c0484cbf15fce61fc81a524bd0f3800b7",
+    "post_obstruction_independent_review.json": "67fd08c9260403a63b3261868ee8f8c0c8f84277f25154b1ec0ec19bbe68eb82"
+  },
+  "notes_corrected_at_utc": "2026-11-30T17:20:14.814931+00:00",
+  "publication_note": "Historical independent review moved into base-nine-provenance; current post-obstruction arithmetic has a separate independent review. README rewritten for the final nine-slide scope."
+}

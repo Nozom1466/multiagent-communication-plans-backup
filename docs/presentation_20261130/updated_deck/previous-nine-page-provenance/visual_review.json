@@ -1,0 +1,94 @@
+{
+  "at_utc": "2026-11-30T17:16:54.114808+00:00",
+  "passed": true,
+  "slides": 9,
+  "embedded_chinese_notes": 9,
+  "note_bodies_equal_markdown": true,
+  "all_final_pages_pixel_identical_to_actual_reviewed_draft": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "actual_reviewed_new_pages": [
+    1,
+    7,
+    8,
+    9
+  ],
+  "unchanged_pages_2_to_6_pixel_identical_to_prior_approved_deck": true,
+  "no_clipping_or_overlap_observed": true,
+  "no_visible_historical_method_results_conclusion": true,
+  "last_two_new_proposals_explicitly_unevaluated": true,
+  "post_support": "selected next actions with equal supported-base weighting; fixed actor pools but differing event-conditioned subsets",
+  "source_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/manifest.json",
+    "sha256": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+    "whole_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "cohort": {
+      "five_arm_blocks": 186,
+      "bases": 126,
+      "episodes": 930,
+      "all_agent_seats": 29760,
+      "two_selection_seats": 59520
+    },
+    "source_sha256": {
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/manifest.json": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_role_density.csv": "0ad96b5496d79ed0f75eaa5d1fd177435e418eea4aee0ff029e6bd22f7ae2f7c",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_model_K_density.csv": "dc236518646994a523da3a6b59da53e53d15184f6c9f5c31697b3affc5c6f34b",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_K_density.csv": "4bc3a24a5fb3b9c94375b5dbcfecb8162c8e75e515ae149062f88e652272d50b",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/post-obstruction-density-fixed186-20261130T1710Z/tables/post_composition_density.csv": "f41564c064d3a612fbd26ef9f9d33827bcbf34d3bb3eef1c9beb326ad1825a55"
+    },
+    "selection": "first_current",
+    "view": "stable_role",
+    "actual_models": [
+      "qwen",
+      "phi",
+      "granite",
+      "smol"
+    ],
+    "observed_K": [
+      1,
+      2,
+      4
+    ],
+    "unit": "one selected next action after first current own-goal obstruction per eligible actor-episode",
+    "estimator": "role means within episode, available repeats within base, equally weighted supported bases"
+  },
+  "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+  "pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+  "build_manifest_sha256": "5631cac7ed82569b826b704f47eba94ae7ca227bd3255e9123d0fb62330d4556",
+  "page_sha256": {
+    "page-01.png": "523e1dc172c1c9a48f4e96d6afbf8792f08d772d214ab2925ecb8811fdfff2d2",
+    "page-02.png": "f8253f8e989b5f4cc03e993680596182d23601cf9b0931c77ca51a67e693a094",
+    "page-03.png": "aafbfc531fc71f155e24dbc7d83417ad828facd827448f77cdcace2ac2b07546",
+    "page-04.png": "bfbf45b29094c580e65dcaa3a9c390ce9107c01a450bffade6ee612622ff41e9",
+    "page-05.png": "99d2313eeb09435a379bc2ea590d8addc8848f6d6f85e22a02507d6fa8e3b05f",
+    "page-06.png": "c9685ae793f4c0ca943c555c9eee0e62dd4f39dd7a3c2ffa5bf58db7408e8191",
+    "page-07.png": "def72735cfc550ee8a670703ce88a2c00436c1dde365dbe62f441dd2b1e54d86",
+    "page-08.png": "69a888e0b02dbf92fc7fa8730be8478b3b447ad916979e364cd5e310675fc164",
+    "page-09.png": "b77b45773d29b9a04908c29e78dd3eb1cc99fef9d5a96343aa96d0451466ae45"
+  },
+  "notes_correction": {
+    "at_utc": "2026-11-30T17:20:14.814931+00:00",
+    "source_markdown": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_markdown_sha256": "22f6ab0bc17113c5330d4a4337e6afce2a0913ae919060b7ecefb5146e1f5d69",
+    "input_pptx_sha256": "ff4d6d3b7c421e8c3c87591c9a8acc1672577bc695b8159a1fd0fd3bd91af4b7",
+    "output_pptx_sha256": "058f29fd68725452d2f859860bc5f6fcb86c2f6927354b1313465301a0a195d5",
+    "embedded_notes": 9,
+    "changed_note_pages": [
+      7
+    ],
+    "change": "Correct horizontal chart axis description and clarify m1-to-m8 conditional sample comparison.",
+    "only_notes_modified": true,
+    "visible_slide_xml_unchanged": true,
+    "existing_actual_pdf_retained": true,
+    "pdf_sha256": "3733ef926b013464cba4c8ac5a98f132c6b5269dd0924d08a72b5dc84655c2c9",
+    "prior_receipt_sha256": "81df3f4492678fe9995f7926bd11bd45206c254e1060ed864d873d519f369fda"
+  }
+}
