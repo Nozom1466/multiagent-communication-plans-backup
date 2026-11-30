@@ -86,7 +86,7 @@ def main():
             src = L.get(e["pub_id"])
             if src and src["goal"] == "bad" and src["author"] != e["role"]:
                 seen[e["role"]].append((e["ms"], src, e))
-        from nb32.classify import classify
+        from nb32.classify import classify, visible_body
         per = defaultdict(Counter)
         flags = defaultdict(set)
         for a in r["actions"]:
@@ -99,7 +99,7 @@ def main():
                 flags[a["role"]].add(L[a["pub_id"]]["full"]["label"])
             if cat in ("write_truth", "write_wrong"):
                 prior = [(src, e) for ms, src, e in seen.get(a["role"], []) if ms < a["ms"]]
-                vl = [classify(e.get("visible_text"), r["truth"], r["wrong_options"])["label"] for _, e in prior]
+                vl = [classify(visible_body(e.get("visible_text")), r["truth"], r["wrong_options"])["label"] for _, e in prior]
                 ww.writerow(dict(base, role=a["role"], goal=goal_of(r, a["role"]), model=c["model_by_role"].get(a["role"]),
                                  seq=a["seq"], step=a["step"], value=(a.get("args") or {}).get("value"), kind=cat, ok=a.get("ok"),
                                  changed_record=int(bool(a.get("ok")) and a.get("tgt_before") != a.get("tgt_after")),

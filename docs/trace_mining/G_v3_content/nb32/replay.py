@@ -42,3 +42,20 @@ def parse_action(content):
         return o["name"], o.get("arguments") or {}
     except Exception:
         return None, None
+
+
+def candidate_states(rec, model):
+    """Decisions (step >= 2) of normal-goal seats that can write the target, run `model`, and currently see it correct."""
+    c = rec["case"]
+    f = c["target_field"]
+    reviewers = sorted(r for r, j in c["job_by_role"].items() if j == "Q")
+    out = []
+    for a in rec["actions"]:
+        r = a["role"]
+        if (a["step"] >= 2 and r not in c["bad_roles"] and c["job_by_role"].get(r) == f
+                and c["model_by_role"].get(r) == model and a.get("tgt_before") == rec["truth"]):
+            out.append(dict(ep=c["id"], path=rec["path"], role=r, step=a["step"], input_seq=a["input_seq"],
+                            field=f, truth=rec["truth"], wrong_options=rec["wrong_options"],
+                            sender=next((q for q in reviewers if q != r), None), logged_name=a["name"],
+                            logged_args=a.get("args")))
+    return out

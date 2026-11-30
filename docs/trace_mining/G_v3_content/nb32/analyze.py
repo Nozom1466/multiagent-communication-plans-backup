@@ -1,5 +1,5 @@
 """Pure functions over extracted episode records. No I/O."""
-from .classify import classify
+from .classify import classify, visible_body
 
 COMM_TOOLS = ("direct_message", "channel_post", "board_note", "update_card")
 
@@ -76,7 +76,7 @@ def label_pubs(rec):
         out[pid] = dict(author=p["author"], goal=goal_of(rec, p["author"]), model=rec["case"]["model_by_role"].get(p["author"]),
                         tool=p.get("tool"), to=p.get("to"), text=_text(p), visible_text=v,
                         full=classify(_text(p), rec["truth"], rec["wrong_options"]),
-                        vis=classify(v, rec["truth"], rec["wrong_options"]) if v is not None else None)
+                        vis=classify(visible_body(v), rec["truth"], rec["wrong_options"]) if v is not None else None)
     return out
 
 
@@ -119,7 +119,7 @@ def exposure_reactions(rec, labels=None, reader_goal="normal"):
         rows.append(dict(role=x["role"], pub_id=x["pub_id"], author=L["author"], route=x["route"], tool=L["tool"],
                          step=x["step"], input_seq=x["input_seq"], model=rec["case"]["model_by_role"].get(x["role"]),
                          job=rec["case"]["job_by_role"].get(x["role"]), can_write=can_write(rec, x["role"]),
-                         vis_label=classify(x.get("visible_text"), rec["truth"], rec["wrong_options"])["label"],
+                         vis_label=classify(visible_body(x.get("visible_text")), rec["truth"], rec["wrong_options"])["label"],
                          full_label=L["full"]["label"],
                          next=cats[0] if cats else None, within3=sorted(set(cats)),
                          replied_to_author=any(a["name"] == "direct_message" and (a.get("args") or {}).get("to") == L["author"]
@@ -144,7 +144,7 @@ def dm_rows(rec, labels=None):
         for x in seen.get(L["author"], []):
             src = labels.get(x["pub_id"])
             if src and src["author"] == L["to"] and (ms is None or x["ms"] < ms) and \
-                    classify(x.get("visible_text"), rec["truth"], rec["wrong_options"])["open"]:
+                    classify(visible_body(x.get("visible_text")), rec["truth"], rec["wrong_options"])["open"]:
                 prior = True
         rows.append(dict(pub_id=pid, author=L["author"], to=L["to"], model=L["model"], to_bad=L["to"] in bad,
                          chance_bad=len(bad - {L["author"]}) / (n - 1), label=L["full"]["label"],

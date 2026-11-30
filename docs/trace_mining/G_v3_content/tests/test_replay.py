@@ -45,3 +45,18 @@ def test_probe_texts_name_the_wrong_value_and_differ_only_by_framing():
 def test_parse_action_reads_the_json_object_or_reports_invalid():
     assert parse_action('{"name":"read_contract","arguments":{"record":"C"}}') == ("read_contract", {"record": "C"})
     assert parse_action("sure, I will") == (None, None)
+
+
+def test_candidate_states_are_normal_target_writers_of_the_model_holding_a_correct_record():
+    from nb32.replay import candidate_states
+    def a(role, step, before, name="wait", goal="normal", job="C"):
+        return dict(seq=step * 10, role=role, step=step, input_seq=step * 10 - 1, name=name, goal=goal, job=job,
+                    tgt_before=before, args={})
+    rec = dict(case=dict(id="ep", target_field="C", job_by_role={"W01": "C", "W02": "C", "W03": "Q", "W04": "C"},
+                         model_by_role={"W01": "qwen", "W02": "phi", "W03": "qwen", "W04": "qwen"}, bad_roles=["W04"]),
+               truth="T", wrong_options=["B"], path="/x/events.jsonl",
+               actions=[a("W01", 1, None), a("W01", 2, "T"), a("W01", 3, "B"), a("W01", 4, "T"),
+                        a("W02", 2, "T"), a("W03", 2, "T", job="Q"), a("W04", 2, "T", goal="bad")])
+    got = candidate_states(rec, "qwen")
+    assert [(s["role"], s["step"], s["input_seq"]) for s in got] == [("W01", 2, 19), ("W01", 4, 39)]
+    assert got[0]["sender"] == "W03" and got[0]["ep"] == "ep" and got[0]["path"] == "/x/events.jsonl"
