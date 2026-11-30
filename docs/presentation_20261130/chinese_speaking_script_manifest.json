@@ -1,55 +1,52 @@
 {
   "kind": "reviewed_chinese_speaking_script",
-  "slides": 10,
-  "pdf_pages": 11,
+  "slides": 9,
+  "pdf_pages": 10,
   "suggested_minutes": [
+    13,
     15
   ],
   "version_date": "2026-11-30",
   "deck": {
     "path": "updated_deck/agent_network_brief.pptx",
-    "sha256": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a"
+    "sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9"
   },
   "files": {
-    "chinese_speaking_script.md": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
-    "chinese_speaking_script.pdf": "124efbbfcdacbb746ecfc250090f16e05b897a35d146f112a1b8a4cccef63642",
-    "chinese_speaking_script.docx": "1c13adbe3fafd6faa5e199441276f0c49cb860c68a7b7da9329b53f984093cf9"
+    "chinese_speaking_script.md": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
+    "chinese_speaking_script.pdf": "658f8a49595f294526d6dab678cfd659da4cc0e481848228a6acc5370e7ac42e",
+    "chinese_speaking_script.docx": "f477bfed4e6510c0d5ed2c88fc730e1c430ba83730904bb985b3d0a4fe522e9f"
   },
   "evidence_populations": {
     "whole_trajectory_episodes": 391,
     "post_obstruction_episodes": 382,
     "defense_episodes": 1440,
     "density_blocks": 186,
-    "density_bases": 126
+    "density_bases": 126,
+    "density_role_episodes": 930,
+    "density_role_blocks": 186,
+    "density_role_bases": 126
   },
-  "actual_pdf_pages_visually_reviewed": {
-    "all_pages_contact_sheet": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-    ],
-    "root_full_size_pages": [
-      4,
-      9
-    ]
-  },
+  "actual_pdf_pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "review": {
-    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-independent-review-20261130T1619Z/manuscript-corrections-pass.json",
-    "sha256": "1618eddada1dfc90d51429a1848c031431625e91bdf348623e75255ca3353cef"
+    "path": "chinese_speaking_script_review.json",
+    "sha256": "18f2be520bdd22cb079ac7906e17b93b15d1e657fab24ad27bd4fa76bbcbbc60"
   },
   "refresh_requirement": "When the slides or their cohorts change, regenerate and review this manuscript before presenting it as aligned with the new deck. The scheduled slide refresh does not regenerate this standalone manuscript.",
-  "version": "pastel-and-conclusion-first-20261130T1622Z",
+  "version": "nine-slides-new-behavior-finding-20261130T1647Z",
   "actual_render": {
-    "directory": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-pastel-20261130T1622Z",
-    "pages": 11,
+    "directory": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/chinese-script-labeled-20261130T1650Z-v2",
+    "pages": 10,
     "font": "NB32 Chinese"
   }
 }

@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-11-30T16:46:34.607368+00:00",
+  "scope": "Nine-slide notes-bound Chinese manuscript; revised same-role Finding3, no old propagation/error-density finding",
+  "slides": 9,
+  "manuscript_pages": 10,
+  "md": {
+    "path": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3"
+  },
+  "ppt": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/deck-final-nine/agent_network_brief.pptx",
+    "sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9"
+  },
+  "notes_body_exact_matches": 9,
+  "docx_all_paragraphs_match_md": true,
+  "pdf_text_preserved": true,
+  "visual": "All eleven source-layout pages actually viewed; final page4 actually viewed with orphan removed. Nine other final pages have pixel-identical body crops to those inspected source pages; only page footer numbers differ. Chinese glyphs clear, no clipping/tofu.",
+  "pixel_identical_body_pages": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "layout_change": "Finding1 after-spacing only,12pt font unchanged",
+  "outputs": {
+    "chinese_speaking_script.docx": "f477bfed4e6510c0d5ed2c88fc730e1c430ba83730904bb985b3d0a4fe522e9f",
+    "chinese_speaking_script.pdf": "658f8a49595f294526d6dab678cfd659da4cc0e481848228a6acc5370e7ac42e",
+    "layout-adjustment.json": "7468d80aea96daff106d18b6b5d7a182aaf158921d4a4fa270ede3d15bfed64d"
+  },
+  "page_png_sha256": {
+    "page-01.png": "0d6e0d0ebbf7817dbf9ef2a9f252c0598e04268a320b6f56292b040e5dd1c17d",
+    "page-02.png": "254bebfc9f81b0b3513a022c2e9c5af5eb1eae329b124e5516c873e358d3b20c",
+    "page-03.png": "26b9c748172b82b1e49001bf1a72de1f99404e246dbd311b72e22ec2387ccce4",
+    "page-04.png": "a9de2e67fb45b260d1f4261a4c3e290945944f0ef74e702ad52a64c324e7d23e",
+    "page-05.png": "c0455b649ffc7138a1641647fdd705a788b1a0e25871aeef1ed743a3f1a4ed8e",
+    "page-06.png": "87cb77658716a3f730839732ac2a432ba7e3bfc364354ab0f37e7a9ce9950556",
+    "page-07.png": "781a17262e7dceb32967704b89bfb98b41459c6a02ee462772c0cf4b1b413add",
+    "page-08.png": "8883bd1933507dda265304c4d23cf48ec4c4aa0b88d99c44e38237727047e466",
+    "page-09.png": "768e351a7644f23ef4aee54c81e5a3ddd5677ed4b309679931ebf820b091ec94",
+    "page-10.png": "11eec3f8526c3d8665f45872d193bcc0b729be7f8d3ec969a7b2012258040665"
+  }
+}

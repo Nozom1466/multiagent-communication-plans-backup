@@ -1,6 +1,6 @@
 {
-  "slides": 10,
-  "speaker_notes": 10,
+  "slides": 9,
+  "speaker_notes": 9,
   "authors": "Tianshi Ming, Ruohan Wang, Yixiong Fang",
   "status": "preliminary; final study acceptance not asserted",
   "section_order": [
@@ -10,7 +10,6 @@
     "Finding 1",
     "Finding 2",
     "Finding 3",
-    "Finding 4",
     "Method",
     "Results",
     "Conclusion"
@@ -74,41 +73,167 @@
     "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
   },
   "object_bounds": "passed",
-  "actual_PPT_rendering": "Passed: final notes-bound PPT exported with LibreOffice; all10 pages pixel-identical to visually inspected pastel deck.",
+  "actual_PPT_rendering": "Passed: nine actual LibreOffice PDF pages inspected; current Chinese notes embedded.",
   "files": {
-    "current_chinese_speaking_script.md": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
-    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
-    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
-    "speaker_notes_zh.md": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
     "finding2_model_type_manifest.json": "cc91826930a85e1490a61b50d9488fea60a707dde8bffc5e331f1fc13a54f661",
-    "agent_network_brief.pptx": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a",
-    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
-    "story_density.png": "ebed5a972c74c6f27ddf99510051258d2f0c61877ef64a54a851493d095c56cb",
-    "story_density.pdf": "f68c0986aaa0a6ce090e246be5177299ada8b6c8066ba9034da90116f2299ab1",
-    "09_defenses.png": "8320e82dec62ca0f852ea3adea9f584cb3b2e04d5b00959cac9f3d5ada0dae2f",
-    "09_defenses.pdf": "37bddeab8ef1c38e27a329510aa8e1505fa5cd0588a7c37a36ebecf172e97055",
+    "finding2_model_type.png": "27ddf5e6c4db56231c21976058d97afcbae170ee1f70ea534f0bb6ba47f43038",
+    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
+    "finding2_model_type.pdf": "6eca0390ecd2c33e8f6fa4924b22a2cb7a32c610b6562351d4cc78f71616a5e5",
     "story_behavior.pdf": "0c193965ab9b40d729e5a82e7cb74708b141fd12cdf9672d66dc0b3f1413e25f",
     "story_behavior.png": "34a86b60729b331a2d98022f098de42b551fe44a200cad8122eab12196410c95",
-    "finding2_model_type.png": "27ddf5e6c4db56231c21976058d97afcbae170ee1f70ea534f0bb6ba47f43038",
-    "finding2_model_type.pdf": "6eca0390ecd2c33e8f6fa4924b22a2cb7a32c610b6562351d4cc78f71616a5e5",
-    "agent_network_brief.pdf": "c4e2ab4f05b6567bea533e067ea522d31e83199324b0be175de91f8ae114d514"
+    "broad_snapshot_manifest.json": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "labels_manifest.json": "fdac8c58f0c74074932263bd99dc84363d5d9417a232625eb6bcdfb7b0962b98",
+    "finding3_role_shift.png": "0c55990b296d8343993f140950e586be44840312a51a1245ad5a060fe61f49c9",
+    "density_matched_summary.csv": "ea36d9c7191fb385a02afd4635151f669d51149bfbbe11b309281860de69d15e",
+    "speaker_notes_zh.md": "cba9a814de8d8bcfa8f1315880023364657958b6b2cf4e6716758330213eefd3",
+    "README.md": "747573973d9aa3dbeb4f884265d1c74f2f25df4140735d677d800c2aa7d07f7d",
+    "finding3_role_shift.pdf": "2c83ae455474fed8802f0dcd35b701b028cab8266172c1dca6b7683abce1c1ad",
+    "finding3_role_shift_values.csv": "82f3cafe2bacc9833950b1bcd89e83ce771da726ab08a4b66ac608ad6b9dcbf2",
+    "whole_behavior_m1_overall.csv": "330836cd0be97d33d8a98160c05f2d185ee24a96d42ed033b46e9c7dccc99f77",
+    "whole_behavior_m1_model_K.csv": "b76f223fd059064c74623efa47b9f31d25cc5bc66308e7f7bd75bb40b9fb642d",
+    "whole_reach_m1.csv": "7bc3580f35e17e4707f28441b3a3ffab1a08ce2776213c9cf80b96a956d8d2d4",
+    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
+    "agent_network_brief.pdf": "faf29938a2f32d3520267d4706eeb815ee8747ecca440a8eae764d7586d40e32",
+    "notes_injection_receipt.json": "83e2510f38cf8958a98e839fd3a02f2067d8a6fee0f3d2286a2b30ec47e20b21",
+    "method_preview.png": "29433e8e8b1977251e91a7008c38e4c210a3863c0275962a8e2f4920992bfc2a",
+    "current_chinese_speaking_script.md": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
+    "agent_network_brief.pptx": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
+    "chart_values.csv": "9857f04e4688a94859b445f90405cca48a03171301cc6f3df2551b4777efbff2",
+    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
+    "09_defenses.pdf": "37bddeab8ef1c38e27a329510aa8e1505fa5cd0588a7c37a36ebecf172e97055",
+    "09_defenses.png": "8320e82dec62ca0f852ea3adea9f584cb3b2e04d5b00959cac9f3d5ada0dae2f",
+    "story_density.png": "ebed5a972c74c6f27ddf99510051258d2f0c61877ef64a54a851493d095c56cb",
+    "story_density.pdf": "f68c0986aaa0a6ce090e246be5177299ada8b6c8066ba9034da90116f2299ab1",
+    "slide_overview.png": "c1e020b10c2ff8cd067f14abe9603d7e06c0d9c35f7ce51858d9c5807421562b"
   },
   "notes_override": {
     "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
-    "source_sha256": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
+    "source_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
     "copied_source": "current_chinese_speaking_script.md",
-    "normalization": "First ten 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
-    "sections": 10,
-    "normalized_notes_sha256": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
-    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/inject_current_notes.py",
-    "postprocessor_sha256": "542ec99a9d98aa79355871cf8709b0c24cedfe3a8f23ee58bec6b75e1857a437",
+    "normalization": "First nine 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
+    "sections": 9,
+    "normalized_notes_sha256": "cba9a814de8d8bcfa8f1315880023364657958b6b2cf4e6716758330213eefd3",
+    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/inject_current_notes_nine.py",
+    "postprocessor_sha256": "f6be712924ce0eaa912d4064eed5b2bba0a7dac8f977115fe05d10688cfcf41d",
     "visible_slide_text_unchanged": true,
     "all_embedded_notes_equal_normalized_markdown": true,
     "explicit_current_artifact_only": true,
     "future_default_dynamic_notes_unchanged": true
   },
   "upstream_palette_build_manifest": {
-    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck/build_manifest.json",
-    "sha256": "f2a770ab5989bee6aab655a6d432921d1105972d2819fbe21fcfa1a8361855da"
-  }
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/deck-new-insight-v2/build_manifest.json",
+    "sha256": "941a3a41a15a34c874182e61cdcde2d2704b30d09c98fe5e0cdee412162cf7ad"
+  },
+  "finding1_labels": {
+    "generator": "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_pastel_labeled.py",
+    "generator_sha256": "c2642682bcb7f7c36278608427287460a574d14274bce1bb19a9416371dc8dd7",
+    "pastel_builder_sha256": "34d94377ca862d703eb489a30794173e9b80b41552c944412b4023e1fc233f20",
+    "input_deck": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck",
+    "input_pptx_sha256": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a",
+    "output_pptx_sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
+    "previous_finding1_subtitle": "Chart: Whole-trajectory averages and first post-obstruction choices are distinct descriptive populations.",
+    "finding1_subtitle_lines": [
+      "Chart: Pooled models: Qwen3-4B, Phi-3.5-mini, Granite3.3-2B, SmolLM3-3B.",
+      "Pooled K = 1, 2, 4 (K = 3 absent); n: left = agent-episodes, right = post-obstruction choices."
+    ],
+    "observed_support": {
+      "post_models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "whole_models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "post_K": [
+        1,
+        2,
+        4
+      ],
+      "whole_K": [
+        1,
+        2,
+        4
+      ],
+      "input_sha256": {
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z/snapshot_manifest.json": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z/selected_own_task_seats.csv.gz": "57ffe06794d10f4398625e79963c047dcfa9a56b4b20adcffef8d6e391fd9265",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/whole_behavior_m1_model_K.csv": "b76f223fd059064c74623efa47b9f31d25cc5bc66308e7f7bd75bb40b9fb642d"
+      }
+    },
+    "retained_unaffected_notes_unchanged": true,
+    "notes_rebuilt_for_sequence": true,
+    "structure": {
+      "removed_original_slides": [
+        6,
+        7
+      ],
+      "inserted_finding3": "stable_role_behavior",
+      "output_slides": 9,
+      "main_findings": 3,
+      "density_retained_as_supplement": true
+    },
+    "changes": "Finding1 support subtitle; remove former propagation/error-density slides and later conclusions; insert matched same-actor behaviorFinding3; retain Fresh/Confirm motivated byFinding1 with scope limited toselectionupdates; renumber9pages.",
+    "pre_notes_pptx_sha256": "2ac7b68d0bf2cd78b0770000d2e9214f0dd1bdf612000296e34bdce5ad41c988",
+    "current_artifact_notes_override": {
+      "source_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
+      "receipt_sha256": "83e2510f38cf8958a98e839fd3a02f2067d8a6fee0f3d2286a2b30ec47e20b21"
+    },
+    "generator_source_copy": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/source-at-current-build.py",
+      "sha256": "c2642682bcb7f7c36278608427287460a574d14274bce1bb19a9416371dc8dd7"
+    }
+  },
+  "density_role_evidence": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/density-role-behavior-fixed186-20261130T1600Z/tables/manifest.json",
+    "sha256": "087538c65a126d3d2a0b971c08cac595e7302ba4383e1ae656431730370d5a01",
+    "source_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "whole_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "cohort": {
+      "all_agent_seats": 29760,
+      "bases": 126,
+      "defense": "none",
+      "episodes": 930,
+      "five_arm_blocks": 186,
+      "m_values": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "mask": 0,
+      "publication_policy": "ordinary"
+    },
+    "role_density_sha256": "70eeaf8b30f28847bb9745794820104bcf7471e27c4901950520e726c73d2a89",
+    "matched_blocks": 186,
+    "bases": 126,
+    "episodes": 930,
+    "input_sha256": {
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/density-role-behavior-fixed186-20261130T1600Z/tables/manifest.json": "087538c65a126d3d2a0b971c08cac595e7302ba4383e1ae656431730370d5a01",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/density-role-behavior-fixed186-20261130T1600Z/tables/role_density.csv": "70eeaf8b30f28847bb9745794820104bcf7471e27c4901950520e726c73d2a89",
+      "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/density-role-behavior-fixed186-20261130T1600Z/tables/model_K_density.csv": "cee92e03d9e8d12cba46d745eec208a6ce1ee901bc0eb00bc2dd2c03619fbead"
+    },
+    "actual_models": [
+      "qwen",
+      "phi",
+      "granite",
+      "smol"
+    ],
+    "observed_K": [
+      1,
+      2,
+      4
+    ],
+    "estimator": "whole-trajectory same-actor equal-base action fractions"
+  },
+  "supplementary_artifacts": [
+    "story_density.pdf",
+    "story_density.png"
+  ]
 }

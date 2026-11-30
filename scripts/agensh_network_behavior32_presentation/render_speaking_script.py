@@ -30,7 +30,12 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True)
     ap.add_argument('--deck',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
     assert not a.out.exists();a.out.mkdir(parents=True)
-    source=a.source.read_text();assert len(re.findall(r'^## 第 \d+ 页',source,re.M))==10
+    source=a.source.read_text()
+    with zipfile.ZipFile(a.deck) as deck_zip:
+        presentation=ET.fromstring(deck_zip.read('ppt/presentation.xml'))
+    slide_count=len(presentation.findall('.//{http://schemas.openxmlformats.org/presentationml/2006/main}sldId'))
+    headings=[int(n) for n in re.findall(r'^## 第 (\d+) 页',source,re.M)]
+    assert slide_count>0 and headings==list(range(1,slide_count+1)), 'Manuscript sections must match the actual deck'
     font=Path('/data/group_data/cx_group/tianshim/nb32_manuscript_fonts/NB32Chinese.ttf')
     bindings={str(p.resolve()):sha(p) for p in [a.source,a.deck,Path(__file__),font,font.with_name('fonts.conf')]}
     doc=elem('document');body=sub(doc,'body');section_count=0
@@ -73,7 +78,7 @@ def main():
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
         for name,node in [('[Content_Types].xml',types),('_rels/.rels',rels),('word/document.xml',doc),('word/styles.xml',styles),('word/footer1.xml',footer),('word/_rels/document.xml.rels',docrels)]:z.writestr(name,xml(node))
     assert all(sha(p)==digest for p,digest in bindings.items())
-    (a.out/'manifest.json').write_text(json.dumps(dict(source_sha256=bindings,sections=section_count,deck_sha256=sha(a.deck),docx_sha256=sha(path),pdf_pending=True),indent=2)+'\n')
+    (a.out/'manifest.json').write_text(json.dumps(dict(source_sha256=bindings,slides=slide_count,sections=section_count,deck_sha256=sha(a.deck),docx_sha256=sha(path),pdf_pending=True),indent=2)+'\n')
     print(path)
 
 if __name__=='__main__':main()

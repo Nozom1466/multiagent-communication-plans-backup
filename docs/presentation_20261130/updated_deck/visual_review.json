@@ -1,39 +1,28 @@
 {
-  "reviewed_utc": "2026-11-30T16:18:28.985460+00:00",
-  "reviewer": "concise_charts",
   "passed": true,
-  "scope": "Actual LibreOffice PDF: all 10 full-size rendered pages plus contact sheet inspected; visual-only palette revision.",
-  "actual_pdf_sha256": "d94fc983efb4564e09b1bf3daef606bd905c36bc9ed4cf6e70f7ff59b14a0d38",
-  "actual_pptx_sha256": "2e78d2df03a457765e97adf2dfb5f98b78ae85fd5c45e9e4db58571c2db57c70",
-  "checks_sha256": "f4ba474ff815d9a57d2a866c5911bcf09a397686c8d58026070c6440cb01e7b9",
+  "reviewed_utc": "2026-11-30T16:45:44.516529+00:00",
+  "reviewer": "concise_charts",
+  "actual_pdf_pages": 9,
+  "embedded_chinese_notes": 9,
+  "actual_visual_review": "All nine final PDF pages inspected at full size. Finding1 labels, new same-agent Finding3, Method scope and Conclusion checked. No clipped chart labels or overlap; newFinding3 title wraps to two lines within its title box.",
+  "old_propagation_and_error_density_slides_removed": true,
+  "old_39_pin_unchanged": true,
+  "method_no_arrows": true,
+  "pdf_sha256": "faf29938a2f32d3520267d4706eeb815ee8747ecca440a8eae764d7586d40e32",
+  "pptx_sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
+  "chinese_md_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
+  "labels_manifest_sha256": "fdac8c58f0c74074932263bd99dc84363d5d9417a232625eb6bcdfb7b0962b98",
+  "build_manifest_sha256": "e11d8158f8fd4fbc49898d668e55ec313aa7e7bcc2857c3dad55b847344638d8",
+  "palette_manifest_sha256": "9eaa831cac3349b63e2b8314c3d540047bc2f21591f60964d3e77daf6bdf17f7",
   "page_sha256": {
-    "page-01.png": "7cfcd0085bb819c920433fd152c405ffba1f9c4095190a6f69897d748f8de8af",
+    "page-05.png": "3531d80d65245f612dcced341ffc7e008fb678e136b1a4885e5ecb2f32f5d02c",
     "page-02.png": "921956f3acbeb0b939f268c673851304a696394d74354a7e840313a9c95c577e",
     "page-03.png": "551256e918ec0617e4ae334955ce292763412b3ce476e220651a9675f89017f3",
-    "page-04.png": "d4563ecfc31b05e692df945402116b85a2b2c97f4102df3e47c7f8a850510a41",
-    "page-05.png": "3531d80d65245f612dcced341ffc7e008fb678e136b1a4885e5ecb2f32f5d02c",
-    "page-06.png": "1792f433bfa28a9fb97018d2291cc64b75fba7c764bc9e32c2c3a5a5fea46af9",
-    "page-07.png": "f3bc99b4963a44ff72f684daef35b0d1f52d0f9f2dfd071cec61636b8db39541",
-    "page-08.png": "94a459c0fbc35b67760d5e74c382d25c625a3bd2df72f4701d470562b5b80531",
-    "page-09.png": "5ac4760ff535a2c85eb1e4c0c63645fd995996ff34856b631e8f06c0ac20b271",
-    "page-10.png": "816ac8a609f7223d7577572fc538f9e901bde244b795464c30f14ab4ea092e14"
-  },
-  "contact_sheet_sha256": "80d3a8bac2fae8ebd1e433a4b007b3a87594fea652e2b3724b454cb2bfef4ee0",
-  "findings": [
-    "Six action categories visibly distinct with light fills; direct labels and numerical supports remain readable.",
-    "Wrong/missing/correct use consistent coral/amber/muted-teal semantics on density and defense pages.",
-    "All pages white with Arial and page numbers; no shadows, clipping or overlap observed.",
-    "Method remains quote-plus-prose without arrows or cards.",
-    "All 10 slides have Chinese notes; separate current-manuscript replacement, if applied by parent, needs final notes binding."
-  ],
-  "limits": [
-    "Palette is varied and directly labelled; no claim of a universal color-vision guarantee.",
-    "Current dynamic-safe base has two already-existing English differences from previously delivered builder: slide10 propagation sentence and density right-panel title; both recorded in render_and_checks.json."
-  ],
-  "source_sha256": {
-    "scripts/agensh_network_behavior32_presentation/build_pastel.py": "34d94377ca862d703eb489a30794173e9b80b41552c944412b4023e1fc233f20"
-  },
-  "inputs_unchanged": true,
-  "old_39_source_pin_unchanged": true,
-  "published_files_overwritten": false
+    "page-04.png": "2b04edbd47c6fd56fe7e021bbd5ec25d68a1e9cac3abe3138f5d1fe95532aac9",
+    "page-07.png": "29433e8e8b1977251e91a7008c38e4c210a3863c0275962a8e2f4920992bfc2a",
+    "page-09.png": "b98dc517209518292a5fdf0add8baf63f40ba23ff10884acbb025f05374f542b",
+    "page-08.png": "a199facd5919860daa9133838299b0eb431e63918d3e81141d2d587bad4a7b74",
+    "page-01.png": "7cfcd0085bb819c920433fd152c405ffba1f9c4095190a6f69897d748f8de8af",
+    "page-06.png": "37f15582adf2bc99ed2764b61613edd7264c82927ba4efeed56240708814aba0"
+  }
 }

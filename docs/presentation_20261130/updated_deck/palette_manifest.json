@@ -86,8 +86,8 @@
   },
   "original_sources_unchanged": true,
   "build_manifest": {
-    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck-notes/build_manifest.json",
-    "sha256": "249a44b37c3c4d3e338b8d194ab94794f192df85206a222be649fa4722730524"
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/deck-final-nine/build_manifest.json",
+    "sha256": "e11d8158f8fd4fbc49898d668e55ec313aa7e7bcc2857c3dad55b847344638d8"
   },
   "inputs": {
     "post_obstruction": {
@@ -103,23 +103,88 @@
       "sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5"
     }
   },
-  "actual_pdf_visual_review": "All10 actual final PDF pages pixel-identical to inspected source palette deck; review bound in final_delivery_receipt.json",
+  "actual_pdf_visual_review": "Final nine actual PDF pages inspected; see visual_review.json",
   "upstream_palette_manifest": {
-    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck/palette_manifest.json",
-    "sha256": "7e89ab8f92e26fef4662c369a719cd681cb5c9f816cb848fc3808c3fec91a395"
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/deck-new-insight-v2/palette_manifest.json",
+    "sha256": "bc20852be3fcf15998231f99b3d28e6475789126bf01cac645a17e0c78eeb4de"
   },
   "notes_override": {
     "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
-    "source_sha256": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
+    "source_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
     "copied_source": "current_chinese_speaking_script.md",
-    "normalization": "First ten 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
-    "sections": 10,
-    "normalized_notes_sha256": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
-    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/inject_current_notes.py",
-    "postprocessor_sha256": "542ec99a9d98aa79355871cf8709b0c24cedfe3a8f23ee58bec6b75e1857a437",
+    "normalization": "First nine 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
+    "sections": 9,
+    "normalized_notes_sha256": "cba9a814de8d8bcfa8f1315880023364657958b6b2cf4e6716758330213eefd3",
+    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/inject_current_notes_nine.py",
+    "postprocessor_sha256": "f6be712924ce0eaa912d4064eed5b2bba0a7dac8f977115fe05d10688cfcf41d",
     "visible_slide_text_unchanged": true,
     "all_embedded_notes_equal_normalized_markdown": true,
     "explicit_current_artifact_only": true,
     "future_default_dynamic_notes_unchanged": true
+  },
+  "finding1_labels": {
+    "generator": "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_pastel_labeled.py",
+    "generator_sha256": "c2642682bcb7f7c36278608427287460a574d14274bce1bb19a9416371dc8dd7",
+    "pastel_builder_sha256": "34d94377ca862d703eb489a30794173e9b80b41552c944412b4023e1fc233f20",
+    "input_deck": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck",
+    "input_pptx_sha256": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a",
+    "output_pptx_sha256": "2449300e6148427f1c6124de01d34531c65d6d9dca389612d996e848e231e7e9",
+    "previous_finding1_subtitle": "Chart: Whole-trajectory averages and first post-obstruction choices are distinct descriptive populations.",
+    "finding1_subtitle_lines": [
+      "Chart: Pooled models: Qwen3-4B, Phi-3.5-mini, Granite3.3-2B, SmolLM3-3B.",
+      "Pooled K = 1, 2, 4 (K = 3 absent); n: left = agent-episodes, right = post-obstruction choices."
+    ],
+    "observed_support": {
+      "post_models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "whole_models": [
+        "qwen",
+        "phi",
+        "granite",
+        "smol"
+      ],
+      "post_K": [
+        1,
+        2,
+        4
+      ],
+      "whole_K": [
+        1,
+        2,
+        4
+      ],
+      "input_sha256": {
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z/snapshot_manifest.json": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z/selected_own_task_seats.csv.gz": "57ffe06794d10f4398625e79963c047dcfa9a56b4b20adcffef8d6e391fd9265",
+        "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/whole_behavior_m1_model_K.csv": "b76f223fd059064c74623efa47b9f31d25cc5bc66308e7f7bd75bb40b9fb642d"
+      }
+    },
+    "retained_unaffected_notes_unchanged": true,
+    "notes_rebuilt_for_sequence": true,
+    "structure": {
+      "removed_original_slides": [
+        6,
+        7
+      ],
+      "inserted_finding3": "stable_role_behavior",
+      "output_slides": 9,
+      "main_findings": 3,
+      "density_retained_as_supplement": true
+    },
+    "changes": "Finding1 support subtitle; remove former propagation/error-density slides and later conclusions; insert matched same-actor behaviorFinding3; retain Fresh/Confirm motivated byFinding1 with scope limited toselectionupdates; renumber9pages.",
+    "pre_notes_pptx_sha256": "2ac7b68d0bf2cd78b0770000d2e9214f0dd1bdf612000296e34bdce5ad41c988",
+    "current_artifact_notes_override": {
+      "source_sha256": "35429f2cdf972eb4145b25e160c9f76df4696fac90619a101708c6736cfaa5c3",
+      "receipt_sha256": "83e2510f38cf8958a98e839fd3a02f2067d8a6fee0f3d2286a2b30ec47e20b21"
+    },
+    "generator_source_copy": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-labeled-20261130T1637Z/source-at-current-build.py",
+      "sha256": "c2642682bcb7f7c36278608427287460a574d14274bce1bb19a9416371dc8dd7"
+    }
   }
 }
