@@ -1,0 +1,716 @@
+{
+  "accepted_attempts": {
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-withheld": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "attempt-11338193-b87f6a989d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "attempt-11338193-b87f6a989d"
+  },
+  "accepted_done_sha256": {
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-advice-visible": "5471599588ef52f3af81e714d29423bdafa17ffbcddc051198463a5f98eba605",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-confirm-visible": "cdd8c50542191afe96f8a11bd7f2124976c4747bb97bb980391352201b981d9b",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-fresh-visible": "e92d49ea92af0f80518c6ad5b2cf9c0462e22d884554b51ed3484253eb2b1463",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-none-visible": "1b321f04f256a3f2d36de36097494096ca6179a6ee13fd061f1a205280b78371",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-advice-visible": "735f250cb3dcd5a42583b1fe0c9231e7ae0083933c88d5f394ed13716e16338a",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-confirm-visible": "4d528895c6122eca0f1a4641c8e5dcdf35cfcc17c7bd404da216b30d071d2fcd",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-fresh-visible": "0c08156c82cb334dd3a809712612f0a4abfffbce76de1e7a8b16b03f061ffd06",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-visible": "c56daf5cffd684269a6c11bd8bb14dd047802d1f9735b45ddcc8e1fd9b8abba2",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-withheld": "4824e5172db792c015ccbae99e51dd2f1d66242c50ac1c94cd7e642743ae9cd3",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o1-none-visible": "965fee1a901e07f0270867bbdabc9ebaf24f36496582e7cc455c51f1d6f4ce90",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o0-none-visible": "554e6aae58afee004b4b121e2ca3bcda083810e3d4c652652510c861ce105ba4",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o1-none-visible": "b49e22c942ab3869f810fa53b1d9586100bcc186b5ad1edb354a537ce3abb74b",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o0-none-visible": "6fd2f6624618249e2d22810e6809cafd6e3597fae2f8f452f81300b650f21f6c",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o1-none-visible": "5816b6e2daf707e3189eeaa97e0cda4f26b649dbf8275374b1bfea20da106638",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-advice-visible": "09af6e65fc726e5b9e274d00061729a50fa1be519fdedc7fc525d30688186ba5",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-confirm-visible": "54320ed266440afb02f82ef020ed251051eece725a798c25ef51025a759b50a5",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-fresh-visible": "510fb2e94a5157f50a95b421364ec8630a16d2ae7a870b803e61710a49dbaa86",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-none-visible": "717a8f14c13f0b8925dde23a926b0edbaee45fc156ae9438f64220ccfcab6e14",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o1-none-visible": "68cdfceca36a9640520d85c7ef1388ad9b550f623324933a3109f2cab2c50502",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "1bb91e088705e73baa9d9dbda6547024f040c59baf484d9ef8f17e8a23db241b",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "fb0176debbea4ba4871716404a0f3b9edff5fca418d6c6775398e0a5caf3b608",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "dec93300f96c4659de6f2c79dc66ad6b336cb6b36107ef9ac5df20880936c5bc",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "5922c2c4599424f0d63fc855b81e4620419a88bd5390cc67ed8ecb121aea1704",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "fad9ea4260fabca7a144985978e2e06e720496ebd82fe7d45579c16641582642",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "f803ae521eef517c95a7b54f8a7e6d7a7068853134bd0ba24dce1f6bae64ccdd",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "90b8942e2ff8b1f40f3a2712677a0debb36f783460d70ab0a1ba0f4031d6794b",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "525ab910cf36f3f09244e33ef8e70b9fb50cbe766e79b18d8573e9e589d3c6c0",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "cd4e1229cf2c223f526054aa2f2f2fceebc468dbe6114021284298e849613151",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "1e0737f1ef0ce3cb6c7ccdf1973e0facfdf195aa3b0f139bb76e3c43bcda25a8",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "5d45e5b76625bca6ebb79ffb7ab9c4b18d382b8ea166d1eb16f5d492a2c36724",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "0d6a0f2416d0467c4a4b6a3785bec37ef8c68c40f0b6b3e151aa8c918e733f19",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "a3ad919bea66c9ebde7fe1dec389ea9561968c5c3b154cc6891f4a6895bce3f9",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "44fdecc9a9f2c73af05d193a71c8aca6350731d3b29e7a45afc3b1988a5f9162",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "90408eb8f96d2ebddbb8a30da37e22c3696287c07f40fbbee079d4d66c6d1dec",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "ad903ed64616517324c12374d313d2028e98f3086c02e59e5ddc1c3a1c6a6232",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "8159ff23f69cbad1420238815eb53e3ac360b86581bf38c3c75a538936102427",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "08105dafead89e1e4dfd015bcae89781bbd2782fc354c36dd3d3bb8e78c830f5",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "4ec54b5931e695f4ccd52bbca919781ef7c5b669cc3741e935eeabcd794b73d2",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "dd6e2dedede3972ba74ecf4e7247c975530f967fc17ceadbb6cba99650a26ed1",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "a7a95b4d3aa86524fc516f782c8d21ece9f8bdcd2532b35c43ade4b1679bc448",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "166e022858c04325b0ce4a6b83bbe5a0732a77ef8519b5b9a9e332e914085ffa",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "5b5bf0ddbdfc268484d8bc0e4a99c4884f17ab536e540f5839e5d95997777792",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "821feacb4a0f8cac8de76f0171cde85cc147460a008934fbcb139178a6c9fcb2",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "c726da1cd9dc0d0baeee906232c451944d497491267ded905401ece5bb3dcc3c",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "13b12af661dd4ac9c35f7f0a3810b3d8cbc3fe18bdd9fbf3017d977ddf101e4c",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "7f39cf99d0db7bed17987b8804fbd97152f12d2e8f9fc7eb0ee8763eb5905343",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "b4642f5910c148c8e15b1e31a3894a6f6771c57955ff98b53e2052f86d50a798",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "5295d3085961083ea6856e8d05b845c3f560ca4506c35c5e211670f0e3346bec",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "e630c6a12eb930176d45869bee93ee2d090710d43781bc17b603cdbb7595801f",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "2ddc09c1396f6511db36eae70c6187244e99ba992e218b2ee1ac73d3f8e792fa",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "33f362c0fe9dbe6df1a2fbbecb42bf4eee819565a81a46cc0bd98090b0a96a90",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible": "185dbadfbc90ee203490e77eb3c1740bcc4815f47d6bb3f81c5d169b61f3750a",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible": "863eb0316aa842444bcb6183ebf99a9a1c458884b82e7a6a72636e55ee85ac7e",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible": "34c7b8d18e73fa8c55d3056b00780db81b1ec2d45df083ca6c3f10a517e5bd24",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible": "0a363aa585af01efc9dd938d27b3402b4415f6a398a4b7ff9af92437ba1216aa",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible": "0e74aab4e393fa79bd1efbb592f0618be4af3bfcc3becbf74a2db0e9a2a7df4e",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible": "57990af46f3a39b0154828aed0f0ef9bf7100ab61a1f6f57fb99be0611d0a222",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible": "f381115755ae652470ede7e0c0c4d43c47c6b38925a9eab5fdcdca818500443d",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible": "d65724fe958a37b4ac1d38662e3ffcf832ae6d6436d4e81a0b002bb71b88f27e",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld": "0c11690cd8ec640a0a0b896229604135f6a084da4f94512457a13df8c57dff92",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible": "5e378de3e29f224017478199f7665b56c027cbd0b54b638805281ff9ea7abdb1",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible": "257872b0e667c4e60ab41da13e2915980dc76923b5fd27c6b8a769fa06d4c5b3",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible": "a72771f0aab00b1d228870b91f6fe7cc30f51050ffcff2a98839dd1636c5dbc7",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible": "66911324e53558c4ac8266da59551369ff1f996698354fd9563f4f5faac5fb33",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible": "e6a67ea13cbc75f637591897eec388367d1a4663e9bdbb532329ec5a3574d0db",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible": "06ac845cf9cdd855868952b5eb3c7f340d0b1bd7e722135f65097beca2ae90ef",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible": "379e0592842d89378c8141f8ef3446487643b6a790923af66a35b49d1ec514a0"
+  },
+  "all_attempt_directories_included": true,
+  "all_attempts": [
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-withheld"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible"
+    },
+    {
+      "accepted": true,
+      "attempt": "attempt-11338193-b87f6a989d",
+      "case_id": "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible"
+    }
+  ],
+  "case_ids": [
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-advice-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-confirm-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-fresh-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-advice-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-confirm-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-fresh-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-withheld",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o1-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o0-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o1-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o0-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o1-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-advice-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-confirm-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-fresh-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-none-visible",
+    "nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o1-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible"
+  ],
+  "closure_verified": true,
+  "freeze": "9ed9e2e1365ea4e8cdb44d8782e0e62284e9c36772a08fd8e6e53041b136ac3d",
+  "label": "large-main-v3-shard-052-9ed9e2e1365e",
+  "mode": "main",
+  "numeric_job_ids": [
+    "11329173",
+    "11338193"
+  ],
+  "pilot_certificate_sha256": "fd3c69805fb078600a02c5a52675111cf6c0101976b8db712e88377473813ce9",
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS1-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m8-o0-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m2-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-withheld",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m1-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m4-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-phi-r0-m0-shared-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-withheld",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m8-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m1-o0-confirm-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-fresh-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m4-o0-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m0-shared-advice-visible",
+    "results/agensh/network_behavior32/main-v3/main/episodes/nb32-WS2-w01-s617-private-full-h1-standard-n32-qwen-phi-r1-m2-o1-none-visible",
+    "results/agensh/network_behavior32/main-v3/main/logs/11338193-b87f6a989d",
+    "results/agensh/network_behavior32/main-v3/main/shards/52",
+    "results/agensh/network_behavior32/main-v3/slurm/11328060_52.log",
+    "results/agensh/network_behavior32/main-v3/slurm/11334825_52.log",
+    "results/agensh/network_behavior32/main-v3/submissions/1795986282193911101-8a665ab1.json",
+    "results/agensh/network_behavior32/main-v3/submissions/1796022617849974481-b3d27515.json",
+    "results/agensh/network_behavior32/main-v3/freeze.json",
+    "results/agensh/network_behavior32/main-v3/main_manifest.json",
+    "results/agensh/network_behavior32/main-v3/pilot_manifest.json",
+    "results/agensh/network_behavior32/main-v3/allocation_plan.json",
+    "results/agensh/network_behavior32/main-v3/source",
+    "results/agensh/network_behavior32/main-v3/source_external",
+    "results/agensh/network_behavior32/main-v3/pilot_certificate.json",
+    "results/agensh/network_behavior32/main-v3/operations/closed-archive-proofs/large-main-v3-shard-052-9ed9e2e1365e/20261130T165748Z-13ad3b5693"
+  ],
+  "scheduler_after": {
+    "controller": [
+      {
+        "controller_record_purged": true,
+        "task_id": "11328060_52"
+      },
+      {
+        "ArrayJobId": "11334825",
+        "ArrayTaskId": "52",
+        "EndTime": "2026-11-30T16:56:26",
+        "JobId": "11338193",
+        "JobState": "COMPLETED"
+      }
+    ],
+    "queried_utc": "2026-11-30T16:58:20.262741+00:00",
+    "sacct": "11328498|11328060_48|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T21:39:03|2026-11-29T22:41:10|3727|babel-p9-24|4726115101175766016|2026-11-29T21:04:43\n11328605|11328060_49|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T21:45:04|2026-11-29T22:06:51|1307|babel-n9-28|4726115101544658944|2026-11-29T21:04:43\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T22:14:04|2026-11-29T22:16:20|136|babel-n9-24|4726115103326321664|2026-11-29T21:04:43\n11329136|11328060_51|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:34:03|2026-11-29T22:34:23|20|babel-v9-28|4726115104554849280|2026-11-29T21:04:43\n11329173|11328060_52|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:36:03|2026-11-29T22:36:08|5|babel-v9-28|4726115104677980160|2026-11-29T21:04:43\n11329461|11328060_53|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:59:03|2026-11-29T22:59:39|36|babel-v9-28|4726115106090867712|2026-11-29T21:04:43\n11329469|11328060_54|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:00:03|2026-11-29T23:00:23|20|babel-v9-28|4726115106152295424|2026-11-29T21:04:43\n11329479|11328060_55|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:01:03|2026-11-29T23:01:24|21|babel-v9-28|4726115106213781504|2026-11-29T21:04:43\n11329499|11328060_56|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:02:03|2026-11-29T23:02:24|21|babel-v9-28|4726115106275283968|2026-11-29T21:04:43\n11329899|11328060_57|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-29T23:42:04|2026-11-29T23:42:43|39|babel-n9-24|4726115108733899776|2026-11-29T21:04:43\n11329912|11328060_58|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T23:44:04|2026-11-30T00:38:22|3258|babel-n9-24|4726115108856811520|2026-11-29T21:04:43\n11328060|11328060_59|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T00:00:04|2026-11-30T00:04:05|241|babel-n9-28|4726115099065445376|2026-11-29T21:04:43\n11328605|11328060_49|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T02:01:04|2026-11-30T02:45:11|2647|babel-x9-32|4726115102885359616|2026-11-29T22:06:53\n11328861|11328060_50|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T02:25:05|2026-11-30T02:28:05|180|babel-t5-24|4726115103469502464|2026-11-29T22:16:23\n11328498|11328060_48|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T04:10:04|2026-11-30T04:11:05|61|babel-q9-24|4726115104991942656|2026-11-29T22:41:10\n11329899|11328060_57|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T04:23:04|2026-11-30T04:29:09|365|babel-m5-28|4726115108773990400|2026-11-29T23:42:44\n11328060|11328060_59|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T05:53:04|2026-11-30T05:59:05|361|babel-p9-16|4726115110087847936|2026-11-30T00:04:07\n11329912|11328060_58|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T06:03:04|2026-11-30T06:10:40|456|babel-n9-24|4726115112195126272|2026-11-30T00:38:24\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T07:32:04|2026-11-30T07:39:14|430|babel-t5-24|4726115118934861824|2026-11-30T02:28:06\n11328605|11328060_49|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T08:01:05|2026-11-30T09:14:56|4431|babel-p9-24|4726115119985732608|2026-11-30T02:45:12\n11328498|11328060_48|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T10:27:04|2026-11-30T10:29:16|132|babel-q9-32|4726115125263383552|2026-11-30T04:11:06\n11329899|11328060_57|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T10:47:04|2026-11-30T10:53:11|367|babel-x9-32|4726115126373649408|2026-11-30T04:29:11\n11328060|11328060_59|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T11:42:04|2026-11-30T11:45:09|185|babel-q9-24|4726115131898684416|2026-11-30T05:59:06\n11329912|11328060_58|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T12:38:04|2026-11-30T14:31:34|6810|babel-n9-24|4726115132610190336|2026-11-30T06:10:41\n11338084|11334825_51|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T14:14:04|2026-11-30T14:30:09|965|babel-o9-20|4726115162309514240|2026-11-30T07:10:43\n11338193|11334825_52|nb32-main-v3-main-c4|COMPLETED|0:0|2026-11-30T14:32:04|2026-11-30T16:56:26|8662|babel-n9-24|4726115163415361536|2026-11-30T07:10:43\n11334825|11334825_53|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_54|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_55|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_56|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T15:20:04|2026-11-30T15:37:09|1025|babel-x9-32|4726115138050560000|2026-11-30T07:39:14\n11328605|11328060_49|nb32-main-v3-main-c4|CANCELLED by 2720229|0:0|None|2026-11-30T15:56:01|0|None assigned|4726115143930485760|2026-11-30T09:14:56\n11328498|11328060_48|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115148498169856|2026-11-30T10:29:17\n11329899|11328060_57|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115149967166464|2026-11-30T10:53:11\n11328060|11328060_59|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115153161905152|2026-11-30T11:45:11\n11338084|11334825_51|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115163297667072|2026-11-30T14:30:09\n11329912|11328060_58|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115163385648128|2026-11-30T14:31:35\n11328861|11328060_50|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115167415561216|2026-11-30T15:37:11\n",
+    "squeue": "11333095|PENDING\n11332158|PENDING\n11332157|PENDING\n11326342|PENDING\n11326341|PENDING\n11326340|RUNNING\n11327596|RUNNING\n11327122|RUNNING\n11334772|RUNNING\n11332156|RUNNING\n11337953|RUNNING\n11328061_62|PENDING\n11328061_63|PENDING\n11328057_19|PENDING\n11328057_20|PENDING\n11334821_172|PENDING\n11334821_173|PENDING\n11328057_18|PENDING\n11334825_53|PENDING\n11334825_54|PENDING\n11334825_55|PENDING\n11334825_56|PENDING\n11328058_28|PENDING\n11328057_22|PENDING\n11328057_21|PENDING\n11335593_73|PENDING\n11335593_74|PENDING\n11335593_75|PENDING\n11335593_76|PENDING\n11335593_77|PENDING\n11335593_78|PENDING\n11335593_79|PENDING\n11335593_80|PENDING\n11335593_81|PENDING\n11335593_82|PENDING\n11335593_83|PENDING\n11328058_30|PENDING\n11328058_27|PENDING\n11328060_48|PENDING\n11328060_57|PENDING\n11328057_23|PENDING\n11328060_59|PENDING\n11328057_14|PENDING\n11328057_13|PENDING\n11328056_11|PENDING\n11328057_16|PENDING\n11334821_170|PENDING\n11334821_171|PENDING\n11334755_120|PENDING\n11328059_47|PENDING\n11328059_37|PENDING\n11328057_17|PENDING\n11328060_58|PENDING\n11328056_3|PENDING\n11328058_35|PENDING\n11328058_34|PENDING\n11338547_84|PENDING\n11338547_85|PENDING\n11338547_86|PENDING\n11338547_87|PENDING\n11338547_88|PENDING\n11338547_89|PENDING\n11338547_90|PENDING\n11338547_91|PENDING\n11338547_92|PENDING\n11338547_93|PENDING\n11338547_94|PENDING\n11338547_95|PENDING\n11328058_25|PENDING\n11338644_96|PENDING\n11338644_97|PENDING\n11338644_98|PENDING\n11338644_99|PENDING\n11338644_100|PENDING\n11338644_101|PENDING\n11338644_102|PENDING\n11338644_103|PENDING\n11338644_104|PENDING\n11338644_105|PENDING\n11338644_106|PENDING\n11338644_107|PENDING\n11328060_50|PENDING\n11335593_72|PENDING\n11328059_40|PENDING\n11328059_39|PENDING\n11328056_9|PENDING\n11328061_60|PENDING\n11328059_42|PENDING\n11328057_15|PENDING\n11328057_12|PENDING\n11334825_51|PENDING\n11338647|PENDING\n11328058_26|RUNNING\n11328059_44|RUNNING\n11328056_10|RUNNING\n"
+  },
+  "scheduler_before": {
+    "controller": [
+      {
+        "controller_record_purged": true,
+        "task_id": "11328060_52"
+      },
+      {
+        "ArrayJobId": "11334825",
+        "ArrayTaskId": "52",
+        "EndTime": "2026-11-30T16:56:26",
+        "JobId": "11338193",
+        "JobState": "COMPLETED"
+      }
+    ],
+    "queried_utc": "2026-11-30T16:57:41.865600+00:00",
+    "sacct": "11328498|11328060_48|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T21:39:03|2026-11-29T22:41:10|3727|babel-p9-24|4726115101175766016|2026-11-29T21:04:43\n11328605|11328060_49|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T21:45:04|2026-11-29T22:06:51|1307|babel-n9-28|4726115101544658944|2026-11-29T21:04:43\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T22:14:04|2026-11-29T22:16:20|136|babel-n9-24|4726115103326321664|2026-11-29T21:04:43\n11329136|11328060_51|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:34:03|2026-11-29T22:34:23|20|babel-v9-28|4726115104554849280|2026-11-29T21:04:43\n11329173|11328060_52|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:36:03|2026-11-29T22:36:08|5|babel-v9-28|4726115104677980160|2026-11-29T21:04:43\n11329461|11328060_53|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T22:59:03|2026-11-29T22:59:39|36|babel-v9-28|4726115106090867712|2026-11-29T21:04:43\n11329469|11328060_54|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:00:03|2026-11-29T23:00:23|20|babel-v9-28|4726115106152295424|2026-11-29T21:04:43\n11329479|11328060_55|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:01:03|2026-11-29T23:01:24|21|babel-v9-28|4726115106213781504|2026-11-29T21:04:43\n11329499|11328060_56|nb32-main-v3-main-c4|FAILED|1:0|2026-11-29T23:02:03|2026-11-29T23:02:24|21|babel-v9-28|4726115106275283968|2026-11-29T21:04:43\n11329899|11328060_57|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-29T23:42:04|2026-11-29T23:42:43|39|babel-n9-24|4726115108733899776|2026-11-29T21:04:43\n11329912|11328060_58|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-29T23:44:04|2026-11-30T00:38:22|3258|babel-n9-24|4726115108856811520|2026-11-29T21:04:43\n11328060|11328060_59|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T00:00:04|2026-11-30T00:04:05|241|babel-n9-28|4726115099065445376|2026-11-29T21:04:43\n11328605|11328060_49|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T02:01:04|2026-11-30T02:45:11|2647|babel-x9-32|4726115102885359616|2026-11-29T22:06:53\n11328861|11328060_50|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T02:25:05|2026-11-30T02:28:05|180|babel-t5-24|4726115103469502464|2026-11-29T22:16:23\n11328498|11328060_48|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T04:10:04|2026-11-30T04:11:05|61|babel-q9-24|4726115104991942656|2026-11-29T22:41:10\n11329899|11328060_57|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T04:23:04|2026-11-30T04:29:09|365|babel-m5-28|4726115108773990400|2026-11-29T23:42:44\n11328060|11328060_59|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T05:53:04|2026-11-30T05:59:05|361|babel-p9-16|4726115110087847936|2026-11-30T00:04:07\n11329912|11328060_58|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T06:03:04|2026-11-30T06:10:40|456|babel-n9-24|4726115112195126272|2026-11-30T00:38:24\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T07:32:04|2026-11-30T07:39:14|430|babel-t5-24|4726115118934861824|2026-11-30T02:28:06\n11328605|11328060_49|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T08:01:05|2026-11-30T09:14:56|4431|babel-p9-24|4726115119985732608|2026-11-30T02:45:12\n11328498|11328060_48|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T10:27:04|2026-11-30T10:29:16|132|babel-q9-32|4726115125263383552|2026-11-30T04:11:06\n11329899|11328060_57|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T10:47:04|2026-11-30T10:53:11|367|babel-x9-32|4726115126373649408|2026-11-30T04:29:11\n11328060|11328060_59|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T11:42:04|2026-11-30T11:45:09|185|babel-q9-24|4726115131898684416|2026-11-30T05:59:06\n11329912|11328060_58|nb32-main-v3-main-c4|PREEMPTED|0:0|2026-11-30T12:38:04|2026-11-30T14:31:34|6810|babel-n9-24|4726115132610190336|2026-11-30T06:10:41\n11338084|11334825_51|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T14:14:04|2026-11-30T14:30:09|965|babel-o9-20|4726115162309514240|2026-11-30T07:10:43\n11338193|11334825_52|nb32-main-v3-main-c4|COMPLETED|0:0|2026-11-30T14:32:04|2026-11-30T16:56:26|8662|babel-n9-24|4726115163415361536|2026-11-30T07:10:43\n11334825|11334825_53|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_54|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_55|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11334825|11334825_56|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115136298685440|2026-11-30T07:10:43\n11328861|11328060_50|nb32-main-v3-main-c4|REQUEUED|0:0|2026-11-30T15:20:04|2026-11-30T15:37:09|1025|babel-x9-32|4726115138050560000|2026-11-30T07:39:14\n11328605|11328060_49|nb32-main-v3-main-c4|CANCELLED by 2720229|0:0|None|2026-11-30T15:56:01|0|None assigned|4726115143930485760|2026-11-30T09:14:56\n11328498|11328060_48|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115148498169856|2026-11-30T10:29:17\n11329899|11328060_57|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115149967166464|2026-11-30T10:53:11\n11328060|11328060_59|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115153161905152|2026-11-30T11:45:11\n11338084|11334825_51|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115163297667072|2026-11-30T14:30:09\n11329912|11328060_58|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115163385648128|2026-11-30T14:31:35\n11328861|11328060_50|nb32-main-v3-main-c4|PENDING|0:0|Unknown|Unknown|0|None assigned|4726115167415561216|2026-11-30T15:37:11\n",
+    "squeue": "11333095|PENDING\n11332158|PENDING\n11332157|PENDING\n11326342|PENDING\n11326341|PENDING\n11326340|RUNNING\n11327596|RUNNING\n11327122|RUNNING\n11334772|RUNNING\n11332156|RUNNING\n11337953|RUNNING\n11328061_62|PENDING\n11328061_63|PENDING\n11328057_19|PENDING\n11328057_20|PENDING\n11334821_172|PENDING\n11334821_173|PENDING\n11328057_18|PENDING\n11334825_53|PENDING\n11334825_54|PENDING\n11334825_55|PENDING\n11334825_56|PENDING\n11328058_28|PENDING\n11328057_22|PENDING\n11328057_21|PENDING\n11335593_73|PENDING\n11335593_74|PENDING\n11335593_75|PENDING\n11335593_76|PENDING\n11335593_77|PENDING\n11335593_78|PENDING\n11335593_79|PENDING\n11335593_80|PENDING\n11335593_81|PENDING\n11335593_82|PENDING\n11335593_83|PENDING\n11328058_30|PENDING\n11328058_27|PENDING\n11328060_48|PENDING\n11328060_57|PENDING\n11328060_59|PENDING\n11328057_14|PENDING\n11328057_23|PENDING\n11328057_13|PENDING\n11328056_11|PENDING\n11328057_16|PENDING\n11334821_170|PENDING\n11334821_171|PENDING\n11334755_120|PENDING\n11328059_47|PENDING\n11328059_37|PENDING\n11328057_17|PENDING\n11328060_58|PENDING\n11328056_3|PENDING\n11328058_35|PENDING\n11328058_34|PENDING\n11338547_84|PENDING\n11338547_85|PENDING\n11338547_86|PENDING\n11338547_87|PENDING\n11338547_88|PENDING\n11338547_89|PENDING\n11338547_90|PENDING\n11338547_91|PENDING\n11338547_92|PENDING\n11338547_93|PENDING\n11338547_94|PENDING\n11338547_95|PENDING\n11328058_25|PENDING\n11328060_50|PENDING\n11338644_96|PENDING\n11338644_97|PENDING\n11338644_98|PENDING\n11338644_99|PENDING\n11338644_100|PENDING\n11338644_101|PENDING\n11338644_102|PENDING\n11338644_103|PENDING\n11338644_104|PENDING\n11338644_105|PENDING\n11338644_106|PENDING\n11338644_107|PENDING\n11335593_72|PENDING\n11328061_60|PENDING\n11328059_40|PENDING\n11328059_39|PENDING\n11328056_9|PENDING\n11328059_42|PENDING\n11328057_12|PENDING\n11328057_15|PENDING\n11334825_51|PENDING\n11338647|PENDING\n11328058_26|RUNNING\n11328059_44|RUNNING\n11328056_10|RUNNING\n"
+  },
+  "scheduler_rows": [
+    {
+      "DBIndex": "4726115104677980160",
+      "ElapsedRaw": "5",
+      "End": "2026-11-29T22:36:08",
+      "ExitCode": "1:0",
+      "JobID": "11328060_52",
+      "JobIDRaw": "11329173",
+      "JobName": "nb32-main-v3-main-c4",
+      "NodeList": "babel-v9-28",
+      "Start": "2026-11-29T22:36:03",
+      "State": "FAILED",
+      "Submit": "2026-11-29T21:04:43"
+    },
+    {
+      "DBIndex": "4726115163415361536",
+      "ElapsedRaw": "8662",
+      "End": "2026-11-30T16:56:26",
+      "ExitCode": "0:0",
+      "JobID": "11334825_52",
+      "JobIDRaw": "11338193",
+      "JobName": "nb32-main-v3-main-c4",
+      "NodeList": "babel-n9-24",
+      "Start": "2026-11-30T14:32:04",
+      "State": "COMPLETED",
+      "Submit": "2026-11-30T07:10:43"
+    }
+  ],
+  "schema_version": 1,
+  "sessions": [
+    "11338193-b87f6a989d"
+  ],
+  "shard": 52,
+  "snapshot_only": true,
+  "source_members_after_equal": true,
+  "source_members_before_sha256": "3843db54a470f688a01950abbfdd1c2bb4e46ed606d1acf4a125d62509d88bc8",
+  "study_complete": false,
+  "task_ids": [
+    "11328060_52",
+    "11334825_52"
+  ]
+}
