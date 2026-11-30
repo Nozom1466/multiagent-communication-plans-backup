@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-30T16:21:42.060835+00:00",
+  "passed": true,
+  "notes_override": {
+    "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_sha256": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
+    "copied_source": "current_chinese_speaking_script.md",
+    "normalization": "First ten 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
+    "sections": 10,
+    "normalized_notes_sha256": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
+    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/inject_current_notes.py",
+    "postprocessor_sha256": "542ec99a9d98aa79355871cf8709b0c24cedfe3a8f23ee58bec6b75e1857a437",
+    "visible_slide_text_unchanged": true,
+    "all_embedded_notes_equal_normalized_markdown": true,
+    "explicit_current_artifact_only": true,
+    "future_default_dynamic_notes_unchanged": true
+  },
+  "original_pptx_sha256": "2e78d2df03a457765e97adf2dfb5f98b78ae85fd5c45e9e4db58571c2db57c70",
+  "final_pptx_sha256": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a",
+  "data_csv_sha256": {
+    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
+    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
+    "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5"
+  }
+}

@@ -2,7 +2,7 @@
   "slides": 10,
   "speaker_notes": 10,
   "authors": "Tianshi Ming, Ruohan Wang, Yixiong Fang",
-  "status": "partial preliminary; full experiment remains active",
+  "status": "preliminary; final study acceptance not asserted",
   "section_order": [
     "Cover",
     "Topic",
@@ -65,30 +65,50 @@
     "density_bases": 126,
     "density_blocks": 186
   },
-  "builder_sha256": "a802b55e3321fa13f479120746dfea46681d8450bc36b9f30e227767bfdb5cd4",
+  "builder_sha256": "bb7b5b356ab215c797114c60f1a46a82ac86b0407c2fdc1257ff6b32cc863736",
   "builder_dependency_sha256": {
-    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_story.py": "a802b55e3321fa13f479120746dfea46681d8450bc36b9f30e227767bfdb5cd4",
-    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
-    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_dynamic.py": "4abd90982dc18d7a1c66871e7ed115a76dbbad8c39d7b68b0cb9968aaedd4ec2",
-    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/revision_model_type.py": "8146569259a6a42c5400be86ede537b8c8d988e28655109b73dd9fa45fbae602",
-    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_story.py": "bb7b5b356ab215c797114c60f1a46a82ac86b0407c2fdc1257ff6b32cc863736",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_dynamic.py": "fd37597cd8a73cf88f86f8fe058b60ed50a6ca815c6dc0e42a0429b7f053a799",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/revision_model_type.py": "ed93aa77ba25ae0245bb08ee05fdd12903d72803fe5bbadebcc4a5744880a878",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
   },
   "object_bounds": "passed",
-  "actual_PPT_rendering": "pending separate LibreOffice PDF check",
+  "actual_PPT_rendering": "Passed: final notes-bound PPT exported with LibreOffice; all10 pages pixel-identical to visually inspected pastel deck.",
   "files": {
-    "story_behavior.png": "626c133f4a35ea9c4351b06de9d153ae80730caae1a1f2a191311f04e06c4031",
-    "story_behavior.pdf": "6f7b4f27b7afa8c35b9968eb44d0fbf4fc9a3ced21958d90cf5be2db051f1c18",
-    "speaker_notes_zh.md": "9030e6b96c5f8ccdda95f6e27c9619f2695d0efcf8c147301db1211b12d9ffe0",
-    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
-    "09_defenses.pdf": "846c6046384727c0e49716104a9c8a30216235f581829af9925f682b33c2baa8",
-    "09_defenses.png": "f5a93afd25af4c2dbe794ec7af284ac0b4ffcd8a7b882af9ac4ed7be416ed31f",
-    "finding2_model_type_manifest.json": "d16eb26f05e51683859f644339514f3b3eb268f1dfab29dc2834ac0c604a0485",
-    "story_density.pdf": "0449bb4e45157d5adf5fc2d845e65ac23faecc7883d76e00a5ee282847150797",
-    "story_density.png": "e4fdd4d7f7f37db1cb2c9f3d7a3695f6884f61257e20cda1ce1ce9a365557fb8",
-    "agent_network_brief.pptx": "47c8a26359f3d133f60dd4d0febd5c7503c7982ace05df8d6f5e4795b58399a4",
-    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
+    "current_chinese_speaking_script.md": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
     "defense_chart_values.csv": "b4f57d413940444e17935825d64841a16bb7ef5c941bba7540c3ef25f675aea5",
-    "finding2_model_type.pdf": "3c04a7ba0375053eca906cae33d07c25765f90c4f524d28a600bb5d3476ac349",
-    "finding2_model_type.png": "5cd0d867e9199dbb501b4e90038e2340a6041625ba93bfdb54bddb5bd49e6283"
+    "finding2_model_type_values.csv": "7e07bd4768e7ed0066d930dbac6930811765d6cc21ba8f0f65b339f1fb34d39c",
+    "speaker_notes_zh.md": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
+    "finding2_model_type_manifest.json": "cc91826930a85e1490a61b50d9488fea60a707dde8bffc5e331f1fc13a54f661",
+    "agent_network_brief.pptx": "a29b152590d7e9cfcfd00637a89c62930404be4ab0e73cc44cb34797ae2cd01a",
+    "story_behavior_values.csv": "5532c2707c7fcd3a55cef4e31177d4d58f2af37b004119617f97930913ab79cd",
+    "story_density.png": "ebed5a972c74c6f27ddf99510051258d2f0c61877ef64a54a851493d095c56cb",
+    "story_density.pdf": "f68c0986aaa0a6ce090e246be5177299ada8b6c8066ba9034da90116f2299ab1",
+    "09_defenses.png": "8320e82dec62ca0f852ea3adea9f584cb3b2e04d5b00959cac9f3d5ada0dae2f",
+    "09_defenses.pdf": "37bddeab8ef1c38e27a329510aa8e1505fa5cd0588a7c37a36ebecf172e97055",
+    "story_behavior.pdf": "0c193965ab9b40d729e5a82e7cb74708b141fd12cdf9672d66dc0b3f1413e25f",
+    "story_behavior.png": "34a86b60729b331a2d98022f098de42b551fe44a200cad8122eab12196410c95",
+    "finding2_model_type.png": "27ddf5e6c4db56231c21976058d97afcbae170ee1f70ea534f0bb6ba47f43038",
+    "finding2_model_type.pdf": "6eca0390ecd2c33e8f6fa4924b22a2cb7a32c610b6562351d4cc78f71616a5e5",
+    "agent_network_brief.pdf": "c4e2ab4f05b6567bea533e067ea522d31e83199324b0be175de91f8ae114d514"
+  },
+  "notes_override": {
+    "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_sha256": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
+    "copied_source": "current_chinese_speaking_script.md",
+    "normalization": "First ten 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
+    "sections": 10,
+    "normalized_notes_sha256": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
+    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/inject_current_notes.py",
+    "postprocessor_sha256": "542ec99a9d98aa79355871cf8709b0c24cedfe3a8f23ee58bec6b75e1857a437",
+    "visible_slide_text_unchanged": true,
+    "all_embedded_notes_equal_normalized_markdown": true,
+    "explicit_current_artifact_only": true,
+    "future_default_dynamic_notes_unchanged": true
+  },
+  "upstream_palette_build_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck/build_manifest.json",
+    "sha256": "f2a770ab5989bee6aab655a6d432921d1105972d2819fbe21fcfa1a8361855da"
   }
 }

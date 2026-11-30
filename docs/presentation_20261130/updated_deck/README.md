@@ -1,11 +1,11 @@
 # How Malicious Agents Influence Multi-Agent Teams
 
-10 slides; English text and Chinese speaker notes. Authors: **Tianshi Ming, Ruohan Wang, Yixiong Fang**. White background, Arial, blue and gray figures, no shadows. The Method page uses finding quotations followed by prose, with no arrows or cards.
+10 slides; English text and Chinese speaker notes. Authors: **Tianshi Ming, Ruohan Wang, Yixiong Fang**. White background, Arial, distinct pastel coral, amber, teal, and blue figures, no shadows. The Method page uses finding quotations followed by prose, with no arrows or cards.
 
 - [View PDF](agent_network_brief.pdf)
 - [Download PowerPoint](agent_network_brief.pptx?raw=1)
 - [Speaker notes](speaker_notes_zh.md)
-- [中文完整讲稿（可直接讲，约12–15分钟）](../chinese_speaking_script.md) · [PDF](../chinese_speaking_script.pdf) · [Word](../chinese_speaking_script.docx?raw=1)
+- [中文完整讲稿（可直接讲，约15分钟）](../chinese_speaking_script.md) · [PDF](../chinese_speaking_script.pdf) · [Word](../chinese_speaking_script.docx?raw=1)
 - [All slides](slide_overview.png)
 
 The sequence is research question, dataset and setting, four findings, safeguards, measured effects, and conclusion. Each Finding explains its chart and states its takeaway.

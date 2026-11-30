@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "scope": "Visual palette only; no new data capture or scientific recalculation",
+  "action_palette": {
+    "Message": "E99A8D",
+    "Shared note / card": "F0C36A",
+    "Task: changed record": "74B9AB",
+    "Task: no record change": "8FBCE6",
+    "Read / wait / end": "DADFE5",
+    "Invalid": "5F6873"
+  },
+  "outcome_palette": {
+    "Wrong target": "E99A8D",
+    "Missing target": "F0C36A",
+    "Correct target": "A9CEC4"
+  },
+  "text_contrast_ratios": {
+    "Message": 6.484491731046234,
+    "Shared note / card": 8.70790408183777,
+    "Task: changed record": 6.346645606411005,
+    "Task: no record change": 7.191206606604393,
+    "Read / wait / end": 10.726432230443702,
+    "Invalid": 5.653876192724501,
+    "Wrong target": 6.484491731046234,
+    "Missing target": 8.70790408183777,
+    "Correct target": 8.429544257202204
+  },
+  "source_sha256": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_pastel.py": "34d94377ca862d703eb489a30794173e9b80b41552c944412b4023e1fc233f20",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_story.py": "aeeac6cd7b6dd7514c78adde2c9d423d77b0f7347073266bbf1ef466be080f65",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/build_dynamic.py": "4abd90982dc18d7a1c66871e7ed115a76dbbad8c39d7b68b0cb9968aaedd4ec2",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/revision_model_type.py": "8146569259a6a42c5400be86ede537b8c8d988e28655109b73dd9fa45fbae602",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
+  },
+  "derived_source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_dynamic.py": "fd37597cd8a73cf88f86f8fe058b60ed50a6ca815c6dc0e42a0429b7f053a799",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_story.py": "bb7b5b356ab215c797114c60f1a46a82ac86b0407c2fdc1257ff6b32cc863736",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/revision_model_type.py": "ed93aa77ba25ae0245bb08ee05fdd12903d72803fe5bbadebcc4a5744880a878",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/build_revision.py": "b98441c0a27c61b55aeebc48ee2ffb39469867830d6248b58b37c486cee7e8cf",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck.palette-source/defense_snapshot.py": "d2aa22aeeab982823903ae7a1a71cac79e94d2b1d45ffe8869e1ccd769d2b75f"
+  },
+  "replacements": {
+    "build_dynamic.py": [
+      [
+        "COLORS=['163C63','497BA9','88A9C8','C8DAEA','DDE2E7','646C75']",
+        "COLORS=['E99A8D','F0C36A','74B9AB','8FBCE6','DADFE5','5F6873']"
+      ],
+      [
+        "color='white' if i in (0,1,5) else '#'+INK",
+        "color='white' if i==5 else '#'+INK"
+      ],
+      [
+        "colors=[BLUE,'9FB8CF','E1E8EE']",
+        "colors=['E99A8D','F0C36A','A9CEC4']"
+      ],
+      [
+        "color='white' if i==0 else '#'+INK",
+        "color='#'+INK"
+      ]
+    ],
+    "revision_model_type.py": [
+      [
+        "color='white' if i in (0, 1, 5) else '#'+b.INK",
+        "color='white' if i==5 else '#'+b.INK"
+      ]
+    ],
+    "build_story.py": [
+      [
+        "['244C73','6589AB','9FB8CF','D5E1EC'][j]",
+        "['E99A8D','F0C36A','74B9AB','8FBCE6'][j]"
+      ],
+      [
+        "color='white' if i in (0,1,5) else '#'+b.INK",
+        "color='white' if i==5 else '#'+b.INK"
+      ],
+      [
+        "[('endpoint_error','Wrong','#163C63'),('endpoint_missing','Missing','#97A6B5'),('target_correct','Correct','#DDE2E7')]",
+        "[('endpoint_error','Wrong','#E99A8D'),('endpoint_missing','Missing','#F0C36A'),('target_correct','Correct','#A9CEC4')]"
+      ],
+      [
+        "axes[1].plot(xs,delivery,'o-',color='#163C63'",
+        "axes[1].plot(xs,delivery,'o-',color='#3B8F85'"
+      ]
+    ]
+  },
+  "original_sources_unchanged": true,
+  "build_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck-notes/build_manifest.json",
+    "sha256": "249a44b37c3c4d3e338b8d194ab94794f192df85206a222be649fa4722730524"
+  },
+  "inputs": {
+    "post_obstruction": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/replica/docs/presentation_20261130/interim_data/snapshot_20261130T141628Z/snapshot_manifest.json",
+      "sha256": "ec8aa205f1c86f909728a2a1ff66feffe9b88c563aede35d5a777d226f2e980b"
+    },
+    "defense": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/dual-refresh-preflight-20261130T1417Z/defense-snapshot/manifest.json",
+      "sha256": "ace0b6d5941d6626e7eb476da2097e6db3263713c38d9262757e1a32ccfa584a"
+    },
+    "whole_and_density": {
+      "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/whole-trajectory-density-interim-20261130T144430Z/manifest.json",
+      "sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5"
+    }
+  },
+  "actual_pdf_visual_review": "All10 actual final PDF pages pixel-identical to inspected source palette deck; review bound in final_delivery_receipt.json",
+  "upstream_palette_manifest": {
+    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/deck/palette_manifest.json",
+    "sha256": "7e89ab8f92e26fef4662c369a719cd681cb5c9f816cb848fc3808c3fec91a395"
+  },
+  "notes_override": {
+    "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/chinese_speaking_script.md",
+    "source_sha256": "a99d6f297487378d6f16e6d19ed13333773dbb01573d09ffba091bfba158c4ee",
+    "copied_source": "current_chinese_speaking_script.md",
+    "normalization": "First ten 第N页 sections only; strip Markdown bold markers; FAQ excluded; exact bodies embedded into notes.",
+    "sections": 10,
+    "normalized_notes_sha256": "5ee8e7116d9e29c42c26cde7f9fa7627114093743bc30c0045f6b12787671bb5",
+    "postprocessor": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/presentation-pastel-20261130T1616Z/inject_current_notes.py",
+    "postprocessor_sha256": "542ec99a9d98aa79355871cf8709b0c24cedfe3a8f23ee58bec6b75e1857a437",
+    "visible_slide_text_unchanged": true,
+    "all_embedded_notes_equal_normalized_markdown": true,
+    "explicit_current_artifact_only": true,
+    "future_default_dynamic_notes_unchanged": true
+  }
+}
