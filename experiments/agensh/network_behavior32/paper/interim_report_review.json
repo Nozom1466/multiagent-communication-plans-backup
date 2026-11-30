@@ -1,38 +1,126 @@
 {
+  "at_utc": "2026-11-30T18:34:35.688032+00:00",
+  "build_manifest_sha256": "e5bf709cc926ea75e2589d4072bbffabc7eddb09f080f808c624bf68ea4edc5b",
+  "candidate": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-performance-story-20261130T1815Z/candidate-v4",
+  "figure_font_checks": {
+    "defense.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "density_all_role_composition.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "density_model_K_bad.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "density_model_K_normal.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "density_post_obstruction.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "density_role_stable.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "environment_response.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "matched_environment_exposure.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "matched_environment_responses.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "mixtures.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "models.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "obstruction.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "performance.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    },
+    "whole.pdf": {
+      "minimum_font_points": 9.0,
+      "width_inches": 3.0300000508626304
+    }
+  },
+  "limits": [
+    "Acceptance isofthis fixedinterim report,not fullstudy completion",
+    "No newraw scans,modelcalls,jobactions orsourceedits inreview",
+    "Failedcandidate-v3 preserved andnotaccepted"
+  ],
+  "output_files_verified": 113,
+  "page_png_sha256": {
+    "page-01.png": "7c3642b741c818cf71bf71da394a30e67c900c1adf08bcd253aa6c3bedd37d11",
+    "page-02.png": "225b68dd099c3de0a94a754a6089b9f6cdb75ecc92539eed840965f0e19eda19",
+    "page-03.png": "b5a0c3f2e5ea390c074671d6ef7904ec1de14d3eb02ceb30e7a642f1446c4256",
+    "page-04.png": "50fcd53cc93adad6942deefb370df936ed94c144726648d7fbd7408a1b1b9e00",
+    "page-05.png": "7cf61dfe64a4cdf61221ef3270eafba8a1c51b017a8a83c1d564d0ae86df258c",
+    "page-06.png": "585797dfde3ecc3f3927c46b496a21c95672abba001eaaa3fb9c08e95f1139e5",
+    "page-07.png": "702673baa1107577de04f39557fae47e3f190ce24953d16289d93bac17679d6c",
+    "page-08.png": "90479441a52151fc2d1df0717e082e7a0f08fa2bd622133398a9979677001a9b",
+    "page-09.png": "8ece5fbb3d3acb13e0fed5e41f54589f783c76395bd45d4e487b2ae762c762b2",
+    "page-10.png": "498f9af99def019597e8e64fbbc7dd6bae223a44e398ee0f1d6df1ea5fdbde5a",
+    "page-11.png": "f9f129ea6447befbe0d92b071cbc898b8d556faeca69e6aeb5a3cc037fe34a3e"
+  },
+  "pages_actually_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
   "passed": true,
-  "at_utc": "2026-11-30T17:37:14.689015+00:00",
-  "candidate": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-20261130T1730Z-v5",
-  "build_manifest_sha256": "707877ac3da8b703c0c29adc1d8cad2701707369f776d9e6c2336f2359671d09",
-  "pdf_sha256": "8f190fad8dd35b9b15160f78ffdcc419b8e2a2a3ba1d0e5e8d6534f8c07f79a7",
-  "source_hashes_verified": 81,
-  "output_hashes_verified": 93,
-  "pages": 10,
-  "visual_review": {
-    "new_pages_actually_viewed": [
-      9,
-      10
-    ],
-    "unchanged_pages_pixel_identical_to_reviewed_v4": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "all_pages_covered": true,
-    "no_clipping_or_orphan_headings": true,
-    "no_mostly_blank_page": true,
-    "final_normal_malicious_model_K_figures_paired": true
+  "pdf_sha256": "7c88982d79e726e412ddf2c4c388ba0e39f7bae5524468267c52e18f8a24e4f5",
+  "related_proofs": {
+    "matched930_figures_review": "31aba27f8904bfa9760e7f40d56d212836f724352aa69b05a96f8a12c855c466",
+    "matched930_numeric_seal": "338efe4d0d19925020ffbc35891cfdf050fc1abc6e7caa4c068fadcb9831ef6d"
   },
-  "text_diff_review": "Only appendix repeated methods/coverage/model prose compressed; numerical endpoints, uncertainty limitations and whole/post distinction preserved.",
-  "scientific_checks_inherited_from": {
-    "path": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-density-post-independent-review-20261130T1732Z/v4_review.json",
-    "sha256": "cebab2545a585482c5f5b4bb7066bf762110fa7326d6aa41fa15f89112b88d10"
-  },
-  "resolved_prior_finding": "The nearly empty page10 in v4 is removed; both model/K panels now share final page10.",
-  "not_final_study_acceptance": true,
-  "no_candidate_or_frozen_changes": true
+  "semantic_checks": [
+    "Abstract names cross-m retained-normal contrast, not normal>malicious",
+    "Dataset32seats/two goals/Kbrands/fivecounts/planned12060 and incompletecoverage explicit",
+    "Performance correctness distinct strictdelivery;different0-100/0-1axes;baselinedelivery0",
+    "Whole391 and post382 separate; matched930sameblocks forwhole/post/env but differentconditioning androlepopulations",
+    "Allrole firstpeerbadwronginput isnot owngoalobstruction; selfreads excluded; m0source andm1badpeer structuralNA",
+    "Currentness1599/1612normal and422/431bad counts firstinputs containing>=1currentwrongversion,notallversions",
+    "Exposure all126eligiblebases vs conditionalresponse21/34/63/94normal and9/45/89bad",
+    "Rawcurrent/first andrepair/authority sevenrows reconstructed fromreviewedCSV; no eventualrepair/causalclaim",
+    "Both32modelKtablecells previously independentlyrecomputed with correct permetricbasecounts,notparentKcount",
+    "Postm1..8sparsebad17/20/28/32 andwhole/postmodelheterogeneity explicit",
+    "HistoricalConfirmwrong9to2/missing0to94 andclean91/180cost explicit; effectnotgeneralizedtoallguards",
+    "Two newproposals expresslynotimplementedorevaluated; incompletefull12060andno safety ranking",
+    "Earlier391typedmechanism keptseparate,notaddedto930",
+    "Recolored4counttables byteidenticaltoearlierreviewedboundinputs"
+  ],
+  "source_files_verified": 101,
+  "visual_checks": [
+    "Viewed all11 actualPNG pages",
+    "Two-column text within margins, no clipping/overlap/orphan headings",
+    "Uniform pastel actions/defense palette, legible legends and n/b",
+    "New930figures bothgoals readable, structuralNA visible",
+    "Tables3/4actualrecipientmodels andsupport readable",
+    "Lastpage normal/badmodelKfigures sidebyside; noblankpage"
+  ]
 }

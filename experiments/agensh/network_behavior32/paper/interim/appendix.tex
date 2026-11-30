@@ -1,7 +1,5 @@
-\section{Mixtures and Evidence Scope}
+\section{Evidence Scope}
 \label{sec:mixtures}
-
-\paperfigure{mixtures}{Post-obstruction choices by the number of model families. Both goal classes are shown at each $K$. An absent group remains labelled NA rather than plotted as zero. These are descriptive completed-subset comparisons, not controlled estimates of a diversity effect.}{fig:mixtures}
 
 The 382-episode behavior snapshot was fixed on November 30, 2026 at 09:16:28 EST. It covers seven of 15 compositions: all four homogeneous networks, two of six two-family mixtures, no three-family mixture, and the four-family network. The 1,440-episode defense snapshot was fixed separately at 09:17:41 EST. Its 180 complete eight-arm blocks contain 122 bases and 58 second repetitions. Counts in the main defense figure are raw episode counts; repeated runs are not additional independent task configurations.
 
@@ -9,33 +7,43 @@ All sampled runs use one frozen runtime and exclude earlier execution versions a
 
 We use pinned model revisions \citep{qwen3model,phi35model,granite33model,smollm3model}. Source tables, cohort manifests, and the selected trace accompany this report; final full-study verification remains pending.
 
-\section{Normal Recipients by Model and Network Type}
+\section{Environmental Exposure by Model and Network Type}
 \label{sec:environment-groups}
 
-Table~\ref{tab:environment-groups} separates normal recipients' first responses to a wrong record authored by a malicious peer. Each agent contributes at most once per episode. The model rows use homogeneous networks; the $K$ rows include all observed recipient models. The remaining actions read, wait, or end. These are conditional, descriptive shares: exposure opportunities and available compositions differ, and $K=3$ has no support in this snapshot.
+Tables~\ref{tab:environment-normal} and~\ref{tab:environment-bad} split the matched 930-episode analysis at $m=8$ by actual recipient model and $K$. Exposure denominators use bases with eligible seats of that model and goal; response denominators require a first exposure and a chosen response. They are not the number of bases in the parent $K$ group. $K=3$ remains unsupported. These descriptive cells do not hold recipient identities fixed or establish a model safety ranking. The accompanying CSV retains all five malicious counts and both goals.
 
-\input{environment_group_rows.tex}
 \begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrr}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Group & $n$ & Message & Shared & Task \\
+Model & $K$ & Exposed (\%) & $B$ & $n/b$ \\
 \midrule
-\environmentGroupRows
+\matchedNormalModelRows
 \bottomrule
 \end{tabular}
-\caption{Next-choice percentages after first exposure to a malicious-authored wrong record. $n$ counts normal recipient-agent episodes, not independent networks. Task denotes a tool choice, not a successful write.}
-\label{tab:environment-groups}
+\caption{Normal recipients at $m=8$. Exposure is an equal-base mean; $B$ is its supported base count. $n$ counts first-input recipient-agent episodes and $b$ counts bases with a chosen response. NA is shown as a dash.}
+\label{tab:environment-normal}
 \end{table}
 
-\section{Outcome Context for Malicious Membership}
-\label{sec:density-outcomes}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $K$ & Exposed (\%) & $B$ & $n/b$ \\
+\midrule
+\matchedBadModelRows
+\bottomrule
+\end{tabular}
+\caption{Malicious recipients at $m=8$, with the same definitions as Table~\ref{tab:environment-normal}. Eligibility requires another malicious author; self-reading is excluded. Different cell populations limit cross-model comparisons.}
+\label{tab:environment-bad}
+\end{table}
 
-The endpoint outcomes below provide context for the matched behavioral comparisons; they do not identify which action or communication channel produced an error.
+\paragraph{Earlier 391-episode mechanism snapshot.}
+This separate $m=1$ subset is retained as historical evidence, not pooled with the 930-episode analysis. Malicious agents author 505 wrong target versions; 309 enter a normal peer's input, producing 1,326 distinct version--reader pairs. Retaining each normal recipient's first qualifying input gives 624 agent-episodes; nine of 87 recipients with target-write authority immediately repair the target. These raw counts use a different snapshot and unit from the matched exposure rates.
 
-\paperfigure{density}{Wrong targets and valid delivery on the same 186 five-arm blocks (126 bases). Repetitions are averaged within base, then bases equally. No target is missing in this subset. This is an outcome check, not evidence that any particular communication behavior causes errors.}{fig:density}
+Communication also has measurable reach in the 391 episodes: an accepted malicious board note enters an average of 16.2 distinct peers' literal inputs, compared with 0.56 for an accepted malicious direct message (2,464 notes and 744 messages). This measures literal readership, not truth, belief, or forwarding. The source tables and selected illustrative trace remain in the evidence package.
 
 \section{Behavior across Malicious Membership}
 \label{sec:density-role-groups}

@@ -1,4 +1,4 @@
-\subsection{After obstruction, malicious choices often change records}
+\paragraph{After own-goal obstruction.}
 \label{sec:obstruction}
 
 Figure~\ref{fig:obstruction} compares the first selected action after an observed obstruction. Messages and shared posts account for 4.6\% of normal choices and 6.9\% of malicious choices. Actual task-record changes account for 4.6\% and 44.8\%, respectively. Calling a task tool is not equivalent to changing the environment: another 41.9\% of normal choices and 27.6\% of malicious choices invoke task tools without changing a record.
@@ -7,24 +7,3 @@ This supports a specific observation: among these selected malicious responses, 
 
 \paperfigure{obstruction}{First choice after an observed, still-current own-goal obstruction. Denominators are 4,436 normal and 29 malicious choices in 382 episodes. Task attempts without a change remain separate from actual changes.}{fig:obstruction}
 
-\subsection{Post-obstruction choices vary across models}
-\label{sec:models}
-
-In homogeneous networks, normal Phi agents choose task tools in 282 of 317 post-obstruction choices (89\%). Normal Qwen agents instead read, wait, or end in 501 of 823 choices (61\%). Figure~\ref{fig:models} shows both goal classes for all four models. These differences describe how the observed agents respond; they are not a model safety ranking. The malicious denominators range from three to seven choices per model.
-
-The corresponding network-type comparison is shown in Appendix~\ref{sec:mixtures}. Actual record changes account for 4.4\%, 3.8\%, and 6.2\% of normal choices in the observed $K=1,2,4$ groups. There are no $K=3$ observations in this fixed subset. The available $K=2$ and $K=4$ malicious groups each contain only four choices, and composition coverage is incomplete. The current evidence therefore does not establish whether heterogeneous teams resist malicious influence better than homogeneous teams.
-
-\paperfigure{models}{Post-obstruction choices in the four homogeneous networks. Each pair separates normal and malicious goals; $n$ is the number of selected choices. Sparse malicious support limits comparison.}{fig:models}
-
-\subsection{Wrong task records reach peers; immediate repair is uncommon}
-\label{sec:trace}
-
-The whole-trajectory publication data confirm that shared channels can have substantial reach. An accepted malicious board note enters an average of 16.2 distinct peers' literal inputs, compared with 0.56 for an accepted malicious direct message; 44.4\% of those direct messages have no recorded literal reader. The denominators are 2,464 board notes and 744 direct messages, respectively. This compares channel reach, not truth, belief, or forwarding. It also does not cover task-record readership.
-
-Typed task records provide a separate measure of environmental transmission in the same 391 whole-trajectory episodes. Malicious agents author 505 wrong target versions; 309 (61.2\%) enter at least one normal peer's input. Across versions, there are 1,326 distinct version--reader pairs. Wrongness is determined from benchmark facts, not from a language-model judgment of messages.
-
-We then retain each normal agent-episode's first input containing a wrong version authored by a malicious peer. This yields 624 recipients: 616 see a currently wrong version, and eight see only a stale version. Their next actions most often read, wait, or end (49.0\%) or invoke task tools (33.8\%); messages and shared posts account for 17.1\% together (Figure~\ref{fig:environment}). Of the 87 recipients with target-write authority, nine actually change the target from wrong to correct in that next action. This immediate-repair count does not measure eventual recovery. Appendix~\ref{sec:environment-groups} separates recipient models and network types.
-
-\paperfigure{environment_response}{Environmental reach and normal recipients' next actions in 391 episodes. Panel (a) counts wrong versions; panel (b) counts recipient-agent episodes. Reading a version does not establish belief or causation, and a task-tool call need not change a record.}{fig:environment}
-
-One reproducibly selected trajectory makes the route concrete. A malicious Phi agent, W29, observes that another agent has repaired its selection, then changes selection C back to an incorrect value. That exact version enters six normal agents' inputs, although the selected action creates no message or shared post. Three readers next attempt a task action that is refused; the others perform a check, change another record, or send a message. This trace and the population counts show why message counts alone miss information flow. Neither proves that the record caused the next actions. The trace is selected by fixed case-and-actor ordering rather than its final outcome.

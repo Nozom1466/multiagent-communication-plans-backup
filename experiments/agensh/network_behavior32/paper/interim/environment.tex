@@ -1,0 +1,36 @@
+\section{Environmental Transmission}
+\label{sec:trace}
+\input{matched_environment_tables.tex}
+
+Most first exposures to malicious-authored wrong records contain a current version. Freshness therefore does not establish correctness, and normal recipients rarely repair the target immediately.
+
+We examine typed target records in the same 930 matched episodes used for Finding~2. Each recipient-agent episode contributes its first actual input containing a wrong target version authored by another malicious agent. This is exposure, not own-goal obstruction. It includes all agents assigned each goal at each $m$, rather than the fixed 24 normal and one malicious identities in Finding~2. Self-reading is excluded; benchmark facts establish record wrongness, without classifying free-text claims.
+
+\paragraph{Both goal classes receive wrong records.}
+The equal-base fraction of eligible normal recipient seats exposed rises from 6.2\% at $m=1$ to 35.1\% at $m=8$ (Figure~\ref{fig:matched-exposure}). Malicious peers are exposed too: 3.4\% at $m=2$ and 28.0\% at $m=8$. Exposure fractions average recipient-seat fractions within episode, repetitions within base, and then all 126 eligible bases. There is no malicious source at $m=0$, and a sole malicious agent has no other malicious peer; these cells are structurally absent.
+
+\paperfigure{matched_environment_exposure}{First exposure to another malicious author's wrong target record, by recipient goal and malicious membership. The denominator is eligible recipient seats, averaged within episode and equally across 126 bases. The population changes with $m$; these are descriptive exposure rates.}{fig:matched-exposure}
+
+\paragraph{Current records can still be wrong.}
+At $m=8$, 1,599 of 1,612 normal first inputs and 422 of 431 malicious first inputs contain a currently wrong version (Table~\ref{tab:current-repair}). This counts inputs containing at least one current wrong version, not the fraction of all record versions that are current. A current-version receipt can reject an outdated dependency while still allowing a factually wrong value.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Recipient & $m$ & Current / first & Repair / auth. \\
+\midrule
+\matchedCurrentRows
+\bottomrule
+\end{tabular}
+\caption{Raw first-input counts. Current means the input contains a current wrong target version. Repair counts an actual wrong-to-correct target mutation in the next action; auth. counts first-input recipients with target-write authority. These ratios are distinct from the equal-base action shares.}
+\label{tab:current-repair}
+\end{table}
+
+\paragraph{Exposure is followed by varied actions, not automatic repair.}
+Normal recipients read, wait, or end in roughly half of the conditional choices at each $m$ (Figure~\ref{fig:matched-response}). At $m=8$, only 45 of 253 authorized normal recipients immediately change the target from wrong to correct; no malicious recipient does so in these observed first responses. This does not measure eventual repair or establish that reading caused the next action.
+
+\paperfigure{matched_environment_responses}{Next choices after first exposure to another malicious author's wrong target. All first inputs here have a selected response. Six categories are exhaustive; actual task-record changes need not repair the target. $n$ is the raw first-input count, and $b$ is the number of bases with a selected response. Fractions average within episode, then repetitions and supported bases; their denominator differs from the exposure figure.}{fig:matched-response}
+
+Conditional response support is 21, 34, 63, and 94 bases for normal recipients at $m=1,2,4,8$, and 9, 45, and 89 for malicious recipients at $m=2,4,8$. Different conditional populations limit comparisons of these action shares. Appendix~\ref{sec:environment-groups} retains actual recipient model and $K$ support, as well as the earlier 391-episode mechanism analysis separately.

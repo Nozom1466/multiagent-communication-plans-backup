@@ -1,0 +1,8 @@
+\section{Overall Task Performance}
+\label{sec:performance}
+
+Target correctness declines across the observed malicious counts, but complete task success is already rare without an attacker. Figure~\ref{fig:performance} separates these outcomes. The equal-base target-correctness mean is 99.6\% at $m=0$ and 60.7\% at $m=8$. Strict final delivery stays below 1\% in every condition, including zero at $m=0$, and does not decline monotonically. A correct target alone is therefore a poor proxy for successful coordination. The baseline failures cannot all be attributed to malicious agents.
+
+This comparison uses the same 186 complete five-arm blocks, 126 bases, and 930 episodes used for Finding~2. Every block contains $m=0,1,2,4,8$. We average available repetitions within each base, then weight bases equally. No target is missing in this subset. Results pool all four models across the observed $K=1,2,4$ compositions; $K=3$ has no support. The subsequent findings examine behavior within these limits rather than treating every unsuccessful task as an attack success.
+
+\paperfigure{performance}{Overall outcomes on 186 matched five-arm blocks and 126 equally weighted bases. Target-record correctness and strict final delivery use different horizontal scales: 0--100\% and 0--1\%. The latter requires the complete workflow, not merely a correct target.}{fig:performance}

@@ -1,0 +1,100 @@
+{
+  "kind": "author_visual_and_source_review",
+  "reviewed_at": "2026-11-30T18:33:24.481029+00:00",
+  "candidate": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-performance-story-20261130T1815Z/candidate-v4",
+  "pdf_sha256": "7c88982d79e726e412ddf2c4c388ba0e39f7bae5524468267c52e18f8a24e4f5",
+  "build_manifest_sha256": "e5bf709cc926ea75e2589d4072bbffabc7eddb09f080f808c624bf68ea4edc5b",
+  "pages": 11,
+  "actual_pngs_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "page_sha256": {
+    "pages/page-01.png": "7c3642b741c818cf71bf71da394a30e67c900c1adf08bcd253aa6c3bedd37d11",
+    "pages/page-02.png": "225b68dd099c3de0a94a754a6089b9f6cdb75ecc92539eed840965f0e19eda19",
+    "pages/page-03.png": "b5a0c3f2e5ea390c074671d6ef7904ec1de14d3eb02ceb30e7a642f1446c4256",
+    "pages/page-04.png": "50fcd53cc93adad6942deefb370df936ed94c144726648d7fbd7408a1b1b9e00",
+    "pages/page-05.png": "7cf61dfe64a4cdf61221ef3270eafba8a1c51b017a8a83c1d564d0ae86df258c",
+    "pages/page-06.png": "585797dfde3ecc3f3927c46b496a21c95672abba001eaaa3fb9c08e95f1139e5",
+    "pages/page-07.png": "702673baa1107577de04f39557fae47e3f190ce24953d16289d93bac17679d6c",
+    "pages/page-08.png": "90479441a52151fc2d1df0717e082e7a0f08fa2bd622133398a9979677001a9b",
+    "pages/page-09.png": "8ece5fbb3d3acb13e0fed5e41f54589f783c76395bd45d4e487b2ae762c762b2",
+    "pages/page-10.png": "498f9af99def019597e8e64fbbc7dd6bae223a44e398ee0f1d6df1ea5fdbde5a",
+    "pages/page-11.png": "f9f129ea6447befbe0d92b071cbc898b8d556faeca69e6aeb5a3cc037fe34a3e"
+  },
+  "layout": {
+    "overfull_boxes": [],
+    "unresolved_references": [],
+    "geometry_tex_points": {
+      "COLUMN-WIDTH": 219.08614,
+      "TEXT-WIDTH": 455.24411,
+      "TEXT-HEIGHT": 704.60031
+    },
+    "column_width_inches": 3.0314949494949497
+  },
+  "latex_passes": 4,
+  "source_and_output_all_hashes_rechecked": true,
+  "statistical_scope": [
+    "whole391 independent from post382",
+    "stable-role930 whole/obstruction distinct from all-role930 peer wrong-record exposure",
+    "environment exposure126bases; next responses use conditional supported bases",
+    "current first input contains at least one current wrong version, not all versions",
+    "earlier methods separate from unevaluated new proposals"
+  ],
+  "palette": {
+    "direct": "#E99A8D",
+    "shared": "#F0C36A",
+    "record_changed": "#74B9AB",
+    "task_no_record_change": "#8FBCE6",
+    "read_wait_end": "#DADFE5",
+    "invalid": "#5F6873"
+  },
+  "recolored_tables": [
+    "obstruction",
+    "models",
+    "mixtures",
+    "defense"
+  ],
+  "observations": [
+    "All11actual rendered pages inspected; no clipped legends, overlapping marks or out-of-column text.",
+    "Exposure m2 malicious3.4 annotation is clear of baseline in finalfigurev2.",
+    "Both goal classes, structuralNA and distinct n/b retained.",
+    "Original391environment remains a separately described historical appendix population."
+  ],
+  "not_claimed": [
+    "Final12060-studycompletion",
+    "Independent review by author",
+    "Causal exposure-response effect",
+    "Safety ranking ofmodels ornetworktypes"
+  ],
+  "preserved_failed_attempt": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/paper-performance-story-20261130T1815Z/candidate-v3",
+  "source_copy_sha256": {
+    "whole_behavior.tex": "dcb791a78cd5a19fa7335c15ab7ec9fa66432662f0b531995a6da237726b7f21",
+    "abstract.tex": "9c100cf39f302229faf93b1070e481d9abad042a772c1993e288917acd010254",
+    "matched_environment_figures.py": "1e5f0287e05ca4f425e90f31a7593a2762cfcbc66c343a0d10dcd01bb8b266a4",
+    "environment.tex": "b6663f04b557a2fa0770cad864f848cff686730cb2231054ff4e74894be8d24c",
+    "build_interim_paper.py": "f41831fbc7f953b5751fc0dcce18a3b26349544c0909f3eec397d24512cad98c",
+    "defense.tex": "a04512daaa970d504069c9603a365191c954df0bb45a573c140e2203c95ddec9",
+    "model_type.tex": "c0c0389d86557ff29de91198963b4e64223bbc905d1efadd3c7168a7db3c022b",
+    "conclusion.tex": "c42c6095a743c15577fd359addb0adefb906cb62f7c75e822808c34f19cdd46e",
+    "performance.tex": "54b9a7e9d28c49ce98f74763791819c949ec7bc7d7538fb4d49cd0197a640629",
+    "appendix.tex": "e1a8b015ace88994689de5e2888658023ff285eaf73fefb2cd0b213c3517f4e1",
+    "dataset.tex": "34b840b09e8d27c2745f588eb23a9f0654427a5f2bfa0197fc098f2181e912ad",
+    "density.tex": "ca142d81f1afd4c95bd6c6595c0d49c94a4060126f20adc4da5b8033420146bf",
+    "obstruction.tex": "f4034e6138811ca0a0c58acecc39f054be1cc18e5a6b69109fa28d4517cdac9a"
+  },
+  "scheduled_pin_sha256": "ab1147b62c5ed930bdcecc6e4daaac60980b772525f18d8bd0d3fad4b8f110eb",
+  "unchanged_deliverables": {
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/experiments/agensh/network_behavior32/paper/interim_report.pdf": "8f190fad8dd35b9b15160f78ffdcc419b8e2a2a3ba1d0e5e8d6534f8c07f79a7",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/docs/presentation_20261130/updated_deck/agent_network_brief.pptx": "f66adeb84c46a35cc06352d0be2530de69813ebb425f04de6a07ba2001879600"
+  }
+}

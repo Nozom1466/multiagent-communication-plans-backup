@@ -1,0 +1,67 @@
+{
+  "kind": "fixed930_matched_environment_figures",
+  "schema_version": 1,
+  "preliminary": true,
+  "full_study_complete": false,
+  "source_manifest": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/matched-environment-fixed930-20261130T181033Z/manifest.json",
+  "source_manifest_sha256": "69564586967f55aa581c8efd4489ef3429f9ccdb4afe748d92f9288e6a856943",
+  "source_whole_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+  "source_post_manifest_sha256": "2a022f332692be062931b1138cac6b04e354417a4a1559bf8cf56ce9562b8509",
+  "cohort": {
+    "five_arm_blocks": 186,
+    "bases": 126,
+    "episodes": 930,
+    "all_agent_seats": 29760,
+    "m_values": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "defense": "none",
+    "publication_policy": "ordinary",
+    "mask": 0,
+    "source_manifest_sha256": "ea4c551ae5c67a04dcc61df33a479792ea22246a2b267e2f82745a53bdea11b5",
+    "selected_before_reading_new_environment_tables": true,
+    "roles": "all registered role seats; not the stable24/1 subset"
+  },
+  "width_inches": 3.03,
+  "minimum_font_points": 9,
+  "source_sha256": {
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/matched-environment-fixed930-20261130T181033Z/manifest.json": "69564586967f55aa581c8efd4489ef3429f9ccdb4afe748d92f9288e6a856943",
+    "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/matched-environment-fixed930-20261130T181033Z/tables/bad_wrong_recipient_summary.csv": "9b59272402a626b7e2a4414eee7062b63c5a94b0366f1e7afe81db8c2a52d682",
+    "/home/tianshim/capstone/multiagent-communication-plans-backup/scripts/agensh_network_behavior32_presentation/matched_environment_figures.py": "1e5f0287e05ca4f425e90f31a7593a2762cfcbc66c343a0d10dcd01bb8b266a4",
+    "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arial.TTF": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
+    "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arialbd.TTF": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
+    "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Ariali.TTF": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
+    "/data/group_data/cx_group/tianshim/nb32_presentation_fonts/Arial/Arialbi.TTF": "2f371cd9d96b3ac544519d85c16dc43ceacdfcea35090ee8ddf3ec5857c50328"
+  },
+  "output_sha256": {
+    "matched_environment_all_groups.csv": "9b59272402a626b7e2a4414eee7062b63c5a94b0366f1e7afe81db8c2a52d682",
+    "matched_environment_exposure.pdf": "c97df3b8f81e2f5cf46d365825f5c9225882537f98c8b858f12ca3248bae6088",
+    "matched_environment_exposure.png": "7f01879c4becc1ae112c463723f6b889f7ffd459645eb19295dc6f6269b3eb5f",
+    "matched_environment_responses.pdf": "29ecbaef2f4c7dd134f0feef6792012792fe03d7c9d2e2267def491041ed2775",
+    "matched_environment_responses.png": "f95985b7d48793781e6554752c70bb9dceddb324b3e280b7763ec75b9299255a",
+    "matched_environment_model_K_bad_rows.tex": "a4b3e99c74a982ad830a7f532fbcff1a9ee04af4fa49ad11154b7d769dffcf4b",
+    "matched_environment_source_manifest.json": "69564586967f55aa581c8efd4489ef3429f9ccdb4afe748d92f9288e6a856943",
+    "matched_environment_model_K_normal_rows.tex": "803577f5b21451a61d80b4fbf1d83dbd71af77cd87fb38ee1790994a9f3e0035",
+    "matched_environment_overall.csv": "d163a6791fbba2b835d528be77aa726c92ff771a54a2ee96ad817733974a94bf",
+    "render_source.py": "1e5f0287e05ca4f425e90f31a7593a2762cfcbc66c343a0d10dcd01bb8b266a4",
+    "matched_environment_current_rows.tex": "13c317b27065178456ad1881783fcadb2d4beb630c83b8398823fd6dd7d7642e"
+  },
+  "units": {
+    "exposure": "per-episode eligible role-seat fractions; repeated episodes averaged within base then all126eligible bases equally",
+    "response": "per-episode chosen first-input response fractions; repetitions within base then only supported bases equally",
+    "n": "raw first-input recipient-agent episodes",
+    "b": "bases with a selected response",
+    "current": "first input contains a currently wrong target version; not all versions are current",
+    "repair": "actual next-action wrong-to-correct target mutation among first-input recipients with target-write authority"
+  },
+  "exclusions": [
+    "self-reading excluded from peer exposure",
+    "m0no malicious source andm1no other malicious reader source areNA",
+    "not own-goal obstruction",
+    "all role seats, not stable24/1 identities"
+  ]
+}

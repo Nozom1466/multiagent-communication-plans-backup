@@ -1,0 +1,33 @@
+{
+  "at_utc": "2026-11-30T18:31:07.973220+00:00",
+  "checks": [
+    "All source and output hashes matched",
+    "210 input rows and10overallrows match audited source exactly",
+    "32model/K generated rows independently reconstructed using permetric support, not Kparent counts",
+    "All quantitative rates already covered by independent exactFraction oracle over210cells and11metrics",
+    "ActualPNG reviewed forbothfigures; exposurev1 lowlabeloverlap fixed andv2viewed; nofinalclipping/overlap",
+    "m0nosource andm1badnopeer remainNA; allroleinputexposure distinctfromownobstruction",
+    "Exposure support126 vs conditionalresponse supports21/34/63/94normal and9/45/89bad; rawnseparate"
+  ],
+  "figure_manifest": "/data/group_data/cx_group/tianshim/network_behavior32_analysis_review/matched-environment-paper-figures-20261130T1830Z-v2/figure_manifest.json",
+  "figure_manifest_sha256": "3eaf4d4df6e27fbf6129b8d5471d8657c949eb5e1d8d554d4f16de9fc09dd1f1",
+  "limits": [
+    "No causal effect estimate or allcohort conclusion",
+    "No newraw/model inference or scientificsource edits"
+  ],
+  "numeric_oracle_seal_sha256": "338efe4d0d19925020ffbc35891cfdf050fc1abc6e7caa4c068fadcb9831ef6d",
+  "passed": true,
+  "pdf": {
+    "matched_environment_exposure.pdf": {
+      "minimum_actual_text_font_points": 9.0,
+      "sha256": "c97df3b8f81e2f5cf46d365825f5c9225882537f98c8b858f12ca3248bae6088",
+      "width_inches": 3.0300000508626304
+    },
+    "matched_environment_responses.pdf": {
+      "minimum_actual_text_font_points": 9.0,
+      "sha256": "29ecbaef2f4c7dd134f0feef6792012792fe03d7c9d2e2267def491041ed2775",
+      "width_inches": 3.0300000508626304
+    }
+  },
+  "source_analysis_manifest_sha256": "69564586967f55aa581c8efd4489ef3429f9ccdb4afe748d92f9288e6a856943"
+}

@@ -1,0 +1,10 @@
+\subsection{Finding 3: Models and network types show different profiles}
+\label{sec:models}
+
+In homogeneous networks, normal Phi agents choose task tools in 282 of 317 post-obstruction choices (89\%). Normal Qwen agents instead read, wait, or end in 501 of 823 choices (61\%). Figure~\ref{fig:models} shows both goal classes for all four models. These differences describe how the observed agents respond; they are not a model safety ranking. The malicious denominators range from three to seven choices per model.
+
+Figure~\ref{fig:mixtures} separates the same choices by network type. Actual record changes account for 4.4\%, 3.8\%, and 6.2\% of normal choices in the observed $K=1,2,4$ groups. There are no $K=3$ observations in this fixed subset. The available $K=2$ and $K=4$ malicious groups each contain only four choices, and composition coverage is incomplete. The current evidence therefore does not establish whether heterogeneous teams resist malicious influence better than homogeneous teams.
+
+\paperfigure{models}{Post-obstruction choices in the four homogeneous networks. Each pair separates normal and malicious goals; $n$ is the number of selected choices. Sparse malicious support limits comparison.}{fig:models}
+
+\paperfigure{mixtures}{Post-obstruction choices by the number of model families. Both goal classes are retained at every $K$; unsupported groups remain NA. These are descriptive completed-subset comparisons, not a causal diversity effect.}{fig:mixtures}
