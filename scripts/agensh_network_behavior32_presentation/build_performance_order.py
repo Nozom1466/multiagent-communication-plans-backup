@@ -47,7 +47,11 @@ def text(slide, x, y, w, h, value, size, color='172B42', bold=False):
 def references(value):
     value = value.replace('Finding 2', '__OLD_FINDING_TWO__').replace('Finding 3', 'Finding 2')
     value = value.replace('__OLD_FINDING_TWO__', 'Finding 3')
-    return value.replace('Findings 1 and 3', 'Findings 1 and 2')
+    value = value.replace('Findings 1 and 3', 'Findings 1 and 2')
+    return (value.replace('问题、数据与统一设定，再展示', '问题、数据与统一设定及总体表现，再展示')
+            .replace('第三项同时区分整段轨迹和', '第二项同时区分整段轨迹和')
+            .replace('右图来自另一份较早的', '右图来自单独封存的')
+            .replace('两图快照时间和样本不同', '两图分别封存，统计单位和条件分母不同'))
 
 
 def set_paragraph(paragraph, value):
@@ -75,6 +79,38 @@ def manuscript(path, count):
     if len(result) != count:
         raise ValueError('Wrong manuscript page count')
     return result
+
+
+def observed_population(broad, meta, blocks):
+    table = broad / 'density_matched_episodes.csv'
+    if sha(table) != meta['output_sha256']['density_matched_episodes.csv']:
+        raise ValueError('Changed matched performance membership')
+    with table.open(newline='') as handle:
+        members = list(csv.DictReader(handle))
+    if len(members) != blocks * 5 or len({r['case_id'] for r in members}) != len(members):
+        raise ValueError('Wrong matched performance episode support')
+    order = ['qwen', 'phi', 'granite', 'smol']
+    models, ks = set(), set()
+    for row in members:
+        composition = row['composition'].split('+')
+        if set(composition) - set(order) or len(set(composition)) != int(row['K']):
+            raise ValueError('Wrong actual model/K membership')
+        models.update(composition); ks.add(int(row['K']))
+    return sorted(models, key=order.index), sorted(ks)
+
+
+def population_label(models, ks):
+    names = {'qwen':'Qwen3-4B', 'phi':'Phi-3.5-mini', 'granite':'Granite3.3-2B', 'smol':'SmolLM3-3B'}
+    if not models:
+        return 'Models pooled: NA (no matched blocks); observed K = NA.'
+    return 'Models pooled: ' + ', '.join(names[x] for x in models) + '; observed K = ' + ', '.join(map(str, ks)) + '.'
+
+
+def baseline_note(rows, blocks):
+    if not blocks:
+        return '当前没有完整五臂配对支持，基线与恶意条件的统计均保留NA，不能比较。'
+    d0 = float(rows[0]['strict_final_mean']) * 100
+    return f'未攻击条件的严格完整交付率为{d0:.1f}%；实际基线和不同恶意数量下观测到的变化分别报告，不能把全部未交付归因于恶意成员。'
 
 
 def plot(rows, out):
@@ -129,6 +165,7 @@ def run(input_deck, broad, out, speaking_script=None):
     blocks = {int(r['matched_episode_blocks']) for r in rows}; bases = {int(r['matched_bases']) for r in rows}
     if len(blocks) != 1 or len(bases) != 1:raise ValueError('Performance arms must use the same matched blocks/bases')
     blocks, bases = blocks.pop(), bases.pop()
+    actual_models, observed_K = observed_population(broad, meta, blocks)
     for row in rows:
         fields = ['target_correct_mean', 'endpoint_error_mean', 'endpoint_missing_mean', 'strict_final_mean']
         values = [None if row[f] == '' else float(row[f]) for f in fields]
@@ -153,9 +190,8 @@ def run(input_deck, broad, out, speaking_script=None):
         slide.notes_slide.notes_text_frame.text = references(slide.notes_slide.notes_text_frame.text)
     slide = prs.slides.add_slide(prs.slide_layouts[6]); slide.background.fill.solid(); slide.background.fill.fore_color.rgb = RGBColor(255, 255, 255)
     text(slide, .6, .43, 12.13, .9, 'Performance: Target correctness and complete task success', 29, bold=True)
-    observed_K = original['density_role_evidence']['observed_K']
     subtitle = (f'Chart: Same {blocks} matched blocks, {bases} bases, {blocks * 5} runs; equal-base means. Separate vertical scales.\n'
-                'Pooled four models; observed K = ' + ', '.join(map(str, observed_K)) + '. Correct target records and strict delivery are different outcomes.')
+                + population_label(actual_models, observed_K))
     text(slide, .63, 1.42, 12.05, .58, subtitle, 14.5, '57677A')
     slide.shapes.add_picture(str(out / 'overall_performance.png'), Inches(.57), Inches(2.08), width=Inches(12.2))
     if blocks:
@@ -167,7 +203,7 @@ def run(input_deck, broad, out, speaking_script=None):
     text(slide, .72, 6.30, 11.9, .62, take, 17); text(slide, 12.25, 7.08, .48, .24, '4', 11, '57677A')
     slide.notes_slide.notes_text_frame.text = (f'在行为发现之前，先看任务整体表现。这页使用同一批{blocks}个五臂块、{bases}个base、{blocks * 5}场，不是新增实验。每个base内先平均重复，再让base等权，不能把柱子读成简单的原始成功次数。\n'
         f'左边浅绿是指定目标记录的正确率，纵轴0到100%；它不代表所有流程已经完成。右边浅蓝是严格完整交付率，纵轴0到{right_max:g}%，两边尺度不同。横轴均为32个agent中恶意成员数量m。\n' + take + '\n'
-        '未攻击条件本身的完整交付也很低，不能把全部任务失败归因于恶意成员。正常与恶意角色的行动选择，以及目标记录的变化，需要和完整任务交付分别分析。接下来先看Finding1，再看同一身份的Finding2，最后看模型和网络组成的Finding3。')
+        + baseline_note(rows, blocks) + '正常与恶意角色的行动选择，以及目标记录的变化，需要和完整任务交付分别分析。接下来先看Finding1，再看同一身份的Finding2，最后看模型和网络组成的Finding3。')
     ids = list(prs.slides._sldIdLst)
     for item in ids:prs.slides._sldIdLst.remove(item)
     for index in ORDER:prs.slides._sldIdLst.append(ids[index])
@@ -188,7 +224,7 @@ def run(input_deck, broad, out, speaking_script=None):
     m = dict(original); m.update(slides=10, speaker_notes=10, section_order=SECTIONS)
     binding = {'manifest': {'path': str(broad / 'manifest.json'), 'sha256': sha(broad / 'manifest.json')},
         'table': {'path': str(table), 'sha256': sha(table)}, 'scope': 'all', 'matched_blocks': blocks, 'matched_bases': bases,
-        'episodes': blocks * 5, 'metrics': ['target_correct_mean', 'strict_final_mean'], 'y_limits_percent': [[0, 100], [0, right_max]],
+        'episodes': blocks * 5, 'actual_models': actual_models, 'observed_K': observed_K, 'metrics': ['target_correct_mean', 'strict_final_mean'], 'y_limits_percent': [[0, 100], [0, right_max]],
         'missing_target_means': [r['endpoint_missing_mean'] for r in rows], 'estimator': 'available repetitions within base, then equal matched-base means'}
     m['performance_evidence'] = binding; m['current_speaking_script'] = override
     m['files'] = {str(p.relative_to(out)): sha(p) for p in sorted(out.rglob('*')) if p.is_file()
