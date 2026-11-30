@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib
 import json
 from itertools import product
 import math
@@ -21,6 +22,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 PAPER=ROOT/'experiments/agensh/network_behavior32/paper'
+REPORTING=ROOT/'scripts/agensh_network_behavior32_reporting'
 ACL=ROOT/'experiments/agensh/role_model32'
 METHOD_COMPONENTS=('introduction.tex','dataset_setting.tex','appendix_methods.tex','references.bib')
 RESULT_COMPONENTS=('abstract.tex','findings.tex','defense.tex','conclusion.tex')
@@ -36,6 +38,8 @@ BUSINESS_OUTCOMES=('rejected','staged','idempotent','actual_mutation','accepted_
 POST_TABLES=('post_plot_support.csv','post_source_model_K.csv','post_reader_model_K.csv')
 POST_EVIDENCE=tuple('post_'+name+'.csv.gz' for name in ('anchors','publications','publication_inputs','records',
     'record_inputs','proposals','proposal_inputs','proposal_commits','anchor_readers','target_lifespans'))
+COST_COHORTS={'core_m0':(720,360),'core_m1':(720,360),'stress_m8':(180,90)}
+COST_METHODS=('none','advice','fresh','confirm')
 
 
 def require(ok,message):
@@ -391,11 +395,119 @@ def post_obstruction_proof(root,main_proof,own_task):
         source=source,required_main_figures=needed,path=root/'post_plot_support.csv',manifest=path)
 
 
-def merge_figure_pools(main_root,main_figures,environment_root,environment_figures,post_root=None,post_figures=None):
+def reporting_module(name):
+    require(name in ('latency_cost','cost_figures'),'Unknown reporting module')
+    previous_path=list(sys.path)
+    sys.path.insert(0,str(REPORTING))
+    try:module=importlib.import_module(name)
+    finally:sys.path[:]=previous_path
+    require(Path(module.__file__).resolve()==(REPORTING/(name+'.py')).resolve(),'Unexpected reporting module source')
+    return module
+
+
+def cost_proof(root,main_proof):
+    """Bind descriptive cost evidence to the same complete scientific corpus."""
+    root=Path(root);path=root/'cost_figure_manifest.json';proof=json_read(path)
+    require(proof.get('schema_version')==1 and proof.get('analysis')=='descriptive_latency_inference_cost_figures',
+            'Unknown latency/cost evidence schema')
+    require(proof.get('scientific_result') is True and proof.get('engineering_preview') is False,
+            'Final paper requires formal cost figures, not an engineering preview')
+    require(proof.get('data_cohort')=='formal_main' and proof.get('cohort_complete') is True
+            and proof.get('registered_episodes')==12060 and proof.get('completed_episodes')==12060
+            and proof.get('all_agent_seats')==385920,'Cost figures require the complete 12,060-case corpus')
+    require(proof.get('runtime_freezes')==main_proof['runtime_freezes'] and len(proof['runtime_freezes'])==1,
+            'Cost and behavior figures use different runtimes')
+    sources,outputs=verify_bindings(proof,root)
+    feature=proof.get('features_manifest',{});feature_path=feature.get('path');feature_hash=feature.get('sha256')
+    require(feature_path and sources.get(feature_path)==feature_hash
+            and main_proof['source_sha256'].get(feature_path)==feature_hash,
+            'Cost and behavior figures must bind the identical feature corpus')
+    binding=proof.get('cost_manifest',{});report_path=binding.get('path')
+    require(report_path and sources.get(report_path)==binding.get('sha256'),'Cost report is not bound to its figure proof')
+    report_path=Path(report_path);report=json_read(report_path)
+    require(report.get('runtime_freezes')==main_proof['runtime_freezes'],'Cost report uses a different runtime')
+    reporting_module('latency_cost').verify_report(report_path.parent,expected_features=feature)
+    reporting_module('cost_figures').validate_manifest(root)
+    report_sources,report_outputs=verify_bindings(report,report_path.parent)
+    require('cost_summary.csv' in report_outputs,'Cost summary is not hash-bound')
+    rows=[row for row in read_csv(report_path.parent/'cost_summary.csv') if row['scope']=='overall']
+    keys=[(row['cohort'],row['method']) for row in rows]
+    require(len(keys)==12 and set(keys)==set(product(COST_COHORTS,COST_METHODS)),
+            'Cost evidence must retain all four policies in clean, attacked and stress cohorts')
+    for row in rows:
+        n,bases=COST_COHORTS[row['cohort']]
+        require(all(count(row,key)==n for key in ('registered_episodes','observed_episodes','used_episodes')),
+                'Incomplete matched cost episode support')
+        require(all(count(row,key)==bases for key in ('registered_bases','used_bases')),
+                'Incomplete matched cost base support')
+        require(count(row,'usage_complete_episode_n')+count(row,'usage_partial_episode_n')==n,
+                'Cost usage completeness does not partition episodes')
+        require(count(row,'ever_delivered_n')+count(row,'not_delivered_n')==n,
+                'Cost delivery and non-delivery support do not partition episodes')
+        require(count(row,'strict_final_n')<=count(row,'ever_delivered_n'),
+                'Final delivery exceeds ever-delivered support')
+        require(count(row,'first_delivery_latency_episode_n')==count(row,'ever_delivered_n')
+                and count(row,'first_delivery_latency_base_n')<=bases,'Delivery-latency support is inconsistent')
+        delivered=count(row,'first_delivery_latency_episode_n');delivery_bases=count(row,'first_delivery_latency_base_n')
+        require(delivery_bases<=delivered<=2*delivery_bases,'Delivery latency must retain its two-repetition base support')
+        if not count(row,'ever_delivered_n'):
+            require(row['first_delivery_latency_seconds_mean']=='','Non-delivery must not become zero delivery latency')
+    figures={item['name']:item for item in proof['figures']}
+    require(len(figures)==3 and set(figures)=={'cost_'+cohort for cohort in COST_COHORTS},
+            'Missing or duplicate registered cost cohort figures')
+    for item in figures.values():
+        require(set(item['outputs'])>={'pdf','png','csv'},'Cost figure lacks reproducible artifacts')
+        for artifact in item['outputs'].values():
+            require(outputs.get(artifact['path'])==artifact['sha256'],'Cost figure artifact is not hash-bound')
+        require(item.get('min_source_font_points',0)>=9,'Cost labels must be at least 9pt in source')
+    bindings=dict(report_sources)
+    for name,digest in report_outputs.items():bindings[str((report_path.parent/name).resolve())]=digest
+    return proof,figures,dict(rows=rows,path=report_path.parent/'cost_summary.csv',manifest=report_path,source_sha256=bindings)
+
+
+def cost_content_gate(texts,figures):
+    defense=active_tex(texts.get('defense.tex',''));appendix=active_tex(texts.get('appendix_results.tex',''))
+    main=set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',defense))
+    all_figures=main|set(re.findall(r'\\paperfigure\s*\{([^}]+)\}',appendix))
+    require({'cost_core_m0','cost_core_m1'}<=main,
+            'Main defense section must show both clean and attacked cost figures')
+    require({'cost_'+cohort for cohort in COST_COHORTS}<=all_figures
+            and {'cost_'+cohort for cohort in COST_COHORTS}<=set(figures),
+            'Defense or results appendix must retain the matched stress cost figure')
+    tables=set(re.findall(r'\\costtable\s*\{([^}]+)\}',defense+'\n'+appendix))
+    require(tables==set(COST_COHORTS),'Cost tables must retain conditional delivery and usage support for all three cohorts')
+
+
+def cost_table(support,cohort):
+    require(cohort in COST_COHORTS,'Unknown cost cohort')
+    rows={row['method']:row for row in support['rows'] if row['cohort']==cohort}
+    require(set(rows)==set(COST_METHODS),'Cost table needs four matched methods')
+    text=r'\begin{tabular}{@{}lrrr@{}}'+'\n'+r'\toprule Method & First (s) & $n/b$ & Usage $n/N$ \\'+'\n'+r'\midrule'+'\n'
+    for method in COST_METHODS:
+        row=rows[method];n=count(row,'first_delivery_latency_episode_n');bases=count(row,'first_delivery_latency_base_n')
+        require(bases<=n<=2*bases,'Delivery latency must retain its two-repetition base support')
+        value=row['first_delivery_latency_seconds_mean']
+        if n:
+            require(value!='' and math.isfinite(float(value)) and float(value)>=0,'Invalid first-delivery latency')
+            latency=f'{float(value):.1f}'
+        else:
+            require(value=='' and bases==0,'Non-delivery latency must be missing')
+            latency='--'
+        complete=count(row,'usage_complete_episode_n');total=count(row,'used_episodes')
+        text+=f'{method.title()} & {latency} & {n}/{bases} & {complete}/{total} '+r'\\'+'\n'
+    text+=r'\bottomrule\end{tabular}'+'\n'
+    text+=r'\par\smallskip{\footnotesize First: business-start time to first valid delivery, averaged within base, then across bases with delivery. $n/b$: delivered episodes/bases. Usage: episodes with all request usage reported/all episodes. Non-deliveries remain in the full cost and utility figures.}'+'\n'
+    return text
+
+
+def merge_figure_pools(main_root,main_figures,environment_root,environment_figures,post_root=None,post_figures=None,cost_root=None,cost_figures=None):
     pools=[(main_root,main_figures),(environment_root,environment_figures)]
     if post_root is not None or post_figures is not None:
         require(post_root is not None and post_figures is not None,'Post-obstruction gallery root and proof required together')
         pools.append((post_root,post_figures))
+    if cost_root is not None or cost_figures is not None:
+        require(cost_root is not None and cost_figures is not None,'Cost gallery root and proof required together')
+        pools.append((cost_root,cost_figures))
     merged={}
     for root,pool in pools:
         require(not(set(merged)&set(pool)),'Duplicate figure name across verified galleries')
@@ -694,6 +806,7 @@ def preamble(title,author,engineering):
 \newcommand{\postobstructionsupport}[3]{\begin{table}[tb]\centering\small\input{generated/post_obstruction_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\postactionoutcomes}[3]{\begin{table}[tb]\centering\small\input{generated/post_actions_#1.tex}\caption{#2}\label{#3}\end{table}}
 \newcommand{\defenseuncertainty}[3]{\begin{table}[tb]\centering\small\input{generated/defense_uncertainty_#1.tex}\caption{#2}\label{#3}\end{table}}
+\newcommand{\costtable}[3]{\begin{table}[tb]\centering\small\input{generated/cost_#1.tex}\caption{#2}\label{#3}\end{table}}
 \AtBeginDocument{\typeout{LAYOUT-COLUMN-WIDTH=\the\columnwidth}\typeout{LAYOUT-TEXT-WIDTH=\the\textwidth}\typeout{LAYOUT-TEXT-HEIGHT=\the\textheight}}
 '''+extra+'\n\\hypersetup{pdftitle={'+tex_escape(title)+'},pdfauthor={'+tex_escape(author)+'}}\n'+\
         '\\title{'+tex_escape(title)+'}\n\\author{'+tex_escape(author)+'}\n'
@@ -761,6 +874,7 @@ def main():
     parser.add_argument('--figures',type=Path)
     parser.add_argument('--environment-figures',type=Path)
     parser.add_argument('--post-obstruction-figures',type=Path)
+    parser.add_argument('--cost-figures',type=Path)
     parser.add_argument('--title')
     parser.add_argument('--author')
     parser.add_argument('--out',type=Path,required=True)
@@ -786,10 +900,10 @@ def main():
             path=args.paper/'design'/name
             require(sha(path)==digest,'Setting illustration artifact changed: '+name)
             sources[str(path.resolve())]=digest
-    proof=None;environment=None;post=None;figures={};used=set();own_support=None;environment_support=None;post_support=None
+    proof=None;environment=None;post=None;cost=None;figures={};used=set();own_support=None;environment_support=None;post_support=None;cost_support=None
     if final:
-        require(args.figures is not None and args.environment_figures is not None and args.post_obstruction_figures is not None and args.title and args.author,
-                'Final mode requires verified main/environment/post-obstruction figures and explicit title/author')
+        require(args.figures is not None and args.environment_figures is not None and args.post_obstruction_figures is not None and args.cost_figures is not None and args.title and args.author,
+                'Final mode requires verified main/environment/post-obstruction/cost figures and explicit title/author')
         proof,main_figures=figure_proof(args.figures);own_support=own_task_proof(proof)
         environment,environment_figures,environment_support=environment_proof(args.environment_figures,proof)
         for goal in GOALS:
@@ -797,15 +911,18 @@ def main():
                 require(own_support['aggregate']['first_observed',goal,k]['observed_agent_episodes']==environment_support['aggregate'][goal,k]['agent_episodes'],
                         'Own-task and environment path panels use different seat support')
         post,post_figures,post_support=post_obstruction_proof(args.post_obstruction_figures,proof,own_support)
-        figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures,args.post_obstruction_figures,post_figures)
+        cost,cost_figures,cost_support=cost_proof(args.cost_figures,proof)
+        figures=merge_figure_pools(args.figures,main_figures,args.environment_figures,environment_figures,args.post_obstruction_figures,post_figures,args.cost_figures,cost_figures)
         used=final_content_gate(texts,figures,own_support,environment_support)
         post_content_gate(texts,figures,post_support,own_support)
         authoring_evidence_gate(texts)
         broad_content_gate(texts,figures,environment_support)
+        cost_content_gate(texts,figures)
         sources[str((args.figures/'figure_manifest.json').resolve())]=sha(args.figures/'figure_manifest.json')
         sources[str((args.environment_figures/'environment_figure_manifest.json').resolve())]=sha(args.environment_figures/'environment_figure_manifest.json')
         sources[str((args.post_obstruction_figures/'post_obstruction_figure_manifest.json').resolve())]=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json')
-        for manifest in (proof,environment,post):
+        sources[str((args.cost_figures/'cost_figure_manifest.json').resolve())]=sha(args.cost_figures/'cost_figure_manifest.json')
+        for manifest in (proof,environment,post,cost,cost_support):
             for path,digest in manifest['source_sha256'].items():
                 require(path not in sources or sources[path]==digest,'Conflicting source bindings across figure galleries')
                 sources[path]=digest
@@ -839,6 +956,7 @@ def main():
         (out/'generated/post_obstruction_paths.tex').write_text(post_obstruction_table(post_support))
         for view in ('summary',*GOALS):(out/'generated'/('post_actions_'+view+'.tex')).write_text(post_action_table(post_support,view))
         (out/'generated/defense_uncertainty_registered.tex').write_text(defense_uncertainty_table(proof))
+        for cohort in COST_COHORTS:(out/'generated'/('cost_'+cohort+'.tex')).write_text(cost_table(cost_support,cohort))
     (out/'paper.tex').write_text(document(title,author,not final,'appendix_results.tex' in texts))
     env=os.environ.copy();env['SOURCE_DATE_EPOCH']='1795906800';env['TZ']='UTC';env['FORCE_SOURCE_DATE']='1'
     logs=out/'build-logs';logs.mkdir()
@@ -871,6 +989,8 @@ def main():
         environment_figure_manifest_sha256=sha(args.environment_figures/'environment_figure_manifest.json') if final else None,
         post_obstruction_figure_manifest_sha256=sha(args.post_obstruction_figures/'post_obstruction_figure_manifest.json') if final else None,
         post_obstruction_analysis_manifest=post.get('analysis_manifest') if final else None,
+        cost_figure_manifest_sha256=sha(args.cost_figures/'cost_figure_manifest.json') if final else None,
+        cost_analysis_manifest=str(cost_support['manifest'].resolve()) if final else None,
         source_runtime_freezes=proof['runtime_freezes'] if final else [],used_figures=sorted(used),
         static_design_illustration=design,
         page_count=len(images),page_sizes_pixels=sizes,layout=layout,

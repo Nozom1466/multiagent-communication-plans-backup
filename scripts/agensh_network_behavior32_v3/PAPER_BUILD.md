@@ -37,6 +37,7 @@ Final mode is intentionally unavailable until the real experiment and writing ar
 - Complete behavior, primary, policy, and secondary-own-task analysis manifests.
 - A separate complete own-obstruction path gallery via `--post-obstruction-figures`: all 12,060 cases, 385,920 seats and 771,840 separate first-event views. It must use the same frozen feature corpus and bind the exact action/product/actual-input links. The four support rows (two selections × two source goals) must reconcile with the existing own-task model/K analysis.
 - A separate complete typed-environment gallery via `--environment-figures`: all 12,060 cases and 385,920 seats, the identical accepted feature corpus and frozen runtime as the original gallery, and full content verification rather than provisional stat reuse.
+- A separate descriptive latency/inference-use gallery via `--cost-figures`, bound to the same complete core corpus and completion certificate. The cost report retains all 12,060 episodes; policy summaries use matched clean m0, attacked m1, and 90-base stress m8 cohorts. Its calculations and source/output hashes are independently checked during the final build.
 - Existing, substantive, authored `abstract.tex`, `findings.tex`, `defense.tex`, and `conclusion.tex`. They are not generated or prefilled.
 - Both goal classes across all four model/K panels referenced in the paper or `appendix_results.tex`.
 - Whole-trajectory action panels for both goal classes at at least one **common K** in main Findings. The eight model/K panels remain required across the paper; no particular K is prescribed.
@@ -48,6 +49,7 @@ Final mode is intentionally unavailable until the real experiment and writing ar
 - The matched m1 defense table, containing correct target, wrong legal target, missing target, and valid final delivery. It is generated from the verified figure CSVs, with identical mask0 support. The m8 table uses only the registered 90-base stress subset.
 - A compact exact-choice/actual-outcome table for both goals in main Findings; detailed model/K tables can remain in the appendix. Its data come from the same first-current selected actions, not whole-trajectory totals.
 - The matched clean m0 table and registered P6/P7/P8 uncertainty table in the Defense section. A lower attack error alone cannot satisfy the final evidence contract.
+- `cost_core_m0` and `cost_core_m1` in main Defense; `cost_stress_m8` in Defense or the results appendix. The three `\costtable` cohorts retain conditional first-delivery timing, delivered episode/base support, and complete-token-accounting support. Tables can be in the results appendix. Failure-shortened execution and missing token usage must not become unqualified efficiency improvements.
 
 Use the source-bound macros in authored result sections:
 
@@ -60,6 +62,8 @@ Use the source-bound macros in authored result sections:
 \postactionoutcomes{summary}{Choices and actual outcomes after current own-goal obstruction.}{tab:exact-actions}
 \defensetable{core_m0}{Matched clean-task outcomes and delivery.}{tab:clean-cost}
 \defenseuncertainty{registered}{Registered paired defense contrasts.}{tab:defense-effects}
+\paperfigure{cost_core_m1}{All-episode time and reported inference use, with delivery and usage support.}{fig:attacked-cost}
+\costtable{core_m1}{Conditional first-delivery time and token-accounting coverage.}{tab:attacked-cost-support}
 ```
 
 `core_m0` and `stress_m8` are the other permitted generated defense-table cohorts. For own-task support, explicitly choose `first_current` (the qualifying event still obstructs the objective when first observed) or `first_observed` (which can include stale feedback). Put the corresponding `\owntasksupport` table in **main `findings.tex`**. For at least one such main-table definition, main Findings must also contain a nonempty `own_task_<selection>_<goal>_K<K>` panel for each goal class with selected responses. Those panels must use the same event selection as the main support table. Choose any genuinely supported K; K=1 is not required. Every remaining supported K panel for that definition must appear in Findings or the appendix. The verified main table retains both goal classes and all seats, including no observed event and no selected next action. Genuine zero support needs no invented plot. Both event definitions remain available; a zero-support row is not evidence that an agent never experienced difficulty.
@@ -157,6 +161,7 @@ prefilled by this authoring order.
   --figures /path/to/complete-scientific-figure-gallery \
   --environment-figures /path/to/complete-typed-environment-gallery \
   --post-obstruction-figures /path/to/complete-post-obstruction-gallery \
+  --cost-figures /path/to/complete-latency-cost-gallery \
   --title 'The authored paper title' \
   --author 'The actual author information' \
   --out /path/to/new-final-build
