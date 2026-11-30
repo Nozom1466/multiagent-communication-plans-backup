@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-11",
+  "created_at": 1796008717.8206787,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/operations/review-l40s-eligibility-20261130T031324Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-scheduling-admission-readonly-20261130T0312Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/resource-allocation-audit-20261130T0315Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/resource-allocation-audit-20261130T0315Z-v2.json",
+    "results/agensh/network_behavior32/main-v3/operations/resource-allocation-audit-20261130T0315Z.superseded.json",
+    "results/agensh/network_behavior32/main-v3/operations/verified-wait-20261130T0317Z.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 6,
+  "uncompressed_member_bytes": 239036,
+  "archive_bytes": 13252,
+  "archive_sha256": "21e35073b2b4f97a762c248f435e56002214d8f06bc0c9bd6ecec723ba7a3dfc",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-11.tar.zst",
+      "bytes": 13252,
+      "sha256": "21e35073b2b4f97a762c248f435e56002214d8f06bc0c9bd6ecec723ba7a3dfc"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-11.members.json.gz",
+    "sha256": "786aa9e4bd28219c2545ce46dbeafbf9be77fb933f50bb24d87e015bebca3444"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
