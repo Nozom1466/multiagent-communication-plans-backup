@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-10",
+  "created_at": 1796007573.433099,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/raw-interruption-before-20261130T024747Z",
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-broad-evidence-20261130-v1",
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-broad-evidence-20261130-v2",
+    "results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/candidate-validation.json",
+    "results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/independent-review.json",
+    "results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/launch-plan.json",
+    "results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/relaunch-and-four-publications-review.json",
+    "results/agensh/network_behavior32/main-v3/operations/raw-interruption-fix-20261130T0251Z/relaunch-execution.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-cpu-durability-independent-20261130T0248Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-backup-finish-gates-20261130T024628Z.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-methods-broad-pages3-5-original-20261130.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-methods-broad-pages3-5-v2-20261130.json",
+    "results/agensh/network_behavior32/main-v3/operations/review-paper-methods-broad-evidence-20261130.json",
+    "results/agensh/network_behavior32/main-v3/operations/overleaf-plugin-discovery-20261130.json",
+    "results/agensh/network_behavior32/main-v3/operations/progress-snapshot-20261130T025833Z",
+    "results/agensh/network_behavior32/main-v3/operations/purged-record-fix-20261130T022927Z/formal-publication-receipt-20261130T024020Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-raw-archive-20261130T025507Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-archive-20261130T025507Z.json",
+    "results/agensh/network_behavior32/main-v3/controller/submission-final-analysis-publication-20261130T025507Z.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 98,
+  "uncompressed_member_bytes": 2406124,
+  "archive_bytes": 798553,
+  "archive_sha256": "a12be9cf900a57a25ffa429e02c8f552846bc4aa8cb9f9781f3a64e5f5f65d20",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-10.tar.zst",
+      "bytes": 798553,
+      "sha256": "a12be9cf900a57a25ffa429e02c8f552846bc4aa8cb9f9781f3a64e5f5f65d20"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-10.members.json.gz",
+    "sha256": "65af4ff2d489ed4208bac491a1775ab2573629063360aa72f709c6be6d66d64f"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
