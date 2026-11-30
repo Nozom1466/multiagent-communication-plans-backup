@@ -1,6 +1,6 @@
 # Study progress
 
-**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 03:31:11 UTC; controller, core analysis, raw archive and publisher jobs were independently confirmed running at 03:31:42 UTC. This file is an operational summary, outside the frozen experiment and analyses.
+**Goal active. No completed formal findings yet.** Latest controller observation: 2026-11-30 04:16:17 UTC; controller, core analysis, raw archive and publisher jobs were confirmed running at 04:16:21 UTC. The cost-report job is pending its core-analysis dependency. This file is an operational summary, outside the frozen experiment and analyses.
 
 The study asks **how normal and malicious agents' communication and record changes reach other agents, shape subsequent behavior, and affect team outcomes**. A required focus is what each class chooses after its own goal is obstructed: contact others, publish shared information, attempt a task-record change, or act otherwise. Both views separate acting model and network composition; overall action frequencies cannot replace the post-obstruction comparison.
 
@@ -9,11 +9,11 @@ The study asks **how normal and malicious agents' communication and record chang
 | Item | Verified status |
 |---|---|
 | Calibration | 80 of 80 accepted and independently certified; all four models passed the interface gate |
-| Formal experiments | 1,271 of 12,060 accepted (10.5%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
+| Formal experiments | 1,464 of 12,060 accepted (12.1%); 84 of 180 shards initially submitted, with further submissions controlled by available capacity |
 | Environment | Same native Agensh workflow and 32 agents in every case |
 | Models and mixtures | Qwen, Phi, Granite and Smol; all 15 compositions, with 1–4 model families |
 | Malicious agents | 0, 1, 2, 4 or 8 per case |
-| Behavior analysis | 1,252 formal cases extracted; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
+| Behavior analysis | 1,442 formal cases extracted; both goal classes, own-goal obstruction, next choice and actual downstream readers/actions |
 | Final report | Pending formal results; earlier four observations are not current findings |
 
 The full 80-case pilot passed independent trace and interface checks. All four model families exceed 99% valid executed responses; this is an engineering check, not task success. Formal data currently cover seven of the fifteen registered model compositions. Completed cases include all five malicious counts, but the factorial comparison is incomplete. An accepted case means that its execution record passed the integrity checks; its task outcome may still be unsuccessful.
@@ -40,7 +40,7 @@ The goal does not finish at calibration, a queued batch or a methods-only paper.
 
 ## Background delivery
 
-Raw archive worker `11332156` started at 2026-11-30 03:03:04 UTC; isolated GitHub publisher `11327596` is running. The pending archiver's time limit was reduced from two days to four hours to fit shorter scheduling windows; its advance-signal requeue and sealed-shard reuse remain enabled. The actual start is verified, not inferred from a forecast. All five pilot bundles and five formal bundles (shards 7, 8, 38, 61 and 174; 341 formal cases) passed uploads and exact-commit remote verification. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. Live unfinished shards remain on group storage until their complete evidence can be sealed. A bounded check through 03:26 UTC found all ten sealed bundles published and no new archival or publication errors since 03:17 UTC.
+Raw archive worker `11332156` started at 2026-11-30 03:03:04 UTC; isolated GitHub publisher `11327596` is running. The pending archiver's time limit was reduced from two days to four hours to fit shorter scheduling windows; its advance-signal requeue and sealed-shard reuse remain enabled. The actual start is verified, not inferred from a forecast. All five pilot bundles and at least seven formal bundles (shards 7, 8, 32, 38, 61, 64 and 174; 472 formal cases) passed uploads and exact-commit remote verification. The archiver covers five pilot and 180 formal shards, including every failed/interrupted attempt and serving log; the publisher adds immutable files through a separate clone. Live unfinished shards remain on group storage until their complete evidence can be sealed. New raw publications may advance beyond this timestamped summary.
 
 Final-analysis archive job `11332157` depends on successful completion of core/environment/post analyses; publisher `11332158` depends on that archive. Their batch scripts and dependencies were checked. They will preserve all three complete output/cache trees and actual remote hashes. This is prospective automation, not completed analysis. Paper interpretation, writing, compilation and visual review remain required after the data finish.
 
@@ -52,7 +52,11 @@ A later durability check found that large packaging operations could outlast the
 
 ## Writing preparation
 
-The main report now requires both whole-trajectory behavior and the focused own-obstruction chain. Main Findings must show the two goal classes at a common K, actual communication reach, supported environment/recipient behavior, and malicious-count error and delivery results. Existing model/K, same-seat, clean-defense-cost and uncertainty requirements remain. All 56 paper-builder tests passed. The revised introduction and methods compile to five ACL two-column pages; every page was visually checked. This methods-only artifact contains no findings and is not the finished report.
+The main report now requires both whole-trajectory behavior and the focused own-obstruction chain. Main Findings must show the two goal classes at a common K, actual communication reach, supported environment/recipient behavior, and malicious-count error and delivery results. Existing model/K, same-seat, clean-defense-cost and uncertainty requirements remain. All 65 current paper-builder tests passed. The revised introduction and methods, including cost-accounting definitions, compile to five ACL two-column pages; every page was visually checked. This methods-only artifact contains no findings and is not the finished report.
+
+A review found that latency and inference use were recorded but absent from final policy summaries. The separate [cost-reporting supplement](../../../scripts/agensh_network_behavior32_reporting/README.md) now retains all episodes, distinguishes program/business elapsed time from delivery-conditioned latency, and displays incomplete token accounting rather than treating unreturned usage as zero cost. Its 32 reporting tests and independent synthetic numerical/interface checks passed. Three watermarked synthetic chart layouts were inspected at actual ACL column width; no formal cost outcomes have been analyzed.
+
+Cost-report job **11333095** is now `PENDING / Dependency` on `afterok:11326340`: two CPUs, 16 GiB, two hours and no GPU. Its sixteen source files, interpreter and inputs are pinned as `35f2717f3a8bf547df317120a0f26a0aef4d2970db912b7d4c64ac8c7c820bf8`. The [driver](../../../scripts/agensh_network_behavior32_operations/COST_REPORT_DRIVER.md) preserves partial attempts and validates complete report/figure outputs before writing DONE. Sixteen driver tests include actual early-start and repeated-signal recovery checks; production execution or preemption has not yet occurred. Its separate group-storage output must receive its own closed backup after completion; the existing three-analysis archive does not include it automatically.
 
 The available plugin catalog returned no Overleaf integration. Actual Overleaf delivery remains pending; no upload is claimed.
 

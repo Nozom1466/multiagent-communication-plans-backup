@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-13",
+  "created_at": 1796012258.7300668,
+  "roots": [
+    "results/agensh/network_behavior32/main-v3/operations/cost-driver-independent-20261130",
+    "results/agensh/network_behavior32/main-v3/operations/cost-report-launch-20261130T0415Z",
+    "results/agensh/network_behavior32/main-v3/controller/submission-cost-report-20261130T0415Z.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 10,
+  "uncompressed_member_bytes": 42666,
+  "archive_bytes": 11481,
+  "archive_sha256": "b59eedc1be0786f133492ff6613e935032c6f1b3a7dfb33c2c33e7e6e0827e79",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-13.tar.zst",
+      "bytes": 11481,
+      "sha256": "b59eedc1be0786f133492ff6613e935032c6f1b3a7dfb33c2c33e7e6e0827e79"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-13.members.json.gz",
+    "sha256": "c64152085b9bddfc37b4d6c7828545548c6317ab194a9d78e2f7e830af57962b"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}
