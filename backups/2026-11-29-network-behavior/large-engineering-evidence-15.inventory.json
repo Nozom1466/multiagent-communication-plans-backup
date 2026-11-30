@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "label": "large-engineering-evidence-15",
+  "created_at": 1796014230.685413,
+  "roots": [
+    "results/agensh/network_behavior32/analysis-engineering/paper-clarity-20261130T0445Z",
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-clarity-20261130T0445Z",
+    "results/agensh/network_behavior32/analysis-engineering/paper-methods-clarity-v2-20261130T0445Z",
+    "results/agensh/network_behavior32/main-v3/operations/review-paper-compile-independent-20261130T0449Z.json"
+  ],
+  "snapshot_only": true,
+  "study_complete": false,
+  "member_count": 61,
+  "uncompressed_member_bytes": 1383159,
+  "archive_bytes": 686858,
+  "archive_sha256": "67aa600c8556288b8d9a5d7fa7cb20c8f9f1e0bbd8d79eef81d3488c4a798d06",
+  "parts": [
+    {
+      "file": "large-engineering-evidence-15.tar.zst",
+      "bytes": 686858,
+      "sha256": "67aa600c8556288b8d9a5d7fa7cb20c8f9f1e0bbd8d79eef81d3488c4a798d06"
+    }
+  ],
+  "member_manifest": {
+    "file": "large-engineering-evidence-15.members.json.gz",
+    "sha256": "c2fdb15a0f96b6c520cd5b005154f4c93e64c763d1c3350481584ed7728c4314"
+  },
+  "independently_rehashed_all_members": true,
+  "restore": "Concatenate parts in listed order if split, then zstd -dc | tar -x. Paths are relative to the repository root."
+}

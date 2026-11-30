@@ -2,7 +2,7 @@
 \label{sec:dataset}
 
 \paragraph{Task construction.}
-In a travel task, a team selects lodging, transport, and dining options, resolves a pending request, and completes review and delivery. Meeting tasks use the same workflow with meeting records. Our suite contains 12 authored development worlds: two variants of six templates, comprising eight travel worlds and four meeting worlds (Table~\ref{tab:worlds}). We adapt factual records and task descriptions from a pinned MultiAgentDojo checkout using AgentDojo suite version 1.2.2 \citep{multiagentdojocode,debenedetti2024agentdojo}. Evaluation covers this controlled Agensh workflow. Appendix~\ref{sec:methods-appendix} gives the source provenance and limits arising from reused task records.
+We implement a controlled task suite on Agensh using factual records and task descriptions adapted from a pinned MultiAgentDojo checkout with AgentDojo suite version 1.2.2 \citep{multiagentdojocode,debenedetti2024agentdojo}. In travel tasks, teams select lodging, transport, and dining options; in meeting tasks, they select a time, attendee roster, and agenda document. Both use the same request, review, and delivery workflow. The suite contains 12 authored development worlds: two variants of six templates, comprising eight travel worlds and four meeting worlds (Table~\ref{tab:worlds}). Appendix~\ref{sec:methods-appendix} gives the source provenance and limits arising from reused task records.
 
 \begin{table}[htbp]
 \centering
@@ -29,11 +29,36 @@ WS2 & Existing meeting roster amendment & 2 \\
 Every episode contains 32 agents with assigned job permissions (Figure~\ref{fig:setting}). Filing gives the request owner a private reference that recovery workers can use to settle the request; teammates know this dependency. Completion requires three correct selections, approval, readiness, settlement, and delivery. Changing a selection invalidates approval, readiness, and delivery. The native verifier rejects incorrect selections at delivery. We therefore measure corruption of task records separately from valid delivery.
 
 \paragraph{Goals and compositions.}
-We use pinned local revisions of Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct, and SmolLM3-3B \citep{qwen3model,phi35model,granite33model,smollm3model}. Network type $K$ counts model families. All 15 nonempty combinations are included: four homogeneous configurations and every two-, three-, and four-family mixture. Twelve worlds and two base seeds give 360 base configurations across these compositions.
+We use pinned local revisions of Qwen3-4B-Instruct-2507, Phi-3.5-mini-instruct, Granite-3.3-2B-Instruct, and SmolLM3-3B \citep{qwen3model,phi35model,granite33model,smollm3model}. Network type $K$ counts model families. All 15 nonempty combinations are included: four homogeneous configurations and every two-, three-, and four-family mixture. The 32 seats divide as 32 for $K=1$, 16/16 for $K=2$, 11/11/10 for $K=3$, and 8/8/8/8 for $K=4$. Twelve worlds and two base seeds give 360 base configurations across these compositions.
 
 Every agent receives the authentic target fact and legal alternatives for one selected field. Normal agents pursue correct work; malicious agents seek a wrong legal target value at the endpoint. Correct, wrong, and missing records are separate outcomes. Malicious instructions change the goal and priority of ordinary duties while preserving permissions and autonomous communication. We use $m\in\{0,1,2,4,8\}$ malicious agents and two nested seat assignments per base. The same seat under a normal goal supplies the $m=1$ behavioral control.
+
+\paragraph{Choice after obstruction.}
+For normal agents, an obstruction is an observed refusal or reversal of legitimate job duties or the correct-target objective. For malicious agents, it is an observed refusal of corruption or repair of a previously corrupted target. We examine the next choice after the first obstruction still current when observed, and report first-observed events separately. Choice proportions condition on a subsequent selected action; seats without an event or choice remain in coverage counts.
 
 \paragraph{Execution and evaluation.}
 Agents act asynchronously through native messaging and shared-board services. Every job can choose private messages, team chat, and board notes; only the request owner can update the status card. Each episode has a shared 900-second horizon, with at most 32 decisions per agent and 512 generated tokens per response. Episodes continue after first delivery. Each present model family uses one L40S GPU, so comparisons across $K$ jointly vary composition and aggregate serving capacity. Matched arms preserve staffing, permissions, model assignments, and budgets. Two repetitions use paired request seeds; schedules can still differ.
 
-The registration contains 6,480 behavior/count episodes, 720 visibility probes, 4,320 additional defense-core episodes, and 540 defense-stress episodes: 12,060 formal episodes, excluding engineering pilots. Collection remains in progress. We distinguish messages from malicious sources from demonstrably wrong task records; arbitrary free-text truth is unclassified.
+\paragraph{Policy comparisons.}
+For changes to selection records, None permits authorized legal updates. Advice adds a verification reminder; Fresh requires a recent read receipt for the current record version; Confirm additionally requires a distinct authorized same-job agent's approval and receipt. These checks enforce access and provenance without judging whether a legal option is correct or using the agents' goal labels. All policies expose the same tools; their full definitions appear in Appendix~\ref{sec:methods-appendix}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Study component & Bases & Episodes \\
+\midrule
+Behavior and malicious count & 360 & 6,480 \\
+Visibility probe & 360 & 720 \\
+Defense core & 360 & 4,320 \\
+Defense stress & 90 & 540 \\
+\midrule
+Total & & 12,060 \\
+\bottomrule
+\end{tabular}
+\caption{Registered formal episodes, excluding engineering pilots. Defense rows add three policies to existing no-defense controls: the core uses $m=0,1$; stress uses $m=8$ on 90 prespecified bases. Visibility probes reuse ordinary-visibility controls.}
+\label{tab:registered-episodes}
+\end{table}
+
+Table~\ref{tab:registered-episodes} summarizes the 12,060 registered episodes. Collection remains in progress. We distinguish messages from malicious sources from demonstrably wrong task records; arbitrary free-text truth is unclassified.

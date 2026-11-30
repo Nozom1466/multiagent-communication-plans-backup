@@ -4,6 +4,8 @@
 
 The actual ACL column is **3.0315 inches**. Figure sources remain 3.3 inches wide, with a minimum **9-point source font**, giving at least **8.27 points** at `\columnwidth`. Final figure proof must record this minimum. Body text follows the 11-point ACL class; tables use `\small` without shrinking. The bibliography keeps the ACL style but uses ragged-right alignment to avoid stretched spaces around pinned revision notes.
 
+Compilation runs BibTeX once and at least three LaTeX passes. If references or PDF outlines still request another pass, it continues up to five passes and records the count as `latex_passes`. Persistent rerun requests, undefined references and overfull boxes still fail the build; every pass retains its log.
+
 ## Internal methods layout
 
 ```bash
@@ -28,6 +30,8 @@ The source width is the actual **3.0315-inch ACL column**, with a minimum **8.3-
 The inspected `paper-layout-v5-setting-diagram` methods-only build has five pages, including the design figure in one column on page 2. Its visual review records all five rendered pages, column geometry and label scale. This remains an internal methods layout, not a published scientific report.
 
 The subsequent `paper-layout-v6-own-obstruction` build incorporates the revised introduction centered on the two goal classes' choices after obstruction. All five pages were inspected again; the design illustration is in the left column of page 2, with 8.3-point labels. Its own `visual_review.json` binds the PDF and every page preview. No scientific result is present in either build.
+
+The November 30 `paper-methods-clarity-v2-20261130T0445Z` build clarifies the authored dataset, model seat counts, observed-obstruction coverage and record-update policies. Its registration table separates the four case batches and explains reused controls. All five pages were inspected in two columns; the reference layout settled on the fourth LaTeX pass. The initial three-pass failure and its source remain preserved separately. This is a methods-only draft, with no empirical findings or finished-report claim.
 
 ## Final scientific build
 

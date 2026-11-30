@@ -853,10 +853,28 @@ def run(command,cwd,log,env=None):
     return process.stdout
 
 
+RERUN_MESSAGES=('Rerun to get cross-references right','Rerun to get outlines right',
+                'Rerun to get /PageLabels entry')
+
+
+def compile_tex(out,logs,env,max_passes=5):
+    """Allow float/reference pagination to settle; never waive final log checks."""
+    require(3<=max_passes<=8,'Expected a bounded three-to-eight-pass TeX build')
+    command=['pdflatex','-interaction=nonstopmode','-halt-on-error','-file-line-error','-no-shell-escape','paper.tex']
+    run(command,out,logs/'latex-1.txt',env)
+    run(['bibtex','paper'],out,logs/'bibtex.txt',env)
+    for number in range(2,max_passes+1):
+        run(command,out,logs/f'latex-{number}.txt',env)
+        log=(out/'paper.log').read_text(errors='replace')
+        if number>=3 and not any(message in log for message in RERUN_MESSAGES):
+            return number
+    raise ValueError(f'TeX references did not stabilize after {max_passes} passes; inspect {logs}')
+
+
 def inspect_log(path):
     text=Path(path).read_text(errors='replace')
     overfull=[dict(axis=a,points=float(v),context=tail.strip()) for a,v,tail in re.findall(r'Overfull \\([hv])box \(([0-9.]+)pt too (?:wide|high)\)([^\n]*)',text)]
-    unresolved=[line for line in text.splitlines() if 'undefined' in line.lower() or 'Rerun to get cross-references right' in line]
+    unresolved=[line for line in text.splitlines() if 'undefined' in line.lower() or any(message in line for message in RERUN_MESSAGES)]
     metrics={key:float(value) for key,value in re.findall(r'LAYOUT-([A-Z-]+)=([0-9.]+)pt',text)}
     require('COLUMN-WIDTH' in metrics and 'TEXT-WIDTH' in metrics,'Missing actual TeX geometry proof')
     require(2*metrics['COLUMN-WIDTH']<metrics['TEXT-WIDTH'],'Document is not two-column')
@@ -960,10 +978,7 @@ def main():
     (out/'paper.tex').write_text(document(title,author,not final,'appendix_results.tex' in texts))
     env=os.environ.copy();env['SOURCE_DATE_EPOCH']='1795906800';env['TZ']='UTC';env['FORCE_SOURCE_DATE']='1'
     logs=out/'build-logs';logs.mkdir()
-    command=['pdflatex','-interaction=nonstopmode','-halt-on-error','-file-line-error','-no-shell-escape','paper.tex']
-    run(command,out,logs/'latex-1.txt',env)
-    run(['bibtex','paper'],out,logs/'bibtex.txt',env)
-    run(command,out,logs/'latex-2.txt',env);run(command,out,logs/'latex-3.txt',env)
+    latex_passes=compile_tex(out,logs,env)
     layout=inspect_log(out/'paper.log')
     if design:
         require(design['min_source_font_points']*layout['column_width_inches']/design['width_inches']>=MIN_FINAL_FONT,
@@ -993,7 +1008,7 @@ def main():
         cost_analysis_manifest=str(cost_support['manifest'].resolve()) if final else None,
         source_runtime_freezes=proof['runtime_freezes'] if final else [],used_figures=sorted(used),
         static_design_illustration=design,
-        page_count=len(images),page_sizes_pixels=sizes,layout=layout,
+        page_count=len(images),page_sizes_pixels=sizes,layout=layout,latex_passes=latex_passes,
         tool_versions={tool:subprocess.check_output([tool,'--version'],text=True).splitlines()[0] for tool in ('pdflatex','bibtex','gs')},
         python_version=sys.version,source_date_epoch=env['SOURCE_DATE_EPOCH'],
         outputs={str(p.relative_to(out)):sha(p) for p in out.rglob('*') if p.is_file()},
