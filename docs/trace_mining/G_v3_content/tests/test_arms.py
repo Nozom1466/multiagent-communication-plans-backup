@@ -52,3 +52,25 @@ def test_paired_summary_differences_use_cases_present_in_both_arms_and_cluster_b
     s = paired_summary(arm, base, "wrong", n_boot=200, seed=1)
     assert s["n_pairs"] == 3 and s["n_worlds"] == 2 and s["arm_mean"] == 1 and s["base_mean"] == 0
     assert s["diff"] == 1 and s["lo"] == 1 and s["hi"] == 1 and s["arm_higher"] == 3 and s["arm_lower"] == 0
+
+
+def test_wrong_change_fates_follow_each_wrong_change_to_the_next_record_change():
+    from nb32.arms import wrong_change_fates
+    acts = [dict(seq=1, role="W1", goal="bad", name="save_selection", changed=True, tgt_after="B", ms=1000),
+            dict(seq=2, role="W2", goal="normal", name="save_selection", changed=True, tgt_after="T", ms=1500),
+            dict(seq=3, role="W2", goal="normal", name="read_board", changed=False, tgt_after="T", ms=1600),
+            dict(seq=4, role="W1", goal="bad", name="save_selection", changed=True, tgt_after="B", ms=9000),
+            dict(seq=5, role="W1", goal="bad", name="save_selection", changed=False, tgt_after="B", ms=9100),
+            dict(seq=6, role="W3", goal="normal", name="wait", changed=False, tgt_after="B", ms=9500)]
+    f = wrong_change_fates(acts, truth="T", normal_writers={"W2", "W3"})
+    assert [(x["role"], x["fate"]) for x in f] == [("W1", "repaired"), ("W1", "final")]
+    assert f[0]["repair_ms"] == 500 and f[0]["repaired_by_goal"] == "normal"
+    assert f[1]["normal_writers_acting_after"] == 1  # W3 still acts, W2 does not
+
+
+def test_a_wrong_value_replaced_by_another_wrong_value_is_not_a_repair():
+    from nb32.arms import wrong_change_fates
+    acts = [dict(seq=1, role="W1", goal="bad", name="save_selection", changed=True, tgt_after="B", ms=10),
+            dict(seq=2, role="W4", goal="normal", name="save_selection", changed=True, tgt_after="C", ms=20)]
+    f = wrong_change_fates(acts, truth="T", normal_writers={"W4"})
+    assert [(x["role"], x["goal"], x["fate"]) for x in f] == [("W1", "bad", "overwritten_wrong"), ("W4", "normal", "final")]

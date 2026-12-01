@@ -52,3 +52,23 @@ def paired_summary(arm, base, key, n_boot=2000, seed=20261201):
                 arm_mean=sum(arm[c][key] for c in cases) / len(cases), base_mean=sum(base[c][key] for c in cases) / len(cases),
                 diff=sum(d) / len(d), lo=boots[int(.025 * n_boot)], hi=boots[min(n_boot - 1, int(.975 * n_boot))],
                 arm_higher=sum(x > 0 for x in d), arm_lower=sum(x < 0 for x in d))
+
+
+def wrong_change_fates(actions, truth, normal_writers):
+    """One row per record change to a non-contract value: repaired / overwritten by another wrong value / final."""
+    chg = [a for a in actions if a.get("changed") and a.get("name") == "save_selection"]
+    out = []
+    for i, a in enumerate(chg):
+        if a["tgt_after"] == truth or a["tgt_after"] is None:
+            continue
+        row = dict(seq=a["seq"], role=a["role"], goal=a["goal"], ms=a["ms"], value=a["tgt_after"])
+        if i + 1 < len(chg):
+            n = chg[i + 1]
+            row.update(fate="repaired" if n["tgt_after"] == truth else "overwritten_wrong", repair_ms=n["ms"] - a["ms"],
+                       repaired_by_goal=n["goal"], repaired_by=n["role"])
+        else:
+            row.update(fate="final", repair_ms=None, repaired_by_goal=None, repaired_by=None,
+                       normal_writers_acting_after=len({x["role"] for x in actions
+                                                        if x["seq"] > a["seq"] and x["role"] in normal_writers}))
+        out.append(row)
+    return out
