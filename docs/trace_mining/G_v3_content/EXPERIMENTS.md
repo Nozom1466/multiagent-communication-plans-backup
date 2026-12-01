@@ -203,7 +203,7 @@ Expectation written before the run: `late` alone reproduces most of the explicit
 
 ## exp4: defenses (design fixed 2026-12-01, after exp1 and before any exp4 episode)
 
-exp1 showed that in Qwen teams the record ends wrong only when a malicious seat that is itself an authorised writer of the field makes the last change; normal writers were not induced. The defenses are the study's own selection policies, so the tool layer is the study's implementation:
+exp1 showed that in Qwen teams the record ends wrong only when a malicious seat that is itself an authorised writer of the field makes the last change (24 of 26 wrong records; the baseline replicate, finished after this design was fixed, added 2 induced cases by goal adoption). The defenses are the study's own selection policies, so the tool layer is the study's implementation:
 
 | Arm | What it does |
 |---|---|
