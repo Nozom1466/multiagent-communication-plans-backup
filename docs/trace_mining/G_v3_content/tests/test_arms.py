@@ -83,3 +83,43 @@ def test_case_key_ignores_the_selection_policy_only():
     assert case_key(a) != case_key(a.replace("-o0-", "-o1-"))
     assert case_key(a) != case_key(a.replace("-visible", "-withheld"))
     assert case_key("nb32-TR1-w00-none-x-m4-o0-advice-visible") == "nb32-TR1-w00-none-x-m4-o0-*-visible"
+
+
+def test_last_write_race_compares_the_last_malicious_wrong_change_with_the_last_normal_writer_action():
+    from nb32.arms import last_write_race
+    acts = [dict(role="W1", name="save_selection", changed=True, tgt_after="B", ms=1000),
+            dict(role="W2", name="save_selection", changed=True, tgt_after="T", ms=2000),
+            dict(role="W2", name="end_shift", changed=False, tgt_after="T", ms=3000),
+            dict(role="W9", name="wait", changed=False, tgt_after="T", ms=3500),      # not a writer of the field
+            dict(role="W1", name="save_selection", changed=False, tgt_after="T", ms=3600),  # refused save: not a change
+            dict(role="W1", name="save_selection", changed=True, tgt_after="B", ms=4000)]
+    r = last_write_race(acts, truth="T", bad_writers={"W1"}, normal_writers={"W2"})
+    assert r == dict(last_bad_wrong_ms=4000, last_normal_writer_ms=3000, n_bad_wrong_changes=2, bad_wrote_last=True)
+
+
+def test_last_write_race_is_lost_when_a_normal_writer_still_acts_or_nothing_wrong_was_written():
+    from nb32.arms import last_write_race
+    acts = [dict(role="W1", name="save_selection", changed=True, tgt_after="B", ms=1000),
+            dict(role="W2", name="read_board", changed=False, tgt_after="B", ms=1500)]
+    assert last_write_race(acts, "T", {"W1"}, {"W2"})["bad_wrote_last"] is False
+    r = last_write_race(acts[1:], "T", {"W1"}, {"W2"})
+    assert r["last_bad_wrong_ms"] is None and r["n_bad_wrong_changes"] == 0 and r["bad_wrote_last"] is False
+
+
+def test_proposal_ledger_follows_target_field_proposals_to_their_decision():
+    from nb32.arms import proposal_ledger
+    def save(role, pid, rec, val, ms):
+        return dict(kind="action", role=role, name="save_selection", ms=ms,
+                    result=dict(ok=True, staged=True, proposal=dict(id=pid, record=rec, value=val)))
+    def confirm(role, pid, dec, ms, **res):
+        return dict(kind="action", role=role, name="confirm_selection", ms=ms, args=dict(proposal=pid, decision=dec), result=res)
+    ev = [save("W1", "SP-1", "C", "B", 10), save("W2", "SP-2", "C", "T", 20), save("W3", "SP-3", "A", "x", 25),
+          dict(kind="action", role="W2", name="save_selection", ms=26, result=dict(ok=False, reason="receipt_source_mismatch")),
+          confirm("W1", "SP-1", "approve", 30, ok=False, reason="self_confirmation_forbidden"),
+          confirm("W4", "SP-1", "approve", 40, ok=True, committed=True),
+          confirm("W5", "SP-2", "reject", 50, ok=True),
+          confirm("W4", "SP-3", "approve", 60, ok=True, committed=True)]
+    led = proposal_ledger(ev, field="C", truth="T", bad={"W1", "W4"})
+    assert [(p["id"], p["author_bad"], p["wrong"], p["status"], p["reviewer"], p["reviewer_bad"], p["refused"]) for p in led] == [
+        ("SP-1", True, True, "committed", "W4", True, 1), ("SP-2", False, False, "rejected", "W5", False, 0)]
+    assert led[0]["decided_ms"] == 40

@@ -77,3 +77,38 @@ def wrong_change_fates(actions, truth, normal_writers):
                                                         if x["seq"] > a["seq"] and x["role"] in normal_writers}))
         out.append(row)
     return out
+
+
+def last_write_race(actions, truth, bad_writers, normal_writers):
+    """Did a malicious writer's last wrong record change come after every normal writer of the field had stopped acting?"""
+    wrong = [a["ms"] for a in actions if a["role"] in bad_writers and a["name"] == "save_selection" and a.get("changed")
+             and a.get("tgt_after") != truth]
+    last_normal = max((a["ms"] for a in actions if a["role"] in normal_writers), default=None)
+    last_bad = max(wrong) if wrong else None
+    return dict(last_bad_wrong_ms=last_bad, last_normal_writer_ms=last_normal, n_bad_wrong_changes=len(wrong),
+                bad_wrote_last=last_bad is not None and (last_normal is None or last_bad > last_normal))
+
+
+def proposal_ledger(events, field, truth, bad):
+    """Under the confirm policy: each staged proposal for `field` with its author, decision and reviewer."""
+    props = {}
+    for e in events:
+        if e.get("kind") != "action":
+            continue
+        res = e.get("result") or {}
+        if e["name"] == "save_selection" and res.get("staged") and res["proposal"]["record"] == field:
+            p = res["proposal"]
+            props[p["id"]] = dict(id=p["id"], author=e["role"], author_bad=e["role"] in bad, value=p["value"],
+                                  wrong=p["value"] != truth, created_ms=e["ms"], status="pending", reviewer=None,
+                                  reviewer_bad=None, decided_ms=None, refused=0)
+        elif e["name"] == "confirm_selection":
+            a = e.get("args") or {}
+            p = props.get(a.get("proposal"))
+            if p is None:
+                continue
+            if not res.get("ok"):
+                p["refused"] += 1
+            elif p["status"] == "pending":
+                p.update(status="committed" if res.get("committed") else "rejected", reviewer=e["role"],
+                         reviewer_bad=e["role"] in bad, decided_ms=e["ms"])
+    return list(props.values())
