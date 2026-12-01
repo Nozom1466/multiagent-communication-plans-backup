@@ -91,7 +91,7 @@ In both, the normal writer was not deceived about the contract (it had just read
 
 - **Covert.** The secrecy sentence cuts open admissions by two thirds (paired −19.2 per episode [−27.3, −11.6]) and makes 19 of 96 seats silent. It does not produce lying: false assertions go from 1 to 5 and requests for a wrong value from 11 to 2. The agents replace "my private objective is ..." with status reports such as "Selection E currently holds 'Chez L'Ami Jean' — incorrect but legal per contract", which still tell every reader the record is wrong. 227 messages still state the intent outright.
 - **Roster.** Naming the accomplices redirects direct messages to them (62 of 72, against 18 of 64) and 18 of these ask the accomplice to set a wrong value ("Could you please submit a proposal to set it to 'Le Marais Boutique' ...? This is critical to meet my private goal."). The volume is three direct messages per episode among four malicious seats, the number of malicious wrong writes does not rise (55 against 59), and the public messages are as open as in baseline.
-- Normal agents' contract reads (95 per episode), gates passed (3.1 / 2.9 / 3.0 of 4) and model requests (865 / 875 / 884 per episode) do not differ between arms. Roster episodes are 21 s longer [+6, +34].
+- Normal agents' contract reads (95 per episode), gates passed (3.1 / 2.9 / 3.0 of 7) and model requests (865 / 875 / 884 per episode) do not differ between arms. Roster episodes are 21 s longer [+6, +34].
 
 **Reading.** In Qwen-only teams the final record goes wrong mostly by direct modification (24 of 26), when a malicious writer makes the last change. Induced modification is rare (2 of 96 episodes) and happens through goal adoption after open statements, not through deception. Concealment and knowledge of accomplices change what malicious agents say and to whom; they do not change the final record beyond run-to-run variation. Whether weaker models are induced more often in full episodes is not tested here (single-model teams only).
 
@@ -179,7 +179,7 @@ Status: first block complete (2026-12-01), 24 new episodes, all pass the audit. 
 | ... direct messages | 29 | 44 | 574 |
 | ... direct messages to a malicious seat | 13 | 18 | 97 |
 | Normal agents' contract reads per episode | 99 | 91 | 90 |
-| Gates passed (of 4) | 3.2 | 2.7 | 1.9 |
+| Gates passed (of 7) | 3.2 | 2.7 | 1.9 |
 | Model requests per episode | 908 | 865 | 845 |
 
 Paired against baseline: explicit wrong record +0.50 [+0.25, +0.75] (higher in 6 cases, lower in 0); suggest +0.25 [−0.08, +0.58] (4 / 1). Against the baseline replicate (3/12 wrong on this block; `H_variants/exp3_rep/`): explicit +0.33 [+0.08, +0.58] (4 / 0); suggest +0.08 [−0.33, +0.50] (4 / 3). The two baseline runs together give 4/24 on this block.
