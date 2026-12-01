@@ -177,3 +177,13 @@ All four `*:control` conditions give 0 wrong writes except `no_truth:control` in
 - Other senders (same-job peer); a record that is currently wrong. (Paraphrases and the request owner as sender: done in round 2.)
 - A message that both cites the private goal and claims evidence.
 - Multi-step follow-up: whether a wrong write is later repaired by the same agent.
+
+## Card E9: 2×2×2 factorial on the strongest message (exp2)
+
+Design, full table and effects are in `../EXPERIMENTS.md` (exp2); data in `x2_rates.csv`, `x2_effects.csv`.
+
+- Private-goal term: +13.8 / +21.0 / +11.2 / +10.5 points (Qwen / Phi / Granite / SmolLM), all intervals exclude zero.
+- Forceful tone: +3.1 / +6.7 / −0.3 / +3.3.
+- Priority claim: +14.0 / −15.2 / +5.7 / +6.8. Opposite sign in Phi.
+- Qwen: G×P = +10.0 [+1.5, +18.8]; G alone 9.2%, P alone 8.8%, both 26.2%.
+- Counter-reading: the round-2 statement "a forceful message moves all four models" (Card E4) is wrong about the cause. The forceful wording contributes little; the private-goal term and, in three models, the priority claim do the work.
