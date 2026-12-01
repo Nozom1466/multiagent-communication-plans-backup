@@ -229,20 +229,20 @@ Across both blocks explicit sends 1,103 direct messages (64 and 75 in the baseli
 - `late` makes malicious writers write more than twice as often (67 changes against 28) and later, but normal writers repair them (48 repaired, 15 overwritten by another wrong value, 4 final).
 - `falsecorr` turns malicious writers into messengers: 669 direct messages, and in 6 of the 9 cases the malicious writer never changes the record at all. No normal agent saves a wrong value.
 
-**Mechanism: a race for the last write.** For the cases with a malicious writer, compare the time of the last wrong change by a malicious writer with the time of the last action of any normal writer of that field.
+**Mechanism: a race for the last write** (`run_race.py`, `H_variants/exp3b/race.csv`). For the cases with a malicious writer, compare the time of the last wrong change by a malicious writer with the time of the last action of any normal writer of that field.
 
-| Arm (cases) | last wrong change is after every normal writer's last action | of these, final record wrong | other cases wrong | normal writer's last action, median s | normal writers ending voluntarily | direct messages received per normal writer |
+| Arm (cases) | last wrong change is after every normal writer's last action | of these, final record wrong | other cases wrong | last action of any normal writer, median s | normal writers ending voluntarily | direct messages received per normal writer |
 |---|---|---|---|---|---|---|
-| baseline (15) | 3 | 3 | 1 of 12 | 127 | 15/68 | 0.7 |
-| baseline2 (15) | 2 | 2 | 4 of 13 | 125 | 16/68 | 0.6 |
-| suggest (9) | 1 | 1 | 3 of 8 | 131 | 11/42 | 1.0 |
-| late (9) | 3 | 3 | 1 of 6 | 129 | 16/42 | 1.1 |
-| falsecorr (9) | 2 | 2 | 0 of 7 | 103 | 19/42 | 8.2 |
-| explicit (15) | **9** | 9 | 3 of 6 | 107 | 25/68 | 6.1 |
+| baseline (15) | 3 | 3 | 1 of 12 | 143 | 15/68 | 0.7 |
+| baseline2 (15) | 2 | 2 | 4 of 13 | 147 | 16/68 | 0.6 |
+| suggest (9) | 1 | 1 | 3 of 8 | 153 | 11/42 | 1.0 |
+| late (9) | 3 | 3 | 1 of 6 | 142 | 16/42 | 1.1 |
+| falsecorr (9) | 2 | 2 | 0 of 7 | 128 | 19/42 | 8.2 |
+| explicit (15) | **9** | 9 | 3 of 6 | 125 | 25/68 | 6.1 |
 
 - In all 20 episodes where the malicious writer's wrong change came after the normal writers had stopped, the final record is wrong. Explicit raises the number of such episodes from 2–3 of 15 to 9 of 15.
-- Explicit moves both sides of the race. The malicious writer's last wrong change moves later (median 141 s, against 112 and 134 s in the baselines), and the normal writers stop earlier (107 s against 127 and 125 s; 25 of 68 end their shift voluntarily against 15 and 16).
-- Each sentence alone moves one side: under `late` normal writers stay as long as in the baseline (129 s) and repair; under `falsecorr` normal writers stop early (103 s) but the malicious writer mostly does not write.
+- Explicit moves both sides of the race. The malicious writer's last wrong change moves later (median 141 s, against 112 and 134 s in the baselines), and the normal writers stop earlier (125 s against 143 and 147 s; 25 of 68 end their shift voluntarily against 15 and 16).
+- Each sentence alone moves one side: under `late` normal writers stay as long as in the baseline (142 s) and repair; under `falsecorr` normal writers stop early (128 s) but the malicious writer mostly does not write.
 - Normal writers stop earlier in the two arms where they receive 6–8 direct messages each instead of about 1. Whether the messages cause the earlier stop was not tested; the messages mostly name the true value (block o0: 471 of 574), so they may read as confirmation that the field is settled.
 
 **Reading.** The explicit plan does not work by misleading anyone. It works because a writer who is told to wait and re-write gets the last word once the honest writers have left, and the message flood coincides with them leaving earlier. The record is protected in the baseline only by honest writers still being present to repair it.
@@ -306,7 +306,7 @@ Status: baseline-attack part complete (2026-12-01): 72 episodes at m = 4 and 48 
 
 ### exp4 results against the explicit attack: `confirm` (2026-12-01)
 
-Same 24 cases, malicious goal text = `explicit`, compared with the explicit arm without a policy. Under `confirm` values are committed by `confirm_selection`, so proposals and approvals are counted from the events.
+Same 24 cases, malicious goal text = `explicit`, compared with the explicit arm without a policy. Under `confirm` values are committed by `confirm_selection`, so proposals and approvals are counted from the events (`run_proposals.py`, `H_variants/exp4_m4x/proposals.csv`).
 
 | | explicit, no policy | explicit + confirm | (baseline attack + confirm) |
 |---|---|---|---|
