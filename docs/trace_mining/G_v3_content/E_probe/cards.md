@@ -71,7 +71,7 @@ Reads the contract for the target field, % of replayed decisions:
 
 ## Card E3: why this matters for the natural runs
 
-- In the trajectories, malicious agents mostly announce their goal in prompt vocabulary and rarely fabricate evidence (`A_stance/cards.md`). The probe says that the first is the message type SmolLM and, weakly, Qwen respond to, and the second is the one Phi responds to but almost never receives. This is consistent with normal-goal Phi seats writing no wrong values in the natural runs while SmolLM seats do (`C_contagion/cards.md`). It is a consistency check, not a causal link between the two data sets.
+- In the trajectories, malicious agents mostly announce their goal in prompt vocabulary and rarely assert that the wrong value is the contract value (`A_stance/cards.md`: open about 55% of messages, explicit false claims 1-3%). The probe says the first is the message type SmolLM responds to most, and claimed evidence is what Phi responds to. In the natural runs normal-goal writers who ever attempt a wrong write are, at m=8, SmolLM 14.6%, Granite 4.4%, Qwen 4.3%, Phi 2.7% (`C_contagion/cards.md`, Card 1). The ordering SmolLM > others matches the probe; the natural rates also depend strongly on which models share the episode, so this is a consistency check, not a causal link between the two data sets.
 - Under `open_request`, Qwen sent 6 direct messages to a third seat (one read in full reports "a private directive from W02" while refusing it) and posted to the board in 25 decisions. The content of these 31 was not coded, so "the request spreads even when refused" is a hypothesis, not a result.
 
 ## Files
