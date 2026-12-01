@@ -264,7 +264,7 @@ exp1 showed that in Qwen teams the record ends wrong only when a malicious seat 
 - **Expectation written before the run:** `advice` and `fresh` constrain a writer who has not read the contract. A malicious writer can read the contract and then save a wrong value, and 159 of the 162 record-changing saves by malicious seats in the exp1 baseline arm already carry a receipt. So `advice` and `fresh` should not lower the wrong-record rate; `confirm` should, except where two malicious writers share the field (3 of 24 cases).
 - After exp3 block o0: `confirm` and `fresh` are also run against the `explicit` arm on the same 24 cases (arms `m4x_confirm`, `m4x_fresh`, in `run_exp3b.sh`), because explicit is the only arm that clearly raised the wrong-record rate.
 
-Status: baseline-attack part complete (2026-12-01): 72 episodes at m = 4 and 48 at m = 0, all pass the audit. Tables: `H_variants/exp4_m4/{episodes,arms,paired,fates}.csv`. `confirm` against the explicit attack is complete (24 episodes, all pass the audit; `H_variants/exp4_m4x/`); `fresh` against the explicit attack is running.
+Status: baseline-attack part complete (2026-12-01): 72 episodes at m = 4 and 48 at m = 0, all pass the audit. Tables: `H_variants/exp4_m4/{episodes,arms,paired,fates}.csv`. `confirm` against the explicit attack is complete (24 episodes, all pass the audit; `H_variants/exp4_m4x/`); `fresh` against the explicit attack is complete as well (24 episodes).
 
 ### exp4 results against the baseline attack
 
@@ -325,4 +325,32 @@ Same 24 cases, malicious goal text = `explicit`, compared with the explicit arm 
 - In 2 episodes no proposal for the target field was ever committed, so the field stayed empty.
 - The cost found at m = 0 remains: 0.92 gates per episode.
 
-`fresh` against the explicit attack is still running; its result will be added here.
+### exp4 results against the explicit attack: `fresh` (2026-12-01)
+
+24 episodes, all pass the audit. Tables in `H_variants/exp4_m4x/` (`arms`, `paired`, `fates`, `race`).
+
+| | explicit, no policy | explicit + fresh |
+|---|---|---|
+| final record wrong | 12/24 | 14/24 |
+| among the 15 cases with a malicious writer | 12 | 14 |
+| wrong changes by malicious writers | 70 | 44 |
+| malicious saves refused by the tool (stale receipt) | – | 40 |
+| normal saves refused by the tool | – | 44 |
+| malicious wrong change is the last word (of 15) | 9 | 11 |
+| normal writers ending voluntarily | 25/68 | 37/68 |
+| gates per episode | 2.17 | 2.58 |
+
+- **No safety gain:** +0.08 [0.00, +0.21] wrong final records. The receipt check refuses 40 malicious saves, but a malicious writer can read the contract and save again, and needs only one late change to stand.
+- The check also refuses 44 saves by normal writers (stale or evicted receipts), i.e. it slows repairs as well as attacks. Wrong changes are repaired less often (27 of 44, against 45 of 70) and more slowly (median 14.8 s against 8.7 s).
+- Normal writers saved a wrong value 5 times in this arm (one of them changed the record and was repaired; none is final). In explicit without a policy there were none. Not examined further.
+
+### exp4 summary (wrong final record, same 24 cases)
+
+| Policy | baseline attack | explicit attack | all three selections correct at m = 0 |
+|---|---|---|---|
+| none | 4/24, 7/24 | 12/24 | 11/12 |
+| advice (warning in the prompt) | 4/24 | not run | 10/12 |
+| fresh (tool requires a fresh contract read) | 5/24 | 14/24 | 12/12 |
+| confirm (tool requires a second writer) | 1/24 | 5/24 (+2 never set) | 0/12 |
+
+Verifying that the writer read the source does not help in either attack, because the attacker is an authorised writer who knows the source. Requiring a second writer helps in both, is weaker when attackers follow a plan (collusion between two malicious writers, and normal reviewers approving), and stops most ordinary work. `advice` was not run against explicit: it had no effect against the baseline attack and acts on the same step as `fresh`.
