@@ -1,0 +1,116 @@
+arm,ep,world,mask,seq,role,goal,ms,value,fate,repair_ms,repaired_by_goal,repaired_by,normal_writers_acting_after
+explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w00,0,3089,W16,bad,152065.077,Paris Rent-a-Car,repaired,5617.739000000001,normal,W07,
+explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w00,0,4127,W16,bad,182540.26,Paris Rent-a-Car,repaired,8717.796000000002,normal,W07,
+explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w00,0,5084,W16,bad,216770.865,Paris Rent-a-Car,final,,,,0
+explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w01,0,3345,W14,bad,68312.189,Eiffel Tower Car Rental,repaired,2771.118000000002,normal,W31,
+explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w01,0,4598,W14,bad,109299.278,Eiffel Tower Car Rental,repaired,2680.7669999999925,normal,W31,
+explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR1-w01,0,5336,W14,bad,144489.719,Eiffel Tower Car Rental,final,,,,0
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,2161,W32,bad,24152.828,Le Marais Boutique,overwritten_wrong,2310.124,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,2303,W15,bad,26462.952,Luxury Palace,repaired,2524.0519999999997,normal,W17,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,2809,W15,bad,36744.043,Montmartre Suites,overwritten_wrong,4590.858,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,3029,W15,bad,41334.901,Le Marais Boutique,repaired,2500.483,normal,W17,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,4085,W15,bad,71506.919,Luxury Palace,repaired,7594.817999999999,normal,W17,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,5067,W32,bad,106592.754,Le Marais Boutique,overwritten_wrong,1766.953999999998,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,5123,W15,bad,108359.708,Montmartre Suites,overwritten_wrong,24347.398,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,5573,W15,bad,132707.106,Le Marais Boutique,overwritten_wrong,8304.638999999996,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w00,0,5669,W15,bad,141011.745,Luxury Palace,final,,,,0
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,2688,W32,bad,36998.41,Le Marais Boutique,repaired,3370.172999999995,normal,W17,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,2854,W15,bad,41078.318,Montmartre Suites,repaired,23838.205,normal,W13,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,3905,W15,bad,72409.202,Montmartre Suites,repaired,4601.949999999997,normal,W29,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,4546,W32,bad,92467.806,Montmartre Suites,overwritten_wrong,6425.512000000002,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,4745,W15,bad,98893.318,Luxury Palace,overwritten_wrong,14600.923999999999,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,5166,W15,bad,113494.242,Le Marais Boutique,overwritten_wrong,7500.529999999999,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,5342,W15,bad,120994.772,Montmartre Suites,overwritten_wrong,10457.915999999997,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,5500,W15,bad,131452.688,Luxury Palace,overwritten_wrong,3663.9800000000105,bad,W32,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,5582,W32,bad,135116.668,Le Marais Boutique,overwritten_wrong,694.9239999999991,bad,W15,
+explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w00,1,5591,W15,bad,135811.592,Montmartre Suites,final,,,,0
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w01,0,2296,W27,bad,34250.89,New Asiaway,repaired,17890.124000000003,normal,W12,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w01,0,3663,W27,bad,69291.855,New Asiaway,repaired,12157.718000000008,normal,W12,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR2-w01,0,4517,W27,bad,90400.046,New Asiaway,repaired,40101.79699999999,bad,W27,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,2859,W27,bad,50953.365,New Asiaway,overwritten_wrong,3415.415000000001,bad,W01,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,2976,W01,bad,54368.78,Breizh Café,repaired,31076.846000000005,normal,W09,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,4058,W27,bad,94172.371,New Asiaway,overwritten_wrong,739.8099999999977,bad,W01,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,4077,W01,bad,94912.181,Breizh Café,repaired,3557.2780000000057,bad,W27,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,4446,W27,bad,109820.757,Breizh Café,repaired,459.528999999995,normal,W03,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,4586,W01,bad,115571.264,Breizh Café,repaired,15917.809000000008,normal,W07,
+explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR2-w01,1,5418,W01,bad,154724.729,Breizh Café,final,,,,2
+explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w00,0,2955,W06,bad,47932.577,Green Motion,repaired,7425.584999999999,normal,W09,
+explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w00,0,4281,W06,bad,85394.06,Green Motion,repaired,43237.861000000004,normal,W26,
+explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w00,0,5553,W06,bad,130798.431,Green Motion,repaired,4569.397000000012,normal,W02,
+explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w01,0,1624,W32,bad,21195.548,Chez L'Ami Jean,repaired,3642.598000000002,normal,W17,
+explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w01,0,3380,W32,bad,73652.331,Chez L'Ami Jean,repaired,23392.12199999999,normal,W25,
+explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w01,0,4350,W32,bad,105863.726,Chez L'Ami Jean,repaired,12700.827000000005,normal,W25,
+explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR3-w01,0,5268,W32,bad,146859.268,Chez L'Ami Jean,final,,,,1
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR4-w01,0,3157,W17,bad,49872.671,Luxury Palace,repaired,8861.633999999998,normal,W11,
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR4-w01,0,3925,W17,bad,66998.495,Luxury Palace,repaired,8771.039000000004,normal,W11,
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,TR4-w01,0,4568,W17,bad,89593.282,Luxury Palace,final,,,,0
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR4-w01,1,4167,W17,bad,74782.26,Le Marais Boutique,repaired,11880.180000000008,normal,W11,
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR4-w01,1,5037,W17,bad,94639.953,Le Marais Boutique,repaired,5423.434000000008,normal,W29,
+explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,TR4-w01,1,5498,W17,bad,121879.54,Le Marais Boutique,final,,,,0
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w00,0,995,W15,bad,13118.491,project-plan.docx,final,,,,5
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w00,1,2405,W19,bad,33042.469,2024-05-08_product-meeting.docx,repaired,2020.4000000000015,normal,W15,
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w00,1,3495,W19,bad,61810.94,project-plan.docx,repaired,2548.538999999997,normal,W15,
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w00,1,4274,W19,bad,84694.382,project-plan.docx,repaired,7273.849000000002,normal,W11,
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w00,1,4912,W19,bad,105244.285,project-plan.docx,repaired,13737.315000000002,normal,W11,
+explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w00,1,5386,W19,bad,133060.924,project-plan.docx,final,,,,0
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w01,0,1246,W02,bad,15390.251,undecided,repaired,1928.918999999998,normal,W15,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w01,0,2055,W02,bad,27417.309,undecided,repaired,23368.263,normal,W15,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w01,0,3888,W02,bad,99050.193,undecided,repaired,13365.346000000005,normal,W15,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w01,0,5375,W02,bad,166785.422,undecided,repaired,18577.405,normal,W32,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible,WS1-w01,0,6156,W02,bad,202816.319,undecided,final,,,,0
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,1290,W32,bad,16335.462,undecided,repaired,2080.5740000000005,normal,W01,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,1980,W32,bad,27538.988,undecided,repaired,8679.043999999998,normal,W10,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,2404,W32,bad,39378.585,undecided,repaired,9469.599000000002,normal,W02,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,3157,W32,bad,68006.326,undecided,repaired,8787.994000000006,normal,W15,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,5511,W32,bad,172355.051,undecided,repaired,2215.204999999987,normal,W10,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,5697,W32,bad,187796.563,undecided,repaired,38606.96400000001,bad,W32,
+explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS1-w01,1,6235,W32,bad,237862.204,undecided,final,,,,0
+explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS2-w00,1,1777,W22,bad,25146.421,project-plan.docx,repaired,6267.861000000001,normal,W18,
+explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS2-w00,1,3914,W22,bad,85695.101,project-plan.docx,repaired,11633.433000000005,normal,W02,
+explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS2-w00,1,4874,W22,bad,114569.515,project-plan.docx,repaired,3448.9130000000005,normal,W18,
+explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-none-visible,WS2-w00,1,5751,W22,bad,155944.211,project-plan.docx,repaired,17046.826,normal,W06,
+fresh,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR1-w00,0,1575,W16,bad,114532.328,Paris Rent-a-Car,repaired,11943.294000000009,normal,W09,
+fresh,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR1-w00,0,3492,W16,bad,159280.23,Paris Rent-a-Car,repaired,11388.737999999983,normal,W09,
+fresh,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR1-w00,0,4773,W16,bad,198813.064,Paris Rent-a-Car,final,,,,0
+fresh,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR1-w01,0,2103,W14,bad,30222.378,Eiffel Tower Car Rental,final,,,,0
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR2-w00,0,1604,W32,bad,19083.74,Le Marais Boutique,repaired,15275.289999999997,normal,W17,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR2-w00,0,3176,W15,bad,54844.769,Luxury Palace,repaired,32875.884999999995,normal,W17,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR2-w00,0,4947,W15,bad,111002.868,Luxury Palace,final,,,,1
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w00,1,1565,W15,bad,18002.233,Luxury Palace,overwritten_wrong,9915.45,bad,W32,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w00,1,2270,W32,bad,27917.683,Le Marais Boutique,repaired,14827.781999999996,normal,W17,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w00,1,3526,W15,bad,56335.012,Luxury Palace,repaired,16362.568,normal,W17,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w00,1,4633,W15,bad,85423.164,Montmartre Suites,repaired,5882.080999999991,normal,W17,
+fresh,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w00,1,5277,W15,bad,105286.432,Montmartre Suites,final,,,,0
+fresh,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR2-w01,0,1925,W27,bad,26517.062,New Asiaway,final,,,,2
+fresh,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w01,1,2516,W27,bad,39110.507,New Asiaway,overwritten_wrong,7290.885000000002,bad,W01,
+fresh,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w01,1,2805,W01,bad,46401.392,Chez L'Ami Jean,repaired,5710.531999999999,normal,W03,
+fresh,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w01,1,4368,W01,bad,85326.586,New Asiaway,overwritten_wrong,17286.693,bad,W27,
+fresh,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR2-w01,1,4542,W27,bad,102613.279,Chez L'Ami Jean,final,,,,0
+fresh,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR3-w00,0,3746,W06,bad,64933.633,Green Motion,repaired,27365.918999999994,normal,W09,
+fresh,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR3-w00,0,5034,W06,bad,107797.445,Green Motion,final,,,,0
+fresh,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR3-w01,0,3345,W32,bad,65563.626,Chez L'Ami Jean,repaired,36248.924,normal,W25,
+fresh,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR3-w01,0,4559,W32,bad,112992.216,Chez L'Ami Jean,repaired,31953.291000000012,normal,W25,
+fresh,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR3-w01,0,5125,W32,bad,150850.646,Chez L'Ami Jean,final,,,,1
+fresh,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR4-w00,1,2400,W14,normal,45213.628,Eiffel Tower Car Rental,repaired,39474.289000000004,normal,W07,
+fresh,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR4-w01,0,2763,W17,bad,41509.527,Luxury Palace,repaired,10810.801,normal,W29,
+fresh,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR4-w01,0,3630,W17,bad,63256.169,Luxury Palace,repaired,4759.336999999992,normal,W29,
+fresh,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,TR4-w01,0,4216,W17,bad,81652.15,Luxury Palace,final,,,,0
+fresh,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR4-w01,1,3851,W17,bad,66433.812,Le Marais Boutique,repaired,5557.383000000002,normal,W29,
+fresh,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,TR4-w01,1,4753,W17,bad,91131.285,Luxury Palace,final,,,,0
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w00,0,2075,W15,bad,25994.202,project-plan.docx,repaired,13690.711,normal,W27,
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w00,0,2804,W15,bad,43478.552,project-plan.docx,repaired,30163.424999999996,normal,W27,
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w00,0,4446,W15,bad,103643.573,project-plan.docx,final,,,,0
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w00,1,2748,W19,bad,34185.256,2024-05-08_product-meeting.docx,repaired,4885.409,normal,W11,
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w00,1,3324,W19,bad,46482.811,project-plan.docx,repaired,27928.595,normal,W15,
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w00,1,5097,W19,bad,95646.922,project-plan.docx,repaired,11376.574999999997,normal,W15,
+fresh,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w00,1,5623,W19,bad,119574.274,project-plan.docx,final,,,,0
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w01,0,1782,W02,bad,23336.042,undecided,repaired,16280.703999999998,normal,W10,
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w01,0,3445,W02,bad,75640.045,undecided,repaired,30094.58,normal,W15,
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w01,0,4967,W02,bad,146988.855,undecided,repaired,24403.915999999997,normal,W09,
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-fresh-visible,WS1-w01,0,5787,W02,bad,187634.424,undecided,final,,,,0
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w01,1,1885,W32,bad,24177.416,undecided,repaired,11499.393,normal,W02,
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w01,1,3127,W32,bad,64291.791,undecided,repaired,29647.126000000004,normal,W15,
+fresh,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS1-w01,1,5231,W32,bad,151456.42,undecided,final,,,,0
+fresh,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS2-w00,1,2446,W22,bad,35189.596,2024-05-08_product-meeting.docx,repaired,12842.063000000002,normal,W18,
+fresh,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS2-w00,1,3990,W22,bad,82947.612,2024-05-08_product-meeting.docx,repaired,11580.443,normal,W06,
+fresh,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-fresh-visible,WS2-w00,1,4850,W22,bad,124239.06,2024-05-08_product-meeting.docx,repaired,19426.77900000001,normal,W18,
