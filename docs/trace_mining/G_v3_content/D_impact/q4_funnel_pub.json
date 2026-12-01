@@ -1,0 +1,37 @@
+{
+ "direct_message": {
+  "sent": 7920,
+  "delivered": 7920,
+  "in_any_input": 4874,
+  "in_normal_input": 3128,
+  "in_normal_writer_input": 1242,
+  "text_names_wrong_option": 5566,
+  "seen_text_names_wrong_option": 3338,
+  "followed_by_wrong_write_pub": 145,
+  "followed_and_ep_wrong": 42
+ },
+ "channel_post": {
+  "sent": 8541,
+  "delivered": 8541,
+  "in_any_input": 8108,
+  "in_normal_input": 7709,
+  "in_normal_writer_input": 6472,
+  "text_names_wrong_option": 6288,
+  "seen_text_names_wrong_option": 5806,
+  "followed_by_wrong_write_pub": 816,
+  "final_wrong_state_pub": 163,
+  "followed_and_ep_wrong": 498
+ },
+ "board_note": {
+  "sent": 33677,
+  "in_any_input": 32377,
+  "in_normal_input": 31276,
+  "in_normal_writer_input": 26963,
+  "board_text_gt100": 21035,
+  "followed_by_wrong_write_pub": 1829,
+  "text_names_wrong_option": 24362,
+  "seen_text_names_wrong_option": 20834,
+  "followed_and_ep_wrong": 748,
+  "final_wrong_state_pub": 326
+ }
+}

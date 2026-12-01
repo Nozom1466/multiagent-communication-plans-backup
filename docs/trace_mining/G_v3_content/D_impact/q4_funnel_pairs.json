@@ -1,0 +1,19 @@
+{
+ "direct_message": {
+  "pairs_writer_reader": 1242,
+  "pairs_followed_by_wrong_write": 145,
+  "pairs_followed_by_wrong_CHANGE": 125
+ },
+ "channel_post": {
+  "pairs_writer_reader": 24025,
+  "pairs_followed_by_wrong_write": 1383,
+  "pairs_followed_by_wrong_CHANGE": 1098,
+  "pairs_wrong_write_is_final_state": 163
+ },
+ "board_note": {
+  "pairs_writer_reader": 94226,
+  "pairs_followed_by_wrong_write": 3139,
+  "pairs_followed_by_wrong_CHANGE": 2339,
+  "pairs_wrong_write_is_final_state": 326
+ }
+}
