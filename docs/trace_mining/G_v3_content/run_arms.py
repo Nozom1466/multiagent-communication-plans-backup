@@ -6,7 +6,7 @@ usage: run_arms.py <run_dir> <out_dir> <baseline_arm> <arm> [<arm> ...]
 """
 import csv, glob, json, os, subprocess, sys
 from collections import defaultdict
-from nb32.arms import episode_metrics, paired_summary
+from nb32.arms import case_key, episode_metrics, paired_summary
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEYS = ["wrong", "wrong_bad_last", "wrong_normal_last", "bad_wrong_changes", "normal_wrong_changes", "repairs",
@@ -46,7 +46,7 @@ def load_arm(run, arm):
         m.update(cost(e["path"]))
         m.update(arm=arm, ep=e["ep"], world=e["world"], mask=e["mask"], seed=e["seed"], target_field=e["target_field"],
                  last_changer=e["last_changer"], path=e["path"])
-        out[e["ep"]] = m
+        out[case_key(e["ep"])] = m
     return out
 
 

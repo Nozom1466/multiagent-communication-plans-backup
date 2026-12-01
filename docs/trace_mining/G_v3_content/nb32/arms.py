@@ -1,5 +1,5 @@
 """Per-episode metrics and paired arm comparisons for locally run prompt-variant episodes."""
-import collections, random
+import collections, random, re
 
 
 def episode_metrics(ep, writes, pubs, agents, dms):
@@ -32,6 +32,11 @@ def episode_metrics(ep, writes, pubs, agents, dms):
         bad_dms_to_bad=sum(d["to_bad"] == "True" for d in dms),
         normal_verify=sum(int(a["n_verify_source"]) for a in agents if a["goal"] == "normal"),
     )
+
+
+def case_key(case_id):
+    """Case id with the selection policy masked, so policy arms pair with their defense-free case."""
+    return re.sub(r"-(none|advice|fresh|confirm)-(visible|withheld)$", r"-*-\2", case_id)
 
 
 def paired_summary(arm, base, key, n_boot=2000, seed=20261201):

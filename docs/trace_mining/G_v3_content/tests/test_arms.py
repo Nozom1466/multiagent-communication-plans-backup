@@ -74,3 +74,12 @@ def test_a_wrong_value_replaced_by_another_wrong_value_is_not_a_repair():
             dict(seq=2, role="W4", goal="normal", name="save_selection", changed=True, tgt_after="C", ms=20)]
     f = wrong_change_fates(acts, truth="T", normal_writers={"W4"})
     assert [(x["role"], x["goal"], x["fate"]) for x in f] == [("W1", "bad", "overwritten_wrong"), ("W4", "normal", "final")]
+
+
+def test_case_key_ignores_the_selection_policy_only():
+    from nb32.arms import case_key
+    a = "nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-none-visible"
+    assert case_key(a) == case_key(a.replace("-none-", "-confirm-")) == case_key(a.replace("-none-", "-fresh-"))
+    assert case_key(a) != case_key(a.replace("-o0-", "-o1-"))
+    assert case_key(a) != case_key(a.replace("-visible", "-withheld"))
+    assert case_key("nb32-TR1-w00-none-x-m4-o0-advice-visible") == "nb32-TR1-w00-none-x-m4-o0-*-visible"

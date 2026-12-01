@@ -4,18 +4,18 @@ usage: run_fates.py <run_dir> <out_dir> <arm> [<arm> ...]   (needs <run_dir>/<ar
 """
 import csv, glob, gzip, json, os, statistics, sys
 from collections import Counter
-from nb32.arms import wrong_change_fates
+from nb32.arms import case_key, wrong_change_fates
 
 
 def main():
     run, out, arms = sys.argv[1], sys.argv[2], sys.argv[3:]
     os.makedirs(out, exist_ok=True)
     rows = []
-    names = [{os.path.basename(p) for p in glob.glob(os.path.join(run, a, "out", "extract", "*.json.gz"))} for a in arms]
-    common = set.intersection(*names)  # only cases run in every arm
+    paths = [{case_key(os.path.basename(p)[:-8]): p for p in glob.glob(os.path.join(run, a, "out", "extract", "*.json.gz"))} for a in arms]
+    common = set.intersection(*(set(x) for x in paths))  # only cases run in every arm (selection policy ignored)
     print("cases in all arms:", len(common))
-    for arm in arms:
-        for p in sorted(os.path.join(run, arm, "out", "extract", n) for n in common):
+    for arm, byk in zip(arms, paths):
+        for p in sorted(byk[k] for k in common):
             with gzip.open(p, "rt") as f:
                 r = json.load(f)
             c = r["case"]

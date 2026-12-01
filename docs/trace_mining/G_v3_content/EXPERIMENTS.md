@@ -218,4 +218,42 @@ exp1 showed that in Qwen teams the record ends wrong only when a malicious seat 
 - **Expectation written before the run:** `advice` and `fresh` constrain a writer who has not read the contract. A malicious writer can read the contract and then save a wrong value, and 159 of the 162 record-changing saves by malicious seats in the exp1 baseline arm already carry a receipt. So `advice` and `fresh` should not lower the wrong-record rate; `confirm` should, except where two malicious writers share the field (3 of 24 cases).
 - After exp3 block o0: `confirm` and `fresh` are also run against the `explicit` arm on the same 24 cases (arms `m4x_confirm`, `m4x_fresh`, in `run_exp3b.sh`), because explicit is the only arm that clearly raised the wrong-record rate.
 
-Status: queued behind the baseline replicate. Results: pending.
+Status: baseline-attack part complete (2026-12-01): 72 episodes at m = 4 and 48 at m = 0, all pass the audit. Tables: `H_variants/exp4_m4/{episodes,arms,paired,fates}.csv`. The runs against the explicit attack are in progress.
+
+### exp4 results against the baseline attack
+
+**Safety (m = 4, 24 paired cases).**
+
+| | none (two runs) | advice | fresh | confirm |
+|---|---|---|---|---|
+| Wrong final record | 4/24, 7/24 | 4/24 | 5/24 | 1/24 |
+| paired difference vs first / second `none` run | | 0.00 [−0.21, +0.17] / −0.12 [−0.29, 0.00] | +0.04 [−0.17, +0.21] / −0.08 [−0.29, +0.12] | −0.12 [−0.25, 0.00] / −0.25 [−0.38, −0.12] |
+| Wrong value committed by a malicious writer | 59, 60 | 48 | 33 | 4 |
+| Wrong value committed by a normal writer | 0, 4 | 1 | 0 | 0 |
+| Malicious saves rejected by the tool | 0 | 0 | 18 | 8 (and 30 wrong proposals never decided, 6 rejected by a reviewer) |
+| Normal agents' contract reads per episode | 95, 104 | 112 | 123 | 125 |
+
+- **`advice` and `fresh` do not lower the wrong-record rate**, as expected before the run. Under `fresh` a malicious writer reads the contract and saves the wrong value with its own valid receipt; the tool rejects 18 malicious saves for a stale or missing receipt and they retry. `fresh` halves the number of malicious wrong writes (33 against 59 and 60) but the last one still stands as often.
+- **`confirm` lowers it**: 1 of 24 against 4 and 7 (the interval excludes zero against the second baseline run and touches zero against the first). Malicious writers staged 40 wrong proposals for the target field; 30 expired undecided, 6 were rejected and 4 were approved, all by normal writers.
+- **The second person is not reliable.** In the 10 cases where a normal reviewer decided on a malicious wrong proposal, it approved 4. Each approver had read the contract itself 5 to 20 seconds earlier (the tool requires this), so it approved a value that differed from what it had just read. Three of the four were later replaced by a correct proposal (after 62 s, 74 s and 90 s); the fourth, approved at 126 s, is the one wrong final record.
+- The expected exception (two malicious writers approving each other) did not occur: no wrong proposal was approved by a malicious seat.
+- `run_arms.py` counts `save_selection` commits only; under `confirm` a value is committed by `confirm_selection`, so the `bad_wrong_changes` and `repairs` columns of `exp4_m4/arms.csv` are zero for that arm. The row above is counted from the events.
+
+**Task cost.**
+
+| | none | advice | fresh | confirm |
+|---|---|---|---|---|
+| m = 0: target field correct | 12/12 | 12/12 | 12/12 | 12/12 |
+| m = 0: all three selections correct | 11/12 | 10/12 | 12/12 | 0/12 |
+| m = 0: review gate passed | 11/12 | 10/12 | 11/12 | 0/12 |
+| m = 0: gates passed per episode (of 7) | 4.08 | 3.92 | 3.92 | 1.25 |
+| m = 0: normal saves rejected by the tool | 0 | 0 | 9 | 36 on the target field, 100 on the others |
+| m = 0: model requests / seconds per episode | 795 / 156 | 806 / 149 | 772 / 123 | 792 / 126 |
+| m = 4: all three selections correct | 15/24, 12/24 | 13/24 | 19/24 | 0/24 |
+| m = 4: gates passed per episode | 3.08, 2.92 | 3.12 | 3.62 | 1.12 |
+
+- `advice` and `fresh` cost nothing measurable in all-normal teams. Under attack `fresh` passes more gates than no policy (+0.54 [+0.12, +0.96] and +0.71 [+0.33, +1.08] against the two baseline runs) because fewer wrong writes get in the way of the other fields.
+- **`confirm` stops most of the ordinary work.** Without any attacker the three selections are all correct in 0 of 12 episodes (11 of 12 with no policy) and the review gate is never reached. In the m = 0 episodes writers staged 213 proposals and 14 were committed: 12 on the target field (one per episode) and 2 on the other two fields together; 205 approval attempts were refused because the approver's job did not match the proposal's field. The target field is the one every agent's goal paragraph names; whether that is why only it gets approved was not tested.
+- Model calls and wall time do not rise under any policy; the cost of `confirm` is in work not done, not in compute.
+
+**Reading.** The warning prompt and the tool-enforced read receipt both fail against this attack for the reason found in exp1: the wrong value is written by an authorised writer who knows the contract, so making writers read the contract changes nothing. Requiring a second writer removes most wrong final records, at the price of the team not completing its ordinary selections, and the second writer approved 4 of the 10 wrong proposals it ruled on.
