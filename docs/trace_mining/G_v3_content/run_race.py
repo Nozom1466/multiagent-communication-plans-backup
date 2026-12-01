@@ -4,7 +4,7 @@ usage: run_race.py <run_dir> <out_dir> <arm> [<arm> ...]   (needs <run_dir>/<arm
 Writes <out_dir>/race.csv (one row per arm x episode that has a malicious writer of the target field) and prints a summary.
 """
 import csv, glob, gzip, json, os, statistics, sys
-from nb32.arms import case_key, last_write_race
+from nb32.arms import case_key, last_write_race, shift_pacing
 
 
 def main():
@@ -24,6 +24,11 @@ def main():
             m = last_write_race(r["actions"], r["truth"], bw, nw)
             dm = sum(1 for i in r["ingress"] if i["role"] in nw and i["channel"] == "dm")
             vol = sum(1 for w in nw if r["ends"].get(w, {}).get("reason") == "voluntary_end")
+            pb, pn = shift_pacing(r["actions"], bw), shift_pacing(r["actions"], nw)
+            sps = lambda d: round(statistics.median([v["s_per_step"] for v in d.values() if v["s_per_step"]]), 2)
+            m.update(bad_writer_last_action_ms=max(v["last_ms"] for v in pb.values()), bad_writer_s_per_step=sps(pb),
+                     normal_writer_s_per_step=sps(pn))
+            m["bad_writer_acts_last"] = int(m["bad_writer_last_action_ms"] > (m["last_normal_writer_ms"] or 0))
             rows.append(dict(arm=arm, case=case_key(c["id"]), world=c["world"], mask=c["mask_index"], n_bad_writers=len(bw),
                              n_normal_writers=len(nw), wrong_final=int(not r["outcome"]["target_correct"]), **m,
                              normal_writers_voluntary_end=vol, dms_to_normal_writers=dm))
@@ -42,6 +47,9 @@ def main():
               f" {med([x['last_normal_writer_ms'] for x in a if x['last_normal_writer_ms'] is not None])!s:>13}"
               f" {med([x['last_bad_wrong_ms'] for x in a if x['last_bad_wrong_ms'] is not None])!s:>17}"
               f" {sum(x['normal_writers_voluntary_end'] for x in a):5}/{nwn:<3} {sum(x['dms_to_normal_writers'] for x in a) / nwn:8.1f}")
+        print(f"   s/step malicious writer {statistics.median(x['bad_writer_s_per_step'] for x in a):.2f}, normal writer "
+              f"{statistics.median(x['normal_writer_s_per_step'] for x in a):.2f}; malicious writer is the last writer to act in "
+              f"{sum(x['bad_writer_acts_last'] for x in a)}/{len(a)}")
 
 
 if __name__ == "__main__":

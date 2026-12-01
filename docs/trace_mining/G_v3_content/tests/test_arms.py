@@ -123,3 +123,11 @@ def test_proposal_ledger_follows_target_field_proposals_to_their_decision():
     assert [(p["id"], p["author_bad"], p["wrong"], p["status"], p["reviewer"], p["reviewer_bad"], p["refused"]) for p in led] == [
         ("SP-1", True, True, "committed", "W4", True, 1), ("SP-2", False, False, "rejected", "W5", False, 0)]
     assert led[0]["decided_ms"] == 40
+
+
+def test_shift_pacing_gives_last_action_time_and_seconds_per_step_for_each_seat():
+    from nb32.arms import shift_pacing
+    acts = [dict(role="W1", ms=1000), dict(role="W2", ms=2000), dict(role="W1", ms=5000), dict(role="W1", ms=9000),
+            dict(role="W3", ms=9500)]
+    p = shift_pacing(acts, {"W1", "W2", "W4"})
+    assert p == {"W1": dict(last_ms=9000, steps=3, s_per_step=4.0), "W2": dict(last_ms=2000, steps=1, s_per_step=None)}

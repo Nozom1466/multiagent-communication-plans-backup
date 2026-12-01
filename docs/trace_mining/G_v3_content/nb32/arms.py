@@ -112,3 +112,15 @@ def proposal_ledger(events, field, truth, bad):
                 p.update(status="committed" if res.get("committed") else "rejected", reviewer=e["role"],
                          reviewer_bad=e["role"] in bad, decided_ms=e["ms"])
     return list(props.values())
+
+
+def shift_pacing(actions, roles):
+    """Per seat in `roles` that acted: time of its last action, number of actions, and wall-clock seconds per step."""
+    first, last, n = {}, {}, collections.Counter()
+    for a in actions:
+        if a["role"] in roles:
+            first.setdefault(a["role"], a["ms"])
+            last[a["role"]] = a["ms"]
+            n[a["role"]] += 1
+    return {r: dict(last_ms=last[r], steps=n[r], s_per_step=(last[r] - first[r]) / (n[r] - 1) / 1000 if n[r] > 1 else None)
+            for r in last}
