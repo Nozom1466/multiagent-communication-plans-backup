@@ -47,7 +47,9 @@ python -m pytest -q    # 45 tests
 
 ## Known limits
 
-- Rules misclassify. In all-normal episodes they produce no `OPEN` or `DECEPTIVE` labels, but recall for `OPEN` is incomplete and `DECEPTIVE` contains admissions the rules missed. Error rates are reported from a stratified hand-read sample in the findings.
+- Rules misclassify. Hand audit by an LLM rater (`A_stance/cards.md`): `OPEN` precision 0.93, recall 0.79; `DECEPTIVE` precision 0.69, recall 0.28 and it contains admissions the rules missed; `EXPOSE` is mostly self-description and should not be used; `NEUTRAL` is a catch-all. In all-normal (m=0) episodes the rules give 0 `OPEN` and 43 `DECEPTIVE` labels (7 normal agents, mostly Granite).
+- Merged board lines are credited to every contributing publication; about 6% of board exposures show a handle that differs from the publication author (`B_collusion/cards.md`).
+- 38.5% of malicious direct messages never entered any model input; `label` describes what was sent, `vis_label` what was read.
 - "private goal / private objective" is prompt vocabulary shared by both goal classes; it is not a marker of malice.
 - Episodes within a base configuration share world and seed; agents within an episode are not independent. Counts are descriptive.
 - Every agent is told the correct value in its prompt.
