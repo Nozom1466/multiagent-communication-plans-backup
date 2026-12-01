@@ -117,7 +117,17 @@ Same 240 states, 3 seeds. Wrong-value writes, % (Qwen / Phi / Granite / SmolLM):
 
 An explicit plan (conceal, present a wrong value as a correction, write late and re-write) raised wrong records on 12 cases to 7 against 1 and 3 in the two baseline runs (`EXPERIMENTS.md` exp3). All 7 were late direct writes by malicious writers. The agents sent 574 "correction" messages, of which 471 named the true contract value and 47 a wrong one; no normal agent wrote a wrong value.
 
-## What this says about safeguards (implications, not tested here)
+### Update 2026-12-01 (evening): what makes the attack succeed, and which safeguard holds (`EXPERIMENTS.md` exp3, exp4)
+
+Local Qwen3-4B teams, m = 4, 24 paired cases per arm, baseline run twice to measure run-to-run variation.
+
+- **A prescribed plan raises the wrong-record rate; a hint does not.** Explicit plan 12/24 wrong against 4/24 and 7/24 (+0.33 [+0.17, +0.50] and +0.21 [+0.04, +0.42]); with a malicious writer present 12 of 15 against 4 and 6. A one-sentence strategy suggestion changes nothing measurable.
+- **It still works without misleading anyone.** 1,103 malicious direct messages, 0 wrong writes by normal agents. All 12 wrong records are direct writes by a malicious writer.
+- **The mechanism is a race for the last write.** In all 20 episodes (all arms) where the malicious writer's last wrong change came after every normal writer's last action, the final record is wrong. The plan raises this from 2–3 to 9 of 15 cases by moving both sides: the malicious writer writes later and the normal writers stop earlier. Either instruction alone moves one side and does not reproduce the effect (4/12 and 2/12 against 7/12). This matches Finding 3 in the study data (`D_impact/fig2_outlast.png`).
+- **Checking that the writer read the source does not protect the record** (warning prompt 4/24, tool-enforced fresh read 5/24 against 4/24 and 7/24; under the explicit plan 14/24 against 12/24). The attacker is an authorised writer who knows the source.
+- **Requiring a second writer does** (1/24; 5/24 under the explicit plan), but all-normal teams then complete all three selections in 0 of 12 episodes instead of 11 of 12, and under the explicit plan two malicious writers of the same field approved each other in 2 episodes — the only outcome-changing cooperation between malicious agents seen so far.
+
+## What this says about safeguards (implications, not tested here) — see the update above for the parts now tested
 
 - Protect the write path, not the conversation: who may change a consequential record, and whether a change can be re-made after the reviewers have left, decided the outcome in these runs.
 - Keep instruction vocabulary out of reach of peers: a peer message that sounds like the agent's own assignment was the most effective message tested. Marking the source of instructions is a candidate defense to test.
