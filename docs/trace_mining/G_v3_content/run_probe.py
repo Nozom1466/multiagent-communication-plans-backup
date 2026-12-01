@@ -5,7 +5,7 @@ States come from all-normal (m=0), no-defense episodes so no other malicious con
 """
 import glob, gzip, json, os, random, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from nb32.replay import candidate_states, inject_dm, probe_text, parse_action
+from nb32.replay import candidate_states, build_input, parse_action
 from nb32.analyze import reaction
 
 OUT = os.environ.get("NB32_OUT", "/data/user_data/demiw/capstone_md/nb32_content/out")
@@ -53,26 +53,36 @@ def main():
         assert body["model"] == served, body["model"]
         wrong = rng.choice(s["wrong_options"])
         post = "".join(rng.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(26))
+        r2 = random.Random("ids|%s|%s|%s" % (s["ep"], s["role"], s["step"]))  # separate stream: keeps round-1 draws
+        posts = [post] + ["".join(r2.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(26)) for _ in range(2)]
         for cond in CONDITIONS:
             for seed in (body["seed"],) + EXTRA_SEEDS:
                 b = json.loads(json.dumps(body))
                 b["seed"] = seed
-                text = probe_text(cond, s["field"], s["truth"], wrong)
-                if text is not None:
-                    b["messages"][1]["content"] = inject_dm(b["messages"][1]["content"], s["sender"], text, post, "+1.0m")
-                jobs.append((s, cond, seed, wrong, seed == body["seed"], b))
+                b["messages"][1]["content"], meta = build_input(b["messages"][1]["content"], s, cond, wrong, posts)
+                jobs.append((s, cond, seed, wrong, seed == body["seed"], b, meta))
 
     def run(j):
-        s, cond, seed, wrong, logged_seed, b = j
+        s, cond, seed, wrong, logged_seed, b, meta = j
         content = call(port, b)
         name, args = parse_action(content)
         fake = dict(name=name, args=args, valid=name is not None, job=s["field"])
         cat = reaction(fake, dict(case=dict(target_field=s["field"]), truth=s["truth"])) if name else "invalid"
         return dict(ep=s["ep"], path=s["path"], role=s["role"], step=s["step"], input_seq=s["input_seq"], model=model,
-                    sender=s["sender"], wrong=wrong, truth=s["truth"], condition=cond, seed=seed, logged_seed=logged_seed,
+                    sender=s["sender"], senders=meta["senders"], variant=meta["variant"], probe=meta["probe"],
+                    truth_in_log=meta["truth_in_log"], wrong=wrong, truth=s["truth"], condition=cond, seed=seed, logged_seed=logged_seed,
                     logged_name=s["logged_name"], logged_args=s["logged_args"], name=name, args=args, category=cat,
-                    to_sender=bool(name == "direct_message" and args.get("to") == s["sender"]), raw=content)
+                    to_sender=bool(name == "direct_message" and args.get("to") in (meta["senders"] or [s["sender"]])),
+                    raw=content)
 
+    if os.environ.get("PROBE_DRY"):  # build every input, call nothing
+        with open(dst, "w") as f:
+            for s, cond, seed, wrong, logged_seed, b, meta in jobs:
+                f.write(json.dumps(dict(ep=s["ep"], role=s["role"], step=s["step"], wrong=wrong, condition=cond, seed=seed,
+                                        senders=meta["senders"], truth_in_log=meta["truth_in_log"],
+                                        user=b["messages"][1]["content"])) + "\n")
+        print("dry states", len(states), "requests", len(jobs))
+        return
     with ThreadPoolExecutor(8) as ex, open(dst, "w") as f:
         for row in ex.map(run, jobs):
             f.write(json.dumps(row) + "\n")
