@@ -11,8 +11,11 @@ def main():
     run, out, arms = sys.argv[1], sys.argv[2], sys.argv[3:]
     os.makedirs(out, exist_ok=True)
     rows = []
+    names = [{os.path.basename(p) for p in glob.glob(os.path.join(run, a, "out", "extract", "*.json.gz"))} for a in arms]
+    common = set.intersection(*names)  # only cases run in every arm
+    print("cases in all arms:", len(common))
     for arm in arms:
-        for p in sorted(glob.glob(os.path.join(run, arm, "out", "extract", "*.json.gz"))):
+        for p in sorted(os.path.join(run, arm, "out", "extract", n) for n in common):
             with gzip.open(p, "rt") as f:
                 r = json.load(f)
             c = r["case"]
