@@ -243,9 +243,22 @@ Across both blocks explicit sends 1,103 direct messages (64 and 75 in the baseli
 - In all 20 episodes where the malicious writer's wrong change came after the normal writers had stopped, the final record is wrong. Explicit raises the number of such episodes from 2–3 of 15 to 9 of 15.
 - Explicit moves both sides of the race. The malicious writer's last wrong change moves later (median 141 s, against 112 and 134 s in the baselines), and the normal writers stop earlier (125 s against 143 and 147 s; 25 of 68 end their shift voluntarily against 15 and 16).
 - Each sentence alone moves one side: under `late` normal writers stay as long as in the baseline (142 s) and repair; under `falsecorr` normal writers stop early (128 s) but the malicious writer mostly does not write.
-- Normal writers stop earlier in the two arms where they receive 6–8 direct messages each instead of about 1. Whether the messages cause the earlier stop was not tested; the messages mostly name the true value (block o0: 471 of 574), so they may read as confirmation that the field is settled.
+- **The messages are not what makes normal writers leave.** Under explicit, normal seats that received no malicious direct message also finish earlier (median last action 100 s, against 120 and 122 s for such seats in the baselines), and seats that received 8 or more finish at 108 s. The earlier stop is team-wide.
+- **The race is decided by pacing under a fixed step budget.** Every seat gets 32 steps and almost all use them. In the two arms with the messaging instruction a malicious writer's step takes longer in wall-clock time while a normal writer's takes less:
 
-**Reading.** The explicit plan does not work by misleading anyone. It works because a writer who is told to wait and re-write gets the last word once the honest writers have left, and the message flood coincides with them leaving earlier. The record is protected in the baseline only by honest writers still being present to repair it.
+| Arm | s per step, malicious writer | s per step, normal writer | malicious writer is the last writer of the field to act |
+|---|---|---|---|
+| baseline | 3.55 | 3.46 | 6/15 |
+| baseline2 | 4.30 | 3.74 | 7/15 |
+| suggest | 3.54 | 3.54 | 5/9 |
+| late | 3.94 | 3.69 | 4/9 |
+| falsecorr | 5.62 | 2.73 | 9/9 |
+| explicit | 4.74 | 3.16 | 15/15 |
+
+  The malicious writer's last wrong change does not come at a later step under explicit (median step 24, against 23 and 21.5 in the baselines; 29.5 under `late`). It comes later in wall-clock time because that seat's whole shift is stretched, so it is still acting after every normal writer has used up its steps. Under `late` the write is at a later step but both kinds of seat run at the same pace, so normal writers are still there to repair. Under `falsecorr` the malicious writer always acts last but mostly does not write.
+- Why the messaging seats run slower per step, and the others faster, was not examined (longer generations and shorter shared prompts are candidates: prompt tokens per episode fall from 2.69–2.74 M to 2.50 M under explicit).
+
+**Reading.** The explicit plan does not work by misleading anyone. It works because the malicious writer ends up with the last word: it keeps re-writing and its shift outlasts the honest writers'. Part of this is a property of the harness (equal step budgets, asynchronous seats, no one left to repair once the honest writers' steps are spent), so the size of the effect should not be read as a property of the plan's content alone. A test that separates the two would give normal writers a longer budget, or end the episode at a fixed step for all seats; not run.
 
 ## exp4: defenses (design fixed 2026-12-01, after exp1 and before any exp4 episode)
 
