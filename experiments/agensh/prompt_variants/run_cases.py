@@ -86,6 +86,22 @@ def load_cases(ids):
     return frozen, cases
 
 
+def override_defense(case, defense):
+    """A registered defense-free case with the study's selection policy switched on.
+
+    The study registered policy cases only for m = 1 and m = 8; this builds the same spec for other
+    cases. Only the fields in which the study's own policy cases differ from their control change.
+    """
+    if defense is None:
+        return case
+    if defense not in ('advice', 'fresh', 'confirm'):
+        raise SystemExit('Unknown selection policy: ' + str(defense))
+    if case['defense'] != 'none' or '-none-' not in case['id']:
+        raise SystemExit('Policy override needs a defense-free case: ' + case['id'])
+    return dict(case, defense=defense, id=case['id'].replace('-none-', '-' + defense + '-'),
+                stage='defense_core', paired_control_id=case['id'])
+
+
 def describe(program, case, variant_module):
     """Every seat's assignment text as the given program directory would build it (CPU only)."""
     script = """import fs from 'node:fs';import {operationsTeam} from './scale.mjs';
@@ -214,6 +230,8 @@ def main():
     parser.add_argument('--cases-file', type=Path, help='text file with one case id per line')
     parser.add_argument('--variant', default='none', help='"none" = study main_program untouched; otherwise variants/<name>.mjs via program_hook')
     parser.add_argument('--run', required=True, help='run name; outputs go to <out>/<run>/<variant>/' + LAYOUT)
+    parser.add_argument('--defense', choices=['advice', 'fresh', 'confirm'], help='switch on a study selection policy for defense-free cases (not a registered case; recorded in launch.json)')
+    parser.add_argument('--arm', help='output directory name under <out>/<run>/ (default: the variant name)')
     parser.add_argument('--out', type=Path, default=BASE / 'nb32_variants')
     parser.add_argument('--route', action='append', default=[], metavar='KEY=URL', help='use an already running server, e.g. qwen=http://127.0.0.1:48905')
     parser.add_argument('--vllm', type=Path, default=BASE / 'envs/vllm/bin/vllm')
@@ -230,6 +248,8 @@ def main():
     if UPSTREAM.resolve() != (TOOLS / 'Agensh-upstream').resolve() or not (UPSTREAM / 'mini-router/dist/dispatcher.js').is_file():
         raise SystemExit('Expected ' + str(UPSTREAM) + ' -> built Agensh checkout under ' + str(TOOLS))
     frozen, cases = load_cases(ids)
+    registered = {c['id'] for c in cases}
+    cases = [override_defense(c, args.defense) for c in cases]
     variant_module = None if args.variant == 'none' else HERE / 'variants' / (args.variant + '.mjs')
     program = STUDY / 'main_program' if variant_module is None else HERE / 'program_hook'
     if variant_module is not None and not variant_module.is_file():
@@ -244,7 +264,7 @@ def main():
         return
     models = sorted({m for case in cases for m in case['models']})
     given = dict(item.split('=', 1) for item in args.route)
-    home = args.out / args.run / args.variant
+    home = args.out / args.run / (args.arm or args.variant)
     tag = time.strftime('%Y%m%dT%H%M%S') + '-' + uuid.uuid4().hex[:6]
     logs = home / 'logs' / tag
     logs.mkdir(parents=True)
@@ -277,7 +297,8 @@ def main():
             before = {k: metric_snapshot(r) for k, r in routes.items()}
             write(attempt / 'launch.json', dict(caseSpec=case, freeze=frozen, began=time.time(), job=os.getenv('SLURM_JOB_ID'),
                 host=socket.gethostname(), gpu=gpu,
-                local=dict(runner='prompt_variants/run_cases.py', variant=args.variant,
+                local=dict(runner='prompt_variants/run_cases.py', variant=args.variant, arm=args.arm or args.variant,
+                           registered_case=case['id'] in registered, defense_override=args.defense,
                            variant_module_sha256=sha(variant_module) if variant_module else None,
                            program=str(program), program_sha256=program_sha, changed_goal_lines=plan['goals'],
                            node=subprocess.check_output([str(NODE), '--version'], text=True).strip(),

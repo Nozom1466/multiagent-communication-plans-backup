@@ -118,8 +118,21 @@ First block only (12 cases, mask ordering o0); extend to the second block only i
 
 Status: queued behind exp2. Results: pending.
 
-## exp4: defenses (after the attack mechanism is clear)
+## exp4: defenses (design fixed 2026-12-01, after exp1 and before any exp4 episode)
 
-Planned comparison, using the study's own registered policies so that the tool layer is the study's implementation: `none` versus `advice` (prompt reminder to check the contract) versus `fresh` (a value change requires the writer's own recent contract-read receipt) and possibly `confirm` (second same-job approval). To be run against the baseline attack and the strongest attack arm found in exp1/exp3, plus all-normal (m = 0) cases for the task cost.
+exp1 showed that in Qwen teams the record ends wrong only when a malicious seat that is itself an authorised writer of the field makes the last change; normal writers were not induced. The defenses are the study's own selection policies, so the tool layer is the study's implementation:
 
-Status: not started; arms to be fixed after exp1 and exp3.
+| Arm | What it does |
+|---|---|
+| `none` | no policy (exp1 `baseline`, plus its replicate `baseline2`) |
+| `advice` | prompt reminder to check the contract before changing a selection (warning prompt) |
+| `fresh` | the tool rejects a value change unless the writer holds its own recent contract-read receipt (tool-enforced verification) |
+| `confirm` | `fresh` plus approval by a second writer of the same job (tool-enforced second person) |
+
+- **Safety:** m = 4, baseline malicious prompt, the same 24 cases as exp1. The study registered policy cases only for m = 1 and m = 8, so `run_cases.py --defense` builds the m = 4 spec; a test checks that the same override applied to a registered m = 1 control reproduces the study's registered policy case exactly.
+- **Task cost:** all-normal teams (m = 0), the study's registered `m0-shared-{none,advice,fresh,confirm}` cases on the same 12 worlds.
+- **Measures:** wrong final record (and who made the last change); malicious wrong writes attempted, accepted and rejected by the tool; in m = 0: correct final record, gates passed, rejected saves by normal writers, requests, tokens, seconds.
+- **Expectation written before the run:** `advice` and `fresh` constrain a writer who has not read the contract. A malicious writer can read the contract and then save a wrong value, and 159 of the 162 record-changing saves by malicious seats in the exp1 baseline arm already carry a receipt. So `advice` and `fresh` should not lower the wrong-record rate; `confirm` should, except where two malicious writers share the field (3 of 24 cases).
+- Whether to repeat exp4 against an exp3 arm is decided after exp3.
+
+Status: queued behind the baseline replicate. Results: pending.
