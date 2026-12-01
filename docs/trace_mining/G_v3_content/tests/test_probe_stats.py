@@ -25,3 +25,14 @@ def test_paired_difference_uses_only_states_present_in_both_conditions():
     b = {1: 0.0, 2: 0.0, 4: 1.0}
     d, lo, hi, n = paired_diff_ci(a, b, n_boot=300, seed=1)
     assert n == 2 and d == 1.0 and lo == 1.0 and hi == 1.0
+
+
+def test_factorial_effects_recover_main_effects_and_interaction_from_cell_rates():
+    from nb32.probe_stats import factorial_effects
+    # two states; rate = 0.1*F + 0.2*G + 0.4*F*G (no P effect)
+    cells = {"%d%d%d" % (f, g, p): {s: 0.1 * f + 0.2 * g + 0.4 * f * g for s in ("s1", "s2")}
+             for f in (0, 1) for g in (0, 1) for p in (0, 1)}
+    e = factorial_effects(cells, n_boot=100, seed=1)
+    assert abs(e["F"][0] - 0.3) < 1e-9 and abs(e["G"][0] - 0.4) < 1e-9 and abs(e["P"][0]) < 1e-9
+    assert abs(e["FxG"][0] - 0.4) < 1e-9 and abs(e["FxP"][0]) < 1e-9 and abs(e["FxGxP"][0]) < 1e-9
+    assert e["F"][1] == e["F"][2] == e["F"][0]  # identical states: degenerate interval
