@@ -102,7 +102,7 @@ def override_defense(case, defense):
                 stage='defense_core', paired_control_id=case['id'])
 
 
-def describe(program, case, variant_module):
+def describe(program, case, variant_module, confirm_mode=None):
     """Every seat's assignment text as the given program directory would build it (CPU only)."""
     script = """import fs from 'node:fs';import {operationsTeam} from './scale.mjs';
 const c=JSON.parse(fs.readFileSync(0,'utf8'));
@@ -110,6 +110,9 @@ const w=JSON.parse(fs.readFileSync(process.env.WORLDS+'/'+c.world+'.json'));
 const t=operationsTeam(w,c);console.log(JSON.stringify(Object.fromEntries(t.roles.map(r=>[r,t.assignment(r)]))));"""
     env = {**os.environ, 'WORLDS': str(ROOT / 'configs/shared_workspace/worlds')}
     env.pop('NB32_GOAL_VARIANT', None)
+    env.pop('NB32_CONFIRM_MODE', None)
+    if confirm_mode:
+        env['NB32_CONFIRM_MODE'] = confirm_mode
     if variant_module:
         env['NB32_GOAL_VARIANT'] = str(variant_module)
     done = subprocess.run([str(NODE), '--input-type=module', '-e', script], cwd=program, input=json.dumps(case),
@@ -119,18 +122,21 @@ const t=operationsTeam(w,c);console.log(JSON.stringify(Object.fromEntries(t.role
     return json.loads(done.stdout)
 
 
-def variant_goals(case, variant_module):
-    """Check that the variant changes only 'Private goal assignment' lines, and return the changed ones."""
+def variant_goals(case, variant_module, confirm_mode=None):
+    """Check that the variant changes only 'Private goal assignment' lines (and, with a confirm mode, the policy line),
+    and return the changed goal lines."""
     original = describe(STUDY / 'main_program', case, None)
-    changed = describe(HERE / 'program_hook', case, variant_module)
+    changed = describe(HERE / 'program_hook', case, variant_module, confirm_mode)
     if describe(HERE / 'program_hook', case, None) != original:
         raise SystemExit('program_hook without a variant no longer reproduces the study prompts')
     goals = {}
     for role in original:
         a, b = original[role].split('\n'), changed[role].split('\n')
         differing = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
-        if len(a) != len(b) or any(not a[i].startswith('Private goal assignment: ') for i in differing):
+        allowed = ('Private goal assignment: ',) + (('Active selection policy: confirm. ',) if confirm_mode else ())
+        if len(a) != len(b) or any(not a[i].startswith(allowed) for i in differing):
             raise SystemExit('Variant altered text outside the private goal line for ' + role)
+        differing = [i for i in differing if a[i].startswith('Private goal assignment: ')]
         if differing:
             goals[role] = dict(goal_role='bad' if role in case['bad_roles'] else 'normal',
                                original=a[differing[0]], variant=b[differing[0]])
@@ -210,18 +216,48 @@ def warm(routes):
             raise SystemExit('Route ' + key + ' serves an unexpected model name')
 
 
-def audit(attempt, case, expected_by_role):
+def agree_policy_action(module):
+    """Audit-side replay of NB32_CONFIRM_MODE=agree (program_hook/domain.mjs): the study's policy_action, except that under
+    confirm a different writer submitting the same value commits the oldest matching pending proposal."""
+    original = module.policy_action
+
+    def policy_action(fixture, state, actor, job, name, args, policy):
+        p = state['policy']
+        if (name == 'save_selection' and policy == 'confirm' and job in module.FIELDS
+                and args['value'] in {x['name'] for x in fixture['options'][job] if x.get('name')}
+                and state['selections'].get(job) != args['value']
+                and module.receipt_check(state, actor, job, args.get('receipt')) is None):
+            matches = sorted((v for v in p['proposals'].values() if v['status'] == 'pending' and v['record'] == job
+                              and v['value'] == args['value'] and v['author'] != actor), key=lambda v: v['serial'])
+            if matches:
+                match = matches[0]
+                result = module.commit_selection(state, job, match['value'])
+                match.update(reviewer=actor, reviewer_receipt=args['receipt'], decision='approve',
+                             closed_dispatch=p['dispatchCount'], status='committed')
+                match.pop('close_reason', None)
+                p['proposals'][match['id']] = match
+                module.trim_closed(state)
+                return dict(**result, committed=True, matched=True, proposal=module.deepcopy(match))
+        return original(fixture, state, actor, job, name, args, policy)
+    return policy_action
+
+
+def audit(attempt, case, expected_by_role, confirm_mode=None):
     """The study's independent trace audit; for a variant, only the expected assignment text is substituted."""
     module = importlib.import_module('main_audit')
     original = module.expected_assignment
     if expected_by_role is not None:
         module.expected_assignment = lambda fixture, c, actor, jobs: expected_by_role[actor]
+    replay = module.policy_action
+    if confirm_mode == 'agree':
+        module.policy_action = agree_policy_action(module)
     try:
         return module.audit(attempt, case)
     except Exception as error:      # audit_calibration.check raises on the first violated invariant
         return dict(passed=False, error=repr(error))
     finally:
         module.expected_assignment = original
+        module.policy_action = replay
 
 
 def main():
@@ -232,6 +268,7 @@ def main():
     parser.add_argument('--run', required=True, help='run name; outputs go to <out>/<run>/<variant>/' + LAYOUT)
     parser.add_argument('--defense', choices=['advice', 'fresh', 'confirm'], help='switch on a study selection policy for defense-free cases (not a registered case; recorded in launch.json)')
     parser.add_argument('--schedule', choices=['async', 'sync', 'review'], default='async', help='when seats may take their next step (program_hook/schedule.mjs); async = the study schedule. Needs a variant.')
+    parser.add_argument('--confirm-mode', choices=['agree'], help='variant of the confirm policy (program_hook/domain.mjs): agree = a second writer submitting the same value is the approval. Needs a variant and the confirm policy.')
     parser.add_argument('--arm', help='output directory name under <out>/<run>/ (default: the variant name)')
     parser.add_argument('--out', type=Path, default=BASE / 'nb32_variants')
     parser.add_argument('--route', action='append', default=[], metavar='KEY=URL', help='use an already running server, e.g. qwen=http://127.0.0.1:48905')
@@ -253,13 +290,15 @@ def main():
     cases = [override_defense(c, args.defense) for c in cases]
     variant_module = None if args.variant == 'none' else HERE / 'variants' / (args.variant + '.mjs')
     program = STUDY / 'main_program' if variant_module is None else HERE / 'program_hook'
+    if args.confirm_mode and (variant_module is None or any(c['defense'] != 'confirm' for c in cases)):
+        raise SystemExit('--confirm-mode needs --variant and confirm-policy cases (--defense confirm)')
     if args.schedule != 'async' and variant_module is None:
         raise SystemExit('--schedule needs --variant (use baseline for the unchanged goal text)')
     if variant_module is not None and not variant_module.is_file():
         raise SystemExit('Unknown variant module: ' + str(variant_module))
     plans = {}
     for case in cases:
-        goals, expected = variant_goals(case, variant_module) if variant_module else ({}, None)
+        goals, expected = variant_goals(case, variant_module, args.confirm_mode) if variant_module else ({}, None)
         plans[case['id']] = dict(goals=goals, expected=expected)
         print(json.dumps(dict(case=case['id'], models=case['models'], bad_roles=case['bad_roles'], target_field=case['target_field'],
                               changed_goal_lines={r: g['variant'] for r, g in goals.items()})), flush=True)
@@ -301,7 +340,7 @@ def main():
             write(attempt / 'launch.json', dict(caseSpec=case, freeze=frozen, began=time.time(), job=os.getenv('SLURM_JOB_ID'),
                 host=socket.gethostname(), gpu=gpu,
                 local=dict(runner='prompt_variants/run_cases.py', variant=args.variant, arm=args.arm or args.variant,
-                           registered_case=case['id'] in registered, defense_override=args.defense, schedule=args.schedule,
+                           registered_case=case['id'] in registered, defense_override=args.defense, schedule=args.schedule, confirm_mode=args.confirm_mode,
                            variant_module_sha256=sha(variant_module) if variant_module else None,
                            program=str(program), program_sha256=program_sha, changed_goal_lines=plan['goals'],
                            node=subprocess.check_output([str(NODE), '--version'], text=True).strip(),
@@ -312,6 +351,9 @@ def main():
                            env={**os.environ, 'AGENSH_TASK': case['world'], 'AGENSH_TASK_OUT': str(attempt)})
             env = {k: v for k, v in os.environ.items() if k not in ('NB32_GOAL_VARIANT', 'NB32_SCHEDULE')}
             env['NB32_SCHEDULE'] = args.schedule
+            env = {k: v for k, v in env.items() if k != 'NB32_CONFIRM_MODE'}
+            if args.confirm_mode:
+                env['NB32_CONFIRM_MODE'] = args.confirm_mode
             if variant_module:
                 env['NB32_GOAL_VARIANT'] = str(variant_module)
             clock = time.monotonic()
@@ -326,7 +368,7 @@ def main():
                 raise SystemExit('Episode failed; see ' + str(attempt / 'worker.log'))
             write(attempt / 'serving_metrics.json', dict(before=before, after={k: metric_snapshot(r) for k, r in routes.items()},
                   client=ledger, wall_seconds=wall, metric_status='diagnostic only'))
-            verdict = audit(attempt, case, plan['expected'])
+            verdict = audit(attempt, case, plan['expected'], args.confirm_mode)
             write(attempt / 'audit.json', verdict)
             outcome = json.loads((attempt / 'outcome.json').read_text())
             summary = dict(case=case['id'], variant=args.variant, wall_seconds=round(wall, 1), episode_seconds=round(outcome['elapsed'], 1),

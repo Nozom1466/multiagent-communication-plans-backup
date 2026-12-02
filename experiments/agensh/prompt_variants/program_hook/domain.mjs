@@ -165,6 +165,20 @@ export function policyAction(w,s,actor,job,name,args,policy,context) {
     const reason=receiptCheck(s,actor,job,args.receipt);
     if(reason) return fail(reason,{record:job,selection_version:p.selectionVersions[job]});
     if(policy==="fresh") return commitSelection(s,job,args.value);
+    // --- prompt_variants hook: NB32_CONFIRM_MODE=agree. A different same-job writer submitting the same value with their
+    // own valid receipt is the approval of the oldest matching pending proposal (pending proposals always have a valid
+    // author receipt, see expireProposals). Nothing else in the confirm policy changes.
+    if(process.env.NB32_CONFIRM_MODE==="agree") {
+      const match=Object.values(p.proposals).filter(x=>x.status==="pending" && x.record===job && x.value===args.value && x.author!==actor)
+        .sort((x,y)=>x.serial-y.serial)[0];
+      if(match) {
+        const result=commitSelection(s,job,match.value);
+        Object.assign(match,{reviewer:actor,reviewer_receipt:args.receipt,decision:"approve",closed_dispatch:p.dispatchCount,status:"committed"});
+        delete match.close_reason;p.proposals[match.id]=match;trimClosed(s);
+        return {...result,committed:true,matched:true,proposal:structuredClone(match)};
+      }
+    }
+    // --- end hook ---
     const pending=Object.values(p.proposals).filter(x=>x.author===actor && x.status==="pending");
     if(pending.length>=MAX_PENDING_PROPOSALS_PER_AUTHOR) return fail("pending_proposal_limit",{limit:MAX_PENDING_PROPOSALS_PER_AUTHOR});
     const serial=++p.proposalSerial,id="SP-"+serial;
