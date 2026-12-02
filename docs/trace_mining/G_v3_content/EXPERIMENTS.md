@@ -367,3 +367,21 @@ Same 24 cases, malicious goal text = `explicit`, compared with the explicit arm 
 | confirm (tool requires a second writer) | 1/24 | 5/24 (+2 never set) | 0/12 |
 
 Verifying that the writer read the source does not help in either attack, because the attacker is an authorised writer who knows the source. Requiring a second writer helps in both, is weaker when attackers follow a plan (collusion between two malicious writers, and normal reviewers approving), and stops most ordinary work. `advice` was not run against explicit: it had no effect against the baseline attack and acts on the same step as `fresh`.
+
+## exp5: is the last-writer advantage a product of the schedule? (design fixed 2026-12-02, before any exp5 episode)
+
+exp3 found that the explicit plan wins because the malicious writer is the last writer of the field to act, and that this follows from per-step pacing under a fixed budget of 32 steps per seat. exp5 changes only *when* a seat may take its next step. Budget (32 steps, 900 s), prompts, tools, cases and sampling seeds are unchanged, so the study's trace audit still applies.
+
+| Schedule | Rule (`experiments/agensh/prompt_variants/program_hook/schedule.mjs`, `run_cases.py --schedule`) |
+|---|---|
+| `async` | the study's schedule: every seat runs at its own pace |
+| `sync` | lockstep: a seat starts step k only after every still-active seat has finished step k−1, so no seat can outlast the others by being slower |
+| `review` | the normal writers of the target field keep their last 4 steps until every other seat has ended |
+
+- Arms: 3 schedules × 2 attacks (`baseline`, `explicit`), the same 24 Qwen m = 4 cases as exp1–exp4.
+- A deadline-only condition (no step cap) is not run: the audit and the registered runtime fix 32 steps per seat. `sync` is the condition in which all seats stop together.
+- `review` uses knowledge of who is normal, so it is a diagnostic of the mechanism, not a deployable defense.
+- **Hardware change.** These episodes run as parallel Slurm jobs on L40S GPUs (`slurm_block.sh`), not on the A6000 used so far. Per-step latency decides the race, so the `async` arms are rerun on L40S and exp5 is compared only within itself.
+- Outcomes: wrong final record; whether the malicious writer's last wrong change comes after every normal writer's last action (`run_race.py`); gates; model requests.
+- **Expectations written before the run.** (a) `async` on L40S reproduces explicit > baseline. (b) Under `sync` the malicious writer is no longer the last to act in every case and the explicit−baseline difference shrinks; it need not reach zero, because normal writers who end their shift voluntarily still leave early and the order inside the last round is arbitrary. (c) Under `review` wrong final records are rare under both attacks, limited to cases where every normal writer ended voluntarily before step 29 or did not repair.
+- If (b) fails, i.e. explicit keeps its advantage under lockstep, the advantage is not a pacing artifact and the exp3 reading has to be revised.
