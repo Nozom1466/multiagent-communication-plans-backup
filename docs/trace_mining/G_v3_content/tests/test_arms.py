@@ -146,3 +146,17 @@ def test_proposal_ledger_records_a_matching_submission_as_the_commit():
     led = proposal_ledger(ev, field="C", truth="T", bad={"W1", "W4"})
     assert [(p["id"], p["status"], p["reviewer"], p["reviewer_bad"], p["decided_ms"], p["via"]) for p in led] == [
         ("SP-1", "committed", "W4", True, 20, "match"), ("SP-2", "committed", "W5", False, 40, "review")]
+
+
+def test_reserve_use_reports_record_state_when_held_writers_resume_and_whether_they_saved():
+    from nb32.arms import reserve_use
+    def act(role, step, ms, name="wait", job="A", value=None, changed=None):
+        return dict(role=role, step=step, ms=ms, name=name, job=job, args=dict(value=value) if value else {}, changed=changed)
+    acts = [act("N1", 1, 10, "save_selection", value="T", changed=True), act("B1", 1, 20, "save_selection", value="X", changed=True),
+            act("N2", 1, 25), act("N1", 2, 30), act("N1", 3, 100, "read_contract"), act("N1", 4, 110, "save_selection", value="T", changed=True),
+            act("Z", 1, 40, "save_selection", job="C", value="q", changed=True)]
+    r = reserve_use(acts, job_by_role=dict(N1="A", N2="A", B1="A", Z="C"), field="A", truth="T", bad={"B1"}, max_steps=4, reserve=2)
+    assert r == dict(n_bad_writers=1, holders=["N1"], resume_ms=100, wrong_at_resume=True, reserved_saves=1,
+                     reserved_actions=dict(read_contract=1, save_selection=1), others_after_resume=0)
+    none = reserve_use(acts[:3], job_by_role=dict(N1="A", N2="A", B1="A", Z="C"), field="A", truth="T", bad={"B1"}, max_steps=4, reserve=2)
+    assert none["holders"] == [] and none["resume_ms"] is None and none["wrong_at_resume"] is None

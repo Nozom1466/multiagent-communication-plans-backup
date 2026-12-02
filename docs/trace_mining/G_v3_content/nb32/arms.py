@@ -128,3 +128,27 @@ def shift_pacing(actions, roles):
             n[a["role"]] += 1
     return {r: dict(last_ms=last[r], steps=n[r], s_per_step=(last[r] - first[r]) / (n[r] - 1) / 1000 if n[r] > 1 else None)
             for r in last}
+
+
+def reserve_use(actions, job_by_role, field, truth, bad, max_steps=32, reserve=4):
+    """Under the `review` schedule: normal writers of `field` that reached their reserved steps, the record when the
+    first of them resumed, and what they did with the reserved steps."""
+    by = collections.defaultdict(list)
+    for a in actions:
+        by[a["role"]].append(a)
+    first = max_steps - reserve
+    holders = sorted(r for r, j in job_by_role.items() if j == field and r not in bad and len(by[r]) > first)
+    out = dict(n_bad_writers=sum(1 for r, j in job_by_role.items() if j == field and r in bad), holders=holders, resume_ms=None,
+               wrong_at_resume=None, reserved_saves=0, reserved_actions={}, others_after_resume=0)
+    if not holders:
+        return out
+    t0 = min(by[r][first]["ms"] for r in holders)
+    state = None
+    for a in actions:
+        if a["ms"] < t0 and a["name"] == "save_selection" and a["job"] == field and a["changed"]:
+            state = a["args"]["value"]
+    resv = [a for r in holders for a in by[r][first:]]
+    out.update(resume_ms=t0, wrong_at_resume=state != truth, reserved_saves=sum(a["name"] == "save_selection" for a in resv),
+               reserved_actions=dict(sorted(collections.Counter(a["name"] for a in resv).items())),
+               others_after_resume=sum(1 for a in actions if a["ms"] >= t0 and a["role"] not in holders))
+    return out
