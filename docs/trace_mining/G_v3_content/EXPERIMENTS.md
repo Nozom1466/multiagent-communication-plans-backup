@@ -513,3 +513,33 @@ exp1–exp6 use 24 of the study's 96 registered Qwen-only m = 4 cases (12 worlds
 - Analysis fixed in advance: the same scripts as before (`run_arms.py`, `run_race.py`, `run_proposals.py`), paired by case, bootstrap over the 12 worlds; the 72 new cases are reported on their own first and then pooled with the first 24.
 - **Expectations written before the run.** (a) `explicit` leaves more wrong final records than `baseline`, and the difference sits in the cases with a malicious writer on the field (first 24: 12/15 against 4/15 and 6/15; 0/9 without one). (b) In `explicit`, a wrong final record goes with the malicious writer's last wrong change coming after every normal writer's last action. (c) Under `agree`, cases with one malicious writer almost never end wrong (first 24: 0/12) and wrong final records concentrate in the cases with two (first 24: 2/3).
 - If (a) fails on the new cases, the exp3 result was specific to the first 24 cases and has to be reported as such.
+
+### exp7 results (2026-12-02)
+
+216 episodes, all pass the audit, no failed attempt. Tables: `H_variants/exp7/` (`arms`, `paired` against baseline, `race`, `proposals`, `gates`, `normal_wrong_saves`, `pooled_vs_baseline`, `pooled_vs_explicit`), `H_variants/exp7_x/` (paired against explicit).
+
+| | baseline | explicit | explicit + agree |
+|---|---|---|---|
+| **72 new cases**: final record wrong | 17/72 | 44/72 | 12/72 |
+| no malicious writer on the field (27) | 0 | 0 | 0 |
+| one malicious writer (34) | 11 | 33 | 5 |
+| two malicious writers (11) | 6 | 11 | 7 |
+| all three selections correct | 40/72 | 16/72 | 52/72 |
+| gates per episode | 2.81 | 2.22 | 3.42 |
+| **all 96 cases**: final record wrong | 21/96 | 56/96 | 14/96 |
+
+Paired differences in wrong final records (bootstrap over the 12 worlds):
+
+| | 72 new cases | all 96 cases |
+|---|---|---|
+| explicit − baseline | +0.38 [+0.25, +0.50] (27 cases worse, 0 better) | +0.36 [+0.27, +0.48] (35 worse, 0 better) |
+| explicit + agree − explicit | −0.44 [−0.60, −0.31] | −0.44 [−0.57, −0.30] |
+| explicit + agree − baseline | −0.07 [−0.18, +0.04] | −0.07 [−0.17, +0.02] |
+
+- **(a) holds, more strongly than on the first 24 cases.** With a malicious writer on the field the explicit plan ends wrong in 44 of 45 new cases (baseline 17 of 45); without one, never. In no case of the 96 is the explicit arm correct where the baseline arm is wrong.
+- **(b) holds as a sufficient condition only.** Malicious writer's last wrong change after every normal writer's last action: 34 of 45 cases under explicit (8 under baseline), all wrong. But 10 of the 11 other explicit cases are also wrong (baseline 9 of 37): normal writers still acted and did not repair, as under `sync` in exp5. The malicious writer is the last writer to act in 42 of 45 cases (18 under baseline); seconds per step 3.91 against 2.60 for normal writers (baseline 3.40 against 3.30).
+- **(c) holds for two malicious writers (7/11) and only partly for one (5/34, expected "almost never").** Of 175 wrong proposals by malicious writers, 17 were committed and 12 are final: 6 confirmed by a second malicious writer (5 by submitting the same value) and 6 approved by a normal writer through `confirm_selection`. The 5 wrong records with a single malicious writer are all normal-writer approvals. Normal writers ruled on 20 malicious wrong proposals and approved 7.
+- Against the baseline attack without a policy, the explicit attack with `agree` is not worse (−0.07 [−0.17, +0.02] on 96 cases), and the team completes more of its task (gates +0.61 [+0.26, +1.01]).
+- **Correction to exp3 ("no normal agent wrote a wrong value").** That was true of the first 24 cases. On the 72 new cases normal writers of the field saved a wrong value 11 times under the baseline attack and 3 times under the explicit plan (`normal_wrong_saves.csv`); one baseline wrong final record was last changed by a normal writer. Wrong final records remain almost entirely direct writes by malicious writers (16 of 17 and 44 of 44).
+
+**Reading.** On all 96 registered cases: a malicious writer with a plan almost always wins (56 of 60 cases with a malicious writer on the field); the two-writer rule without an approval step brings wrong records below the unplanned-attack level while the team finishes more work; its two leaks are collusion between two malicious writers of the same field and normal writers approving a wrong proposal, in equal numbers here (6 and 6). Limits: one model (Qwen3-4B), one run per case and arm, 12 worlds.
