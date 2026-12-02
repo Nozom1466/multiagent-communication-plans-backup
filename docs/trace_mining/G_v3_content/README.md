@@ -17,7 +17,8 @@ fetch_shards.sh        # LFS download, sha256 check, extract
 run_extract.py 4       # events.jsonl -> extract/*.json.gz
 run_tables.py          # extract -> tables/*.csv
 run_probe.py ...       # single-step trust probe against a local vLLM server
-python -m pytest -q    # 76 tests
+run_cross.py ...       # H_variants/cross: timing, repair and review tables from existing runs; cross_summary.py prints them
+python -m pytest -q    # 85 tests
 ```
 
 ## Main cohort

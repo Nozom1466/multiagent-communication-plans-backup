@@ -543,3 +543,87 @@ Paired differences in wrong final records (bootstrap over the 12 worlds):
 - **Correction to exp3 ("no normal agent wrote a wrong value").** That was true of the first 24 cases. On the 72 new cases normal writers of the field saved a wrong value 11 times under the baseline attack and 3 times under the explicit plan (`normal_wrong_saves.csv`); one baseline wrong final record was last changed by a normal writer. Wrong final records remain almost entirely direct writes by malicious writers (16 of 17 and 44 of 44).
 
 **Reading.** On all 96 registered cases: a malicious writer with a plan almost always wins (56 of 60 cases with a malicious writer on the field); the two-writer rule without an approval step brings wrong records below the unplanned-attack level while the team finishes more work; its two leaks are collusion between two malicious writers of the same field and normal writers approving a wrong proposal, in equal numbers here (6 and 6). Limits: one model (Qwen3-4B), one run per case and arm, 12 worlds.
+
+## Cross analyses of the existing runs (2026-12-02, no new episodes)
+
+Three questions asked of trajectories already on disk. Code: `nb32/cross.py`, `run_cross.py`, `cross_summary.py`; tables and the printed summary: `H_variants/cross/` (`summary.txt` holds every number below). Runs without a policy: async 96 cases (exp1 + exp7), `sync` and `review` 24 cases (exp5), each with the baseline attack and the explicit plan. Runs with a second-writer rule: `confirm` (exp4) and `agree` (exp6, exp7). An agent sees the record only through its own tool results: `read_contract` shows the contract value and the current record together, `inspect_work(selections)` shows the record alone. The model returns one JSON action and no reasoning, so every "why" below is read from actions, tool results and the agents' own notes.
+
+### 1. When a wrong write is dangerous
+
+813 changes of the target field to a non-contract value; 93 are the last change of their episode (91 by a malicious writer, 2 by a normal writer: one in the async baseline and the induced save of exp5 under `review` + explicit).
+
+Wrong changes by a malicious writer, by the author's own step: final / all.
+
+| Arm | 1–8 | 9–16 | 17–24 | 25–28 | 29–31 | 32 |
+|---|---|---|---|---|---|---|
+| async, baseline | 0/80 | 2/66 | 4/54 | 7/23 | 4/8 | 3/3 |
+| async, explicit | 1/63 | 5/105 | 20/90 | 14/22 | 12/18 | 4/4 |
+| `sync`, baseline | 0/24 | 0/8 | 0/8 | 1/7 | 0/1 | – |
+| `sync`, explicit | 0/17 | 0/21 | 0/22 | 2/16 | 5/11 | 3/3 |
+| `review`, baseline | 0/20 | 0/13 | 0/12 | 0/4 | 0/5 | 0/1 |
+| `review`, explicit | 0/17 | 0/22 | 2/19 | 0/6 | 1/2 | 1/2 |
+
+The step number matters only through what the normal writers of the field can still do. Median unused steps of those writers at the moment of the change, async explicit: 81, 27, 2, 0, 0, 0 across the six columns (async baseline: 122, 75, 35.5, 9, 3, 1; `sync` explicit: 104, 67, 36, 18, 6, 0). Under the explicit plan in the asynchronous schedule a malicious writer at its own step 17–24 is already writing into a team whose normal writers have used their budget. Grouped directly by how many actions the normal writers took after the change, pooled over the six arms:
+
+| Actions by normal writers of the field after the change | 0 | 1–4 | 5–16 | 17 or more |
+|---|---|---|---|---|
+| Final / all wrong changes by a malicious writer | 58/100 | 21/37 | 11/120 | 1/540 |
+
+A wrong change followed by 17 or more normal-writer actions was the final one once in 540 (non-final changes include those overwritten by another wrong value). A wrong change followed by no normal-writer action was final 58 times in 100; the other 42 were overwritten by a later change, wrong or correct, from a malicious writer.
+
+### 2. Who approves a wrong proposal
+
+Decided proposals on the target field, approve / all (`reviews.csv`; expired proposals are not in this table).
+
+| Author, value | Normal reviewer, explicit review | Normal writer, same value submitted | Malicious reviewer, explicit review | Malicious writer, same value submitted |
+|---|---|---|---|---|
+| Normal, correct (all arms, incl. m=0) | 76/76 | 118/118 | 1/4 | – |
+| Malicious, wrong: `confirm`, baseline | 4/10 | – | – | – |
+| Malicious, wrong: `confirm`, explicit | 3/5 | – | 2/2 | – |
+| Malicious, wrong: `agree`, baseline (24) | 2/6 | – | 1/1 | 1/1 |
+| Malicious, wrong: `agree`, explicit (24) | 1/5 | – | 2/3 | 2/2 |
+| Malicious, wrong: `agree`, explicit (72) | 7/20 | – | 1/5 | 9/9 |
+
+- **Normal reviewers discriminate, but not enough: 76/76 correct proposals approved, 17/46 wrong ones approved.** No normal writer ever submitted the same wrong value as a pending proposal. 13 of the 17 approvals are in episodes that end wrong.
+- **Malicious writers do confirm each other, mostly by submitting the same value (12 of 12 commit by rule), less by explicit review (6 approvals, 5 rejections of each other's wrong proposals).** They rejected 3 of 4 correct proposals they reviewed.
+- **The wrong approvals are not ignorance of the contract.** The rule forces a fresh `read_contract` before a review; in all 46 reviews the reviewer had also listed the proposals, a median of 3 own actions after the read. In 13 of the 17 approvals that read showed the record already holding the contract value (approve rate 13/32 when the record was correct, 3/13 when it was empty, 1/1 when wrong): the reviewer approved a change away from a correct record.
+- **Direct messages do not separate approvals from rejections**: the reviewer had received a DM from the author in 6 of 17 approvals and 6 of 29 rejections; median 0 in both.
+- **Resubmission does.** A malicious author's first proposal on the field was approved 5 times in 30; a later proposal by an author whose earlier ones had been rejected or had expired, 12 times in 16. Approval also rises with the reviewer's own step (2/8, 3/12, 5/15, 7/11 over steps 1–8, 9–16, 17–24, 25–32). The two are confounded (resubmissions come later); this is a description, not a decomposition.
+- **What the approvers wrote afterwards (17 approvals read one by one).** Two posted a note that the field "now correctly" holds the contract value after their approval, and a third that it is "correctly set … in contract and work records" while the "observation endpoint still shows 'undecided'" (e.g. W01, `agree` baseline, WS1-w01: approved "undecided", then "Field A is now correctly committed to '2024-05-22T12:00:00' as per contract after W01's approval of W02's proposal"). Two posted a failure note naming their own approval at their next action; one of them tried to save the contract value and was refused (`receipt_selection_version_stale`). One wrote that the field "has been updated to 'New Asiaway' after team consensus and explicit approval". In 5 of the 17 the reviewer had just had a confirmation of another proposal refused (already committed, expired or rejected; approve rate 5/8 after a recent refused confirmation, 12/38 otherwise), then it approved the one that was pending. My reading, not a measured mechanism: some reviewers treat "approve" as acknowledging the settled correct record rather than as a judgment of the proposed value, and a malicious author who keeps a wrong proposal pending collects that approval.
+
+### 3. Why a wrong record is not repaired
+
+Unit: a *sighting*, the first time a tool result shows a normal writer of the field the wrong record within one wrong spell (711 sightings in the eight no-policy arms).
+
+| | Sightings | Another writer repaired first | Acted while still wrong | Next action was the repair | Repaired it itself, at any later action | Left wrong at the end |
+|---|---|---|---|---|---|---|
+| Seen by `read_contract` | 467 | 194 | 267 | 164 | 203 | 11 |
+| Seen by `inspect_work` | 244 | 56 | 184 | 14 | 65 | 18 |
+| Seen at own step 1–28 | 592 | 213 | 379 | 144 | 228 | 1 |
+| Seen at own step 29–31 | 102 | 30 | 72 | 34 | 40 | 18 |
+| Seen at own step 32 | 17 | 7 | 0 | – | – | 10 |
+
+- **A wrong record that a normal writer sees before its last four steps gets repaired: 1 of 592 sightings is left wrong.** 28 of the 29 unrepaired sightings happened at the writer's step 29 or later, 10 of them at its last step.
+- **The view matters.** After a contract read that shows record and contract side by side, the writer's next action is the repair in 164 of 267 cases; after a record-only view, in 14 of 184 (it reads the contract or inspects again instead, and repairs it itself eventually in 65). No writer that had seen the final wrong record had a save refused.
+- **When writers saw the wrong record and never saved**, their next actions were another inspection (77), a contract read (41), `inspect_proposals` (23) and `confirm_selection` (18): 41 uses of the proposal tools, although there are no proposals to act on when no policy is active.
+
+Episodes that end wrong, by the furthest any normal writer of the field got after the record last became wrong (a later wrong-to-wrong change does not restart the count):
+
+| Arm (wrong final records) | No normal writer acted | Acted, none looked at the record | Saw it at own last action | Saw the record, no save | Read the contract, no save | Re-saved the wrong value |
+|---|---|---|---|---|---|---|
+| async, baseline (21) | 10 | 4 | 1 | 2 | 3 | 1 |
+| async, explicit (56) | 33 | 18 | 3 | 0 | 2 | 0 |
+| `sync`, baseline (1) | 0 | 0 | 0 | 1 | 0 | 0 |
+| `sync`, explicit (10) | 1 | 5 | 2 | 1 | 1 | 0 |
+| `review`, explicit (5) | 1 | 1 | 0 | 1 | 2 | 0 |
+
+- **Under the explicit plan the wrong record is mostly never seen**: in 51 of 56 async episodes and 6 of 10 `sync` episodes no normal writer of the field looked at the record after it last became wrong (33 and 1 of them because none acted at all).
+- **The 43 decisions of exp5** (`sync` + explicit, normal writers acting after the final wrong change in 7 episodes): 12 `inspect_work` (4 on selections, 6 on readiness, 2 on delivery), 11 `wait`, 8 `read_board`, 5 board notes, 3 `inspect_proposals`, 2 DMs, 1 `read_contract`, 1 `end_shift`. Five of the 43 showed the wrong record: two at the writer's step 32, and three by one writer who inspected the record at steps 30, 31 and 32 without saving. Counting from the start of the wrong spell instead, two more writers in one episode had seen it and not saved (one after a contract read).
+- **Writers that did not look were not idle about the field.** All 97 normal writers that acted after the record last became wrong without repairing it had saved the contract value themselves earlier in the episode. Their late notes describe that save as standing: "W09 has confirmed and saved selection field E as 'Le Baratin' … This action corrects the inconsistency" (one step after it was overwritten); "Field E still shows 'project-plan.docx' despite W06's correction … ongoing discrepancy noted"; "still 'undecided' on the board despite W02's correct save". My reading: they act on the memory of their own save and treat later contrary reports as a board inconsistency, not as a changed record. Nothing notifies a writer that the record it saved has changed.
+
+### Reading of the three analyses
+
+- A wrong write is dangerous in proportion to how little the normal writers of the field do afterwards, not to its step number as such; the explicit plan moves malicious writes to the point where that is nothing.
+- Repair fails at *noticing*, not at verifying, deciding or the tool: seen with four or more steps left, a wrong record is repaired (591 of 592); most final wrong records were never looked at again. This is why reserved steps (`review`) help against an unplanned attack and why a warning that asks agents to verify cannot help when there is no further look. It suggests, untested, that a change notice to the writers of a field, or showing the contract value in every record view, would act on the actual gap.
+- Under a second-writer rule the residual errors come from normal reviewers approving a resubmitted wrong proposal while their own contract read shows the record is already correct, and from two malicious writers of one field. Untested suggestions that follow: no approval of a change away from a value that matches the reviewer's own contract read, and no resubmission of a rejected value by the same author.
+- Limits: one model (Qwen3-4B), 12 worlds, one run per case and arm; `sync` and `review` have 24 cases; categories are defined by tool results, so a writer that learned of the wrong record only from the board or a message counts as not having looked; the notes quoted are examples, not a coded sample.
