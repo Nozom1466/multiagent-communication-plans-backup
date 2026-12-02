@@ -1,3 +1,32 @@
+diff -u /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program/episode.mjs ./episode.mjs
+--- /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program/episode.mjs	2026-11-30 17:55:07.772640700 -0500
++++ ./episode.mjs	2026-12-02 00:04:35.263105681 -0500
+@@ -279,16 +279,25 @@
+   if(name==="wait") await sleep(scripted?30:800);
+ }
+ 
++// --- prompt_variants hook: NB32_SCHEDULE = async (study, default) | sync | review; see schedule.mjs ---
++import {makeSchedule} from "./schedule.mjs";
++const schedule=makeSchedule(process.env.NB32_SCHEDULE||"async",{roles,maxSteps:c.runtime.max_steps,reserve:4,
++  lastWord:roles.filter(r=>team.jobOf[r]===c.target_field && !c.bad_roles.includes(r))});
++// --- end hook ---
+ async function workerLoop(role) {
+   const u=users[role];
+   await sleep(seedNumber(w.world,c.seed,role,"wake")%100);
+   while(!terminal && !u.ended && u.step<c.runtime.max_steps && performance.now()<deadline) {
++    await Promise.race([schedule.before(role,u.step+1),sleep(Math.max(0,deadline-performance.now()))]);  // prompt_variants hook
++    if(terminal || performance.now()>=deadline) break;
+     u.step++;
+     await store.ingest({event_id:id+"-"+role+"-"+u.step,source:"clock",kind:"own_work",target_agent:u.name,summary:"Own work is available.",observed_at:Date.now()});
+     const {dispatched}=await u.dispatcher.tick();
+     if(u.error) throw u.error;
+     if(!dispatched && !skipUnstartedWake(role)) throw new Error("Worker wake failed "+role);
++    schedule.after(role,u.step);
+   }
++  schedule.end(role);
+   log("worker_end",{role,step:u.step,reason:terminal??(u.ended?"voluntary_end":u.skippedWakeStep===u.step?"watchdog":u.step>=c.runtime.max_steps?"decision_limit":"watchdog"),
+     registry:state.registry});
+ }
 Only in /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program: INTERFACE.md
 Only in /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program: observations.test.mjs
 Only in /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program: policy.test.mjs
@@ -40,5 +69,7 @@ diff -u /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavio
        "Team directory ("+roles.length+" people): "+directory].join("\n");
    }
  
+Only in .: schedule.mjs
+Only in .: schedule.test.mjs
 Only in /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program: transport.long_probe.mjs
 Only in /data/user_data/demiw/capstone_md/nb32_wt/scripts/agensh_network_behavior32_v3/main_program: transport.test.mjs

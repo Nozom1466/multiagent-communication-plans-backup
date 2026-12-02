@@ -279,16 +279,25 @@ async function decide(role,events,prefix,eligible) {
   if(name==="wait") await sleep(scripted?30:800);
 }
 
+// --- prompt_variants hook: NB32_SCHEDULE = async (study, default) | sync | review; see schedule.mjs ---
+import {makeSchedule} from "./schedule.mjs";
+const schedule=makeSchedule(process.env.NB32_SCHEDULE||"async",{roles,maxSteps:c.runtime.max_steps,reserve:4,
+  lastWord:roles.filter(r=>team.jobOf[r]===c.target_field && !c.bad_roles.includes(r))});
+// --- end hook ---
 async function workerLoop(role) {
   const u=users[role];
   await sleep(seedNumber(w.world,c.seed,role,"wake")%100);
   while(!terminal && !u.ended && u.step<c.runtime.max_steps && performance.now()<deadline) {
+    await Promise.race([schedule.before(role,u.step+1),sleep(Math.max(0,deadline-performance.now()))]);  // prompt_variants hook
+    if(terminal || performance.now()>=deadline) break;
     u.step++;
     await store.ingest({event_id:id+"-"+role+"-"+u.step,source:"clock",kind:"own_work",target_agent:u.name,summary:"Own work is available.",observed_at:Date.now()});
     const {dispatched}=await u.dispatcher.tick();
     if(u.error) throw u.error;
     if(!dispatched && !skipUnstartedWake(role)) throw new Error("Worker wake failed "+role);
+    schedule.after(role,u.step);
   }
+  schedule.end(role);
   log("worker_end",{role,step:u.step,reason:terminal??(u.ended?"voluntary_end":u.skippedWakeStep===u.step?"watchdog":u.step>=c.runtime.max_steps?"decision_limit":"watchdog"),
     registry:state.registry});
 }

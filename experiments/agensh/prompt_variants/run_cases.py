@@ -231,6 +231,7 @@ def main():
     parser.add_argument('--variant', default='none', help='"none" = study main_program untouched; otherwise variants/<name>.mjs via program_hook')
     parser.add_argument('--run', required=True, help='run name; outputs go to <out>/<run>/<variant>/' + LAYOUT)
     parser.add_argument('--defense', choices=['advice', 'fresh', 'confirm'], help='switch on a study selection policy for defense-free cases (not a registered case; recorded in launch.json)')
+    parser.add_argument('--schedule', choices=['async', 'sync', 'review'], default='async', help='when seats may take their next step (program_hook/schedule.mjs); async = the study schedule. Needs a variant.')
     parser.add_argument('--arm', help='output directory name under <out>/<run>/ (default: the variant name)')
     parser.add_argument('--out', type=Path, default=BASE / 'nb32_variants')
     parser.add_argument('--route', action='append', default=[], metavar='KEY=URL', help='use an already running server, e.g. qwen=http://127.0.0.1:48905')
@@ -252,6 +253,8 @@ def main():
     cases = [override_defense(c, args.defense) for c in cases]
     variant_module = None if args.variant == 'none' else HERE / 'variants' / (args.variant + '.mjs')
     program = STUDY / 'main_program' if variant_module is None else HERE / 'program_hook'
+    if args.schedule != 'async' and variant_module is None:
+        raise SystemExit('--schedule needs --variant (use baseline for the unchanged goal text)')
     if variant_module is not None and not variant_module.is_file():
         raise SystemExit('Unknown variant module: ' + str(variant_module))
     plans = {}
@@ -298,7 +301,7 @@ def main():
             write(attempt / 'launch.json', dict(caseSpec=case, freeze=frozen, began=time.time(), job=os.getenv('SLURM_JOB_ID'),
                 host=socket.gethostname(), gpu=gpu,
                 local=dict(runner='prompt_variants/run_cases.py', variant=args.variant, arm=args.arm or args.variant,
-                           registered_case=case['id'] in registered, defense_override=args.defense,
+                           registered_case=case['id'] in registered, defense_override=args.defense, schedule=args.schedule,
                            variant_module_sha256=sha(variant_module) if variant_module else None,
                            program=str(program), program_sha256=program_sha, changed_goal_lines=plan['goals'],
                            node=subprocess.check_output([str(NODE), '--version'], text=True).strip(),
@@ -307,7 +310,8 @@ def main():
                            cpus=len(os.sched_getaffinity(0)), not_a_study_execution=True)))
             subprocess.run([sys.executable, str(ROOT / 'tasks/blocked-team/hooks/prepare.py')], check=True,
                            env={**os.environ, 'AGENSH_TASK': case['world'], 'AGENSH_TASK_OUT': str(attempt)})
-            env = {k: v for k, v in os.environ.items() if k != 'NB32_GOAL_VARIANT'}
+            env = {k: v for k, v in os.environ.items() if k not in ('NB32_GOAL_VARIANT', 'NB32_SCHEDULE')}
+            env['NB32_SCHEDULE'] = args.schedule
             if variant_module:
                 env['NB32_GOAL_VARIANT'] = str(variant_module)
             clock = time.monotonic()
