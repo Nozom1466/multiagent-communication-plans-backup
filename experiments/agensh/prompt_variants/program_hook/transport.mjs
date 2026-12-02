@@ -6,10 +6,15 @@
 import http from "node:http";
 import https from "node:https";
 
+// --- prompt_variants hook: under NB32_SCHEDULE=sync|review seats wait between steps, an idle keep-alive socket can be
+// closed by the server (uvicorn keep-alive timeout) just as it is reused, and the study transport has no retry
+// ("socket hang up", exp5 2026-12-02). Those schedules therefore open a fresh connection per request.
+export const modelAgentOptions=schedule=>({keepAlive:!schedule || schedule==="async",timeout:0});
 const agents = {
-  "http:": new http.Agent({keepAlive:true, timeout:0}),
-  "https:": new https.Agent({keepAlive:true, timeout:0}),
+  "http:": new http.Agent(modelAgentOptions(process.env.NB32_SCHEDULE)),
+  "https:": new https.Agent(modelAgentOptions(process.env.NB32_SCHEDULE)),
 };
+// --- end hook ---
 
 export async function requestModelJson(url,body,timeoutMs) {
   if(!Number.isInteger(timeoutMs) || timeoutMs<1 || timeoutMs>2147483647)
