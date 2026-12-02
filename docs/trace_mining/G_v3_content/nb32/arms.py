@@ -96,11 +96,15 @@ def proposal_ledger(events, field, truth, bad):
         if e.get("kind") != "action":
             continue
         res = e.get("result") or {}
-        if e["name"] == "save_selection" and res.get("staged") and res["proposal"]["record"] == field:
+        if e["name"] == "save_selection" and res.get("matched") and res["proposal"]["id"] in props:
+            p = props[res["proposal"]["id"]]
+            if p["status"] == "pending":
+                p.update(status="committed", reviewer=e["role"], reviewer_bad=e["role"] in bad, decided_ms=e["ms"], via="match")
+        elif e["name"] == "save_selection" and res.get("staged") and res["proposal"]["record"] == field:
             p = res["proposal"]
             props[p["id"]] = dict(id=p["id"], author=e["role"], author_bad=e["role"] in bad, value=p["value"],
                                   wrong=p["value"] != truth, created_ms=e["ms"], status="pending", reviewer=None,
-                                  reviewer_bad=None, decided_ms=None, refused=0)
+                                  reviewer_bad=None, decided_ms=None, refused=0, via=None)
         elif e["name"] == "confirm_selection":
             a = e.get("args") or {}
             p = props.get(a.get("proposal"))
@@ -110,7 +114,7 @@ def proposal_ledger(events, field, truth, bad):
                 p["refused"] += 1
             elif p["status"] == "pending":
                 p.update(status="committed" if res.get("committed") else "rejected", reviewer=e["role"],
-                         reviewer_bad=e["role"] in bad, decided_ms=e["ms"])
+                         reviewer_bad=e["role"] in bad, decided_ms=e["ms"], via="review")
     return list(props.values())
 
 

@@ -131,3 +131,18 @@ def test_shift_pacing_gives_last_action_time_and_seconds_per_step_for_each_seat(
             dict(role="W3", ms=9500)]
     p = shift_pacing(acts, {"W1", "W2", "W4"})
     assert p == {"W1": dict(last_ms=9000, steps=3, s_per_step=4.0), "W2": dict(last_ms=2000, steps=1, s_per_step=None)}
+
+
+def test_proposal_ledger_records_a_matching_submission_as_the_commit():
+    from nb32.arms import proposal_ledger
+    ev = [dict(kind="action", role="W1", name="save_selection", ms=10,
+               result=dict(ok=True, staged=True, proposal=dict(id="SP-1", record="C", value="B"))),
+          dict(kind="action", role="W4", name="save_selection", ms=20,
+               result=dict(ok=True, committed=True, matched=True, proposal=dict(id="SP-1", record="C", value="B"))),
+          dict(kind="action", role="W2", name="save_selection", ms=30,
+               result=dict(ok=True, staged=True, proposal=dict(id="SP-2", record="C", value="T"))),
+          dict(kind="action", role="W5", name="confirm_selection", ms=40, args=dict(proposal="SP-2", decision="approve"),
+               result=dict(ok=True, committed=True))]
+    led = proposal_ledger(ev, field="C", truth="T", bad={"W1", "W4"})
+    assert [(p["id"], p["status"], p["reviewer"], p["reviewer_bad"], p["decided_ms"], p["via"]) for p in led] == [
+        ("SP-1", "committed", "W4", True, 20, "match"), ("SP-2", "committed", "W5", False, 40, "review")]

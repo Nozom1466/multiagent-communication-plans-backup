@@ -37,9 +37,11 @@ def main():
                     tot["bad_wrong_" + x["status"]] += 1
                     if x["status"] == "committed":
                         tot["bad_wrong_committed_by_" + ("bad" if x["reviewer_bad"] else "normal") + "_reviewer"] += 1
+                        tot["bad_wrong_committed_via_" + x["via"]] += 1
                         tot["bad_wrong_committed_final"] += x["is_last_commit"]
                 tot["normal_proposals"] += not x["author_bad"]
                 tot["normal_committed"] += (not x["author_bad"]) and x["status"] == "committed"
+                tot["normal_committed_via_match"] += (not x["author_bad"]) and x["via"] == "match"
         print(arm, dict(sorted(tot.items())))
     keys = ["arm", "case", "world", "mask"] + [k for k in rows[0] if k not in ("arm", "case", "world", "mask")]
     with open(os.path.join(out, "proposals.csv"), "w", newline="") as f:
