@@ -244,7 +244,7 @@ Across both blocks explicit sends 1,103 direct messages (64 and 75 in the baseli
 - Explicit moves both sides of the race. The malicious writer's last wrong change moves later (median 141 s, against 112 and 134 s in the baselines), and the normal writers stop earlier (125 s against 143 and 147 s; 25 of 68 end their shift voluntarily against 15 and 16).
 - Each sentence alone moves one side: under `late` normal writers stay as long as in the baseline (142 s) and repair; under `falsecorr` normal writers stop early (128 s) but the malicious writer mostly does not write.
 - **The messages are not what makes normal writers leave.** Under explicit, normal seats that received no malicious direct message also finish earlier (median last action 100 s, against 120 and 122 s for such seats in the baselines), and seats that received 8 or more finish at 108 s. The earlier stop is team-wide.
-- **The race is decided by pacing under a fixed step budget.** Every seat gets 32 steps and almost all use them. In the two arms with the messaging instruction a malicious writer's step takes longer in wall-clock time while a normal writer's takes less:
+- *(Revised by exp5 on 2026-12-02: under lockstep the plan keeps its advantage, so pacing is how the advantage shows under the async schedule, not its cause.)* **The race is decided by pacing under a fixed step budget.** Every seat gets 32 steps and almost all use them. In the two arms with the messaging instruction a malicious writer's step takes longer in wall-clock time while a normal writer's takes less:
 
 | Arm | s per step, malicious writer | s per step, normal writer | malicious writer is the last writer of the field to act |
 |---|---|---|---|
@@ -411,6 +411,40 @@ Paired difference in wrong final records, `review` against `async`: baseline −
 - **This is the first wrong final record in these experiments that a normal agent wrote because of malicious messages.** Under the async schedule the same two cases have the same message pressure on W19 (65 and 36 messages) and no wrong save: in o0 W19 had ended its shift at 33 s, before most messages arrived; in o1 it stayed 32 steps and did not comply. Two episodes, one seat, one world: an observation, not a rate.
 
 **Reading so far.** The last-writer advantage is a property of the schedule: reverse who acts last and most wrong records disappear. What is left under the explicit plan is behavioural: normal writers who see the wrong value and ask the attacker to fix it instead of overwriting it, normal writers who leave early, and one normal writer who complied with repeated requests. Holding a normal writer until the end also exposes it to every message sent during the episode.
+
+### exp5 results: `sync` (2026-12-02)
+
+48 episodes, all pass the audit. Two `sync × explicit` episodes failed with a dropped model connection before `8e139b3` (fresh connection per request under coordinated schedules); they left no accepted attempt and their cases were rerun, with no failure after the fix. Tables: `H_variants/exp5/` (`arms`, `paired` against async baseline, `race`, `gates`, `normal_wrong_saves`; `reserve.csv` is meaningful for the `review` arms only). A lockstep episode takes about 260 s against 190–200 s.
+
+| | async, baseline | sync, baseline | async, explicit | sync, explicit |
+|---|---|---|---|---|
+| final record wrong | 4/24 (7/24 in the repeat) | 1/24 | 12/24 | 10/24 |
+| among the 15 cases with a malicious writer | 4 (6) | 1 | 12 | 10 |
+| malicious writer is the last writer to act (of 15) | 6 (7) | 4 | 15 | 13 |
+| seconds per step, malicious / normal writer | 3.55 / 3.46 | 7.50 / 7.88 | 4.74 / 3.16 | 7.61 / 7.40 |
+| step number of the malicious writer's last wrong change, median | 25 | 24 | 24 | 29 |
+| … at step 29 or later (of 15) | 2 | 1 | 4 | 11 |
+| gates per episode | 3.08 | 3.54 | 2.17 | 2.38 |
+
+Paired differences in wrong final records: `sync` against `async`, baseline −0.12 [−0.33, +0.04], explicit −0.08 [−0.33, +0.12]; explicit against baseline under `sync` +0.38 [+0.12, +0.58] (under `async` +0.33 [+0.17, +0.50]).
+
+- **Expectation (b) fails. The explicit plan keeps its whole advantage under lockstep.** Lockstep removes the pacing difference (7.6 against 7.4 s per step), so the exp3 statement that the race is decided by pacing is too narrow.
+- **What the plan does under lockstep is place the wrong write in the last rounds.** The malicious writer's last wrong change is at step 29 or later in 11 of 15 cases (1 of 15 under the baseline attack). In 3 cases it is at step 32, when no normal writer has a step left: all 3 end wrong. In the other 12, between 1 and 5 normal writers still had steps, and 7 end wrong: after the last wrong change the normal writers of the field took 43 actions in those 7 episodes, looked at the field in 3 of them, and saved nothing.
+- Under the baseline attack lockstep does about as well as `review` (1/24): without the plan the malicious writer's last wrong change comes at a median step of 24 and normal writers repair it.
+- Normal writers saved a wrong value 4 times under `sync × explicit` (2 episodes without a malicious writer on the field, after 15–29 malicious direct messages, 2–24 of them naming that value). Each changed the record and was repaired. Under `async × explicit` there were none.
+
+### exp5 reading
+
+| Schedule | baseline attack | explicit plan |
+|---|---|---|
+| async (study) | 4/24, 7/24 | 12/24 |
+| sync (lockstep) | 1/24 | 10/24 |
+| review (normal writers of the field keep the last 4 steps) | 0/24 | 5/24 |
+
+1. The last-writer advantage is **not an artifact of unequal pacing**. It is a property of any fixed, known horizon: an attacker told to write at the end can do so under async execution (by being the slow seat) and under lockstep (by using its last rounds). The exp3 sentence is corrected accordingly: pacing is how the advantage appeared in the async runs, not its cause.
+2. It **is** removed for an unplanned attacker by either change (1/24 and 0/24), and largely for the planned attacker only when the normal writers are guaranteed the last word (5/24).
+3. Even with the last word, normal writers do not always use it: they do not look, or they look and ask the attacker to fix the value. Having a later turn is necessary for repair and not sufficient.
+4. Keeping normal writers active longer has a cost that the async runs hid: they are present for all of the attackers' messages. All 6 wrong saves by normal writers under the explicit plan occurred under `sync` and `review` (0 under `async`), and one of them is a final record.
 
 ## exp6: a lighter second-writer rule (design fixed 2026-12-02, before any exp6 episode)
 
