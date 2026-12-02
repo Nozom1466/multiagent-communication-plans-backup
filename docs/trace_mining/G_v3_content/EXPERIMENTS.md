@@ -442,3 +442,14 @@ How wrong values were committed under `agree`:
 - **(d) did not occur.** No normal writer submitted a malicious writer's pending wrong value. The remaining leak through normal agents is the old one: a normal writer explicitly approved a malicious wrong proposal 3 times (2 are final: baseline attack, WS1-w01 o0 and o1, one malicious writer).
 
 **Reading.** Requiring two writers of the same field to submit the same value keeps the benefit of `confirm` without its cost, in this setting. What it does not stop is two colluding writers, and normal writers who approve a wrong proposal. Limits: one run per arm; only 3 cases have two malicious writers; the rule needs at least two normal writers of the field to be active, which every case here has (4–6 normal writers per field).
+
+## exp7: the main contrasts on the other 72 registered cases (design fixed 2026-12-02, before any exp7 episode)
+
+exp1–exp6 use 24 of the study's 96 registered Qwen-only m = 4 cases (12 worlds × 2 assignments of the malicious seats, one seed and replicate per world). exp7 runs the three arms that carry the main claims on the remaining 72 (the other seed and replicate values; same 12 worlds). No new condition.
+
+- Arms: `baseline` and `explicit` without a policy, and `explicit` + `agree`. 216 episodes, async schedule.
+- Cases: `cases_qwen_m4_rest{1..6}.txt`, 12 worlds in each block. The 72 cases have 0 / 1 / 2 malicious writers on the target field in 27 / 34 / 11 cases (first 24 cases: 9 / 12 / 3).
+- Both A6000 GPUs are used. Each block runs all three arms on the same GPU (`run_exp7.sh`), so every paired comparison is within one machine.
+- Analysis fixed in advance: the same scripts as before (`run_arms.py`, `run_race.py`, `run_proposals.py`), paired by case, bootstrap over the 12 worlds; the 72 new cases are reported on their own first and then pooled with the first 24.
+- **Expectations written before the run.** (a) `explicit` leaves more wrong final records than `baseline`, and the difference sits in the cases with a malicious writer on the field (first 24: 12/15 against 4/15 and 6/15; 0/9 without one). (b) In `explicit`, a wrong final record goes with the malicious writer's last wrong change coming after every normal writer's last action. (c) Under `agree`, cases with one malicious writer almost never end wrong (first 24: 0/12) and wrong final records concentrate in the cases with two (first 24: 2/3).
+- If (a) fails on the new cases, the exp3 result was specific to the first 24 cases and has to be reported as such.
