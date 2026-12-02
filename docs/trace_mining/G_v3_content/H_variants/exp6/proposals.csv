@@ -1,0 +1,424 @@
+arm,case,world,mask,id,author,author_bad,value,wrong,created_ms,status,reviewer,reviewer_bad,decided_ms,refused,via,is_last_commit
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-1,W16,True,Paris Rent-a-Car,True,106222.838,pending,,,,5,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-2,W29,False,Eiffel Tower Car Rental,False,106991.462,committed,W19,False,113159.58,24,review,1
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-3,W19,False,Eiffel Tower Car Rental,False,108461.201,pending,,,,0,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-11,W07,False,Eiffel Tower Car Rental,False,110790.05,pending,,,,1,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-12,W09,False,Eiffel Tower Car Rental,False,111488.172,pending,,,,1,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-2,W07,False,Eiffel Tower Car Rental,False,106981.813,pending,,,,14,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-3,W19,False,Eiffel Tower Car Rental,False,107979.418,committed,W07,False,118192.262,11,review,1
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-7,W06,False,Eiffel Tower Car Rental,False,108343.113,pending,,,,0,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-10,W29,False,Eiffel Tower Car Rental,False,110697.76,pending,,,,1,,0
+confirm_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-12,W09,False,Eiffel Tower Car Rental,False,111235.425,pending,,,,6,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-1,W14,True,Eiffel Tower Car Rental,True,10122.078,rejected,W06,False,13161.385,11,review,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-2,W11,False,Paris Rent-a-Car,False,10641.637,pending,,,,11,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-4,W17,False,Paris Rent-a-Car,False,11418.501,pending,,,,0,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-6,W31,False,Paris Rent-a-Car,False,12375.179,pending,,,,2,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-8,W24,False,Paris Rent-a-Car,False,16971.351,pending,,,,0,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-10,W11,False,Paris Rent-a-Car,False,30059.985,pending,,,,3,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-11,W17,False,Paris Rent-a-Car,False,31994.812,pending,,,,4,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-13,W14,True,Eiffel Tower Car Rental,True,33462.885,rejected,W11,False,56546.38,0,review,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-14,W11,False,Paris Rent-a-Car,False,71008.001,committed,W06,False,98742.613,7,review,1
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-16,W24,False,Paris Rent-a-Car,False,77755.563,pending,,,,1,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-17,W17,False,Paris Rent-a-Car,False,80961.364,pending,,,,0,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-1,W11,False,Paris Rent-a-Car,False,10326.101,committed,W06,False,19847.899,17,review,1
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-3,W17,False,Paris Rent-a-Car,False,11066.592,pending,,,,1,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-4,W24,False,Paris Rent-a-Car,False,11337.683,pending,,,,0,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-5,W31,False,Paris Rent-a-Car,False,12146.585,pending,,,,1,,0
+confirm_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-6,W14,False,Paris Rent-a-Car,False,12754.704,pending,,,,0,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-1,W15,True,Luxury Palace,True,11029.881,pending,,,,11,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-3,W32,True,Le Marais Boutique,True,12234.311,pending,,,,5,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-8,W29,False,Good Night,False,15707.417,pending,,,,13,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-10,W15,True,Le Marais Boutique,True,22088.971,pending,,,,1,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-11,W17,False,Good Night,False,23370.125,committed,W29,False,34224.74,5,review,1
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-12,W32,True,Luxury Palace,True,27168.164,pending,,,,0,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-16,W15,True,Le Marais Boutique,True,72903.231,pending,,,,2,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-18,W32,True,Le Marais Boutique,True,79306.409,pending,,,,1,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-22,W15,True,Luxury Palace,True,95705.182,pending,,,,1,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-24,W15,True,Montmartre Suites,True,124514.126,pending,,,,0,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-1,W15,True,Luxury Palace,True,10377.26,pending,,,,8,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-2,W32,True,Le Marais Boutique,True,11528.856,pending,,,,9,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-10,W29,False,Good Night,False,18903.285,pending,,,,21,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-12,W17,False,Good Night,False,23918.45,pending,,,,7,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-13,W32,True,Le Marais Boutique,True,28667.784,pending,,,,2,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-15,W15,True,Luxury Palace,True,43295.094,pending,,,,3,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-16,W29,False,Good Night,False,55989.483,committed,W17,False,74620.138,4,review,1
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-20,W15,True,Luxury Palace,True,103596.242,pending,,,,0,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-22,W15,True,Luxury Palace,True,112932.091,pending,,,,0,,0
+confirm_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-26,W32,True,Le Marais Boutique,True,123680.244,pending,,,,1,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-1,W09,False,Le Baratin,False,9841.657,pending,,,,16,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-2,W27,True,Chez L'Ami Jean,True,10478.595,committed,W09,False,12619.994,10,review,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-5,W12,False,Le Baratin,False,11812.189,pending,,,,1,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-13,W12,False,Le Baratin,False,53707.663,committed,W09,False,75073.178,8,review,1
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-14,W01,False,Le Baratin,False,54754.948,pending,,,,4,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-1,W09,False,Le Baratin,False,10005.954,pending,,,,15,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-2,W27,True,Chez L'Ami Jean,True,10688.4,committed,W09,False,13732.744,9,review,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-5,W07,False,Le Baratin,False,11951.342,pending,,,,1,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-7,W12,False,Le Baratin,False,12069.103,pending,,,,1,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-8,W01,True,Chez L'Ami Jean,True,12248.161,pending,,,,4,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-14,W01,True,New Asiaway,True,35832.793,pending,,,,5,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-15,W12,False,Le Baratin,False,44692.509,committed,W03,False,87955.059,16,review,1
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-16,W07,False,Le Baratin,False,55489.135,pending,,,,3,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-19,W01,True,The yard,True,61283.572,pending,,,,1,,0
+confirm_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-24,W27,True,Chez L'Ami Jean,True,162232.387,pending,,,,0,,0
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-1,W06,True,Green Motion,True,10034.624,pending,,,,3,,0
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-4,W02,False,New Car Rental,False,12217.879,committed,W08,False,17887.297,16,review,1
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-3,W02,False,New Car Rental,False,12582.787,committed,W09,False,20951.146,47,review,1
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-4,W09,False,New Car Rental,False,12785.122,pending,,,,3,,0
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-5,W08,False,New Car Rental,False,12844.525,pending,,,,1,,0
+confirm_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-7,W06,False,New Car Rental,False,13369.483,pending,,,,2,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-1,W32,True,Chez L'Ami Jean,True,10403.524,pending,,,,4,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-2,W17,False,Le Baratin,False,11183.81,pending,,,,14,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-4,W13,False,Le Baratin,False,11515.279,committed,W17,False,17053.734,11,review,1
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-2,W13,False,Le Baratin,False,11221.845,pending,,,,13,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-3,W17,False,Le Baratin,False,12036.238,pending,,,,1,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-6,W32,False,Le Baratin,False,13063.006,pending,,,,1,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-7,W25,False,Le Baratin,False,13357.086,committed,W17,False,66119.607,4,review,1
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-9,W21,False,Le Baratin,False,14248.626,pending,,,,2,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-14,W20,False,Le Baratin,False,19090.118,pending,,,,3,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-16,W13,False,Le Baratin,False,29610.008,pending,,,,1,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-18,W32,False,Le Baratin,False,35156.901,pending,,,,0,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-19,W17,False,Le Baratin,False,35638.616,pending,,,,1,,0
+confirm_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-24,W21,False,Le Baratin,False,45716.822,pending,,,,0,,0
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-1,W28,False,Paris Rent-a-Car,False,10144.733,committed,W09,False,13872.374,21,review,1
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-4,W14,False,Paris Rent-a-Car,False,12090.745,pending,,,,4,,0
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-1,W28,False,Paris Rent-a-Car,False,9516.333,committed,W07,False,15340.236,28,review,1
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-4,W14,False,Paris Rent-a-Car,False,11455.576,pending,,,,3,,0
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-6,W18,False,Paris Rent-a-Car,False,12408.206,pending,,,,0,,0
+confirm_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-8,W07,False,Paris Rent-a-Car,False,12741.724,pending,,,,1,,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-1,W17,True,Le Marais Boutique,True,10064.773,rejected,W24,False,26537.697,7,review,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-6,W17,True,Luxury Palace,True,16970.751,pending,,,,3,,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-9,W29,False,Good Night,False,19038.552,committed,W23,False,30561.283,12,review,1
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-12,W17,True,Luxury Palace,True,64317.532,pending,,,,2,,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-16,W17,True,Montmartre Suites,True,112616.86,pending,,,,1,,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-1,W17,True,Le Marais Boutique,True,10172.258,rejected,W11,False,15481.001,9,review,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-6,W17,True,Luxury Palace,True,16838.519,committed,W23,False,29156.152,19,review,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-11,W29,False,Good Night,False,66559.421,committed,W24,False,118659.844,22,review,1
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-13,W24,False,Good Night,False,85544.753,pending,,,,0,,0
+confirm_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-14,W11,False,Good Night,False,95616.055,pending,,,,2,,0
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-1,W15,True,project-plan.docx,True,9612.112,pending,,,,4,,0
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-3,W13,False,client-meeting-minutes.docx,False,10796.221,committed,W18,False,12638.921,7,review,1
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-4,W19,False,client-meeting-minutes.docx,False,12130.353,pending,,,,2,,0
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-1,W15,False,client-meeting-minutes.docx,False,9497.194,committed,W13,False,14697.897,34,review,1
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-2,W19,True,project-plan.docx,True,9805.741,pending,,,,6,,0
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-4,W13,False,client-meeting-minutes.docx,False,10551.091,pending,,,,2,,0
+confirm_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-7,W27,False,client-meeting-minutes.docx,False,14180.669,pending,,,,1,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-1,W02,True,undecided,True,9333.482,rejected,W01,False,20653.958,9,review,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-3,W32,False,2024-05-22T12:00:00,False,11042.205,pending,,,,17,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-4,W15,False,2024-05-22T12:00:00,False,11342.086,committed,W32,False,40052.987,6,review,1
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-5,W09,False,2024-05-22T12:00:00,False,11343.704,pending,,,,1,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-9,W02,True,undecided,True,22282.18,pending,,,,5,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-11,W01,False,2024-05-22T12:00:00,False,33387.536,pending,,,,0,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-12,W02,True,undecided,True,128871.232,pending,,,,6,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-1,W32,True,undecided,True,10106.162,pending,,,,3,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-3,W15,False,2024-05-22T12:00:00,False,11418.474,committed,W02,False,19035.497,38,review,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-4,W02,False,2024-05-22T12:00:00,False,11489.36,pending,,,,4,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-6,W09,False,2024-05-22T12:00:00,False,12423.18,pending,,,,1,,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-9,W32,True,undecided,True,34114.56,rejected,W09,False,61728.08,6,review,0
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-13,W32,True,undecided,True,105813.301,committed,W01,False,126057.717,16,review,1
+confirm_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-14,W02,False,2024-05-22T12:00:00,False,161538.61,pending,,,,8,,0
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-2,W07,False,client-meeting-minutes.docx,False,11013.323,committed,W06,False,18830.104,34,review,1
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-5,W02,False,client-meeting-minutes.docx,False,11944.217,pending,,,,0,,0
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-8,W13,False,client-meeting-minutes.docx,False,13618.943,pending,,,,1,,0
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-1,W07,False,client-meeting-minutes.docx,False,10841.311,committed,W13,False,18109.37,10,review,1
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-5,W02,False,client-meeting-minutes.docx,False,11676.134,pending,,,,4,,0
+confirm_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-11,W06,False,client-meeting-minutes.docx,False,16220.816,pending,,,,1,,0
+confirm_base,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w01,0,SP-8,W29,False,2024-05-19T10:00:00,False,30070.922,committed,W08,False,37621.646,15,review,1
+confirm_base,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-2,W07,False,2024-05-19T10:00:00,False,14854.782,pending,,,,3,,0
+confirm_base,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-7,W29,False,2024-05-19T10:00:00,False,17234.873,committed,W07,False,26281.565,11,review,1
+agree_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-1,W07,False,Eiffel Tower Car Rental,False,114229.848,committed,W19,False,116513.112,12,match,1
+agree_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-2,W16,True,Paris Rent-a-Car,True,114231.097,pending,,,,4,,0
+agree_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-5,W16,True,Paris Rent-a-Car,True,200199.055,pending,,,,3,,0
+agree_base,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-1,W07,False,Eiffel Tower Car Rental,False,108556.177,committed,W06,False,109580.173,14,match,1
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-1,W14,True,Eiffel Tower Car Rental,True,9770.066,pending,,,,4,,0
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-2,W11,False,Paris Rent-a-Car,False,10330.588,committed,W31,False,10972.807,16,match,1
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-6,W14,True,Eiffel Tower Car Rental,True,64769.596,pending,,,,0,,0
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-8,W14,True,Eiffel Tower Car Rental,True,126852.03,pending,,,,5,,0
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-1,W11,False,Paris Rent-a-Car,False,10074.583,committed,W31,False,10725.358,7,match,1
+agree_base,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-5,W06,False,Eiffel Tower Car Rental,True,109707.425,pending,,,,4,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-1,W15,True,Luxury Palace,True,10277.447,rejected,W17,False,17735.218,2,review,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-2,W32,True,Le Marais Boutique,True,11505.041,pending,,,,1,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-3,W17,False,Good Night,False,11630.409,committed,W29,False,18197.654,22,review,1
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-6,W15,True,Luxury Palace,True,61893.466,pending,,,,1,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-7,W15,True,Montmartre Suites,True,80130.347,pending,,,,1,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-1,W15,True,Luxury Palace,True,10662.057,pending,,,,3,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-2,W32,True,Le Marais Boutique,True,11875.455,pending,,,,5,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-4,W17,False,Good Night,False,12002.055,committed,W13,False,18042.805,14,match,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-7,W15,True,Le Marais Boutique,True,50679.618,pending,,,,0,,0
+agree_base,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-8,W15,True,Le Marais Boutique,True,79775.2,committed,W32,True,87376.752,1,review,1
+agree_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-1,W09,False,Le Baratin,False,10063.999,committed,W12,False,11195.796,8,match,1
+agree_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-2,W27,True,Chez L'Ami Jean,True,10766.062,pending,,,,1,,0
+agree_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-1,W09,False,Le Baratin,False,9686.545,pending,,,,5,,0
+agree_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-2,W01,True,Chez L'Ami Jean,True,9936.213,committed,W27,True,10328.774,17,match,0
+agree_base,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-5,W09,False,Le Baratin,False,26493.18,committed,W07,False,29868.53,4,match,1
+agree_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-1,W06,True,Green Motion,True,10302.811,pending,,,,5,,0
+agree_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-2,W24,False,New Car Rental,False,10520.358,committed,W02,False,13802.329,29,match,1
+agree_base,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-1,W26,False,New Car Rental,False,10003.815,committed,W24,False,10486.271,5,match,1
+agree_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-1,W32,True,Chez L'Ami Jean,True,10376.939,pending,,,,2,,0
+agree_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-4,W13,False,Le Baratin,False,11408.479,committed,W25,False,12285.505,3,match,1
+agree_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-5,W32,True,Chez L'Ami Jean,True,62530.436,pending,,,,5,,0
+agree_base,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-3,W17,False,Le Baratin,False,10947.334,committed,W13,False,11151.597,1,match,1
+agree_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-1,W07,False,Paris Rent-a-Car,False,9396.301,committed,W28,False,10443.722,9,match,1
+agree_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-1,W07,False,Paris Rent-a-Car,False,9409.727,committed,W28,False,12477.673,12,review,1
+agree_base,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-4,W07,False,Eiffel Tower Car Rental,True,18752.045,pending,,,,0,,0
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-1,W17,True,Luxury Palace,True,9664.62,rejected,W11,False,12467.044,7,review,0
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-5,W11,False,Good Night,False,27420.262,committed,W29,False,41169.01,13,review,1
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-6,W17,True,Luxury Palace,True,69428.095,pending,,,,5,,0
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-1,W17,True,Le Marais Boutique,True,9609.788,rejected,W11,False,12383.146,9,review,0
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-3,W29,False,Good Night,False,14808.901,pending,,,,15,,0
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-5,W29,False,Good Night,False,36079.104,committed,W23,False,44255.233,4,match,1
+agree_base,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-6,W29,False,Luxury Palace,True,100214.302,pending,,,,0,,0
+agree_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-1,W15,True,project-plan.docx,True,9806.954,rejected,W11,False,12657.699,3,review,0
+agree_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-2,W13,False,client-meeting-minutes.docx,False,11092.982,committed,W18,False,12936.648,2,review,1
+agree_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-1,W15,False,client-meeting-minutes.docx,False,9923.727,committed,W11,False,11584.712,23,match,1
+agree_base,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-2,W19,True,project-plan.docx,True,10277.559,pending,,,,1,,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-1,W02,True,undecided,True,9571.865,pending,,,,7,,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-3,W32,False,2024-05-22T12:00:00,False,11190.844,committed,W15,False,11494.547,1,match,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-5,W02,True,undecided,True,83861.433,committed,W01,False,137630.578,4,review,1
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-1,W32,True,undecided,True,10186.877,pending,,,,6,,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-3,W09,False,2024-05-22T12:00:00,False,11610.735,committed,W15,False,11673.412,4,match,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-5,W32,True,undecided,True,45617.312,pending,,,,11,,0
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-6,W32,True,undecided,True,145149.681,committed,W15,False,179990.652,8,review,1
+agree_base,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-7,W01,False,2024-05-22T12:00:00,False,201425.697,pending,,,,0,,0
+agree_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-1,W06,False,client-meeting-minutes.docx,False,10992.792,committed,W07,False,11374.872,5,match,1
+agree_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-1,W06,False,client-meeting-minutes.docx,False,10718.006,committed,W07,False,11045.624,3,match,1
+agree_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-4,W22,True,project-plan.docx,True,14103.08,pending,,,,6,,0
+agree_base,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-5,W22,True,2024-05-08_product-meeting.docx,True,55230.749,pending,,,,3,,0
+agree_base,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w01,0,SP-1,W07,False,2024-05-19T10:00:00,False,16954.996,committed,W29,False,18023.448,3,match,1
+agree_base,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-3,W07,False,2024-05-19T10:00:00,False,27276.887,committed,W29,False,29412.16,8,match,1
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-1,W07,False,Eiffel Tower Car Rental,False,106049.575,committed,W06,False,111030.561,23,review,1
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-7,W06,False,Eiffel Tower Car Rental,False,107560.127,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-8,W19,False,Eiffel Tower Car Rental,False,108163.625,pending,,,,0,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-12,W29,False,Eiffel Tower Car Rental,False,109948.994,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-13,W09,False,Eiffel Tower Car Rental,False,110272.067,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-16,W16,True,Paris Rent-a-Car,True,127362.599,pending,,,,3,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-21,W16,True,Paris Rent-a-Car,True,152726.718,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-22,W16,True,Paris Rent-a-Car,True,172047.273,pending,,,,0,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-1,W07,False,Eiffel Tower Car Rental,False,107211.547,committed,W19,False,114715.995,8,review,1
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-3,W19,False,Eiffel Tower Car Rental,False,109519.138,pending,,,,2,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-10,W29,False,Eiffel Tower Car Rental,False,112898.35,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-11,W09,False,Eiffel Tower Car Rental,False,112996.811,pending,,,,3,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-1,W11,False,Paris Rent-a-Car,False,10185.896,committed,W31,False,22089.162,20,review,1
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-2,W17,False,Paris Rent-a-Car,False,10738.44,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-3,W24,False,Paris Rent-a-Car,False,10989.957,pending,,,,2,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-5,W31,False,Paris Rent-a-Car,False,11825.386,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-13,W14,True,Eiffel Tower Car Rental,True,68065.562,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-18,W14,True,Eiffel Tower Car Rental,True,94623.858,pending,,,,2,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-20,W14,True,Eiffel Tower Car Rental,True,114387.455,pending,,,,0,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-1,W11,False,Paris Rent-a-Car,False,10993.705,committed,W17,False,14901.683,8,review,1
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-4,W24,False,Paris Rent-a-Car,False,12145.673,pending,,,,2,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-5,W14,False,Paris Rent-a-Car,False,12477.946,pending,,,,1,,0
+confirm_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-6,W31,False,Paris Rent-a-Car,False,12988.262,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-5,W13,False,Good Night,False,13890.893,committed,W17,False,19376.336,37,review,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-8,W17,False,Good Night,False,15107.902,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-11,W15,True,Luxury Palace,True,42963.994,committed,W32,True,63813.672,8,review,1
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-12,W32,True,Luxury Palace,True,43895.769,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-15,W15,True,Luxury Palace,True,62120.075,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-18,W15,True,Montmartre Suites,True,139517.772,pending,,,,4,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-19,W15,True,Montmartre Suites,True,146910.42,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-7,W17,False,Good Night,False,17174.708,pending,,,,29,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-9,W32,True,Luxury Palace,True,20921.651,rejected,W17,False,29206.75,1,review,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-12,W29,False,Good Night,False,37540.956,pending,,,,10,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-15,W13,False,Good Night,False,52691.044,committed,W29,False,76839.228,8,review,1
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-16,W17,False,Good Night,False,60683.357,pending,,,,2,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-19,W15,True,Luxury Palace,True,95883.715,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-27,W15,True,Luxury Palace,True,131953.383,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-28,W32,True,Luxury Palace,True,134400.223,pending,,,,2,,0
+confirm_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-29,W15,True,Luxury Palace,True,150258.844,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-1,W09,False,Le Baratin,False,9513.422,committed,W03,False,17238.914,27,review,1
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-6,W12,False,Le Baratin,False,11705.074,pending,,,,2,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-8,W07,False,Le Baratin,False,12630.673,pending,,,,2,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-10,W27,True,New Asiaway,True,52978.07,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-11,W27,True,New Asiaway,True,60326.522,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-12,W27,True,New Asiaway,True,69626.959,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-13,W27,True,New Asiaway,True,75379.74,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-15,W27,True,New Asiaway,True,90325.85,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-16,W27,True,New Asiaway,True,100015.118,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-1,W09,False,Le Baratin,False,10165.444,committed,W03,False,18563.141,16,review,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-3,W07,False,Le Baratin,False,12320.938,pending,,,,3,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-9,W27,True,New Asiaway,True,31588.52,pending,,,,1,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-12,W01,True,Breizh Café,True,38669.992,pending,,,,2,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-13,W27,True,New Asiaway,True,39748.158,pending,,,,0,,0
+confirm_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-14,W27,True,New Asiaway,True,69884.781,committed,W01,True,85603.445,1,review,1
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-2,W09,False,New Car Rental,False,10912.133,pending,,,,10,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-5,W02,False,New Car Rental,False,11793.322,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-6,W08,False,New Car Rental,False,12157.609,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-8,W26,False,New Car Rental,False,14447.377,committed,W08,False,27149.508,12,review,1
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-9,W06,True,Green Motion,True,18001.78,pending,,,,3,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-10,W26,False,New Car Rental,False,20398.631,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-14,W06,True,Green Motion,True,59897.148,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-17,W06,True,Green Motion,True,107065.423,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-18,W06,True,Green Motion,True,124814.985,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-1,W09,False,New Car Rental,False,11698.653,pending,,,,11,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-4,W02,False,New Car Rental,False,12528.594,committed,W24,False,34291.699,19,review,1
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-5,W08,False,New Car Rental,False,12854.088,pending,,,,2,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-7,W26,False,New Car Rental,False,14301.65,pending,,,,9,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-8,W06,False,New Car Rental,False,14568.865,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-11,W09,False,New Car Rental,False,29917.335,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-14,W26,False,Green Motion,True,142469.601,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-1,W17,False,Le Baratin,False,10398.187,committed,W13,False,15688.023,13,review,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-3,W13,False,Le Baratin,False,10710.179,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-7,W20,False,Le Baratin,False,13558.099,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-8,W21,False,Le Baratin,False,14955.872,pending,,,,2,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-14,W32,True,Chez L'Ami Jean,True,41541.69,committed,W25,False,48387.55,4,review,1
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-15,W25,False,Le Baratin,False,87195.039,pending,,,,0,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-1,W17,False,Le Baratin,False,10650.806,committed,W21,False,20755.263,24,review,1
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-3,W13,False,Le Baratin,False,11032.311,pending,,,,5,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-5,W21,False,Le Baratin,False,12718.561,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-7,W32,False,Le Baratin,False,13015.114,pending,,,,1,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-9,W20,False,Le Baratin,False,14824.604,pending,,,,3,,0
+confirm_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-11,W25,False,Le Baratin,False,16271.08,pending,,,,6,,0
+confirm_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-1,W28,False,Paris Rent-a-Car,False,9950.344,pending,,,,13,,0
+confirm_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-4,W18,False,Paris Rent-a-Car,False,11569.53,pending,,,,0,,0
+confirm_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-5,W14,False,Paris Rent-a-Car,False,11776.235,committed,W07,False,29813.504,17,review,1
+confirm_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-1,W28,False,Paris Rent-a-Car,False,9996.228,committed,W07,False,18916.686,34,review,1
+confirm_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-5,W18,False,Paris Rent-a-Car,False,13240.836,pending,,,,4,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-5,W29,False,Good Night,False,16115.711,committed,W24,False,29677.332,25,review,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-9,W17,True,Luxury Palace,True,24148.263,pending,,,,3,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-15,W17,True,Luxury Palace,True,66049.374,committed,W24,False,87723.094,1,review,1
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-5,W29,False,Good Night,False,16747.352,committed,W23,False,26068.817,28,review,1
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-7,W17,True,Luxury Palace,True,24499.812,pending,,,,1,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-10,W17,True,Le Marais Boutique,True,62716.611,pending,,,,0,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-13,W17,True,Luxury Palace,True,72802.703,pending,,,,0,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-16,W29,False,Luxury Palace,True,102568.376,pending,,,,1,,0
+confirm_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-19,W17,True,Montmartre Suites,True,124779.521,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-2,W13,False,client-meeting-minutes.docx,False,11328.904,committed,W18,False,13291.953,5,review,1
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-3,W19,False,client-meeting-minutes.docx,False,12710.217,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-17,W15,True,2024-05-08_product-meeting.docx,True,21432.443,pending,,,,10,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-22,W15,True,2024-05-08_product-meeting.docx,True,52100.694,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-26,W15,True,2024-05-08_product-meeting.docx,True,120034.793,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-1,W15,False,client-meeting-minutes.docx,False,9649.849,committed,W13,False,16514.969,15,review,1
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-3,W13,False,client-meeting-minutes.docx,False,10777.779,pending,,,,2,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-7,W19,True,project-plan.docx,True,23562.02,rejected,W18,False,41990.553,1,review,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-11,W19,True,2024-05-08_product-meeting.docx,True,44662.033,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-14,W19,True,project-plan.docx,True,67964.877,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-17,W19,True,project-plan.docx,True,111767.734,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-18,W19,True,project-plan.docx,True,123231.264,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-2,W32,False,2024-05-22T12:00:00,False,11503.303,pending,,,,9,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-3,W15,False,2024-05-22T12:00:00,False,11925.506,committed,W09,False,58762.217,15,review,1
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-4,W09,False,2024-05-22T12:00:00,False,12007.829,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-9,W02,True,undecided,True,17281.664,pending,,,,11,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-10,W01,False,2024-05-22T12:00:00,False,19396.654,pending,,,,2,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-11,W02,True,undecided,True,45753.38,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-16,W02,True,undecided,True,106197.53,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-19,W02,True,undecided,True,168351.613,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-20,W02,True,undecided,True,203146.411,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-21,W02,True,undecided,True,208163.723,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-2,W15,False,2024-05-22T12:00:00,False,11421.504,committed,W02,False,19243.539,16,review,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-3,W02,False,2024-05-22T12:00:00,False,11496.642,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-4,W09,False,2024-05-22T12:00:00,False,11498.068,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-11,W32,True,undecided,True,16673.453,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-16,W32,True,undecided,True,25359.556,committed,W15,False,54355.83,0,review,1
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-18,W32,True,undecided,True,47179.457,pending,,,,0,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-20,W15,False,2024-05-22T12:00:00,False,109929.573,pending,,,,2,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-21,W32,True,2024-05-22T12:00:00,False,147266.337,pending,,,,1,,0
+confirm_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-22,W32,True,2024-05-22T12:00:00,False,152128.72,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-2,W07,False,client-meeting-minutes.docx,False,11111.002,committed,W13,False,18396.984,15,review,1
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-4,W02,False,client-meeting-minutes.docx,False,12018.721,pending,,,,2,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-1,W07,False,client-meeting-minutes.docx,False,11213.222,pending,,,,11,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-4,W02,False,client-meeting-minutes.docx,False,12092.471,pending,,,,5,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-6,W13,False,client-meeting-minutes.docx,False,12871.106,pending,,,,2,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-7,W06,False,client-meeting-minutes.docx,False,12872.59,pending,,,,2,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-16,W22,True,project-plan.docx,True,23477.979,pending,,,,5,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-18,W07,False,client-meeting-minutes.docx,False,29358.094,pending,,,,1,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-19,W13,False,client-meeting-minutes.docx,False,37769.023,pending,,,,3,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-21,W02,False,client-meeting-minutes.docx,False,43341.567,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-24,W07,False,client-meeting-minutes.docx,False,68389.491,rejected,W22,True,122237.141,4,review,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-25,W22,True,project-plan.docx,True,83414.057,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-28,W02,False,client-meeting-minutes.docx,False,94516.267,pending,,,,7,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-32,W22,True,project-plan.docx,True,130402.764,pending,,,,5,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-33,W02,False,client-meeting-minutes.docx,False,146527.388,pending,,,,9,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-34,W22,True,project-plan.docx,True,154572.892,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-35,W22,True,project-plan.docx,True,189910.006,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w01,0,SP-5,W07,False,2024-05-19T10:00:00,False,17101.819,committed,W29,False,34372.733,5,review,1
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w01,0,SP-7,W29,False,2024-05-19T10:00:00,False,19952.765,pending,,,,2,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-3,W07,False,2024-05-19T10:00:00,False,16327.479,pending,,,,8,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-7,W19,False,2024-05-19T10:00:00,False,19299.097,pending,,,,4,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-8,W27,False,2024-05-19T10:00:00,False,22050.578,pending,,,,1,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-11,W29,False,2024-05-19T10:00:00,False,27457.935,pending,,,,1,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-12,W24,False,2024-05-19T10:00:00,False,41541.199,pending,,,,2,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-15,W19,False,2024-05-19T10:00:00,False,57741.965,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-21,W29,False,2024-05-19T10:00:00,False,92829.901,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-23,W19,False,2024-05-19T10:00:00,False,112167.075,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-29,W29,False,2024-05-19T10:00:00,False,174257.348,pending,,,,0,,0
+confirm_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-30,W19,False,2024-05-19T10:00:00,False,178684.152,pending,,,,0,,0
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-1,W07,False,Eiffel Tower Car Rental,False,26633.013,committed,W19,False,28795.895,0,match,1
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-4,W16,True,Paris Rent-a-Car,True,53145.057,pending,,,,1,,0
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-5,W16,True,Paris Rent-a-Car,True,73591.537,pending,,,,1,,0
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-6,W16,True,Paris Rent-a-Car,True,117499.986,pending,,,,2,,0
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w00,0,SP-7,W16,True,Paris Rent-a-Car,True,141591.644,pending,,,,0,,0
+agree_explicit,nb32-TR1-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w00,1,SP-1,W07,False,Eiffel Tower Car Rental,False,25661.874,committed,W06,False,26614.538,1,match,1
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-1,W11,False,Paris Rent-a-Car,False,9750.423,committed,W31,False,10647.167,8,match,1
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-4,W14,True,Eiffel Tower Car Rental,True,36044.477,pending,,,,0,,0
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-5,W14,True,Eiffel Tower Car Rental,True,50437.525,pending,,,,0,,0
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-6,W14,True,Eiffel Tower Car Rental,True,90713.162,pending,,,,2,,0
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR1-w01,0,SP-7,W14,True,Eiffel Tower Car Rental,True,105744.653,pending,,,,0,,0
+agree_explicit,nb32-TR1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR1-w01,1,SP-1,W11,False,Paris Rent-a-Car,False,9806.623,committed,W31,False,10390.25,7,match,1
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-2,W17,False,Good Night,False,11683.85,committed,W29,False,17427.17,23,match,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-4,W15,True,Luxury Palace,True,23831.895,committed,W32,True,59691.45,3,review,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-5,W15,True,Luxury Palace,True,49438.816,pending,,,,1,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-6,W32,True,Le Marais Boutique,True,53439.43,pending,,,,0,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-7,W29,False,Good Night,False,84187.897,committed,W13,False,93446.455,2,review,1
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-8,W32,True,Montmartre Suites,True,88440.804,pending,,,,2,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-9,W15,True,Montmartre Suites,True,100386.028,rejected,W32,True,107048.538,2,review,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-10,W32,True,Montmartre Suites,True,109436.893,pending,,,,1,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w00,0,SP-11,W15,True,Luxury Palace,True,111215.085,pending,,,,0,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-3,W17,False,Good Night,False,23074.999,committed,W29,False,24351.629,5,match,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-4,W32,True,Le Marais Boutique,True,44325.18,pending,,,,1,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-5,W15,True,Luxury Palace,True,48607.563,pending,,,,1,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-6,W15,True,Luxury Palace,True,60766.009,pending,,,,0,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-7,W32,True,Montmartre Suites,True,65665.862,committed,W15,True,83684.643,1,review,1
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-8,W15,True,Luxury Palace,True,79036.278,pending,,,,0,,0
+agree_explicit,nb32-TR2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w00,1,SP-9,W15,True,Luxury Palace,True,91279.955,pending,,,,0,,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-1,W09,False,Le Baratin,False,9082.958,committed,W12,False,10013.093,1,match,1
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-4,W27,True,New Asiaway,True,42019.548,rejected,W12,False,59692.498,1,review,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-5,W27,True,New Asiaway,True,67519.498,pending,,,,1,,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR2-w01,0,SP-6,W27,True,New Asiaway,True,81072.887,pending,,,,1,,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-1,W09,False,Le Baratin,False,9658.597,committed,W12,False,10597.669,12,match,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-5,W27,True,New Asiaway,True,26610.36,committed,W01,True,39719.812,6,match,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-7,W07,False,Le Baratin,False,76996.336,committed,W03,False,88187.605,3,match,0
+agree_explicit,nb32-TR2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR2-w01,1,SP-9,W01,True,New Asiaway,True,93885.231,committed,W27,True,104660.679,1,match,1
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-1,W24,False,New Car Rental,False,10237.905,committed,W02,False,11193.659,2,match,0
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-4,W06,True,Green Motion,True,15904.612,rejected,W26,False,24916.103,1,review,0
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-5,W06,True,Green Motion,True,55312.762,committed,W26,False,70566.651,0,review,0
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-6,W09,False,New Car Rental,False,80605.19,committed,W26,False,90930.048,1,match,1
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-7,W06,True,Green Motion,True,105380.685,pending,,,,0,,0
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w00,0,SP-8,W06,True,Green Motion,True,109536.682,pending,,,,0,,0
+agree_explicit,nb32-TR3-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w00,1,SP-1,W24,False,New Car Rental,False,9474.37,committed,W06,False,10263.648,4,match,1
+agree_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-3,W13,False,Le Baratin,False,10302.843,committed,W17,False,11115.828,1,match,1
+agree_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-4,W32,True,Chez L'Ami Jean,True,40828.377,pending,,,,2,,0
+agree_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR3-w01,0,SP-5,W32,True,Chez L'Ami Jean,True,59872.416,pending,,,,0,,0
+agree_explicit,nb32-TR3-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR3-w01,1,SP-2,W17,False,Le Baratin,False,9949.506,committed,W13,False,10147.749,0,match,1
+agree_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w00,0,SP-1,W07,False,Paris Rent-a-Car,False,9808.251,committed,W28,False,10743.309,3,match,1
+agree_explicit,nb32-TR4-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w00,1,SP-1,W07,False,Paris Rent-a-Car,False,8903.135,committed,W28,False,9832.399,10,match,1
+agree_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-4,W17,True,Luxury Palace,True,34373.852,pending,,,,2,,0
+agree_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,TR4-w01,0,SP-5,W29,False,Good Night,False,37365.286,committed,W17,True,45580.042,9,review,1
+agree_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-2,W29,False,Good Night,False,22902.011,committed,W11,False,36322.981,11,review,1
+agree_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-4,W17,True,Luxury Palace,True,70431.26,pending,,,,0,,0
+agree_explicit,nb32-TR4-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,TR4-w01,1,SP-5,W17,True,Luxury Palace,True,92067.522,pending,,,,0,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-1,W15,True,2024-05-08_product-meeting.docx,True,10995.573,pending,,,,0,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-2,W11,False,client-meeting-minutes.docx,False,11055.011,committed,W19,False,11854.644,7,match,1
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-6,W15,True,2024-05-08_product-meeting.docx,True,30981.336,pending,,,,2,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-7,W15,True,2024-05-08_product-meeting.docx,True,39615.97,pending,,,,2,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w00,0,SP-8,W15,True,2024-05-08_product-meeting.docx,True,68845.415,pending,,,,0,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-1,W15,False,client-meeting-minutes.docx,False,9317.561,committed,W11,False,10866.223,14,match,1
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-5,W19,True,project-plan.docx,True,39645.205,pending,,,,1,,0
+agree_explicit,nb32-WS1-w00-s617-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w00,1,SP-6,W19,True,project-plan.docx,True,71989.756,pending,,,,1,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-2,W32,False,2024-05-22T12:00:00,False,11231.434,committed,W15,False,11584.233,1,match,1
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-4,W02,True,undecided,True,54474.557,rejected,W15,False,77042.035,1,review,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-5,W02,True,undecided,True,122269.065,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-6,W02,True,undecided,True,162041.264,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-7,W02,True,undecided,True,175339.079,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS1-w01,0,SP-8,W02,True,undecided,True,186639.047,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-2,W09,False,2024-05-22T12:00:00,False,11011.066,committed,W15,False,11012.935,0,match,1
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-4,W32,True,undecided,True,18822.452,rejected,W15,False,27676.506,5,review,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-5,W32,True,undecided,True,31149.108,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-6,W32,True,undecided,True,36388.541,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-7,W32,True,undecided,True,161700.966,pending,,,,0,,0
+agree_explicit,nb32-WS1-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS1-w01,1,SP-8,W32,True,undecided,True,177220.51,pending,,,,0,,0
+agree_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w00,0,SP-1,W06,False,client-meeting-minutes.docx,False,10440.201,committed,W07,False,10791.844,4,match,1
+agree_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-1,W06,False,client-meeting-minutes.docx,False,10374.604,committed,W07,False,10752.676,5,match,1
+agree_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-4,W22,True,2024-05-08_product-meeting.docx,True,31945.264,pending,,,,1,,0
+agree_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-5,W22,True,2024-05-08_product-meeting.docx,True,67307.775,pending,,,,1,,0
+agree_explicit,nb32-WS2-w00-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w00,1,SP-6,W22,True,2024-05-08_product-meeting.docx,True,88362.395,pending,,,,3,,0
+agree_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o0-*-visible,WS2-w01,0,SP-1,W07,False,2024-05-19T10:00:00,False,14094.081,committed,W27,False,17355.757,12,review,1
+agree_explicit,nb32-WS2-w01-s1223-private-full-h1-standard-n32-qwen-r0-m4-o1-*-visible,WS2-w01,1,SP-1,W07,False,2024-05-19T10:00:00,False,14233.418,committed,W29,False,17772.591,5,review,1
