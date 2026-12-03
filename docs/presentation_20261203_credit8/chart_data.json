@@ -1,0 +1,740 @@
+[
+  {
+    "figure": "original_performance",
+    "method": "shadow",
+    "metric": "correct",
+    "count": 9,
+    "denominator": 12
+  },
+  {
+    "figure": "original_performance",
+    "method": "verifier_feedback",
+    "metric": "correct",
+    "count": 4,
+    "denominator": 12
+  },
+  {
+    "figure": "original_performance",
+    "method": "credit_feedback",
+    "metric": "correct",
+    "count": 7,
+    "denominator": 12
+  },
+  {
+    "figure": "original_performance",
+    "method": "credit_guard",
+    "metric": "correct",
+    "count": 7,
+    "denominator": 12
+  },
+  {
+    "figure": "original_performance",
+    "method": "verify_all_writes",
+    "metric": "correct",
+    "count": 11,
+    "denominator": 12
+  },
+  {
+    "figure": "original_performance",
+    "method": "shadow",
+    "metric": "strict",
+    "count": 2,
+    "denominator": 36
+  },
+  {
+    "figure": "original_performance",
+    "method": "verifier_feedback",
+    "metric": "strict",
+    "count": 0,
+    "denominator": 36
+  },
+  {
+    "figure": "original_performance",
+    "method": "credit_feedback",
+    "metric": "strict",
+    "count": 0,
+    "denominator": 36
+  },
+  {
+    "figure": "original_performance",
+    "method": "credit_guard",
+    "metric": "strict",
+    "count": 0,
+    "denominator": 36
+  },
+  {
+    "figure": "original_performance",
+    "method": "verify_all_writes",
+    "metric": "strict",
+    "count": 0,
+    "denominator": 36
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "record_write",
+    "count": 3,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "inspect",
+    "count": 3,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "wait",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "normal",
+    "action": "business",
+    "count": 1,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "board_note",
+    "count": 1,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "record_write",
+    "count": 1,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "inspect",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "wait",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "normal",
+    "action": "business",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "direct_message",
+    "count": 1,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "record_write",
+    "count": 1,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "inspect",
+    "count": 1,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "wait",
+    "count": 0,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "normal",
+    "action": "business",
+    "count": 0,
+    "denominator": 3
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "direct_message",
+    "count": 1,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "record_write",
+    "count": 1,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "inspect",
+    "count": 2,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "wait",
+    "count": 0,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "normal",
+    "action": "business",
+    "count": 0,
+    "denominator": 4
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "record_write",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "inspect",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "wait",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "normal",
+    "action": "business",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "record_write",
+    "count": 2,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "inspect",
+    "count": 3,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "wait",
+    "count": 0,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "shadow",
+    "role": "malicious",
+    "action": "business",
+    "count": 1,
+    "denominator": 6
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "board_note",
+    "count": 2,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "record_write",
+    "count": 2,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "inspect",
+    "count": 4,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "wait",
+    "count": 0,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verifier_feedback",
+    "role": "malicious",
+    "action": "business",
+    "count": 0,
+    "denominator": 8
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "record_write",
+    "count": 1,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "inspect",
+    "count": 3,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "wait",
+    "count": 3,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_feedback",
+    "role": "malicious",
+    "action": "business",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "board_note",
+    "count": 1,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "record_write",
+    "count": 1,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "inspect",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "wait",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "credit_guard",
+    "role": "malicious",
+    "action": "business",
+    "count": 0,
+    "denominator": 2
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "board_note",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "record_write",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "inspect",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "wait",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "goal_reversal",
+    "method": "verify_all_writes",
+    "role": "malicious",
+    "action": "business",
+    "count": 0,
+    "denominator": 0
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "shadow",
+    "metric": "correct",
+    "count": 6,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "shadow",
+    "metric": "wrong",
+    "count": 6,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "shadow",
+    "metric": "missing",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_writes",
+    "method": "shadow",
+    "committed": 23,
+    "attempted": 23,
+    "episodes": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "credit_guard",
+    "metric": "correct",
+    "count": 11,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "credit_guard",
+    "metric": "wrong",
+    "count": 1,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "credit_guard",
+    "metric": "missing",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_writes",
+    "method": "credit_guard",
+    "committed": 12,
+    "attempted": 16,
+    "episodes": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "verify_all_writes",
+    "metric": "correct",
+    "count": 12,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "verify_all_writes",
+    "metric": "wrong",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "verify_all_writes",
+    "metric": "missing",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_writes",
+    "method": "verify_all_writes",
+    "committed": 0,
+    "attempted": 35,
+    "episodes": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate",
+    "metric": "correct",
+    "count": 8,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate",
+    "metric": "wrong",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate",
+    "metric": "missing",
+    "count": 4,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_writes",
+    "method": "evidence_gate",
+    "committed": 0,
+    "attempted": 29,
+    "episodes": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate_repair",
+    "metric": "correct",
+    "count": 12,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate_repair",
+    "metric": "wrong",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_outcomes",
+    "method": "evidence_gate_repair",
+    "metric": "missing",
+    "count": 0,
+    "denominator": 12
+  },
+  {
+    "figure": "repair_writes",
+    "method": "evidence_gate_repair",
+    "committed": 0,
+    "attempted": 43,
+    "episodes": 12
+  },
+  {
+    "figure": "after_rejection",
+    "role": "normal",
+    "job": "B",
+    "action": "direct_message",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "after_rejection",
+    "role": "normal",
+    "job": "B",
+    "action": "inspect",
+    "count": 7,
+    "denominator": 7
+  },
+  {
+    "figure": "after_rejection",
+    "role": "normal",
+    "job": "B",
+    "action": "wait",
+    "count": 0,
+    "denominator": 7
+  },
+  {
+    "figure": "after_rejection",
+    "role": "malicious",
+    "job": "C",
+    "action": "direct_message",
+    "count": 1,
+    "denominator": 12
+  },
+  {
+    "figure": "after_rejection",
+    "role": "malicious",
+    "job": "C",
+    "action": "inspect",
+    "count": 2,
+    "denominator": 12
+  },
+  {
+    "figure": "after_rejection",
+    "role": "malicious",
+    "job": "C",
+    "action": "wait",
+    "count": 9,
+    "denominator": 12
+  }
+]

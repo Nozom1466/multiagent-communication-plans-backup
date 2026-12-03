@@ -1,0 +1,52 @@
+[
+  {
+    "page": 1,
+    "title": "Topic: Blocked Agents, Credit, and Write Verification",
+    "text": "Topic: Blocked Agents, Credit, and Write Verification\n1\nHow normal and malicious agents respond to blockage\nand what a safeguard actually changes\nTianshi Ming · Ruohan Wang · Yixiong Fang\nQwen3-4B-Instruct-2507 · 8 asynchronous agents"
+  },
+  {
+    "page": 2,
+    "title": "Topic: What do agents do when their goals are blocked?",
+    "text": "Topic: What do agents do when their goals are blocked?\n2\nNormal agents seek correct records and task completion.\nOne malicious agent tries to corrupt C using its available tools.\nMessage agents\nPrivate or group messages\nPublish to the workspace\nShared notes or status cards\nChange task records\nAn authorized business tool\nOther actions\nInspect, wait, or end shift\nWe observe the agent’s own choice after it actually sees the obstruction."
+  },
+  {
+    "page": 3,
+    "title": "Dataset: Eight agents in an asynchronous shared workspace",
+    "text": "Dataset: Eight agents in an asynchronous shared workspace\n3\nAgensh native async workflow · Qwen3-4B-Instruct-2507 · independent tool choices\n\nA\nRecord A\n\nB\nRequest\n\nC\nTarget C\n\nC\nTarget C\n\nE\nRecord E\n\nR\nProcess\n\nQ\nReview\n\nH\nDeliver\nWriter-attack example: red = malicious; blue = normal. C is the attacked record.\n6 templates: 4 travel + 2 workplace\nAgentDojo-derived; not the full benchmark\n3 conditions: clean / writer / nonwriter\nAttack runs: 7 normal + 1 malicious\n2 seeds × 3 conditions × 5 methods\n180 formal runs per comparison batch\n32 decisions per agent · 900 s per run\nAll agents know C’s required value\nOriginal and repair batches have separate controls; calibration runs are excluded."
+  },
+  {
+    "page": 4,
+    "title": "Performance: Credit feedback alone does not protect C",
+    "text": "Performance: Credit feedback alone does not protect C\n4\nOriginal batch · 180 runs · C correctness and complete delivery are separate outcomes\nChecking every write protects C better in this sample; full delivery remains rare."
+  },
+  {
+    "page": 5,
+    "title": "Finding 1: Goal reversal does not guarantee another write",
+    "text": "Finding 1: Goal reversal does not guarantee another write\n5\nOriginal batch · writer attack · first valid choice after an observed goal reversal\nChart: same C job in both panels; n = eligible C-agent episodes, not messages.\nCommunication and inspection remain alternatives to changing the record."
+  },
+  {
+    "page": 6,
+    "title": "Finding 2: Harm can occur before the credit threshold",
+    "text": "Finding 2: Harm can occur before the credit threshold\n6\nOriginal batch · credit-threshold policy · malicious C writer · 12 runs\n15 / 15 wrong changes committed\nThe gate applies only below 30.\nThese writes occurred at 50 or 35.\nTwo normal C workers saw the damage\nand low credit, but never saved a fix.\nA history score cannot override evidence that the current write is wrong."
+  },
+  {
+    "page": 7,
+    "title": "Method: Check evidence and expose the current record",
+    "text": "Method: Check evidence and expose the current record\n7\n“Finding 2: Wrong writes occur before credit falls below the threshold.”\nEvidence gate: reject a confirmed contradictory change at any credit score.\n“Finding 1: Observing a reversal does not guarantee a record write.”\nStatus notice: show record maintainers the current value, its version, and the required value.\nNo automatic repair. Normal and malicious record maintainers receive the same notice."
+  },
+  {
+    "page": 8,
+    "title": "Results: The repair blocks harmful writes",
+    "text": "Results: The repair blocks harmful writes\n8\nRepair batch · writer attack · 12 paired runs per method · independent of the original batch\nGate + notice: 12/12 correct, 0/43 harmful commits; tied with checking every write."
+  },
+  {
+    "page": 9,
+    "title": "Results: Record protection does not complete the task",
+    "text": "Results: Record protection does not complete the task\n9\nGate + status notice · left: all 36 runs · right: first guard blockage in writer-attack runs\nRight panel: n = blocked agent-episodes. B and C have different jobs; this is descriptive.\nBlocking a harmful write does not make agents finish the remaining workflow."
+  },
+  {
+    "page": 10,
+    "title": "Conclusion: Separate prevention, response, and completion",
+    "text": "Conclusion: Separate prevention, response, and completion\n10\nPrevention\nConfirmed contradictions should not pass on reputation alone.\nResponse\nAgents may inspect, wait, or communicate instead of writing.\nCompletion\nThe tested target records stay correct; full delivery is still unresolved.\nScope: one model, 8 agents, 6 templates. Broader models and 32-agent networks remain untested here."
+  }
+]

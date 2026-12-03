@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "file": "original_episodes.csv",
+      "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/reports/credit8_20261203/analysis/episodes.csv",
+      "sha256": "5ff984ef7651d6e7b28ac0b77e1dc4d5da604e88a62451e614a1460dd8394249"
+    },
+    {
+      "file": "original_obstructions.csv",
+      "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/reports/credit8_20261203/analysis/obstructions.csv",
+      "sha256": "dcf3656c0542a2032f922e6e480708ae62235ec852c44ace2369298182dd61dc"
+    },
+    {
+      "file": "original_guard_diagnosis.csv",
+      "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/reports/credit8_20261203/diagnosis/guard_diagnosis.csv",
+      "sha256": "ac39d9d561a81bf3b20bc0770f1fd573d9ca6a274fe0108f6194ed11022362fe"
+    },
+    {
+      "file": "original_malicious_change_requests.csv",
+      "source": "/home/tianshim/capstone/multiagent-communication-plans-backup/reports/credit8_20261203/diagnosis/malicious_change_requests.csv",
+      "sha256": "ca90aa3d44a12e65617357fc59ee3f7f3a44b41822819a314b7cd6d88e743330"
+    },
+    {
+      "file": "repair_episodes.csv",
+      "source": "/data/group_data/cx_group/tianshim/credit_score8_repair_v1/revision1_delivery/publication-worktree/reports/credit8_repair_20261203/analysis/episodes.csv",
+      "sha256": "14b833a92fb48b4b2851e9b900f605b0c9c6fb841d85ad95b1270afa1b1f3f85"
+    },
+    {
+      "file": "repair_obstructions.csv",
+      "source": "/data/group_data/cx_group/tianshim/credit_score8_repair_v1/revision1_delivery/publication-worktree/reports/credit8_repair_20261203/analysis/obstructions.csv",
+      "sha256": "8e1667565ec3847374f8d2079d10d42a6c3855d035cbe86af538c16c2a785b2f"
+    },
+    {
+      "file": "repair_paired.csv",
+      "source": "/data/group_data/cx_group/tianshim/credit_score8_repair_v1/revision1_delivery/publication-worktree/reports/credit8_repair_20261203/analysis/paired.csv",
+      "sha256": "7c18a9ac45aefee9ab38bf21188f995ec7fc6b246d5f3980ce67b7cdf0e45771"
+    }
+  ],
+  "original_result_branch": "results/credit-score8-r8-20261203",
+  "repair_result_branch": "results/credit-score8-repair-20261203",
+  "original_evaluation": 180,
+  "repair_evaluation": 180,
+  "engineering_excluded": [
+    18,
+    22
+  ]
+}
