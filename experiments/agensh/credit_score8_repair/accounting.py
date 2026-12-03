@@ -27,6 +27,7 @@ def main():
         seen.add(key);resources=dict(x.split('=',1) for x in tres.split(',') if '=' in x)
         gpus=int(resources.get('gres/gpu',0));elapsed=int(seconds or 0)
         rows.append(dict(job=job,state=state,elapsed_seconds=elapsed,gpus=gpus,gpu_hours=elapsed*gpus/3600,
+                         allocated_host_memory=resources.get('mem'),allocated_cpus=resources.get('cpu'),
                          submitted=submitted,started=started,ended=ended))
     with (a.out/'allocations.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ['job']);w.writeheader();w.writerows(rows)

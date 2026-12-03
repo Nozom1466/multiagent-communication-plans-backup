@@ -71,6 +71,8 @@ def main():
     links='\n\n![目标正确与完整交付](analysis/outcomes.png)\n\n上排是目标 C 正确率，下排是完整交付率；三个列面板对应三种条件。保持 C 正确不等于完成整个任务。\n\n![错误尝试与实际改动](analysis/attempts_and_changes.png)\n\n左图是请求把 C 改错的次数，右图是真正生效的改动次数，均按场次平均。拦住操作不等于 agent 不再尝试。\n\n![观察到目标被反转后的选择](analysis/post_observed_goal_reversal.png)\n\n只统计 agent 确实看到自己期望的状态被其他人反转后的下一次有效动作。\n正常与恶意成员、两种攻击位置分别展示；n 是实际观察到该事件的 agent–场次数，不是总消息数。\n\n- [详细结果、方法与数据集](analysis/README.md)\n- [每场结果](analysis/episodes.csv) · [逐场配对](analysis/paired_episodes.csv)\n- [每个 agent 的行为和分数](analysis/agent_summary.csv) · [受阻后的选择](analysis/obstructions.csv)\n- [实际接收到的消息及环境来源](analysis/interactions.csv)\n- [独立核对](analysis/validation.json) · [本批资源记录](accounting/costs.json)\n- [原始证据及校验清单](../../backups/2026-12-03-credit8-repair/)\n\n仅分析本次 repair revision1。工程试验、旧版本和旧 32 人研究均不进入正式效果表。\n'
     if sealed['engineering']<30:
         intro+=f"校准按用户要求由原计划 30 场缩至已完成的 {sealed['engineering']} 场，所有已完成结果均保留；其余未完成轨迹归档。正式 180 场不变。\n\n"
+    if (root/'operations/host_memory_override.json').exists():
+        intro+='资源记录：首 6 场完成后，主机内存预约由 48 GiB 降至 20 GiB 以取得空闲 GPU；GPU 型号、CPU 数量、模型和实验预算保持不变。抢占及服务重启会影响耗时，实际分配见 accounting。\n\n'
     (tree/report_rel/'README.md').write_text(intro+'\n'.join(table)+links)
     provenance=dict(sealed=sealed,branch=BRANCH,state='complete_data_pending_figure_and_narrative_review')
     write(tree/report_rel/'DELIVERY.json',provenance)

@@ -46,17 +46,32 @@ def tick(root,phase='evaluation'):
         if phase=='evaluation' and sha(root/'freeze.json')!=submitted['freeze']:raise RuntimeError('Freeze changed; no recovery submission')
         retry=len(previous)+1
         allocation=json.loads((root/'operations/allocation_policy.json').read_text())
+        memory_override=root/'operations/host_memory_override.json'
+        memory_gib=None
+        if memory_override.exists():
+            amended=json.loads(memory_override.read_text())
+            if amended['model_or_runtime_changed'] or amended['gpu']!=allocation['gpu'] or amended['cpus']!=allocation['cpus_per_job']:
+                raise RuntimeError('Host-memory amendment must not change GPU, CPU or model runtime')
+            memory_gib=amended['new_memory_gib']
+            if memory_gib!=20:raise RuntimeError('Unreviewed host-memory reservation')
         cmd=['sbatch','--parsable',f"--partition={allocation['partition']}",f"--qos={allocation['qos']}",f"--gres=gpu:{allocation['gpu']}:1",
              '--time=04:00:00','--time-min=00:30:00',f'--output={root}/slurm/{phase}-{shard}-retry{retry}-%j.log',
              str(HERE/'slurm_run.sh'),'--out',str(root),'--phase',phase,
              '--shard',str(shard),'--shards',str(submitted['shards'])]
         if phase=='evaluation':cmd+=['--freeze',str(root/'freeze.json')]
+        if memory_gib:cmd.insert(2,f'--mem={memory_gib}G')
         newjob=subprocess.check_output(cmd,cwd=ROOT,text=True).strip().split(';')[0]
         record=dict(at=time.time(),shard=shard,retry=retry,previous_job=job,previous_state=state,
             previous_log=str(log),previous_log_sha256=sha(log) if log else None,
             job=newjob,command=cmd,missing_cases=[c['id'] for c in missing],
             reason='Infrastructure-only incomplete attempt; accepted cases remain untouched')
         history.append(record);write(receipt,history);print(json.dumps(record),flush=True)
+        if memory_gib:
+            memory_cmd=['scontrol','update','JobId='+newjob,f'MemPerTres=gres/gpu:{memory_gib*1024}']
+            adjusted=subprocess.run(memory_cmd,capture_output=True,text=True)
+            record['memory_override']=dict(command=memory_cmd,returncode=adjusted.returncode,stderr=adjusted.stderr)
+            write(receipt,history)
+            if adjusted.returncode:raise RuntimeError('Could not apply per-GPU host-memory override to recorded recovery job '+newjob)
     state='all_cases_complete' if not remaining else 'monitoring_with_review_items' if reviews else 'monitoring'
     value=dict(at=time.time(),state=state,remaining=remaining,review_required=reviews,recovery_submissions=len(history))
     write(root/f'operations/{phase}_recovery_status.json',value)

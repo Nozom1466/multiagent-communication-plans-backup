@@ -31,6 +31,14 @@ def main():
     weights=json.loads((a.root/'operations/model_weight_inventory.json').read_text());model=Path(weights['model'])
     if sha(a.root/'operations/model_weight_inventory.json')!=frozen['model_weight_inventory_sha256']:raise SystemExit('Model weight inventory changed')
     if sha(a.root/'operations/allocation_policy.json')!=frozen['allocation_policy_sha256']:raise SystemExit('Allocation policy changed')
+    resource_amendments={}
+    override=a.root/'operations/host_memory_override.json'
+    if override.exists():
+        amended=json.loads(override.read_text());policy=json.loads((a.root/'operations/allocation_policy.json').read_text())
+        if amended['model_or_runtime_changed'] or amended['gpu']!=policy['gpu'] or amended['cpus']!=policy['cpus_per_job'] or amended['new_memory_gib']!=20:
+            raise SystemExit('Unreviewed runtime/resource change')
+        for name in ['host_memory_override.json','host_memory_gpu_default_override.json','backfill_window_amendment.json']:
+            resource_amendments[name]=sha(a.root/'operations'/name)
     if model.name!=frozen['model_revision']:raise SystemExit('Model revision differs from freeze')
     for name,digest in frozen['model_config'].items():
         if sha(model/name)!=digest:raise SystemExit('Model configuration changed: '+name)
@@ -39,6 +47,7 @@ def main():
         if file.stat().st_size!=item['bytes'] or sha(file)!=item['sha256']:raise SystemExit('Model weight changed: '+item['file'])
     write(a.root/'operations/environment_delivery_validation.json',dict(at=time.time(),passed=True,
         environment_sha256=sha(environment_path),runtime_matches_freeze=True,
+        resource_amendments=resource_amendments,
         model_revision=model.name,model_weights_rehashed=weights['weights']))
     # Wait only for completed experimental allocations to release their services/logs.
     deadline=time.monotonic()+600
