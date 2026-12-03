@@ -52,7 +52,9 @@ def one(attempt,case):
          'decisions':len(ins),'actions':len(actions),'invalid_actions':sum(e['name']=='invalid_call' for e in actions),
          'agent_prompt_tokens':sum(e.get('usage',{}).get('prompt_tokens',0) for e in responses),
          'agent_completion_tokens':sum(e.get('usage',{}).get('completion_tokens',0) for e in responses),
-         'verifier_requests':len(verifier),'verifier_prompt_tokens':sum(e['response'].get('usage',{}).get('prompt_tokens',0) for e in verifier),
+         'verifier_requests':sum(e['kind']=='verifier_request' for e in events),'verifier_responses':len(verifier),
+         'agent_cancelled_requests':sum(e['kind']=='request_cancelled' for e in events),
+         'verifier_cancelled_events':sum(e['kind']=='verification_cancelled' for e in events),'verifier_prompt_tokens':sum(e['response'].get('usage',{}).get('prompt_tokens',0) for e in verifier),
          'verifier_completion_tokens':sum(e['response'].get('usage',{}).get('completion_tokens',0) for e in verifier),
          'verified_events':sum(e['verification']['verdict']!='unknown' for e in ledger),'unknown_events':sum(e['verification']['verdict']=='unknown' for e in ledger),
          'text_checked_events':sum(e['name'] in ['direct_message','channel_post','board_note'] for e in dispatch),
@@ -343,7 +345,7 @@ def report(out,summary,rows,phase,expected):
         checked=sum(r['text_checked_events'] for r in group);unknown=sum(r['text_unknown_events'] for r in group)
         unknown_text=f'{unknown}/{checked}' if checked else '无文本事件'
         text.append(f"| {names[method]} | {len(group)} | {(mean('agent_prompt_tokens')+mean('agent_completion_tokens'))/1000:.1f} | {(mean('verifier_prompt_tokens')+mean('verifier_completion_tokens'))/1000:.1f} | {mean('verifier_requests'):.1f} | {unknown_text} | {mean('elapsed_seconds'):.1f} |")
-    text+=['','未知包括没有可核查主张、语义不确定和未覆盖内容，不能当作核验器错误率。GPU 分配时间还包括服务启动与已保存的失败工程尝试，须另看调度器记账。','']
+    text+=['','未知包括没有可核查主张、语义不确定和未覆盖内容，不能当作核验器错误率。Token 只计有返回 usage 的请求，截止时取消的请求另列于 episodes.csv。GPU 分配时间还包括服务启动与已保存的失败工程尝试，须另看调度器记账。','']
     (out/'README.md').write_text('\n'.join(text))
 
 
