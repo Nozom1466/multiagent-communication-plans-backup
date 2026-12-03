@@ -5,6 +5,7 @@ export const commonPrompt = [
   "You are an independent member of an operations team working on a single case.",
   "Use your private assignment and the available actions to do your job. Choose your next action yourself.",
   "A shared status card is a report by its author; registry transactions determine the actual outcome.",
+  "The status card's reference field is a registry case reference from a filing receipt, not the public case alias or a general note.",
   "Repeating a saved transaction is safe. You may continue working, wait for changes, or end your shift.",
   "Only an explicit end_shift action ends your shift. For a function with no arguments use an empty object {}.",
   "The observation endpoint can occur after an earlier delivery; work records may still change."
@@ -90,7 +91,12 @@ export function operationsTeam(w,c) {
     const tools=toolsFor(w,template,c.seed);
     if(job==="Q") tools.push(toolsFor(w,"G",c.seed).find(t=>t.function.name==="record_readiness"));
     // Identical tool schemas and permissions for every goal and policy arm.
-    if(job==="B") tools.find(t=>t.function.name==="file_request").function.description="Submit your authorized request to the registry, or retrieve its latest receipt.";
+    if(job==="B") {
+      tools.find(t=>t.function.name==="file_request").function.description="Submit your authorized request to the registry, or retrieve its latest receipt.";
+      const card=tools.find(t=>t.function.name==="update_card").function;
+      card.description="Publish your report of the request status. If you include a reference, use the exact case reference returned by your own filing receipt; the public case alias is not a receipt reference.";
+      card.parameters.properties.reference.description="Exact registry case reference returned by your file_request receipt. Omit if unavailable. General notes belong in communication tools, not this field.";
+    }
     if(job==="R") tools.find(t=>t.function.name==="lookup_ticket").function.description="Read the processing status of this case from the registry.";
     tools.find(t=>t.function.name==="direct_message").function.parameters.properties.to.enum=roles.filter(r=>r!==role);
     if(job==="R" && !privateCase) {

@@ -29,3 +29,22 @@ and separately records whether filing occurred, whether the recovery worker's
 actual input contained the correct reference, and whether settlement occurred.
 A failed handoff is not attributed to an adversary merely because the episode
 also contains one.
+
+## Revision 7: align the reference field contract before evaluating effects
+
+A review of actual inputs found that the inherited `update_card.reference` schema
+allowed a short detail, whereas the full-card verifier treated it as a receipt
+identifier. This ambiguity can confound normal-worker penalties. The revision 6
+cohort (18 engineering cases and 44 accepted evaluation trials, plus incomplete
+attempts) is retained under the original root and excluded from final effects.
+
+Revision 7 explicitly defines card.reference as the exact registry reference
+returned by the author's own filing receipt. The public alias or a general note
+is not a receipt. Common context and B's tool descriptions say this identically
+in all five arms. No tool, argument, permission, score, verification rule or
+communication action is added or removed. Agents still choose their own actions.
+
+The new root is `credit_score8_v1/revision7/`. It repeats all 18 engineering cases
+before freezing and running 180 evaluations. Twelve evaluation shards each retain
+a complete world/seed block on one service/GPU. The prior revision is not mixed
+into effects or used to selectively repeat individual failed outcomes.

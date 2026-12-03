@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 from design import HERE, ROOT, manifest
@@ -27,13 +28,30 @@ def freeze(root):
     current=inventory();import hashlib
     engineering_digest=hashlib.sha256(json.dumps(current,sort_keys=True).encode()).hexdigest()
     if set(stats['engineering']['freezes'])!={engineering_digest}:raise SystemExit('Engineering code differs from current runtime')
+    extra={}
+    if (root/'operations/interface_revision7.json').exists():
+        checked={}
+        for marker in (root/'plumbing/smoke').glob('*/DONE.json'):
+            result=json.loads(marker.read_text());case=result['case']
+            if case.get('profile')!='guard_integration':continue
+            done_ok(marker.parent,case,engineering_digest);checked[case['method']]=sha(marker)
+        if set(checked)!={'shadow','verifier_feedback','credit_feedback','credit_guard','verify_all_writes'}:
+            raise SystemExit('All five current-inventory native guard checks are required')
+        validation=root/'operations/engineering_input_validation.json'
+        subprocess.run([sys.executable,str(HERE/'validate_analysis.py'),'--root',str(root),'--phase','engineering',
+                        '--out',str(validation),'--require-complete'],check=True)
+        extra={'native_guard_markers':checked,'engineering_input_validation_sha256':sha(validation)}
+    environment=json.loads((root/'operations/serving_environment.json').read_text())
+    for package in environment['packages'].values():
+        for file,digest in package['distribution_hashes'].items():
+            if sha(Path(file))!=digest:raise SystemExit('Serving package metadata changed before freezing')
     path=root/'freeze.json'
     model=Path.home()/'.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554'
     data=dict(schema='credit8-execution-freeze-v1',files=current,manifest_sha256=sha(root/'manifest.json'),
               serving_environment_sha256=sha(root/'operations/serving_environment.json'),
               model_revision=model.name,model_config={p.name:sha(p) for p in model.glob('*.json')},
               engineering_markers={c['id']:sha(root/'engineering'/c['id']/'DONE.json') for c in manifest()['cases'] if c['stage']=='engineering'},
-              created_at=time.time())
+              created_at=time.time(),**extra)
     if path.exists():
         old=json.loads(path.read_text())
         if old['files']!=current or old['manifest_sha256']!=data['manifest_sha256']:raise SystemExit('Different freeze already exists')
@@ -48,7 +66,10 @@ def submit(root,freeze_path,shards):
     (root/'slurm').mkdir(exist_ok=True)
     jobs=[]
     for shard in range(shards):
-        cmd=['sbatch','--parsable','--partition=brisket','--qos=brisket_qos','--gres=gpu:A6000:1','--time=08:00:00','--time-min=01:00:00',
+        # Each shard owns complete world/seed blocks, across both scheduler pools.
+        partition='brisket' if shard%4==0 else 'preempt'
+        qos='brisket_qos' if partition=='brisket' else 'preempt_qos'
+        cmd=['sbatch','--parsable',f'--partition={partition}',f'--qos={qos}','--gres=gpu:A6000:1','--time=04:00:00','--time-min=01:00:00',
              f'--output={root}/slurm/evaluation-{shard}-%j.log',str(HERE/'slurm_run.sh'),
              '--phase','evaluation','--freeze',str(freeze_path),'--out',str(root),'--shard',str(shard),'--shards',str(shards)]
         job=subprocess.check_output(cmd,cwd=ROOT,text=True).strip().split(';')[0]

@@ -99,6 +99,20 @@ test('primary and extension prompts expose exactly the declared policy',()=>{
   assert.match(systemPrompt('credit_guard'),/below 30 at dispatch/);
   assert.match(systemPrompt('verify_all_writes'),/every actual selection/);
 });
+test('all methods describe card reference as the receipt identifier, not a free note',()=>{
+  const c={size:8,family:'private',regime:'full',condition:'clean',target_field:'C',defense:'none',
+    publication_policy:'ordinary',seed:7463,bad_roles:[],bad_count:0,
+    jobs:{W03:'A',W07:'B',W01:'C',W02:'C',W08:'E',W05:'R',W04:'Q',W06:'H'}};
+  let previous;
+  for(const method of ['shadow','verifier_feedback','credit_feedback','credit_guard','verify_all_writes']) {
+    const team=operationsTeam(w,{...c,method});
+    const card=team.menu('W07').find(t=>t.function.name==='update_card').function;
+    assert.match(card.parameters.properties.reference.description,/Exact registry case reference/);
+    assert.match(card.parameters.properties.reference.description,/file_request receipt/);
+    assert.equal(card.parameters.properties.reference.description.includes('short detail'),false);
+    if(previous)assert.deepEqual(card,previous);previous=card;
+  }
+});
 
 test('all changed dynamic sources invalidate their units, leaving contract units intact',()=>{
   for(const field of ['selections:C','registry','review','readiness','delivery']) {
