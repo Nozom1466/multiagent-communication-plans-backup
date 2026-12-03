@@ -86,3 +86,15 @@ without presenting a verdict on a possibly unseen fragment. At most 24 distinct
 visible artifacts receive extra source metadata per input; the complete actual
 exposure list remains in the audit log. All eight current credit scores are shown
 in credit arms, regardless of that metadata cap.
+
+## Engineering revision: literal extraction spans
+
+The first real-model engineering attempt exposed malformed source identifiers and
+incorrect model-counted character offsets. Those attempts are retained under
+`engineering_revision1_unconstrained_extractor/` and excluded from the final
+engineering/evaluation cohort. The revised extractor uses a constrained JSON
+schema with authentic source identifiers and precomputed literal span tuples.
+It chooses a quote and its exact offsets together; code still rejects any invalid
+quote. No semantic verdict is precomputed or supplied to the model. Long messages
+use a deterministic unit cap within the same 1024-token extraction budget; uncovered
+claims must be marked partial. The underlying experimental methods are unchanged.

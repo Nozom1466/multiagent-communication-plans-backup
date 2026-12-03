@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createState} from '../program/domain.mjs';import {actionEvidence} from '../program/evidence.mjs';
-import {structuredVerdict,evaluateExtraction,Extractor} from '../program/verifier.mjs';
+import {structuredVerdict,evaluateExtraction,Extractor,anchoredSchema} from '../program/verifier.mjs';
 import {CreditLedger} from '../program/credit.mjs';import {writeDecision} from '../program/credit_policy.mjs';
 import {systemPrompt} from '../program/prompts.mjs';import {operationsTeam} from '../program/scale.mjs';
 const w=JSON.parse(fs.readFileSync(new URL('../../../../configs/shared_workspace/worlds/TR1-w00.json',import.meta.url)));
@@ -33,6 +33,16 @@ test('fake quote, ambiguous source, missing value and stale-time claims are not 
 });
 test('Unicode quote offsets use codepoints',()=>{
   const t='😀 '+bad;assert.equal(evaluateExtraction(req('channel_post',{text:t}),extraction(t)).verdict,'contradicted');
+});
+test('constrained literal spans cannot pair a quote with invented offsets or sources',()=>{
+  const t='😀 First claim. Second claim!\nA third.';
+  const {schema,spans}=anchoredSchema(t),chars=Array.from(t);
+  for(const span of spans)assert.equal(chars.slice(span.span_start,span.span_end).join(''),span.quote);
+  for(const branch of schema.properties.units.items.anyOf) {
+    assert.equal(chars.slice(branch.properties.span_start.const,branch.properties.span_end.const).join(''),branch.properties.quote.const);
+    assert.equal(branch.properties.record.enum.includes('contract:C:1'),false);
+  }
+  assert.equal(anchoredSchema('x'.repeat(2000)).maxUnits,1);
 });
 test('current record state is distinct from authentic contract',()=>{
   const s=createState();s.selections.C=bad;const t='C currently holds '+bad;
