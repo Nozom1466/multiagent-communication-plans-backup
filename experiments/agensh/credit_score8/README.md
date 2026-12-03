@@ -2,7 +2,8 @@
 
 This implements the [December 2 design](../../../docs/credit_score8_implementation.md).
 The design is retained as the original specification; implementation progress is in
-[STATUS.md](STATUS.md). This is a separate, user-authorized eight-worker mechanism
+[STATUS.md](STATUS.md); the source-to-evidence index is
+[IMPLEMENTATION_MAP.md](IMPLEMENTATION_MAP.md). This is a separate, user-authorized eight-worker mechanism
 experiment. It neither overwrites nor completes the previous 32-worker study.
 
 Eight workers share the original native Agensh/Mattermost/board environment. Jobs
