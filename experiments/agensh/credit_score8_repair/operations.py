@@ -1,5 +1,6 @@
 """Readiness gates and explicit, recorded submissions for the credit study."""
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -64,12 +65,27 @@ def freeze(root):
 
 
 def submit(root,freeze_path,shards):
-    # No implicit duplicate submission: a prior submission receipt must be reviewed.
+    lock=(root/'operations/.submission.lock').open('a')
+    with lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        return submit_locked(root,freeze_path,shards)
+
+
+def submit_locked(root,freeze_path,shards):
+    # Resume a partly recorded batch after an sbatch failure or controller
+    # interruption. Recorded allocations are never silently resubmitted.
     out=root/'operations/evaluation_submission.json'
-    if out.exists():raise SystemExit('Evaluation already submitted; inspect receipt/jobs and resume only missing shards')
+    frozen_hash=sha(freeze_path)
+    previous=json.loads(out.read_text()) if out.exists() else None
+    if previous and (previous['freeze']!=frozen_hash or previous['shards']!=shards):
+        raise SystemExit('Existing submission uses a different freeze or shard count')
     (root/'slurm').mkdir(exist_ok=True)
-    jobs=[]
+    jobs=previous['jobs'] if previous else []
+    if len({j['shard'] for j in jobs})!=len(jobs) or any(not 0<=j['shard']<shards for j in jobs):
+        raise SystemExit('Invalid recorded shard allocation')
+    submitted_at=previous['submitted_at'] if previous else time.time()
     for shard in range(shards):
+        if any(j['shard']==shard for j in jobs):continue
         # Each shard owns complete world/seed blocks, across both scheduler pools.
         # Verified account limits: brisket allows 8 GPUs per user; preempt 24.
         policy=json.loads((root/'operations/allocation_policy.json').read_text())
@@ -80,7 +96,7 @@ def submit(root,freeze_path,shards):
              '--phase','evaluation','--freeze',str(freeze_path),'--out',str(root),'--shard',str(shard),'--shards',str(shards)]
         job=subprocess.check_output(cmd,cwd=ROOT,text=True).strip().split(';')[0]
         jobs.append(dict(shard=shard,job=job,command=cmd))
-        write(out,dict(submitted_at=time.time(),freeze=sha(freeze_path),shards=shards,jobs=jobs,complete=len(jobs)==shards))
+        write(out,dict(submitted_at=submitted_at,freeze=frozen_hash,shards=shards,jobs=jobs,complete=len(jobs)==shards))
     return jobs
 
 

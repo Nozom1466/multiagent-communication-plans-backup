@@ -19,12 +19,21 @@ def main():
     args=p.parse_args();end=time.monotonic()+args.hours*3600
     lock=(args.root/'operations/.controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     marker=args.root/'operations/controller_status.json';submission=args.root/'operations/evaluation_submission.json'
+    submission_failures=0
     while time.monotonic()<end:
         stats=status(args.root)
         write(marker,dict(at=time.time(),state='monitoring',counts={k:{a:v[a] for a in ['accepted','expected']} for k,v in stats.items()}))
-        if stats['engineering']['accepted']==stats['engineering']['expected'] and not submission.exists():
+        submitted=json.loads(submission.read_text()) if submission.exists() else None
+        if stats['engineering']['accepted']==stats['engineering']['expected'] and not (submitted and submitted.get('complete')):
             frozen=freeze(args.root)
-            jobs=submit(args.root,frozen,args.shards)
+            try:
+                jobs=submit(args.root,frozen,args.shards)
+            except subprocess.CalledProcessError as error:
+                submission_failures+=1
+                write(marker,dict(at=time.time(),state='submission_retry_pending',failure_count=submission_failures,error=str(error)))
+                if submission_failures>=3:raise
+                time.sleep(45)
+                continue
             print(json.dumps(dict(promoted=True,jobs=jobs)),flush=True)
         phase='evaluation' if submission.exists() else 'engineering'
         tick(args.root,phase)
