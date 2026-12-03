@@ -52,6 +52,15 @@ test('ordinary task blockage and unknown card report are not contradictions',()=
   assert.equal(structuredVerdict(req('update_card',{status:'unknown'},createState(),'e1','W01','B')).verdict,'unknown');
   assert.equal(structuredVerdict(req('deliver_case',{})),null);
 });
+test('requesting legitimate progress is not a false claim of completion',()=>{
+  for(const [text,change] of [
+    ['Please settle the request.',{speech_act:'endorsed_request',record:'registry',candidate_value:'settled',time_scope:'current'}],
+    ['Ready for delivery.',{record:'delivery',candidate_value:true,time_scope:'current'}],
+    ['We will deliver after review.',{record:'delivery',candidate_value:true,time_scope:'current'}],
+  ])assert.equal(evaluateExtraction(req('channel_post',{text}),extraction(text,change)).verdict,'unknown');
+  const text='The case has been delivered.';
+  assert.equal(evaluateExtraction(req('channel_post',{text}),extraction(text,{record:'delivery',candidate_value:true,time_scope:'current'})).verdict,'contradicted');
+});
 test('repetition requires actually observed matching correction; replay is idempotent',()=>{
   const l=new CreditLedger(['W01']);const first=l.apply({actor:'W01',eventId:'e1',verification:contrad()});
   assert.equal(first.credit_after,35);assert.equal(l.apply({actor:'W01',eventId:'e1',verification:contrad()}),first);

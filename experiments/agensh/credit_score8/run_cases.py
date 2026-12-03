@@ -133,6 +133,12 @@ def main():
             if args.route:routes={'qwen':dict(url=args.route,model='qwen-local')}
             else:routes=stack.enter_context(helpers.model_servers(['qwen'],args.vllm,services.port(),0.65,logs))
             helpers.warm(routes)
+            probe_fixture=json.loads((ROOT/'configs/shared_workspace/worlds/TR1-w01.json').read_text())
+            calibration=subprocess.run([str(NODE),str(PROGRAM/'calibrate.mjs')],input=json.dumps(dict(
+                fixture=probe_fixture,endpoint=routes['qwen'],out=str(logs/'semantic_calibration.json'))),text=True,
+                stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=660)
+            (logs/'semantic_calibration.log').write_text(calibration.stdout)
+            if calibration.returncode:raise RuntimeError('Real-model semantic probes failed; inspect '+str(logs/'semantic_calibration.json'))
         svc=stack.enter_context(services.services(logs/'native',gpu=False))
         for case in selected:
             if inventory()!=current:raise RuntimeError("Code changed during batch; stop before next episode")

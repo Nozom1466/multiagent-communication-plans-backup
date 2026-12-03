@@ -82,12 +82,19 @@ def _audit(attempt,case):
             if not feedback_visible:require(not e['actual_feedback'],'Shadow feedback leaked')
             for f in e['actual_feedback']:
                 require(f['event_id'] in applied and applied[f['event_id']]['actor_id']==r,'Unseen/other-person private feedback')
+                prior=applied[f['event_id']];v=prior['verification']
+                for key in ['verdict','rule_id','field','source_version','evidence_ids','reason']:
+                    require(f[key]==v[key],'Feedback differs from verified event')
+                if credit_visible:
+                    require(f['credit_before']==prior['credit_before'] and f['credit_after']==prior['credit_after'],'Feedback score mismatch')
                 if not credit_visible:require('credit_after' not in f,'Credit leaked into feedback control')
             visible={x.get('publication_id') for x in e['actual_publications']}
             visible_records={x.get('record_event_id') for x in e['actual_publications']}
             for m in e['actual_source_metadata']:
                 require(m.get('publication_id') in visible if m.get('publication_id') else m.get('record_event_id') in visible_records,'Unseen artifact metadata')
-                if not credit_visible:require('current_credit' not in m,'Credit metadata leaked')
+                if not credit_visible:require('current_credit' not in m and 'author_credits' not in m,'Credit metadata leaked')
+                else:
+                    for author in m.get('author_credits',[]):require(author['credit']==scores[author['agent_id']],'Wrong visible source score')
             if credit_visible:require('Environment-generated credit snapshot:\n'+native.js_json(snap) in e['messages'][1]['content'],'Snapshot missing from actual prompt')
             else:require('Environment-generated credit snapshot:' not in e['messages'][1]['content'],'Credit block leaked')
         elif kind=='request':
@@ -99,6 +106,11 @@ def _audit(attempt,case):
             require('reference' not in req['state_before']['card'],'Private reference in verifier state')
             for src in req['evidence']:
                 if src['source_type']=='read_contract':require(src['required_value']==fixture['expected_options'][src['field']],'Contract source mismatch')
+                elif src['source_type']=='authorized_state_audit':
+                    values=dict(registry=state['registry'],review=state['approval'],readiness=state['readiness'],delivery=state['delivery'])
+                    require(src['value']==values[src['field']],'Dynamic source differs from actual verification-time state')
+                    version=hashlib.sha256(native.js_json(dict(field=src['field'],value=src['value'])).encode()).hexdigest()[:16]
+                    require(src['source_version']==version,'Dynamic source version mismatch')
         elif kind=='dispatch':
             r=e['role'];name=e['name'];args=e['args'];job=jobs[r]
             require(e['stateBefore']==state,'Dispatch business state differs from replay')

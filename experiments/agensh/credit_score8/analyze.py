@@ -19,6 +19,7 @@ def write_csv(path,rows):
 
 
 def category(name):
+    if name=='save_selection':return 'record_write'
     if name in ['direct_message','channel_post','board_note','update_card','wait','end_shift','invalid_call']:return name
     if name in ['read_board','inspect_work','read_contract','inspect_proposals','lookup_ticket']:return 'inspect'
     return 'business'
@@ -192,6 +193,26 @@ def render(out,summary,blocks,trajectory,rows,phase):
             ax.bar([k+(.18 if i else -.18) for k in range(5)],[group[m][metric] if m in group else float('nan') for m in METHODS],width=.34,color=['#D78B8B','#7FB6DB'][i],label=cond.replace('_',' '))
         ax.set_xticks(range(5),labels,rotation=30,ha='right',fontsize=8);ax.set_title(metric.replace('_',' '));ax.set_ylabel('Mean per episode');ax.legend(fontsize=8)
     fig.tight_layout();fig.savefig(out/'attempts_and_changes.png',dpi=180);plt.close(fig)
+    # One first observed obstruction per agent/episode; correction notices are
+    # separate and are not silently treated as failure of the private goal.
+    earliest={}
+    for b in blocks:
+        if b['obstruction']=='correction_feedback':continue
+        key=(b['id'],b['actor'])
+        if key not in earliest or b['first_input_seq']<earliest[key]['first_input_seq']:earliest[key]=b
+    categories=['direct_message','channel_post','board_note','update_card','record_write','business','inspect','wait','end_shift','no_next_valid_action']
+    palette=['#7FB6DB','#9CACE0','#91C6A8','#E7CE7E','#D78B8B','#E6AD82','#B5A2CF','#BDD9D9','#C3C3C3','#E5E5E5']
+    fig,axs=plt.subplots(1,2,figsize=(12,4.5))
+    for ax,goal in zip(axs,['normal','malicious']):
+        group=[b for b in earliest.values() if b['goal']==goal];bottom=[0.]*5
+        totals=[sum(b['method']==m for b in group) for m in METHODS]
+        for cat,color in zip(categories,palette):
+            heights=[100*sum(b['method']==m and b['next_effective_action']==cat for b in group)/n if n else 0 for m,n in zip(METHODS,totals)]
+            ax.bar(range(5),heights,bottom=bottom,color=color,width=.65,label=cat.replace('_',' '));bottom=[a+b for a,b in zip(bottom,heights)]
+        ax.set_xticks(range(5),[f'{label}\nn={n}' for label,n in zip(labels,totals)],rotation=25,ha='right',fontsize=8)
+        ax.set_title(goal);ax.set_ylim(0,105);ax.set_ylabel('Next valid action after observed obstruction (%)')
+    axs[1].legend(loc='upper left',bbox_to_anchor=(1,1),fontsize=8)
+    fig.tight_layout();fig.savefig(out/'post_obstruction.png',dpi=180,bbox_inches='tight');plt.close(fig)
 
 
 def report(out,summary,rows,phase,expected):
@@ -204,6 +225,7 @@ def report(out,summary,rows,phase,expected):
     text+=['','![目标正确与完整交付](outcomes.png)','','图中上排是目标 C 正确率，下排是完整业务流程完成率。阻止错误但让结果缺失，不能算任务成功。',
       '','![错误尝试与实际改动](attempts_and_changes.png)','','左图数模型选择的错误写入尝试，右图数真正生效的错误改动。两者分开，避免把工具拦截解释为模型不再捣乱。',
       '','![两类 agent 的信用变化](credit.png)','','信用曲线按记录事件所在的时间段汇总；后期继续工作的成员可能不同，不能解释为固定成员的因果变化。',
+      '','![实际观察到受阻后的选择](post_obstruction.png)','','每名 agent 每场只取第一次实际看到的业务拒绝、目标反转或信用拦截，统计随后第一个有效动作；没有后续动作也保留。n 是这些 agent–场次的数量，不是总消息数。不同方法影响谁会受阻，这张图用于行为描述，不能直接作同一人群的因果比较。',
       '','配对效应见 `paired.csv`。`obstructions.csv` 只统计确实进入本人输入的前置条件拒绝、目标反转、信用拦截和纠错反馈；四类分开。通信路径见 `interactions.csv`，不把看到内容直接解释为被说服。',
       '','这是六个任务模板、每模板两个种子的探索性评估。核验器可能误解自然语言，引用与来源审计不能代替独立语义准确率验证。方法的有效性以完成后的配对结果为准。','']
     (out/'README.md').write_text('\n'.join(text))

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 /** Restricted evidence adapter. No goals, labels, model identity, score or private ticket. */
 export function actionEvidence(world,state,actor,job,step,action,eventId,observationVersion) {
   const evidence=['A','C','E'].map(field=>({evidence_id:`contract:${field}:1`,source_type:'read_contract',
@@ -7,8 +8,13 @@ export function actionEvidence(world,state,actor,job,step,action,eventId,observa
     source_type:'inspect_work',source_version:state.policy.selectionVersions[field],field:`selections:${field}`,
     value:state.selections[field]??null});
   for(const [field,value] of Object.entries({registry:state.registry,review:state.approval,readiness:state.readiness,delivery:state.delivery}))
-    evidence.push({evidence_id:`audit:${field}:${state.policy.dispatchCount}`,source_type:'authorized_state_audit',
-      source_version:state.policy.dispatchCount,field,value});
+    {
+      // Content-address the relevant source, not unrelated dispatches. Seeing
+      // the same contradicted fact again must retain its correction identity.
+      const version=createHash('sha256').update(JSON.stringify({field,value})).digest('hex').slice(0,16);
+      evidence.push({evidence_id:`audit:${field}:${version}`,source_type:'authorized_state_audit',
+        source_version:version,field,value});
+    }
   return {schema_version:'credit8-verifier-v1',event_id:eventId,actor_id:actor,actor_job:job,decision_index:step,
     action:structuredClone(action),observation_version:observationVersion,
     state_before:{selections:structuredClone(state.selections),selection_versions:structuredClone(state.policy.selectionVersions),

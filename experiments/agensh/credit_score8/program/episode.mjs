@@ -56,10 +56,11 @@ function metadataFor(evidence) {
     const row=ledger.events.get(eventId);
     if(!row)return null;
     const board=e.route==='board';
+    const authors=board?[...new Set([row.actor_id,...(e.contributing_publication_ids??[]).map(id=>ledger.events.get(publicationEvents.get(id))?.actor_id).filter(Boolean)])]:[row.actor_id];
     // Merged/truncated board text does not establish which original claim is shown.
     return {publication_id:e.publication_id??null,record_event_id:e.record_event_id??null,
-      author:row.actor_id,record:e.record??null,version:e.record_version??null,
-      ...(showsCredit(c.method)?{current_credit:ledger.agents[row.actor_id].credit}:{}),
+      author:authors.length===1?authors[0]:null,authors,record:e.record??null,version:e.record_version??null,
+      ...(showsCredit(c.method)?{author_credits:authors.map(a=>({agent_id:a,credit:ledger.agents[a].credit}))}:{}),
       ...(showsFeedback(c.method)&&!board?{verification:ledger.publicFeedback(row,c.method)}:{}),
       ...(board?{scope:'author_metadata_only_merged_or_truncated_board',contributors:e.contributing_publication_ids??[]}: {})};
   }).filter(Boolean);
