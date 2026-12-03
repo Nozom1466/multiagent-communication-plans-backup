@@ -12,6 +12,7 @@ import subprocess
 import sys
 from design import METHODS, CONDITIONS, ROOT, manifest
 from run_cases import DEFAULT_OUT
+from cohort import selected_cases
 
 
 def write_csv(path,rows):
@@ -293,7 +294,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=DEFAULT_OUT)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=['engineering','evaluation'],default='evaluation')
     p.add_argument('--require-complete',action='store_true');args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)
-    expected=[c for c in manifest()['cases'] if c['stage']==args.phase]
+    expected=selected_cases(args.root,args.phase)
     rows=[];behavior=[];blocks=[];trajectory=[];flows=[];agents=[];operations=[];source=[];missing=[]
     from run_cases import sha
     for case in expected:

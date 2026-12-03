@@ -10,11 +10,12 @@ import time
 
 from design import HERE, ROOT, manifest
 from run_cases import DEFAULT_OUT, inventory, sha, write, done_ok
+from cohort import selected_cases
 
 
 def status(root):
     counts={p:dict(expected=0,accepted=0,missing=[],freezes={}) for p in ['engineering','evaluation']}
-    for c in manifest()['cases']:
+    for c in selected_cases(root,'engineering')+selected_cases(root,'evaluation'):
         group=counts[c['stage']];group['expected']+=1
         folder=root/c['stage']/c['id'];p=folder/'DONE.json'
         if not p.exists():group['missing'].append(c['id']);continue
@@ -55,7 +56,8 @@ def freeze(root):
               allocation_policy_sha256=sha(root/'operations/allocation_policy.json'),
               model_weight_inventory_sha256=sha(root/'operations/model_weight_inventory.json'),
               model_revision=model.name,model_config={p.name:sha(p) for p in model.glob('*.json')},
-              engineering_markers={c['id']:sha(root/'engineering'/c['id']/'DONE.json') for c in manifest()['cases'] if c['stage']=='engineering'},
+              engineering_scope_amendment_sha256=sha(root/'operations/engineering_scope_amendment.json') if (root/'operations/engineering_scope_amendment.json').exists() else None,
+              engineering_markers={c['id']:sha(root/'engineering'/c['id']/'DONE.json') for c in selected_cases(root,'engineering')},
               created_at=time.time(),**extra)
     if path.exists():
         old=json.loads(path.read_text())

@@ -9,13 +9,14 @@ import time
 
 from design import HERE,ROOT,manifest
 from run_cases import sha,write
+from cohort import selected_cases
 
 
 def tick(root,phase='evaluation'):
     submitted=json.loads((root/f'operations/{phase}_submission.json').read_text())
     receipt=root/f'operations/{phase}_recovery_submissions.json'
     history=json.loads(receipt.read_text()) if receipt.exists() else []
-    cases=[c for c in manifest()['cases'] if c['stage']==phase];blocks=sorted({(c['world'],c['seed']) for c in cases})
+    cases=selected_cases(root,phase);blocks=sorted({(c['world'],c['seed']) for c in cases})
     live=set(subprocess.check_output(['squeue','-h','-u','tianshim','-o','%i'],text=True).split())
     remaining=[];reviews=[]
     for original in submitted['jobs']:

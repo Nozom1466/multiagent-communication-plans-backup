@@ -13,6 +13,7 @@ import re
 
 from design import manifest
 from run_cases import DEFAULT_OUT,sha,write
+from cohort import selected_cases
 
 
 def require(ok,message):
@@ -157,7 +158,7 @@ def main():
     p.add_argument('--phase',choices=['engineering','evaluation'],default='evaluation');p.add_argument('--out',type=Path,required=True)
     p.add_argument('--require-complete',action='store_true');p.add_argument('--analysis',type=Path);a=p.parse_args()
     rows=[];missing=[];errors=[]
-    for case in [c for c in manifest()['cases'] if c['stage']==a.phase]:
+    for case in selected_cases(a.root,a.phase):
         folder=a.root/a.phase/case['id'];marker=folder/'DONE.json'
         if not marker.exists():missing.append(case['id']);continue
         d=json.loads(marker.read_text());attempt=folder/d['attempt']

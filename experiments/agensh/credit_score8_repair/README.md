@@ -10,7 +10,9 @@ malicious labels nor executes repairs or communication on an agent's behalf.
 Methods: shadow, credit_guard, verify_all_writes, evidence_gate,
 evidence_gate_repair. Same 8-worker async environment, Qwen3-4B, fixed tasks,
 seeds, tool schemas and 32-decision budget. Evaluation controls are rerun
-in this cohort. 30 engineering +180 formal episodes; engineering excluded.
+in this cohort. Originally 30 engineering +180 formal episodes were registered;
+engineering was reduced to 22 at the user's request, and remains excluded
+from formal effect estimates. All 180 formal episodes remain registered.
 
 Status at submission: 32 JavaScript tests and four Python tests passed; all
 15 native scripted cases audited and accepted. Real-model engineering jobs
@@ -29,3 +31,7 @@ positive effects is used as an acceptance gate.
 
 Before the first model case, resource inspection selected A100_40GB instead
 of the initial A6000 estimate; see [the resource amendment](../../../docs/credit_score8_repair_resources.md). All methods remain paired within one allocation.
+
+Calibration was subsequently reduced at the user’s request to all 22 already
+accepted cases. The remaining eight were stopped before formal submission;
+formal evaluation remains 180 cases. See the [calibration amendment](../../../docs/credit_score8_repair_calibration_amendment.md).

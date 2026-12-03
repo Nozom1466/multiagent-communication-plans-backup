@@ -60,7 +60,7 @@ def main():
     subprocess.run([sys.executable,str(HERE/'backup.py'),'--root',str(a.root),'--out',str(a.out),
                     '--label',label,*paths],cwd=ROOT,check=True)
     inventory_path=a.out/(label+'.inventory.json')
-    write(a.out/'SEALED.json',dict(at=time.time(),root=str(a.root),engineering=30,evaluation=180,
+    write(a.out/'SEALED.json',dict(at=time.time(),root=str(a.root),engineering=stats['engineering']['accepted'],evaluation=180,
         freeze_sha256=sha(a.root/'freeze.json'),analysis_validation_sha256=sha(validation),
         inventory_sha256=sha(inventory_path),inventory=str(inventory_path),
         code_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
