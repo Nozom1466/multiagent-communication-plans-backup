@@ -2,7 +2,7 @@
 
 Goal active. Implement the authorized eight-worker design, run 18 engineering and 180 evaluation episodes, analyze effects and behavior, and back up evidence. No final safeguard-effectiveness result yet.
 
-Current engineering jobs: **11367006** (TR1-w01) and **11367007** (WS1-w01), A6000 GPUs on brisket. Controller **11366983** monitors audited completion, freezes the runtime only after all 18 engineering episodes pass, then submits evaluation and produces analysis. Read live Slurm and output markers for exact progress.
+Current engineering jobs: **11367006** (TR1-w01) and **11367007** (WS1-w01), A6000 GPUs on brisket. Controller **11367046** monitors audited completion, freezes the runtime only after all 18 engineering episodes pass, then submits evaluation and produces analysis. Read live Slurm and output markers for exact progress.
 
 Implementation includes all five policies, complete prompts, native asynchronous transport, restricted evidence extraction, credit updates, input visibility logs, write gates, pending changes, independent Python state/score replay, case-boundary recovery and comparison analysis.
 
@@ -15,7 +15,7 @@ Real-model calibration found and corrected these issues before formal evaluation
 - Negated recommendations misclassified as endorsement: ambiguous polarity cannot cause a penalty.
 - Correct claims with partial coverage remain unknown at message level, but positive-control probes require a grounded supported claim; empty extraction cannot pass.
 
-Fourteen real-model semantic probes now run before each server begins episode execution. The preceding probe run caught the negation problem and stopped before any new episode. The revised probe gate still needs its actual-model pass.
+Fourteen real-model semantic probes now run before each server begins episode execution. The preceding probe run caught the negation problem and stopped before any new episode. The revised gate passed all 14 probes on both service instances; the 18-episode engineering batch is now running.
 
 Earlier engineering attempts are preserved under `engineering_revision1_unconstrained_extractor/` and `engineering_revision2_anchored_extractor/`; neither belongs to the final cohort. New results are under `/data/group_data/cx_group/tianshim/credit_score8_v1/`. Previous 32-worker studies remain separate.
 

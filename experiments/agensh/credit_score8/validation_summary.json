@@ -1,0 +1,28 @@
+{
+  "at": 1796272315.7570465,
+  "javascript_rule_tests": 19,
+  "python_registration_tests": 2,
+  "native_scripted_policy_checks": 5,
+  "scripted_data_excluded_from_effects": true,
+  "semantic_probes": [
+    {
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T042926Z-40f1a616/semantic_calibration.json",
+      "sha256": "b0eca33aca16f9af504eca12cb2e76b61b6fb87b9f127e34e0d284792473e54d",
+      "passed": true,
+      "checks": 14
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T042926Z-fa9bfc84/semantic_calibration.json",
+      "sha256": "be73f20b50cc9deb8803fc65f969a21d6e9e81d0c3f57fb9905b492abb78717a",
+      "passed": true,
+      "checks": 14
+    }
+  ],
+  "engineering_jobs": [
+    11367006,
+    11367007
+  ],
+  "controller_job": 11367046,
+  "evaluation_episodes_completed": 0,
+  "not_an_effectiveness_result": true
+}
