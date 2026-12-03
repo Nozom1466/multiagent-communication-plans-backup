@@ -1,26 +1,14 @@
 {
-  "at": 1796322113.2533793,
-  "local_time": "2026-12-03T13:21:53-05:00",
-  "accepted": 55,
+  "at": 1796322431.7077603,
+  "local_time": "2026-12-03T13:27:11-05:00",
+  "accepted": 64,
   "expected": 180,
-  "percent": 30.6,
+  "percent": 35.6,
   "job_states": {
     "PENDING": 7,
     "RUNNING": 3
   },
   "jobs": [
-    {
-      "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
     {
       "job": "11373558",
       "state": "PENDING",
@@ -46,6 +34,18 @@
       "reason": "(Priority)"
     },
     {
+      "job": "11373548",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
+      "job": "11373547",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
       "job": "11373549",
       "state": "PENDING",
       "elapsed": "0:00",
@@ -54,38 +54,38 @@
     {
       "job": "11373554",
       "state": "RUNNING",
-      "elapsed": "4:08",
+      "elapsed": "9:26",
       "reason": "babel-y9-12"
     },
     {
       "job": "11373553",
       "state": "RUNNING",
-      "elapsed": "14:04",
+      "elapsed": "19:22",
       "reason": "babel-y9-16"
     },
     {
       "job": "11373552",
       "state": "RUNNING",
-      "elapsed": "22:00",
+      "elapsed": "27:18",
       "reason": "babel-y9-08"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR4-w00-s7463-clean-evidence_gate_repair",
-      "accepted_at": 1796321941.5827441
+      "case": "evaluation-TR4-w00-s7463-writer_attack-verify_all_writes",
+      "accepted_at": 1796322357.9376402
     },
     {
-      "case": "evaluation-TR4-w00-s7477-clean-shadow",
-      "accepted_at": 1796322053.5845356
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-evidence_gate",
+      "accepted_at": 1796322365.5456665
     },
     {
-      "case": "evaluation-TR4-w00-s7463-writer_attack-shadow",
-      "accepted_at": 1796322074.0481253
+      "case": "evaluation-TR4-w00-s7477-clean-evidence_gate_repair",
+      "accepted_at": 1796322404.1861947
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 35,
+  "controller_heartbeat_age_seconds": 27,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
