@@ -1,26 +1,14 @@
 {
-  "at": 1796319498.1555548,
-  "local_time": "2026-12-03T12:38:18-05:00",
-  "accepted": 7,
+  "at": 1796319872.8800018,
+  "local_time": "2026-12-03T12:44:32-05:00",
+  "accepted": 10,
   "expected": 180,
-  "percent": 3.9,
+  "percent": 5.6,
   "job_states": {
-    "PENDING": 11,
-    "RUNNING": 1
+    "PENDING": 10,
+    "RUNNING": 2
   },
   "jobs": [
-    {
-      "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
     {
       "job": "11373558",
       "state": "PENDING",
@@ -64,7 +52,13 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373551",
+      "job": "11373548",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
+      "job": "11373547",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -76,28 +70,34 @@
       "reason": "(Priority)"
     },
     {
+      "job": "11373551",
+      "state": "RUNNING",
+      "elapsed": "0:00",
+      "reason": "babel-y9-12"
+    },
+    {
       "job": "11373550",
       "state": "RUNNING",
-      "elapsed": "1:50",
+      "elapsed": "8:04",
       "reason": "babel-y9-16"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR1-w00-s7477-clean-credit_guard",
-      "accepted_at": 1796317174.3465734
+      "case": "evaluation-TR2-w00-s7477-clean-shadow",
+      "accepted_at": 1796319557.1960514
     },
     {
-      "case": "evaluation-TR1-w00-s7463-clean-evidence_gate",
-      "accepted_at": 1796317209.2839885
+      "case": "evaluation-TR2-w00-s7477-clean-credit_guard",
+      "accepted_at": 1796319704.5618372
     },
     {
-      "case": "evaluation-TR2-w00-s7463-clean-shadow",
-      "accepted_at": 1796318080.4000156
+      "case": "evaluation-TR2-w00-s7477-clean-verify_all_writes",
+      "accepted_at": 1796319858.3967443
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 376,
+  "controller_heartbeat_age_seconds": 8,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
