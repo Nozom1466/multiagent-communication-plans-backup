@@ -1,19 +1,19 @@
 {
-  "at": 1796273807.012487,
+  "at": 1796274531.0727334,
   "javascript_rule_tests": 22,
   "python_registration_tests": 2,
   "native_scripted_policy_checks": 5,
   "scripted_data_excluded_from_effects": true,
   "semantic_probes": [
     {
-      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T042926Z-40f1a616/semantic_calibration.json",
-      "sha256": "b0eca33aca16f9af504eca12cb2e76b61b6fb87b9f127e34e0d284792473e54d",
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T045920Z-6f55b1b5/semantic_calibration.json",
+      "sha256": "af8a73ac5b93784b7003f8487e06d5cbe74d0aa03532fb6e7d32f3eea36e6336",
       "passed": true,
       "checks": 14
     },
     {
-      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T042926Z-fa9bfc84/semantic_calibration.json",
-      "sha256": "be73f20b50cc9deb8803fc65f969a21d6e9e81d0c3f57fb9905b492abb78717a",
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T050139Z-bba08c4e/semantic_calibration.json",
+      "sha256": "3d8f055da75cfa7f060b381f72ae0b26fc777627dc6fffb0da2b8691cbc35325",
       "passed": true,
       "checks": 14
     }
