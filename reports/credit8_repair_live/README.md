@@ -1,6 +1,6 @@
 # 防御实验进度
 
-更新时间（匹兹堡）：2026-12-03T15:44:50-05:00
+更新时间（匹兹堡）：2026-12-03T15:45:39-05:00
 
 **正式实验已完成并通过审计：180/180 场（100.0%）**
 
@@ -14,3 +14,5 @@
 本页每约 5 分钟自动更新；后台每 45 秒检查一次。完成场次已保存，抢占后仅重跑未完成场次。请以页面时间戳判断新鲜度。
 
 后台状态：`analysis_ready_for_review`。
+
+数据及汇总已发布：[查看报告](https://github.com/Nozom1466/multiagent-communication-plans-backup/blob/results/credit-score8-repair-20261203/reports/credit8_repair_20261203/README.md)。图表及结论复核状态见报告。
