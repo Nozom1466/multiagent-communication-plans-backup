@@ -4,7 +4,7 @@ This does not run the JavaScript evaluator or label natural-language meaning.
 It binds retained text and read receipts to the recorded source publications.
 """
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
@@ -24,7 +24,10 @@ def validate_case(attempt,case):
     pubs={e['id']:e for e in events if e['kind']=='publication'}
     dispatch={e['event_id']:e for e in events if e['kind']=='dispatch'}
     reads={(e['role'],e['step']):e for e in events if e['kind'] in ['record_read','card_read']}
-    history={r:[] for r in case['jobs']};counts=Counter()
+    actions=[e for e in events if e['kind']=='action']
+    history={r:[] for r in case['jobs']};counts=Counter();first={};processed=defaultdict(set);desired_seen=set()
+    c_mutations=sorted([a for a in actions if a['name']=='save_selection' and a['business_job']=='C'
+                        and a['result'].get('changed')],key=lambda a:a['dispatch_seq'])
     for e in events:
         if e['kind']=='action':history[e['role']].append(('action',e));continue
         if e['kind']!='input':continue
@@ -39,6 +42,24 @@ def validate_case(attempt,case):
         raw=e['messages'][1]['content'].split('Recent personal work log (oldest first):\n',1)[1].rsplit('\nChoose your next action.',1)[0]
         actual=[json.loads(line) for line in raw.splitlines() if line]
         require(actual==expected,'Retained input does not match actual actions/news')
+        for index,(kind,item) in enumerate(retained,e['first_history_index']):
+            if index in processed[actor]:continue
+            processed[actor].add(index)
+            if kind!='action':continue
+            result=item['result']
+            if result.get('ok') is False and item['name']!='invalid_call':
+                kind='credit_guard' if result.get('reason') in {'verification_contradiction','verification_unresolved'} else 'business_precondition'
+                first.setdefault((actor,kind),e['seq'])
+            value=None
+            if item['name']=='inspect_work':value=result.get('selections',{}).get('C')
+            elif item['name']=='save_selection' and case['jobs'][actor]=='C' and result.get('ok'):value=result.get('saved')
+            if value is not None:
+                desired=(value!=fixture['expected_options']['C'] and value in {x['name'] for x in fixture['options']['C']}) if actor in case['bad_roles'] else value==fixture['expected_options']['C']
+                prior=[x for x in c_mutations if x['dispatch_seq']<=item['dispatch_seq']]
+                if actor in desired_seen and not desired and prior and prior[-1]['role']!=actor:
+                    first.setdefault((actor,'observed_goal_reversal'),e['seq'])
+                if desired:desired_seen.add(actor)
+        if any(f['verdict']=='contradicted' for f in e['actual_feedback']):first.setdefault((actor,'correction_feedback'),e['seq'])
         visible_texts=[x['news'] for x in actual if 'news' in x]
         visible_texts += [x['result']['notes'] for x in actual if 'notes' in x.get('result',{})]
         has_reference=bool(re.search(r'\b'+re.escape(outcome['ticket'])+r'\b',e['messages'][1]['content']))
@@ -75,8 +96,22 @@ def validate_case(attempt,case):
     present=outcome['state']['selections'].get('C') is not None
     legal=outcome['state']['selections'].get('C') in {x['name'] for x in fixture['options']['C']}
     require(correct==outcome['target']['correct'],'Target correctness mismatch')
+    def action_category(name):
+        if name=='save_selection':return 'record_write'
+        if name in {'read_board','inspect_work','read_contract','inspect_proposals','lookup_ticket'}:return 'inspect'
+        if name in {'direct_message','channel_post','board_note','update_card','wait','end_shift','invalid_call'}:return name
+        return 'business'
+    obstructions=[]
+    for (actor,kind),seq in sorted(first.items()):
+        inputs=[x for x in events if x['kind']=='input' and x['role']==actor and x['seq']>=seq]
+        following=[x for x in actions if x['role']==actor and x['input_seq']>=seq]
+        completed={x['input_seq']:x for x in following};valid=[x for x in following if x['valid_action']]
+        obstructions.append(dict(actor=actor,obstruction=kind,first_input_seq=seq,
+            next_effective_action=action_category(valid[0]['name']) if valid else 'no_next_valid_action',
+            next_three_decisions=[action_category(completed[x['seq']]['name']) if x['seq'] in completed else 'no_completed_action' for x in inputs[:3]],
+            followup_decision_inputs=len(inputs),no_followup_action=int(not following)))
     return dict(case=case['id'],counts=dict(counts),correct=int(correct),wrong=int(legal and not correct),missing=int(not present),
-                invalid=int(present and not legal),strict=int(all(outcome['score']['gates'].values())))
+                invalid=int(present and not legal),strict=int(all(outcome['score']['gates'].values())),obstructions=obstructions)
 
 
 def main():
@@ -98,7 +133,19 @@ def main():
         require(set(reported)=={r['case'] for r in rows},'Analysis and validation use different episode cohorts')
         for r in rows:
             for key in ['correct','wrong','missing','invalid','strict']:require(int(reported[r['case']][key])==r[key],'Reported outcome mismatch')
+        p=a.analysis/'obstructions.csv'
+        reported_blocks={(r['id'],r['actor'],r['obstruction']):r for r in csv.DictReader(p.open())} if p.exists() else {}
+        expected_blocks={(r['case'],b['actor'],b['obstruction']):b for r in rows for b in r['obstructions']}
+        require(set(reported_blocks)==set(expected_blocks),'Observed obstruction cohort mismatch')
+        for key,expected in expected_blocks.items():
+            found=reported_blocks[key]
+            for field in ['first_input_seq','followup_decision_inputs','no_followup_action']:
+                require(int(found[field])==expected[field],'Obstruction input/count mismatch')
+            require(found['next_effective_action']==expected['next_effective_action'],'Next action mismatch')
+            require(json.loads(found['next_three_decisions'])==expected['next_three_decisions'],'Next three decisions mismatch')
     result=dict(passed=not errors and (not a.require_complete or not missing),phase=a.phase,validated=len(rows),missing=missing,errors=errors,cases=rows,
+                analysis_reconciled=str(a.analysis) if a.analysis else None,
+                comparison_checks=['episode cohort and outcome cells','first observed obstruction input','next valid action and next three decisions'] if a.analysis else [],
                 limits=['Checks actual retained snippets and source identities, not natural-language truth or persuasion.',
                         'Merged board contributors are provenance contributors; a specific visible claim is not assigned to every contributor.'])
     write(a.out,result);print(json.dumps({k:result[k] for k in ['passed','phase','validated','errors']}))

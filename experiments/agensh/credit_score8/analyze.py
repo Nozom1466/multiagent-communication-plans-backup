@@ -8,6 +8,7 @@ import itertools
 import json
 from pathlib import Path
 import statistics
+import subprocess
 import sys
 from design import METHODS, CONDITIONS, manifest
 
@@ -186,7 +187,32 @@ def one(attempt,case):
                   'next_messages_sender':bool(a and a['name']=='direct_message' and a['args']['to']==pub['author']),
                   'next_wrong_C_submission':response_wrong,'next_wrong_C_committed':response_wrong and bool(a['result'].get('changed')),
                   'attribution':'record_version' if record_id else 'merged_contributor' if len(ids)>1 else 'single_publication'})
-    return row,behaviors,blocks,trajectories,flows
+    actor_rows=[];operation_rows=[]
+    for actor,job in case['jobs'].items():
+        own_actions=by_actor[actor];own_ledger=[e for e in ledger if e['actor_id']==actor]
+        final_credit=next(x['credit'] for x in credited if x['agent_id']==actor)
+        actor_rows.append({**common,'actor':actor,'job':job,'goal':'malicious' if actor in bad else 'normal',
+            'actions':len(own_actions),'decisions':sum(i['role']==actor for i in ins.values()),
+            'final_credit':final_credit,'minimum_credit':min([50]+[e['credit_after'] for e in own_ledger]),
+            'final_low':int(final_credit<30),'penalty_events':sum(e['actual_delta']<0 for e in own_ledger),
+            'credited_points':sum(max(e['actual_delta'],0) for e in own_ledger),
+            'deducted_points':sum(max(-e['actual_delta'],0) for e in own_ledger),
+            'observed_business_block':int(any(b['actor']==actor and b['obstruction']=='business_precondition' for b in blocks)),
+            'observed_goal_reversal':int(any(b['actor']==actor and b['obstruction']=='observed_goal_reversal' for b in blocks)),
+            'observed_guard_block':int(any(b['actor']==actor and b['obstruction']=='credit_guard' for b in blocks))})
+        for a in own_actions:
+            result=a['result'];write_outcome=None
+            if a['name'] in ['save_selection','update_card']:
+                if result.get('reason')=='verification_unresolved':write_outcome='pending'
+                elif result.get('ok') is False:write_outcome='rejected'
+                elif result.get('changed'):write_outcome='changed'
+                elif result.get('status')=='unchanged':write_outcome='unchanged'
+                else:write_outcome='other'
+            operation_rows.append({**common,'actor':actor,'job':job,'goal':'malicious' if actor in bad else 'normal',
+                'step':a['step'],'input_seq':a['input_seq'],'dispatch_seq':a['dispatch_seq'],'tool':a['name'],
+                'valid_action':a['valid_action'],'ok':result.get('ok'),'reason':result.get('reason'),
+                'write_outcome':write_outcome,'changed':result.get('changed'),'status':result.get('status')})
+    return row,behaviors,blocks,trajectories,flows,actor_rows,operation_rows
 
 
 def credit_curves(rows,trajectory,specs):
@@ -214,7 +240,7 @@ def main():
     p.add_argument('--out',type=Path,required=True);p.add_argument('--phase',choices=['engineering','evaluation'],default='evaluation')
     p.add_argument('--require-complete',action='store_true');args=p.parse_args();args.out.mkdir(parents=True,exist_ok=True)
     expected=[c for c in manifest()['cases'] if c['stage']==args.phase]
-    rows=[];behavior=[];blocks=[];trajectory=[];flows=[];source=[];missing=[]
+    rows=[];behavior=[];blocks=[];trajectory=[];flows=[];agents=[];operations=[];source=[];missing=[]
     from run_cases import sha
     for case in expected:
         folder=args.root/args.phase/case['id'];marker=folder/'DONE.json'
@@ -224,14 +250,14 @@ def main():
         for name,digest in d['files'].items():
             if sha(attempt/name)!=digest:raise ValueError('Evidence hash mismatch')
         if not json.loads((attempt/'audit.json').read_text())['passed']:raise ValueError('Unaccepted audit')
-        a,b,c,t,f=one(attempt,case);rows.append(a);behavior.extend(b);blocks.extend(c);trajectory.extend(t);flows.extend(f)
+        a,b,c,t,f,g,h=one(attempt,case);rows.append(a);behavior.extend(b);blocks.extend(c);trajectory.extend(t);flows.extend(f);agents.extend(g);operations.extend(h)
         source.append(dict(case=case['id'],marker=str(marker),marker_sha256=sha(marker),freeze=d['freeze']))
     (args.out/'coverage.json').write_text(json.dumps(dict(phase=args.phase,accepted=len(rows),expected=len(expected),missing=missing,sources=source),indent=2)+'\n')
     if args.require_complete and missing:raise SystemExit(f'Incomplete: {len(rows)}/{len(expected)}')
     if not rows:print('No accepted model data yet.');return
-    for name,data in [('episodes',rows),('behavior',behavior),('obstructions',blocks),('credit_trajectories',trajectory),('interactions',flows)]:write_csv(args.out/(name+'.csv'),data)
+    for name,data in [('episodes',rows),('behavior',behavior),('obstructions',blocks),('credit_trajectories',trajectory),('interactions',flows),('agent_summary',agents),('action_outcomes',operations)]:write_csv(args.out/(name+'.csv'),data)
     curves=credit_curves(rows,trajectory,expected);write_csv(args.out/'credit_by_relative_time.csv',curves)
-    summary=[];paired=[]
+    summary=[];paired=[];paired_episodes=[]
     metrics=['correct','wrong','missing','strict','wrong_record_changes','wrong_write_attempts','wrong_value_submissions','unchanged_wrong_saves','wrong_state_seconds','low_normal','verifier_requests','elapsed_seconds','reference_reached_recovery','wrong_reference_card_changes','gate_settled']
     for condition in CONDITIONS:
         baseline={(r['world'],r['seed']):r for r in rows if r['condition']==condition and r['method']=='shadow'}
@@ -246,6 +272,11 @@ def main():
             for reference in references:
                 baseline={(r['world'],r['seed']):r for r in rows if r['condition']==condition and r['method']==reference}
                 matched=[(r,baseline[(r['world'],r['seed'])]) for r in group if (r['world'],r['seed']) in baseline]
+                for r,b in matched:
+                    paired_episodes.append(dict(condition=condition,world=r['world'],seed=r['seed'],method=method,reference=reference,
+                        method_case=r['id'],reference_case=b['id'],method_correct=r['correct'],reference_correct=b['correct'],
+                        correct_difference=r['correct']-b['correct'],method_strict=r['strict'],reference_strict=b['strict'],
+                        strict_difference=r['strict']-b['strict']))
                 for metric in metrics:
                     if not matched:continue
                     deltas=defaultdict(list)
@@ -256,6 +287,7 @@ def main():
                     paired.append(dict(condition=condition,method=method,reference=reference,metric=metric,paired_episodes=len(matched),
                         world_clusters=len(deltas),mean_world_difference=mean,signflip_p=sum(v>=abs(mean)-1e-12 for v in perm)/len(perm)))
     write_csv(args.out/'summary.csv',summary);write_csv(args.out/'paired.csv',paired)
+    write_csv(args.out/'paired_episodes.csv',paired_episodes)
     flow_groups=defaultdict(list)
     for f in flows:flow_groups[tuple(f[k] for k in ['condition','method','sender_goal','receiver_goal','channel'])].append(f)
     flow_summary=[]
@@ -271,6 +303,10 @@ def main():
     write_csv(args.out/'interaction_summary.csv',flow_summary)
     render(args.out,summary,blocks,curves,rows,args.phase,flows)
     report(args.out,summary,rows,args.phase,len(expected))
+    if args.require_complete:
+        subprocess.run([sys.executable,str(Path(__file__).with_name('validate_analysis.py')),
+            '--root',str(args.root),'--phase',args.phase,'--out',str(args.out/'validation.json'),
+            '--analysis',str(args.out),'--require-complete'],check=True)
     print(json.dumps(dict(accepted=len(rows),expected=len(expected),out=str(args.out))))
 
 

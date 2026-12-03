@@ -1,0 +1,33 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1",
+  "selected_paths": [
+    "engineering",
+    "engineering_analysis_r6",
+    "manifest.json",
+    "freeze.json",
+    "operations/serving_environment.json",
+    "operations/model_weight_inventory.json",
+    "operations/reference_validation.json",
+    "logs/20261203T052220Z-8a901199/semantic_calibration.json",
+    "logs/20261203T052220Z-8a901199/semantic_calibration.log",
+    "logs/20261203T052220Z-8a901199/vllm_qwen.log",
+    "logs/20261203T052449Z-b1eb5b74/semantic_calibration.json",
+    "logs/20261203T052449Z-b1eb5b74/semantic_calibration.log",
+    "logs/20261203T052449Z-b1eb5b74/vllm_qwen.log",
+    "slurm/engineering-r6-0-11367608.log",
+    "slurm/engineering-r6-1-11367609.log"
+  ],
+  "archive": {
+    "file": "engineering-r6-frozen.tar.zst",
+    "bytes": 5842137,
+    "sha256": "8bd6244347713083052246d1cf7d7743751faa0bf5c91062d2470732421da4cf"
+  },
+  "member_manifest": {
+    "file": "engineering-r6-frozen.members.json.gz",
+    "bytes": 11517,
+    "sha256": "5ce74bf08b11470137afbe6dbf3aaab515fb6c5d7d8cd2091683754a5c0bc3bd"
+  },
+  "members": 255,
+  "uncompressed_bytes": 295957445,
+  "readback_verified": true
+}

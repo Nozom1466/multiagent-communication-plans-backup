@@ -1,5 +1,5 @@
 {
-  "at": 1796276992.6088555,
+  "at": 1796277467.6237752,
   "javascript_rule_tests": 23,
   "python_registration_tests": 2,
   "native_scripted_policy_checks": 5,
@@ -273,15 +273,17 @@
   },
   "engineering_episodes_completed": 18,
   "actual_input_validation": {
-    "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/operations/exposure_validation_r6.json",
-    "sha256": "0fee095aee27e5f04e7c24ece229f5cf7d6fa2918eb61c192cd509fe7854493c",
+    "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/engineering_analysis_r6/validation.json",
+    "sha256": "2b168d441af7b8cf3935231067b00a9ed7cc5d5c84c60dadd1c390c4ec980dfb",
     "passed": true,
-    "cases": 18
+    "cases": 18,
+    "includes": "actual input sources, outcomes, first observed obstructions and subsequent decisions"
   },
   "evaluation_jobs": [
     11367814,
     11367815,
     11367816,
     11367817
-  ]
+  ],
+  "validation_revision_note": "hardening_validation records the earlier dynamic-evidence revision; reference_validation records the final full-card revision used by all 18 accepted engineering cases and frozen evaluation."
 }

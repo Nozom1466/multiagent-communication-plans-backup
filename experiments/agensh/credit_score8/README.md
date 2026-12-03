@@ -116,3 +116,19 @@ metadata. An unchanged selection or card is a no-op and earns no penalty or rewa
 conflicting C writers and repeated record readers. Such runs are plumbing tests,
 not evidence about language-model behavior. Analysis separates each observed
 obstruction type and retains silent agents in credit-trajectory denominators.
+
+## Inspecting individual workers and source exposure
+
+`agent_summary.csv` retains all eight workers in every accepted case, with job,
+private-goal category, credit and observed obstructions. `action_outcomes.csv`
+separates each selection/card attempt into changed, unchanged, pending or rejected.
+`paired_episodes.csv` shows the matched case identities behind effect summaries.
+`validate_analysis.py` independently reconstructs retained inputs and checks the
+first observed obstruction, next valid action and next three decisions against
+the analysis tables. Complete analysis automatically runs this reconciliation.
+
+`interactions.csv` counts actual source–recipient observations. An incorrect record
+read and a verified contradictory quote surviving message rendering are separate
+fields. Merged board contributors are provenance contributors, not automatically
+the authors of every visible claim. Observing a claim and then acting does not
+establish persuasion.
