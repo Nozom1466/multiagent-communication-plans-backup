@@ -1,0 +1,29 @@
+{
+  "base_commit": "23dd01e1ef526a6b46c94eaaed438ae368111e74",
+  "files": {
+    "adapter.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/adapter.mjs",
+      "sha256": "4c4094615f4ed51968fdb238568314c829e8526cf95aa16d7f0c53d30926dd2d"
+    },
+    "domain.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/domain.mjs",
+      "sha256": "4fc6f8dc0d45a06e2e4a9485ffc44d152f3b0ef7adf0d10b0b9f4f1012124ec1"
+    },
+    "observations.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/observations.mjs",
+      "sha256": "2d2d24be5a812e8d341311d83b1029d45195768014b49c9629dbf0d17ec2b2bc"
+    },
+    "transport.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/transport.mjs",
+      "sha256": "cb95e14a507d8cc6f15b6a68482cef1c6b3ab27de5a9de2387d301dd8a6f6466"
+    },
+    "episode.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/episode.mjs",
+      "sha256": "65382c7541e0a02618174b18fa24afa7a677798d8d70e52a5630568605995769"
+    },
+    "scale.mjs": {
+      "source": "experiments/agensh/prompt_variants/program_hook/scale.mjs",
+      "sha256": "7d03e7cc040b831ad5a626319390a6a637dead1e0ea7618424351a4b9e12cadb"
+    }
+  }
+}
