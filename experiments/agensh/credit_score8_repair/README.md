@@ -12,7 +12,7 @@ evidence_gate_repair. Same 8-worker async environment, Qwen3-4B, fixed tasks,
 seeds, tool schemas and 32-decision budget. Evaluation controls are rerun
 in this cohort. 30 engineering +180 formal episodes; engineering excluded.
 
-Status at submission: 31 JavaScript tests and four Python tests passed; all
+Status at submission: 32 JavaScript tests and four Python tests passed; all
 15 native scripted cases audited and accepted. Real-model engineering jobs
 11373169/11373170 submitted; controller11373189 promotes only after all30
 pass and the runtime/source/model environment is frozen. These checks do not
@@ -26,3 +26,6 @@ The repair arm's authenticated notices are explicitly counted as observations
 when classifying private-goal reversal; system notices are not agent messages.
 Partial workflow and final target safety are separate outcomes. No promise of
 positive effects is used as an acceptance gate.
+
+Before the first model case, resource inspection selected A100_40GB instead
+of the initial A6000 estimate; see [the resource amendment](../../../docs/credit_score8_repair_resources.md). All methods remain paired within one allocation.

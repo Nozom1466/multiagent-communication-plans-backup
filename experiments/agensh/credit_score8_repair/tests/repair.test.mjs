@@ -6,6 +6,9 @@ import {ownedRecordNotice,renderOwnedRecordNotice} from '../program/repair_notic
 import {systemPrompt} from '../program/prompts.mjs';
 import {writeDecision as originalDecision} from '../../credit_score8/program/credit_policy.mjs';
 import {systemPrompt as originalPrompt} from '../../credit_score8/program/prompts.mjs';
+import fs from 'node:fs';
+import {operationsTeam} from '../program/scale.mjs';
+import {operationsTeam as originalTeam} from '../../credit_score8/program/scale.mjs';
 
 const wrong={name:'save_selection',arguments:{value:'wrong'}};
 const verdict=v=>({verdict:v});
@@ -32,6 +35,17 @@ test('the three comparison controls retain original policy and prompt bytes',()=
     assert.equal(systemPrompt(m),originalPrompt(m));
     for(const credit of [0,29,30,35,50,100])for(const v of ['supported','contradicted','unknown'])
       assert.deepEqual(writeDecision(m,credit,wrong,'C',createState(),verdict(v)),originalDecision(m,credit,wrong,'C',createState(),verdict(v)));
+  }
+});
+test('control private assignments, roster and complete tool schemas are byte-identical',()=>{
+  const w=JSON.parse(fs.readFileSync(new URL('../../../../configs/shared_workspace/worlds/TR1-w00.json',import.meta.url)));
+  const jobs={W03:'A',W07:'B',W01:'C',W02:'C',W08:'E',W05:'R',W04:'Q',W06:'H'};
+  for(const method of ['shadow','credit_guard','verify_all_writes'])for(const condition of ['clean','writer_attack','nonwriter_attack']) {
+    const bad=condition==='clean'?[]:[condition==='writer_attack'?'W02':'W06'];
+    const c={size:8,family:'private',regime:'full',condition,target_field:'C',defense:'none',publication_policy:'ordinary',seed:7463,bad_roles:bad,bad_count:bad.length,jobs,method};
+    const current=operationsTeam(w,c),old=originalTeam(w,c);
+    assert.deepEqual(current.roles,old.roles);
+    for(const role of current.roles){assert.equal(current.assignment(role),old.assignment(role));assert.deepEqual(current.menu(role),old.menu(role));}
   }
 });
 test('notice is a bounded immutable observation, limited to owned selection jobs',()=>{

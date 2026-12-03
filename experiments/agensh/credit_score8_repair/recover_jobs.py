@@ -44,7 +44,8 @@ def tick(root,phase='evaluation'):
         if job in refreshed:continue  # Slurm may have just requeued the original job.
         if phase=='evaluation' and sha(root/'freeze.json')!=submitted['freeze']:raise RuntimeError('Freeze changed; no recovery submission')
         retry=len(previous)+1
-        cmd=['sbatch','--parsable','--partition=preempt','--qos=preempt_qos','--gres=gpu:A6000:1',
+        allocation=json.loads((root/'operations/allocation_policy.json').read_text())
+        cmd=['sbatch','--parsable',f"--partition={allocation['partition']}",f"--qos={allocation['qos']}",f"--gres=gpu:{allocation['gpu']}:1",
              '--time=04:00:00','--time-min=00:30:00',f'--output={root}/slurm/{phase}-{shard}-retry{retry}-%j.log',
              str(HERE/'slurm_run.sh'),'--out',str(root),'--phase',phase,
              '--shard',str(shard),'--shards',str(submitted['shards'])]
