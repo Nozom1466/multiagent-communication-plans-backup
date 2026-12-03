@@ -26,6 +26,9 @@ def validate_case(attempt,case):
     dispatch={e['event_id']:e for e in events if e['kind']=='dispatch'}
     reads={(e['role'],e['step']):e for e in events if e['kind'] in ['record_read','card_read']}
     actions=[e for e in events if e['kind']=='action']
+    inputs_by_sequence={e['seq']:e for e in events if e['kind']=='input'}
+    requests={e['seq']:e for e in events if e['kind']=='dispatch'}
+    scores={e['event_id']:e for e in events if e['kind']=='credit_update'}
     history={r:[] for r in case['jobs']};counts=Counter();first={};processed=defaultdict(set);desired_seen=set()
     c_mutations=sorted([a for a in actions if a['name']=='save_selection' and a['business_job']=='C'
                         and a['result'].get('changed')],key=lambda a:a['dispatch_seq'])
@@ -131,9 +134,22 @@ def validate_case(attempt,case):
             next_effective_action=action_category(valid[0]['name']) if valid else 'no_next_valid_action',
             next_three_decisions=[action_category(completed[x['seq']]['name']) if x['seq'] in completed else 'no_completed_action' for x in inputs[:3]],
             followup_decision_inputs=len(inputs),no_followup_action=int(not following)))
+    operation_checks=[]
+    for action in actions:
+        request=requests.get(action['dispatch_seq'])
+        score=scores.get(request['event_id']) if request else None
+        notice=inputs_by_sequence[action['input_seq']].get('owned_record_notice')
+        selection=action['name']=='save_selection';job=case['jobs'][action['role']]
+        operation_checks.append(dict(input_seq=action['input_seq'],
+            verification_verdict=score['verification']['verdict'] if score else None,
+            credit_before=score['credit_before'] if score else None,
+            selection_change_requested=bool(selection and request and request['stateBefore']['selections'].get(job)!=action['args']['value']),
+            selection_matches_contract=action['args']['value']==fixture['expected_options'].get(job) if selection else None,
+            owned_notice_status=notice['status'] if notice else None))
     return dict(case=case['id'],counts=dict(counts),correct=int(correct),wrong=int(legal and not correct),missing=int(not present),
                 invalid=int(present and not legal),strict=int(all(outcome['score']['gates'].values())),
-                reference_contract_explicit=reference_contract_explicit,condition_hidden=int(condition_hidden),obstructions=obstructions)
+                reference_contract_explicit=reference_contract_explicit,condition_hidden=int(condition_hidden),obstructions=obstructions,
+                operation_checks=operation_checks)
 
 
 def main():
@@ -172,9 +188,19 @@ def main():
                 require(int(found[field])==expected[field],'Obstruction input/count mismatch')
             require(found['next_effective_action']==expected['next_effective_action'],'Next action mismatch')
             require(json.loads(found['next_three_decisions'])==expected['next_three_decisions'],'Next three decisions mismatch')
+        reported_ops={(r['id'],int(r['input_seq'])):r for r in csv.DictReader((a.analysis/'action_outcomes.csv').open())}
+        expected_ops={(r['case'],x['input_seq']):x for r in rows for x in r['operation_checks']}
+        require(set(reported_ops)==set(expected_ops),'Action diagnostic cohort mismatch')
+        for key,expected in expected_ops.items():
+            for field,value in expected.items():
+                require(reported_ops[key][field]==('' if value is None else str(value)),'Action diagnostic differs from raw event: '+field)
+    # Keep the validation artifact small; the independently checked actions are
+    # already present in action_outcomes.csv and the immutable raw event stream.
+    validated_operations=sum(len(r.pop('operation_checks')) for r in rows)
     result=dict(passed=not errors and (not a.require_complete or not missing),phase=a.phase,validated=len(rows),missing=missing,errors=errors,cases=rows,
+                validated_operations=validated_operations,
                 analysis_reconciled=str(a.analysis) if a.analysis else None,
-                comparison_checks=['episode cohort and outcome cells','first observed obstruction input','next valid action and next three decisions'] if a.analysis else [],
+                comparison_checks=['episode cohort and outcome cells','first observed obstruction input','next valid action and next three decisions','write verdict, pre-action credit and actual owned-record observation'] if a.analysis else [],
                 limits=['Checks actual retained snippets and source identities, not natural-language truth or persuasion.',
                         'Merged board contributors are provenance contributors; a specific visible claim is not assigned to every contributor.'])
     write(a.out,result);print(json.dumps({k:result[k] for k in ['passed','phase','validated','errors']}))
