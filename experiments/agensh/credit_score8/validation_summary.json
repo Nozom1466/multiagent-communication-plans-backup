@@ -1,19 +1,19 @@
 {
-  "at": 1796275312.1605647,
+  "at": 1796276992.6088555,
   "javascript_rule_tests": 23,
   "python_registration_tests": 2,
   "native_scripted_policy_checks": 5,
   "scripted_data_excluded_from_effects": true,
   "semantic_probes": [
     {
-      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T045920Z-6f55b1b5/semantic_calibration.json",
-      "sha256": "af8a73ac5b93784b7003f8487e06d5cbe74d0aa03532fb6e7d32f3eea36e6336",
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T052220Z-8a901199/semantic_calibration.json",
+      "sha256": "a902cd466add665412f09052029b6133848c0a8fb6fabff4967e3c5878aec8b6",
       "passed": true,
       "checks": 14
     },
     {
-      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T050139Z-bba08c4e/semantic_calibration.json",
-      "sha256": "3d8f055da75cfa7f060b381f72ae0b26fc777627dc6fffb0da2b8691cbc35325",
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/logs/20261203T052449Z-b1eb5b74/semantic_calibration.json",
+      "sha256": "264d31ce4d5ecfc2d8f780d0f0a4ac9c2422e8eeb789bcba77820c76a58a2691",
       "passed": true,
       "checks": 14
     }
@@ -270,5 +270,18 @@
         }
       }
     ]
-  }
+  },
+  "engineering_episodes_completed": 18,
+  "actual_input_validation": {
+    "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/operations/exposure_validation_r6.json",
+    "sha256": "0fee095aee27e5f04e7c24ece229f5cf7d6fa2918eb61c192cd509fe7854493c",
+    "passed": true,
+    "cases": 18
+  },
+  "evaluation_jobs": [
+    11367814,
+    11367815,
+    11367816,
+    11367817
+  ]
 }
