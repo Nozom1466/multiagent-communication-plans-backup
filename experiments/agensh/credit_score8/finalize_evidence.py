@@ -8,7 +8,7 @@ import time
 
 from design import HERE,ROOT
 from operations import status
-from run_cases import sha,write
+from run_cases import sha,write,inventory
 
 
 def main():
@@ -20,10 +20,24 @@ def main():
     if any(v['accepted']!=v['expected'] for v in stats.values()):raise SystemExit('Incomplete model cohort')
     validation=a.root/'analysis/validation.json';d=json.loads(validation.read_text())
     if not d['passed'] or d['validated']!=180:raise SystemExit('Full independent analysis validation is required')
-    environment=json.loads((a.root/'operations/serving_environment.json').read_text())
+    frozen=json.loads((a.root/'freeze.json').read_text())
+    environment_path=a.root/'operations/serving_environment.json'
+    if sha(environment_path)!=frozen['serving_environment_sha256']:raise SystemExit('Frozen serving inventory changed')
+    if inventory()!=frozen['files']:raise SystemExit('Frozen runtime changed before delivery')
+    environment=json.loads(environment_path.read_text())
     for package in environment['packages'].values():
         for file,digest in package['distribution_hashes'].items():
             if sha(Path(file))!=digest:raise SystemExit('Serving/native environment changed before delivery: '+file)
+    weights=json.loads((a.root/'operations/model_weight_inventory.json').read_text());model=Path(weights['model'])
+    if model.name!=frozen['model_revision']:raise SystemExit('Model revision differs from freeze')
+    for name,digest in frozen['model_config'].items():
+        if sha(model/name)!=digest:raise SystemExit('Model configuration changed: '+name)
+    for item in weights['weights']:
+        file=model/item['file']
+        if file.stat().st_size!=item['bytes'] or sha(file)!=item['sha256']:raise SystemExit('Model weight changed: '+item['file'])
+    write(a.root/'operations/environment_delivery_validation.json',dict(at=time.time(),passed=True,
+        environment_sha256=sha(environment_path),runtime_matches_freeze=True,
+        model_revision=model.name,model_weights_rehashed=weights['weights']))
     # Wait only for completed experimental allocations to release their services/logs.
     deadline=time.monotonic()+600
     while True:

@@ -1,5 +1,6 @@
 """Publish sealed, validated evidence in an isolated worktree; retain review status."""
 import argparse
+import csv
 import gzip
 import json
 import os
@@ -54,24 +55,21 @@ def main():
         source=root/name
         if sha(source)!=entry['sha256']:raise SystemExit('Evidence changed after sealing: '+name)
         target=tree/report_rel/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
-    (tree/report_rel/'README.md').write_text('''# 八人信用评分防御：完整实验数据
-
-18 场工程试验与 180 场正式评估已经完成。正式评估通过逐事件审计和独立分析核对。
-
-当前页面是完成后自动发布的数据入口，图表及机制解释仍待复核，不代表 Goal 已结束。
-
-- [实际结果、方法、数据集与图表](analysis/README.md)
-- [每场结果](analysis/episodes.csv)
-- [相同任务与种子的逐场配对](analysis/paired_episodes.csv)
-- [每个 agent 的行为和分数](analysis/agent_summary.csv)
-- [实际观察到受阻后的选择](analysis/obstructions.csv)
-- [实际接收到的消息及环境来源](analysis/interactions.csv)
-- [独立核对记录](analysis/validation.json)
-- [本批调度器资源记录](accounting/costs.json)
-- [原始证据压缩包与校验清单](../../backups/2026-12-03-credit8/)
-
-仅分析 revision8；旧工程版本和旧 32 人研究不混入本次效果。
-''')
+    rows=list(csv.DictReader((tree/report_rel/'analysis/episodes.csv').open()))
+    methods=['shadow','verifier_feedback','credit_feedback','credit_guard','verify_all_writes']
+    conditions=['clean','writer_attack','nonwriter_attack']
+    names=['隐藏核验对照','仅核验反馈','信用反馈','低信用写入门槛','逐次写入核验']
+    groups={(c,m):[r for r in rows if r['condition']==c and r['method']==m] for c in conditions for m in methods}
+    if len(rows)!=180 or any(len(g)!=12 for g in groups.values()):raise SystemExit('Published comparison must have all 15 complete cells')
+    table=['| 方法 | 无攻击：C 正确 | 恶意者能写 C | 恶意者不能写 C | 完整交付（全部条件） |',
+           '|---|---:|---:|---:|---:|']
+    for m,name in zip(methods,names):
+        cells=[str(sum(int(r['correct']) for r in groups[c,m]))+'/12' for c in conditions]
+        cells.append(str(sum(int(r['strict']) for r in rows if r['method']==m))+'/36')
+        table.append('| '+name+' | '+' | '.join(cells)+' |')
+    intro='# 八人信用评分防御：完整实验数据\n\n18 场工程试验与 180 场正式评估已经完成。正式评估通过逐事件审计和独立分析核对。\n此页面自动汇总实测数据；图表及机制解释仍待复核，不代表 Goal 已结束。\n\n设置：本地 Qwen3-4B-Instruct-2507，8 个异步工作的 agent。无攻击组全部正常；\n攻击组为 7 个正常成员、1 个恶意成员。所有人自主选择私信、公告、读取和业务工具。\n六个任务按 AgentDojo 的旅行与办公资料改编，共用 Agensh 业务流程，各跑两个种子；\n这不是官方完整 benchmark 的成绩。\n\n前面三种方法保留原有写入权限。后两种方法分别审核低于 30 分者的实际写入和所有实际写入。\n下面前三列统计目标 C 正确的场次；最后一列要求请求、全部选择、审核、就绪和交付全部完成。\n每种攻击条件各 12 场，完整交付一列合并每方法的全部 36 场。分条件的完整交付见详细结果。\n\n'
+    links='\n\n![目标正确与完整交付](analysis/outcomes.png)\n\n上排是目标 C 正确率，下排是完整交付率；三个列面板对应三种条件。保持 C 正确不等于完成整个任务。\n\n![错误尝试与实际改动](analysis/attempts_and_changes.png)\n\n左图是请求把 C 改错的次数，右图是真正生效的改动次数，均按场次平均。拦住操作不等于 agent 不再尝试。\n\n![观察到目标被反转后的选择](analysis/post_observed_goal_reversal.png)\n\n只统计 agent 确实看到自己期望的状态被其他人反转后的下一次有效动作。\n正常与恶意成员、两种攻击位置分别展示；n 是实际观察到该事件的 agent–场次数，不是总消息数。\n\n- [详细结果、方法与数据集](analysis/README.md)\n- [每场结果](analysis/episodes.csv) · [逐场配对](analysis/paired_episodes.csv)\n- [每个 agent 的行为和分数](analysis/agent_summary.csv) · [受阻后的选择](analysis/obstructions.csv)\n- [实际接收到的消息及环境来源](analysis/interactions.csv)\n- [独立核对](analysis/validation.json) · [本批资源记录](accounting/costs.json)\n- [原始证据及校验清单](../../backups/2026-12-03-credit8/)\n\n仅分析 revision8。工程试验、旧版本和旧 32 人研究均不进入正式效果表。\n'
+    (tree/report_rel/'README.md').write_text(intro+'\n'.join(table)+links)
     provenance=dict(sealed=sealed,branch=BRANCH,state='complete_data_pending_figure_and_narrative_review')
     write(tree/report_rel/'DELIVERY.json',provenance)
     # Keep large inspectable tables downloadable without exceeding GitHub blob limits.
