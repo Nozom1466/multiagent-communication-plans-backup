@@ -1,4 +1,10 @@
-/** Sidecar publication identities and exact whole-history retention; never prompt text. */
+/** Sidecar publication identities and exact whole-history retention. */
+import {createHash} from 'node:crypto';
+// Deliberately excludes method, condition, malicious assignment and descriptive case ID.
+// The outer case directory disambiguates the same paired decision across runs.
+export function opaqueEventId(world,seed,actor,step) {
+  return 'ev-'+createHash('sha256').update(JSON.stringify(['credit8-event-v1',world,seed,actor,step])).digest('hex').slice(0,24);
+}
 export const PUBLICATION_PROP = "network_publication_id";
 export const COMMUNICATION_TOOLS = new Set(["direct_message","channel_post","board_note","update_card"]);
 export function isEpisodeDeadlineCancellation(error,now,deadline) {

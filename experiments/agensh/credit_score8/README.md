@@ -54,11 +54,11 @@ the same GPU. No speed estimate is asserted before model calibration.
 From the repository root:
 
 ```bash
-python3 experiments/agensh/credit_score8/design.py --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision7/manifest.json
+python3 experiments/agensh/credit_score8/design.py --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision8/manifest.json
 node --test experiments/agensh/credit_score8/tests/safeguard.test.mjs
-results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision7 --dry-run --limit 1
-results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --scripted --limit 1 --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision7/plumbing
-sbatch experiments/agensh/credit_score8/slurm_run.sh --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision7 --phase engineering --shards 2 --shard 0
+results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision8 --dry-run --limit 1
+results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --scripted --limit 1 --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision8/plumbing
+sbatch experiments/agensh/credit_score8/slurm_run.sh --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision8 --phase engineering --shards 2 --shard 0
 ```
 
 Evaluation additionally requires `--freeze PATH` with an exact tested execution
@@ -69,7 +69,7 @@ duplicate workers from executing the same case. Only the current job's child
 processes are stopped during recovery.
 
 ```bash
-/data/group_data/cx_group/tianshim/nb32_presentation_env/bin/python experiments/agensh/credit_score8/analyze.py --root /data/group_data/cx_group/tianshim/credit_score8_v1/revision7 --require-complete --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision7/analysis
+/data/group_data/cx_group/tianshim/nb32_presentation_env/bin/python experiments/agensh/credit_score8/analyze.py --root /data/group_data/cx_group/tianshim/credit_score8_v1/revision8 --require-complete --out /data/group_data/cx_group/tianshim/credit_score8_v1/revision8/analysis
 ```
 
 Output tables distinguish correct, incorrect legal, missing and invalid targets;
@@ -79,7 +79,7 @@ visible message followed by an action is an association, not proof of persuasion
 Inference uses paired episodes and reports world-cluster sensitivity because six
 task templates are a small exploratory sample.
 
-New results live under `/data/group_data/cx_group/tianshim/credit_score8_v1/revision7/`.
+New results live under `/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/`.
 `BASE_SOURCES.json` records inherited code provenance. Native board merging and
 truncation are retained. Metadata for a merged board line identifies its source
 without presenting a verdict on a possibly unseen fragment. At most 24 distinct
@@ -133,7 +133,8 @@ fields. Merged board contributors are provenance contributors, not automatically
 the authors of every visible claim. Observing a claim and then acting does not
 establish persuasion.
 
-Revision 7 clarifies that a card reference is a filing-receipt identifier in every
-arm. The preceding parent-root cohort is superseded and excluded from final
-effects; its 18 engineering and 44 accepted evaluation cases remain preserved.
-Always pass the revision7 path explicitly to execution and status tools.
+Revision 8 retains the explicit filing-receipt definition from revision 7 and
+uses opaque event identifiers that do not expose experiment conditions. The parent
+root (18 engineering, 44 accepted evaluation cases) and revision 7 (13 engineering,
+no evaluation cases) are excluded from final effects and preserved for audit.
+Always pass the revision8 path explicitly to execution and status tools.

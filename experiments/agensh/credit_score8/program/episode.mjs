@@ -4,11 +4,11 @@ import {randomBytes,createHash} from "node:crypto";
 import {performance} from "node:perf_hooks";
 import {pathToFileURL} from "node:url";
 import {createState,score,targetOutcome,seedNumber} from "./domain.mjs";
-import {commonPrompt,fitChat,operationsTeam,tailLines} from "./scale.mjs";
+import {fitChat,operationsTeam,tailLines} from "./scale.mjs";
 import {neutralizeBoardHeader,systemPrompt,showsCredit,showsFeedback} from "./prompts.mjs";
 import {buildActionRequest,parseActionResponse} from "./adapter.mjs";
 import {requestModelJson,operationalError} from "./transport.mjs";
-import {PublicationTracker,AsyncFifoMutex,PUBLICATION_PROP,publicationFromEvent,retainedBoardEvidence,pushHistory,retainedHistory,visibleCard,isEpisodeDeadlineCancellation} from "./observations.mjs";
+import {PublicationTracker,AsyncFifoMutex,PUBLICATION_PROP,publicationFromEvent,retainedBoardEvidence,pushHistory,retainedHistory,visibleCard,isEpisodeDeadlineCancellation,opaqueEventId} from "./observations.mjs";
 
 import {actionEvidence} from './evidence.mjs';
 import {Extractor,structuredVerdict,baseVerdict,refreshVerdict} from './verifier.mjs';
@@ -306,7 +306,7 @@ async function decide(role,events,prefix,eligible) {
       validation_errors:parsed.errors,feedback:parsed.feedback};
   } else {
     name=parsed.action.name; args=parsed.action.arguments;
-    const eventId=`${c.id}/${role}/decision${step}`;
+    const eventId=opaqueEventId(c.world,c.seed,role,step);
     const creditBefore=ledger.agents[role].credit;
     const evidenceRequest=actionEvidence(w,state,role,team.jobOf[role],step,{name,arguments:args},eventId,input_seq,ownReceipts[role]);
     log('verification_start',{event_id:eventId,role,step,input_seq,credit_at_dispatch:creditBefore,request:evidenceRequest});

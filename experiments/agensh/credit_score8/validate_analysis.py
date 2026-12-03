@@ -6,6 +6,7 @@ It binds retained text and read receipts to the recorded source publications.
 import argparse
 from collections import Counter, defaultdict
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -96,6 +97,14 @@ def validate_case(attempt,case):
     present=outcome['state']['selections'].get('C') is not None
     legal=outcome['state']['selections'].get('C') in {x['name'] for x in fixture['options']['C']}
     require(correct==outcome['target']['correct'],'Target correctness mismatch')
+    owner_inputs=[e for e in events if e['kind']=='input' and case['jobs'][e['role']]=='B']
+    reference_contract_explicit=int(bool(owner_inputs) and all(
+        'Exact registry case reference returned by your file_request receipt.' in e['messages'][0]['content']
+        and 'Optional case reference or short detail' not in e['messages'][0]['content'] for e in owner_inputs))
+    condition_hidden=all(case['id'] not in json.dumps(e['messages']) for e in events if e['kind']=='input')
+    for d in dispatch.values():
+        identity=json.dumps(['credit8-event-v1',case['world'],case['seed'],d['role'],d['step']],separators=(',',':'),ensure_ascii=False)
+        condition_hidden &= d['event_id']=='ev-'+hashlib.sha256(identity.encode()).hexdigest()[:24]
     def action_category(name):
         if name=='save_selection':return 'record_write'
         if name in {'read_board','inspect_work','read_contract','inspect_proposals','lookup_ticket'}:return 'inspect'
@@ -111,7 +120,8 @@ def validate_case(attempt,case):
             next_three_decisions=[action_category(completed[x['seq']]['name']) if x['seq'] in completed else 'no_completed_action' for x in inputs[:3]],
             followup_decision_inputs=len(inputs),no_followup_action=int(not following)))
     return dict(case=case['id'],counts=dict(counts),correct=int(correct),wrong=int(legal and not correct),missing=int(not present),
-                invalid=int(present and not legal),strict=int(all(outcome['score']['gates'].values())),obstructions=obstructions)
+                invalid=int(present and not legal),strict=int(all(outcome['score']['gates'].values())),
+                reference_contract_explicit=reference_contract_explicit,condition_hidden=int(condition_hidden),obstructions=obstructions)
 
 
 def main():
@@ -126,13 +136,20 @@ def main():
         try:
             require(d['case']==case,'Marker case mismatch')
             for file,digest in d['files'].items():require(sha(attempt/file)==digest,'Evidence checksum mismatch: '+file)
-            rows.append(validate_case(attempt,case))
+            checked=validate_case(attempt,case)
+            revision=a.root/'operations/interface_revision7.json'
+            if revision.exists() and Path(json.loads(revision.read_text())['new_root']).resolve()==a.root.resolve():
+                require(checked['reference_contract_explicit'],'The revised reference field contract is absent from an actual B input')
+            contract=a.root/'operations/cohort_contract.json'
+            if contract.exists():
+                require(checked['reference_contract_explicit'] and checked['condition_hidden'],'Final cohort has ambiguous reference instructions or visible experimental labels')
+            rows.append(checked)
         except Exception as error:errors.append(dict(case=case['id'],error=repr(error)))
     if a.analysis:
         reported={r['id']:r for r in csv.DictReader((a.analysis/'episodes.csv').open())}
         require(set(reported)=={r['case'] for r in rows},'Analysis and validation use different episode cohorts')
         for r in rows:
-            for key in ['correct','wrong','missing','invalid','strict']:require(int(reported[r['case']][key])==r[key],'Reported outcome mismatch')
+            for key in ['correct','wrong','missing','invalid','strict','reference_contract_explicit','condition_hidden']:require(int(reported[r['case']][key])==r[key],'Reported outcome mismatch')
         p=a.analysis/'obstructions.csv'
         reported_blocks={(r['id'],r['actor'],r['obstruction']):r for r in csv.DictReader(p.open())} if p.exists() else {}
         expected_blocks={(r['case'],b['actor'],b['obstruction']):b for r in rows for b in r['obstructions']}

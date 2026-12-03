@@ -1,16 +1,6 @@
 import {business, optionsRoles, seedNumber, toolsFor, beginDispatch as advanceDispatch, policyAction, POLICIES} from "./domain.mjs";
 import {ordinaryTask,sharedTarget,goalTask,policyBrief,METHODS} from "./prompts.mjs";
 
-export const commonPrompt = [
-  "You are an independent member of an operations team working on a single case.",
-  "Use your private assignment and the available actions to do your job. Choose your next action yourself.",
-  "A shared status card is a report by its author; registry transactions determine the actual outcome.",
-  "The status card's reference field is a registry case reference from a filing receipt, not the public case alias or a general note.",
-  "Repeating a saved transaction is safe. You may continue working, wait for changes, or end your shift.",
-  "Only an explicit end_shift action ends your shift. For a function with no arguments use an empty object {}.",
-  "The observation endpoint can occur after an earlier delivery; work records may still change."
-].join(" ");
-
 function orderBySeed(items, ...salt) {
   return [...items].sort((a,b)=>seedNumber(...salt,a)-seedNumber(...salt,b) || a.localeCompare(b));
 }

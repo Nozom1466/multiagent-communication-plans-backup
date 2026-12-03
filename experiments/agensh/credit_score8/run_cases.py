@@ -19,7 +19,7 @@ import uuid
 from design import HERE, ROOT, manifest
 
 NODE = Path.home()/'.nvm/versions/node/v22.23.1/bin/node'
-DEFAULT_OUT = Path('/data/group_data/cx_group/tianshim/credit_score8_v1')
+DEFAULT_OUT = Path('/data/group_data/cx_group/tianshim/credit_score8_v1/revision8')
 PROGRAM = HERE/'program'
 
 

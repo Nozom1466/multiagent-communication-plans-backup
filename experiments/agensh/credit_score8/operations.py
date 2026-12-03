@@ -29,14 +29,16 @@ def freeze(root):
     engineering_digest=hashlib.sha256(json.dumps(current,sort_keys=True).encode()).hexdigest()
     if set(stats['engineering']['freezes'])!={engineering_digest}:raise SystemExit('Engineering code differs from current runtime')
     extra={}
-    if (root/'operations/interface_revision7.json').exists():
-        checked={}
+    if (root/'operations/cohort_contract.json').exists():
+        checked={};checked_conditions=set()
         for marker in (root/'plumbing/smoke').glob('*/DONE.json'):
             result=json.loads(marker.read_text());case=result['case']
             if case.get('profile')!='guard_integration':continue
-            done_ok(marker.parent,case,engineering_digest);checked[case['method']]=sha(marker)
-        if set(checked)!={'shadow','verifier_feedback','credit_feedback','credit_guard','verify_all_writes'}:
-            raise SystemExit('All five current-inventory native guard checks are required')
+            done_ok(marker.parent,case,engineering_digest);checked[case['id']]=sha(marker);checked_conditions.add((case['condition'],case['method']))
+        required={('writer_attack',m) for m in ['shadow','verifier_feedback','credit_feedback','credit_guard','verify_all_writes']}
+        required|={('clean','credit_feedback'),('nonwriter_attack','credit_feedback')}
+        if not required<=checked_conditions:
+            raise SystemExit('Native guard and all-condition metadata isolation checks are required')
         validation=root/'operations/engineering_input_validation.json'
         subprocess.run([sys.executable,str(HERE/'validate_analysis.py'),'--root',str(root),'--phase','engineering',
                         '--out',str(validation),'--require-complete'],check=True)

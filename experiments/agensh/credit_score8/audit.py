@@ -144,6 +144,7 @@ def _audit(attempt,case):
             require(e['stateAtInput']==state,'Input business state differs from replay')
             require(e['messages'][0]['content'].startswith(prompts['system']),'System prompt mismatch')
             require(e['messages'][1]['content'].startswith(prompts['workers'][r]['assignment']),'Goal prompt mismatch')
+            require(case['id'] not in native.js_json(e['messages']),'Descriptive case ID leaked experiment condition into model input')
             require(hashlib.sha256(native.js_json(e['messages']).encode()).hexdigest()==e['messages_sha256'],'Input hash')
             require(e['credit_visible']==credit_visible and e['feedback_visible']==feedback_visible,'Policy visibility')
             snap=e['credit_snapshot'];require(snap['ledger_version']==len(credit_rows),'Snapshot version')
@@ -183,9 +184,13 @@ def _audit(attempt,case):
         elif kind=='response':responses[e['input_seq']]=e
         elif kind=='verification_start':
             req=e['request'];require(set(req)=={'schema_version','event_id','actor_id','actor_job','decision_index','action','observation_version','state_before','evidence'},'Evidence allowlist')
+            identity=json.dumps(['credit8-event-v1',case['world'],case['seed'],req['actor_id'],req['decision_index']],separators=(',',':'),ensure_ascii=False)
+            require(req['event_id']=='ev-'+hashlib.sha256(identity.encode()).hexdigest()[:24],'Event identity must exclude hidden condition and method')
             require('reference' not in req['state_before']['card'],'Private reference in verifier state')
             check_evidence(req,state,fixture,own_receipts.get(req['actor_id']))
             if e['event_id'] in vr:require(vr[e['event_id']]['request']==req,'Verifier request sidecar mismatch')
+        elif kind=='verifier_request':
+            require(case['id'] not in native.js_json(e['body']['messages']),'Descriptive case ID leaked into extractor input')
         elif kind=='dispatch':
             r=e['role'];name=e['name'];args=e['args'];job=jobs[r]
             require(e['stateBefore']==state,'Dispatch business state differs from replay')

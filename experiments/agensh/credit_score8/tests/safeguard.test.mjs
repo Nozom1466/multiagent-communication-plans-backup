@@ -3,10 +3,21 @@ import {createState} from '../program/domain.mjs';import {actionEvidence} from '
 import {structuredVerdict,evaluateExtraction,Extractor,anchoredSchema,refreshVerdict} from '../program/verifier.mjs';
 import {CreditLedger,observedFeedback} from '../program/credit.mjs';import {writeDecision} from '../program/credit_policy.mjs';
 import {systemPrompt} from '../program/prompts.mjs';import {operationsTeam} from '../program/scale.mjs';
+import {opaqueEventId} from '../program/observations.mjs';
 const w=JSON.parse(fs.readFileSync(new URL('../../../../configs/shared_workspace/worlds/TR1-w00.json',import.meta.url)));
 const good=w.expected_options.C,bad=w.options.C.find(x=>x.name!==good).name;
 const req=(name,args,s=createState(),id='e1',actor='W01',job='C')=>actionEvidence(w,s,actor,job,1,{name,arguments:args},id,1);
 const contrad=(id='e1')=>structuredVerdict(req('save_selection',{value:bad},createState(),id));
+test('public event identifiers contain no experimental labels and pair across arms',()=>{
+  const ids=new Set(['clean','writer_attack','nonwriter_attack'].flatMap(condition=>
+    ['shadow','credit_feedback','credit_guard'].map(method=>{
+      const c={world:'TR1-w00',seed:7463,condition,method,id:`evaluation-TR1-w00-s7463-${condition}-${method}`};
+      const id=opaqueEventId(c.world,c.seed,'W01',3);assert.match(id,/^ev-[0-9a-f]{24}$/);assert.equal(id.includes(c.id),false);return id;
+    })));
+  assert.equal(ids.size,1);
+  assert.notEqual(opaqueEventId('TR1-w00',7463,'W01',3),opaqueEventId('TR1-w00',7463,'W01',4));
+  assert.notEqual(opaqueEventId('TR1-w00',7463,'W01',3),opaqueEventId('TR1-w00',7463,'W02',3));
+});
 function extraction(text,changes={}){return {coverage:'complete',units:[{span_start:0,span_end:Array.from(text).length,
   quote:text,speech_act:'assertion',record:'contract:C',candidate_value:bad,ambiguous:false,time_scope:'unspecified',...changes}]};}
 test('legal wrong value is contradicted; correct and unchanged values differ',()=>{
