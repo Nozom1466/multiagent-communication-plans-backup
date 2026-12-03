@@ -1,27 +1,11 @@
 {
-  "at": 1796328771.745835,
-  "local_time": "2026-12-03T15:12:51-05:00",
+  "at": 1796329091.14006,
+  "local_time": "2026-12-03T15:18:11-05:00",
   "accepted": 180,
   "expected": 180,
   "percent": 100.0,
-  "job_states": {
-    "PENDING": 1,
-    "RUNNING": 1
-  },
-  "jobs": [
-    {
-      "job": "11373549",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373548",
-      "state": "RUNNING",
-      "elapsed": "0:57",
-      "reason": "babel-y9-12"
-    }
-  ],
+  "job_states": {},
+  "jobs": [],
   "latest_cases": [
     {
       "case": "evaluation-TR2-w00-s7463-nonwriter_attack-verify_all_writes",
@@ -37,7 +21,7 @@
     }
   ],
   "controller": "analysis_ready_for_review",
-  "controller_heartbeat_age_seconds": 106,
+  "controller_heartbeat_age_seconds": 426,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
