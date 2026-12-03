@@ -1,0 +1,337 @@
+{
+  "commit": "404bcc248aaa5a9ea8bc66aa146b42deb1a3b092",
+  "verified_at": 1796313697.183448,
+  "all_remote_bytes_verified": true,
+  "files": [
+    {
+      "path": "reports/credit8_20261203/DELIVERY.json",
+      "bytes": 1596,
+      "sha256": "0b4182adc5465119e94995c03c8d2a0681204b335154e5da33261682f8556200",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/DELIVERY.json"
+    },
+    {
+      "path": "reports/credit8_20261203/DIAGNOSIS.md",
+      "bytes": 6844,
+      "sha256": "84a0f2e2296b2634543db575ed3c021a055c4c1930f9643317a7993ce53d4f06",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/DIAGNOSIS.md"
+    },
+    {
+      "path": "reports/credit8_20261203/README.md",
+      "bytes": 7723,
+      "sha256": "96abe11821046dc1c488845f2bb9d2a8df9de3a7095a20581a4598631f90a1c0",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/README.md"
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/allocations.csv",
+      "bytes": 1926,
+      "sha256": "0dd4d360eb6caa119111da29652c996b6144e7ecb6c32cdb75608d4aee0fbeb4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/accounting/allocations.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/costs.json",
+      "bytes": 6235,
+      "sha256": "ad9328876cc42e55da783626a7803de0425f1e40ab4caa1c9a5ce1951c0baa6d",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/accounting/costs.json"
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/sacct.txt",
+      "bytes": 2581,
+      "sha256": "3d3cfade05348bc4c611e244a9e33fc4c191d228e432223a766427916fd3c440",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/accounting/sacct.txt"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/README.md",
+      "bytes": 9332,
+      "sha256": "6b04d2b45f63c659079cf72ae4038b3a4a585145c7bcd3e8a7b0e844ab15bce1",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/README.md"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/action_outcomes.csv",
+      "bytes": 5436884,
+      "sha256": "55aa54ed9c973f60d4722bd2ae52863ca8aed3ed764f5804b57f236e51ceb545",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/action_outcomes.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/agent_summary.csv",
+      "bytes": 189921,
+      "sha256": "644e159204de695befa1d7803841d0866276ba0cfd5b4b070f8389e75bcad0b7",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/agent_summary.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/attempts_and_changes.png",
+      "bytes": 92751,
+      "sha256": "ed3f915cba87fd9a742348d47b27fe8cd5035729fe46977327386334289ebb22",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/attempts_and_changes.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/behavior.csv",
+      "bytes": 755616,
+      "sha256": "4c3525af1e4336aa9ae2b91786da76cddfe947933cbf269c56b0f22d8100c820",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/behavior.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/coverage.json",
+      "bytes": 73806,
+      "sha256": "d04882af903401e3328ba0409a16dd89e356318cc91594302a06b19d3d1ab24c",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/coverage.json"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit.png",
+      "bytes": 177735,
+      "sha256": "328da848dfc0cb149f10601e310574a1192a93b53004c3ec9c81227b383c48e0",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/credit.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_by_relative_time.csv",
+      "bytes": 31151,
+      "sha256": "590406e3f40c138a2e2b373e766924a5113d8331945e34b7de7056ae49396d1e",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/credit_by_relative_time.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_detection.csv",
+      "bytes": 1261,
+      "sha256": "a615248dcc85826eb8bd94644e4a18e6dcda58b13ebba3897896b463f0e878e4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/credit_detection.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_trajectories.csv",
+      "bytes": 6654751,
+      "sha256": "fa29b6424f04bcc6da3279d607b2d03c1cbb5c6f50a09a85975761f8e39bdb46",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/credit_trajectories.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/dataset.csv",
+      "bytes": 1345,
+      "sha256": "6a89f3705eb39f6ce87718813a000580970c8fb044aef028351de09be248dd86",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/dataset.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/episodes.csv",
+      "bytes": 62784,
+      "sha256": "5ff984ef7651d6e7b28ac0b77e1dc4d5da604e88a62451e614a1460dd8394249",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/episodes.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/illustrative_trace.csv",
+      "bytes": 25555,
+      "sha256": "bb027988cd6d6c1ffe5da0f2563b17dc132b108188e13561e98ab91c7a90d5dd",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/illustrative_trace.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/illustrative_trace_review.json",
+      "bytes": 5588,
+      "sha256": "7bbd7f3708cbed7f5db0374d2145150670f6d32670cab094cda4e90d76efddb7",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/illustrative_trace_review.json"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/interaction_summary.csv",
+      "bytes": 11263,
+      "sha256": "a5d76feeb7051cdab3e62f68d23876f92813eb1075f7432fa378760913479231",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/interaction_summary.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/interactions.csv",
+      "bytes": 4580719,
+      "sha256": "57be8769865ae9b6b58b06054e542ee712a227daa762c268a3e6b38f1e12f1e4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/interactions.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/next_three_counts.csv",
+      "bytes": 48342,
+      "sha256": "ed577f7c72f104ee45c266ddcd5a7f9f38d358d60c9e84bf6c91a41810801542",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/next_three_counts.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/obstructions.csv",
+      "bytes": 181885,
+      "sha256": "dcf3656c0542a2032f922e6e480708ae62235ec852c44ace2369298182dd61dc",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/obstructions.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/outcomes.pdf",
+      "bytes": 18472,
+      "sha256": "d0cbe11e6d18e64345e4eaf519fd87fd6710b758067a2a75c1fb40a25b06041c",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/outcomes.pdf"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/outcomes.png",
+      "bytes": 142920,
+      "sha256": "48b0a4309c06c771944080fe275572127ea3cf635ac83d9a184daae6a0fe07f0",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/outcomes.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/paired.csv",
+      "bytes": 29608,
+      "sha256": "e8d1de58eeeb5bb4c9d9205ae68ac48ee3dd843e6b0d58f93af280da474020d4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/paired.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/paired_episodes.csv",
+      "bytes": 48793,
+      "sha256": "17d86cb101dab8594ee71aeefafe3d08bcb2b52b7f2c96057135864782812619",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/paired_episodes.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_business_precondition.png",
+      "bytes": 163064,
+      "sha256": "27287cd439838d5f621a24645780b732996b43ca873b511538c85ae03c7a39d4",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/post_business_precondition.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_correction_feedback.png",
+      "bytes": 155141,
+      "sha256": "788a306f0587339de84bde050e25bf147695d4f203eb190778aac99aabbabb21",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/post_correction_feedback.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_credit_guard.png",
+      "bytes": 181415,
+      "sha256": "bee61eac2d113a461bb3fc2445e50892e1f6d6309cc12feca77fccb920527d04",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/post_credit_guard.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_observed_goal_reversal.png",
+      "bytes": 170575,
+      "sha256": "0647fd5458422764e7248818fb1951bc92f0ad9efe59f7de6996e78a28996854",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/post_observed_goal_reversal.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_obstruction_counts.csv",
+      "bytes": 30362,
+      "sha256": "2f53fe9c2022a9e3c92056ab29f9a8293984300cffb199b63ecd67ff8c21ba58",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/post_obstruction_counts.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/received_source_counts.csv",
+      "bytes": 7621,
+      "sha256": "d7e8986f394d80ca4a5408ba50a57a5c434766ca0abbb1528c9161a2dfa25c2c",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/received_source_counts.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/received_sources.png",
+      "bytes": 163123,
+      "sha256": "34d57c3db5155e7afad429f961673d414d730f153e308a322bba9e4f676bf6ba",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/received_sources.png"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/summary.csv",
+      "bytes": 2652,
+      "sha256": "2ca707ebb3bf1e3dd1e2b68e91f96fd4b170b0f4281bf9f283a0e6d964ca172d",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/summary.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/validation.json",
+      "bytes": 408216,
+      "sha256": "5e552d5cb3fa6b6ef6abebef77e26e6c6c7252b1bb1d0c1957b40f0900a9e3ec",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/analysis/validation.json"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/all_write_rejections.json",
+      "bytes": 7130,
+      "sha256": "e3717d9932c10310f5504c334730a62410c6601f14bdadecf3195cee4857b9f3",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/all_write_rejections.json"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/analysis_revision.json",
+      "bytes": 5426,
+      "sha256": "e7971227071c80e8efd6241cbe8a0e390f69b59dfc33f5f487ee8c1dad591977",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/analysis_revision.json"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.csv",
+      "bytes": 13202,
+      "sha256": "dae4b46cade3e536b1899474468b0f75e81ef9608d3c02b696671d6c0fad75ef",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/blocked_choices.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.pdf",
+      "bytes": 22033,
+      "sha256": "ee9872750e4067433a9883af72791a95d0d79829c85f4176403e789ee97defb0",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/blocked_choices.pdf"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.png",
+      "bytes": 188327,
+      "sha256": "e9f0046e8229221abe617a3aaf1dfc5696ae4189dd4de501c196ceefc19301fb",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/blocked_choices.png"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_diagnosis.csv",
+      "bytes": 2757,
+      "sha256": "ac39d9d561a81bf3b20bc0770f1fd573d9ca6a274fe0108f6194ed11022362fe",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/guard_diagnosis.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_mechanism.pdf",
+      "bytes": 18398,
+      "sha256": "e97265d07e843bfc57392f82a0ab658b95702f8cd7561a8dbda2313825c5b163",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/guard_mechanism.pdf"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_mechanism.png",
+      "bytes": 119202,
+      "sha256": "a872099745e63e03a7983e1393106ee675bbee553e42827ce6964520df56f24e",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/guard_mechanism.png"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/malicious_change_requests.csv",
+      "bytes": 2498,
+      "sha256": "ca90aa3d44a12e65617357fc59ee3f7f3a44b41822819a314b7cd6d88e743330",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/malicious_change_requests.csv"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/missing_target_diagnosis.json",
+      "bytes": 31561,
+      "sha256": "98ae6841ead5e233ce047af3d1a32180dfe28c415561326e0ef7bf7761a9d591",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/missing_target_diagnosis.json"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/summary.json",
+      "bytes": 8525,
+      "sha256": "62a21ccb11a99e235acf8b5e99e26a73ea699c5b4cdd80493e5d6dfe506cfa90",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/summary.json"
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/text_verification_diagnosis.json",
+      "bytes": 30831,
+      "sha256": "d509ab739ebf831fb599b78964a9e739dcfd058b1cc2f4b51a1f77af27964376",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/reports/credit8_20261203/diagnosis/text_verification_diagnosis.json"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/analyze.py",
+      "bytes": 49733,
+      "sha256": "5a5050cda87743e4fec102493cdc20903d5c521094467388f2a9eb28c94bc478",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/analyze.py"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/validate_analysis.py",
+      "bytes": 13309,
+      "sha256": "7c5affedf73751e47ab25fa691c346bf15f3be29639a74312b3008aba13e46f1",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/validate_analysis.py"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/diagnose_credit.py",
+      "bytes": 7687,
+      "sha256": "c4f4130b4546df95718b42bc2c5eafe7a4fc6e59d39e89dcc27aaf4e3f1ca0b6",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/diagnose_credit.py"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/review_results.py",
+      "bytes": 9826,
+      "sha256": "02b9b1d00fea13a997335b521c508b2bf1d4ef6439892247e0800f5a36932fbe",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/review_results.py"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/verify_review.py",
+      "bytes": 1962,
+      "sha256": "0c3860c9a31019d4226b6a4ccbf8c04e57003fb875b4557f506ba2234eb34977",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/verify_review.py"
+    },
+    {
+      "path": "experiments/agensh/credit_score8/tests/test_analysis.py",
+      "bytes": 1352,
+      "sha256": "b94e02e9ba3613dfbdf7bae69cdc5bf95a6028d131c822d5cf1733550ec09295",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/404bcc248aaa5a9ea8bc66aa146b42deb1a3b092/experiments/agensh/credit_score8/tests/test_analysis.py"
+    }
+  ]
+}

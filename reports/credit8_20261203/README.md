@@ -67,6 +67,7 @@
 
 - [全部 198 场原始轨迹归档及远程下载校验](../../backups/2026-12-03-credit8/credit8-r8-complete.remote-verification.json)
 - [每场结果](analysis/episodes.csv) · [每个成员的行为](analysis/agent_summary.csv) · [实际输入来源](analysis/interactions.csv)
+- [新版报告与分析代码远程校验](review_remote_verification.json)
 - [独立复核：180/180 通过](analysis/validation.json) · [分析修订记录](diagnosis/analysis_revision.json) · [资源账单](accounting/costs.json)
 
 传播表统计已保留的来源凭据；记录传播项覆盖 `inspect_work` 的带来源读取。`read_contract` 返回的当前值已纳入受阻分析，但没有原生作者凭据，未混入该传播表。看到来源不等于被说服，也不等于看到作者的身份。

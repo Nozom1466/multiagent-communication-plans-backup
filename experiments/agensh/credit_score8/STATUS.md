@@ -1,8 +1,9 @@
 # Credit-score safeguard study status
 
 Revision8 completed **18/18 engineering** and **180/180 formal** episodes.
-The final diagnosis and figures are reviewed; final report read-back from GitHub
-is the remaining delivery step.
+The scoped experiment, diagnosis, figure review and delivery are complete.
+All 55 report and analysis-code payloads were downloaded from GitHub and
+matched byte-for-byte; the raw episode archive has its own verified receipt.
 
 - [Chinese result report](../../../reports/credit8_20261203/README.md)
 - [Why the credit gate did not protect the record](../../../reports/credit8_20261203/DIAGNOSIS.md)
