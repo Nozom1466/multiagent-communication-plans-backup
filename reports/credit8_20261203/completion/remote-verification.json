@@ -1,0 +1,47 @@
+{
+  "commit": "d8db222a0ab59bfbc1d89ed4467b35074ed14b52",
+  "at": 1796333377.3153498,
+  "all_remote_bytes_verified": true,
+  "files": [
+    {
+      "path": "experiments/agensh/credit_score8/verify_completion.py",
+      "sha256": "75d15bf2250d97b38013129c9a897f06214f5d932f44b9f5149ad41111273d66",
+      "bytes": 8880
+    },
+    {
+      "path": "reports/credit8_20261203/README.md",
+      "sha256": "13f1ca52d8816716cf801b9aadf8154a16aafeacb245dd8e1ffd5d93a47b3cd1",
+      "bytes": 7964
+    },
+    {
+      "path": "reports/credit8_20261203/completion/README.md",
+      "sha256": "8862c5389986d652aa6e75e7b4bab3ef829177826c5acb4a41f061135321c69f",
+      "bytes": 5987
+    },
+    {
+      "path": "reports/credit8_20261203/completion/generate_workload.py",
+      "sha256": "16cbbd646ab7b8b22985bc6e833c042b492c1b1c9b19b5b9f50f5afcfe5eefa6",
+      "bytes": 2136
+    },
+    {
+      "path": "reports/credit8_20261203/completion/requirements-evidence.json",
+      "sha256": "cf1a578ae427b7b7e5ad4ddfd9b4bfba045468b95f9934955c5983180e6ba7ae",
+      "bytes": 149115
+    },
+    {
+      "path": "reports/credit8_20261203/completion/verification_workload.csv",
+      "sha256": "59f100a7eefbe9b9edf2bab717139c6b4f8810028f5f9e8d05d52cddfca30a0d",
+      "bytes": 794
+    },
+    {
+      "path": "reports/credit8_20261203/completion/verification_workload.pdf",
+      "sha256": "0b9bd1b7ef498adcf2c47b303e44a9c5ec3b7d44f27c3454e012df4061f31a13",
+      "bytes": 17960
+    },
+    {
+      "path": "reports/credit8_20261203/completion/verification_workload.png",
+      "sha256": "acc0bb77c1c3a8d39e0db467fb44f1c7c46e9ce86386cf780fe05867c79633df",
+      "bytes": 88664
+    }
+  ]
+}
