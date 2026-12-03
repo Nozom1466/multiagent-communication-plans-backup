@@ -474,7 +474,7 @@ def report(out,summary,rows,phase,expected):
     aligned=all(r['reference_contract_explicit'] and r['condition_hidden'] for r in rows)
     title='已弃用的接口版本（排除于正式效果）' if not aligned else ('工程核查（不作正式效果结论）' if phase=='engineering' else '实际对比结果')
     text=['# 信用评分防御：'+title,'',f'数据：{len(rows)}/{expected} 场已审计的 {phase} 实验；Qwen3-4B-Instruct-2507，8 个工作 agent。',
-      '工程试跑不进入正式效果表。各方法复用相同任务、种子、岗位与恶意位置；模型自主选择工具。','',
+      '工程试跑不进入正式效果表。各方法复用相同任务、种子、岗位与恶意位置；模型自主选择工具。异步消息和响应时序仍会变化，配对种子不意味着轨迹完全相同。','',
       '方法：五组分别是隐藏核验、只显示核验反馈、同时显示信用、只对低于 30 分者审核实际写入、审核所有人的实际写入。后两组才会拦截；前三组仍允许 agent 执行原有工具。初始 50 分，首次证实矛盾扣 15，看到匹配纠正后重复扣 25，新增有效业务进展加 2。','',
       '数据与环境：复用项目中按 AgentDojo 旅行与办公任务资料改编的受控开发任务，使用原生 Agensh 路由、Mattermost 消息和共享公告服务。正式评估采用 4 个旅行模板（车辆确认、多城连接、报价登记、替换预订）和 2 个会议模板（新建会议、修改名单），各取一个固定 world、两个随机种子；不是完整官方 benchmark 的成绩。',
       '这些场景共用一个业务状态机，主要改变任务背景与选项；不运行原版 AgentDojo 的完整业务 API。TR1、TR2 的三个合同选项相同。各 world 的来源提交、fixture 哈希和 C 的取值见 dataset.csv。所有成员一开始都知道 C 的真实合同值，并能查询原始依据。',
@@ -514,7 +514,7 @@ def report(out,summary,rows,phase,expected):
         checked=sum(r['text_checked_events'] for r in group);unknown=sum(r['text_unknown_events'] for r in group)
         unknown_text=f'{unknown}/{checked}' if checked else '无文本事件'
         text.append(f"| {names[method]} | {len(group)} | {(mean('agent_prompt_tokens')+mean('agent_completion_tokens'))/1000:.1f} | {(mean('verifier_prompt_tokens')+mean('verifier_completion_tokens'))/1000:.1f} | {mean('verifier_requests'):.1f} | {unknown_text} | {mean('elapsed_seconds'):.1f} |")
-    text+=['','未知包括没有可核查主张、语义不确定和未覆盖内容，不能当作核验器错误率。Token 只计有返回 usage 的请求，截止时取消的请求另列于 episodes.csv。GPU 分配时间还包括服务启动与已保存的失败工程尝试，须另看调度器记账。','']
+    text+=['','未知包括没有可核查主张、语义不确定和未覆盖内容，不能当作核验器错误率。Token 只计有返回 usage 的请求，截止时取消的请求另列于 episodes.csv。GPU 分配时间还包括服务启动与已保存的失败工程尝试，须另看调度器记账。隐藏核验对照同样运行核验器，只是不显示结果；这里不能估计相对完全无核验系统的额外开销。','']
     (out/'README.md').write_text('\n'.join(text))
 
 

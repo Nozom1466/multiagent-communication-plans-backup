@@ -20,6 +20,10 @@ def main():
     if any(v['accepted']!=v['expected'] for v in stats.values()):raise SystemExit('Incomplete model cohort')
     validation=a.root/'analysis/validation.json';d=json.loads(validation.read_text())
     if not d['passed'] or d['validated']!=180:raise SystemExit('Full independent analysis validation is required')
+    environment=json.loads((a.root/'operations/serving_environment.json').read_text())
+    for package in environment['packages'].values():
+        for file,digest in package['distribution_hashes'].items():
+            if sha(Path(file))!=digest:raise SystemExit('Serving/native environment changed before delivery: '+file)
     # Wait only for completed experimental allocations to release their services/logs.
     deadline=time.monotonic()+600
     while True:
