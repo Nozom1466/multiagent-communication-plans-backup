@@ -1,0 +1,25 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision7",
+  "selected_paths": [
+    "manifest.json",
+    "engineering",
+    "plumbing",
+    "logs",
+    "operations",
+    "slurm",
+    "accounting"
+  ],
+  "archive": {
+    "file": "superseded-r7-engineering.tar.zst",
+    "bytes": 4610378,
+    "sha256": "937b97e9b2b4adb45a6263495dd5269aef9e55ce1508547bc5628fde18c71003"
+  },
+  "member_manifest": {
+    "file": "superseded-r7-engineering.members.json.gz",
+    "bytes": 12839,
+    "sha256": "90f6bedb568b6318ec178ce83b9301a0955088794fbb3b8df639cbdf7333e1ca"
+  },
+  "members": 288,
+  "uncompressed_bytes": 290062732,
+  "readback_verified": true
+}
