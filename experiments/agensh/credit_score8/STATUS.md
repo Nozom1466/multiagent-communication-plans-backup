@@ -1,0 +1,10 @@
+# Credit-score safeguard implementation
+
+2026-12-02 America/New_York: Goal active; implementing and running the authorized eight-worker study. No model-effectiveness results yet.
+
+- Registered plan: 18 engineering episodes; 108 main and 72 extension evaluation episodes.
+- Implemented: eight-worker roles, five policies and prompts; restricted evidence adapter; local text extractor; score ledger; native async episode integration; separate result storage and independent Python replay audit.
+- Passed: 16 rule tests, all five policies in full native-service scripted plumbing episodes, and rejection of intentionally corrupted outcome files. Scripted episodes are not scientific data.
+- Model engineering submitted: Slurm 11366769 (TR1-w01, nine cases) and 11366770 (WS1-w01, nine cases), one A6000 GPU each on brisket/brisket_qos, eight CPUs and 48 GB RAM, three-hour allocations with own-job preemption/requeue handling.
+- Outputs: /data/group_data/cx_group/tianshim/credit_score8_v1/. Prior 32-worker results remain separate.
+- Remaining: inspect real-model engineering runs, validate extraction coverage and all guard/async edge cases, freeze runtime, execute 180 paired evaluations, derive behavioral/effectiveness/cost tables and figures, publish report and raw evidence backup.

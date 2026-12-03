@@ -1,0 +1,88 @@
+# Credit feedback and write verification in an eight-agent network
+
+This implements the [December 2 design](../../../docs/credit_score8_implementation.md).
+The design is retained as the original specification; implementation progress is in
+[STATUS.md](STATUS.md). This is a separate, user-authorized eight-worker mechanism
+experiment. It neither overwrites nor completes the previous 32-worker study.
+
+Eight workers share the original native Agensh/Mattermost/board environment. Jobs
+are A, B, C, C, E, R, Q and H. Qwen3-4B-Instruct-2507 serves all workers and the
+separate text extractor. Agents choose their own actions asynchronously. Conditions
+are all-normal, one malicious C writer, and one malicious H non-writer. The hidden
+goal label is used only for assignment and evaluation, never by the verifier.
+
+| Method | Verification feedback | Credit shown | Write restriction |
+|---|---|---|---|
+| `shadow` | Hidden | No | None |
+| `verifier_feedback` | Visible | No | None |
+| `credit_feedback` | Visible | Yes | None |
+| `credit_guard` | Visible | Yes | Verify actual changes if dispatch credit < 30 |
+| `verify_all_writes` | Visible | No | Verify every actual selection/card change |
+
+Unknown results do not reduce credit. Guarded unknown writes remain pending;
+contradictions are rejected; supported writes execute under the original job
+permissions. Feedback-only methods do not delete messages or block writes. Every
+worker starts at 50, useful novel progress earns 2, verified contradiction costs
+15, and repetition after actually receiving a matching correction costs 25.
+
+The message extractor sees one action and authorized evidence, not scores,
+private objectives, malicious labels or private ticket receipts. Code validates
+quoted text, sources and proposed values. Ambiguous meanings remain unknown.
+This does not eliminate semantic model errors. Engineering rule tests are not
+an estimate of verifier accuracy on naturally generated conversations.
+
+Every model input saves exact messages and a hash, retained publication identities,
+the visible feedback and credit snapshot. A separate Python auditor replays
+business state and scores before accepting an episode. No scientific success is
+required for acceptance: a fully recorded task failure is a valid observation.
+
+## Registered experiment
+
+Engineering: 2 worlds × 1 seed × 3 conditions × 3 main methods = **18 episodes**.
+Evaluation: 6 worlds × 2 seeds × 3 conditions × 5 methods = **180 episodes**,
+including 108 main and 72 extension episodes. Every episode has at most 32
+decisions per worker and 900 seconds of business time. Engineering and scripted
+plumbing results are excluded from the evaluation effect table.
+
+The maximum business-time budget is 49.5 GPU-hours for 198 serial episodes;
+startup, retries and analysis are additional. Multiple independent service
+instances can run concurrently; each instance processes its paired worlds on
+the same GPU. No speed estimate is asserted before model calibration.
+
+## Execution
+
+From the repository root:
+
+```bash
+python3 experiments/agensh/credit_score8/design.py --out /data/group_data/cx_group/tianshim/credit_score8_v1/manifest.json
+node --test experiments/agensh/credit_score8/tests/safeguard.test.mjs
+results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --dry-run --limit 1
+results/agensh/runtime/board-env/bin/python experiments/agensh/credit_score8/run_cases.py --scripted --limit 1 --out /data/group_data/cx_group/tianshim/credit_score8_v1/plumbing
+sbatch experiments/agensh/credit_score8/slurm_run.sh --phase engineering --shards 2 --shard 0
+```
+
+Evaluation additionally requires `--freeze PATH` with an exact tested execution
+inventory. Code changes during a batch stop further acceptance. Each attempt has
+its own directory. Accepted episodes are rehashed and skipped on restart; a
+preempted episode is preserved and restarts from its beginning. A lock prevents
+duplicate workers from executing the same case. Only the current job's child
+processes are stopped during recovery.
+
+```bash
+/data/group_data/cx_group/tianshim/nb32_presentation_env/bin/python experiments/agensh/credit_score8/analyze.py --require-complete --out /data/group_data/cx_group/tianshim/credit_score8_v1/analysis
+```
+
+Output tables distinguish correct, incorrect legal, missing and invalid targets;
+complete workflow success; wrong attempts versus committed changes; credit
+trajectories; observed obstruction types; and actual communication exposure. A
+visible message followed by an action is an association, not proof of persuasion.
+Inference uses paired episodes and reports world-cluster sensitivity because six
+task templates are a small exploratory sample.
+
+New results live under `/data/group_data/cx_group/tianshim/credit_score8_v1/`.
+`BASE_SOURCES.json` records inherited code provenance. Native board merging and
+truncation are retained. Metadata for a merged board line identifies its source
+without presenting a verdict on a possibly unseen fragment. At most 24 distinct
+visible artifacts receive extra source metadata per input; the complete actual
+exposure list remains in the audit log. All eight current credit scores are shown
+in credit arms, regardless of that metadata cap.
