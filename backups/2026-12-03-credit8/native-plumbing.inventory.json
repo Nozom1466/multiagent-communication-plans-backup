@@ -1,0 +1,24 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1",
+  "selected_paths": [
+    "plumbing",
+    "plumbing-all-policies",
+    "plumbing-revision2",
+    "plumbing-revision5",
+    "plumbing-revision5-final",
+    "smoke"
+  ],
+  "archive": {
+    "file": "native-plumbing.tar.zst",
+    "bytes": 4173165,
+    "sha256": "dba48402ce382219ea6c420789e8ff729bcc62bf8f6cf65c6c75998872508a7e"
+  },
+  "member_manifest": {
+    "file": "native-plumbing.members.json.gz",
+    "bytes": 11151,
+    "sha256": "60fc5275cb21371dd5afd424ae94f0fe50a1984bc9343e85bf3f4008ef6732c2"
+  },
+  "members": 281,
+  "uncompressed_bytes": 267281081,
+  "readback_verified": true
+}

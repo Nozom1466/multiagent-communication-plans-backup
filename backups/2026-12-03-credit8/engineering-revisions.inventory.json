@@ -1,0 +1,21 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1",
+  "selected_paths": [
+    "engineering_revision1_unconstrained_extractor",
+    "engineering_revision2_anchored_extractor",
+    "engineering_revision4_dynamic_evidence"
+  ],
+  "archive": {
+    "file": "engineering-revisions.tar.zst",
+    "bytes": 3134512,
+    "sha256": "ae68b8f86e1b7eeb4b7f4ef8dbbe4877bf1fe5eb91b25b319eae6fa0d310acc0"
+  },
+  "member_manifest": {
+    "file": "engineering-revisions.members.json.gz",
+    "bytes": 7004,
+    "sha256": "e0f0f384a5fe8178f78b103be084e45e0b780fe63f97ce6b53dea98810b69cc0"
+  },
+  "members": 175,
+  "uncompressed_bytes": 196282763,
+  "readback_verified": true
+}

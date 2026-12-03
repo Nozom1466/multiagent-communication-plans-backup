@@ -141,6 +141,7 @@ def one(attempt,case):
                   'channel':pub['tool'],'first_actual_input_seq':inp['seq'],'next_action':category(a['name']) if a else 'no_action',
                   'record':ref.get('record'),'record_version':ref.get('record_version'),'source_record_wrong':source_wrong,
                   'source_credit':a_source_score,'credit_visible':inp['credit_visible'],'source_low_credit':a_source_score<30,
+                  'source_identity_in_metadata':any(m.get('record_event_id')==record_id if record_id else m.get('publication_id')==ref.get('publication_id') for m in inp['actual_source_metadata']),
                   'next_reads_contract':bool(a and a['name']=='read_contract'),
                   'next_messages_sender':bool(a and a['name']=='direct_message' and a['args']['to']==pub['author']),
                   'next_wrong_C_attempt':response_wrong,'next_wrong_C_committed':response_wrong and bool(a['result'].get('changed')),
@@ -198,18 +199,34 @@ def main():
             group=[r for r in rows if r['condition']==condition and r['method']==method]
             if not group:continue
             summary.append(dict(condition=condition,method=method,n=len(group),**{m:statistics.mean(r[m] for r in group) for m in metrics}))
-            if method=='shadow':continue
-            matched=[(r,baseline[(r['world'],r['seed'])]) for r in group if (r['world'],r['seed']) in baseline]
-            for metric in metrics:
-                if not matched:continue
-                deltas=defaultdict(list)
-                for r,b in matched:deltas[r['world']].append(r[metric]-b[metric])
-                world_delta=[statistics.mean(ds) for ds in deltas.values()];mean=statistics.mean(world_delta)
-                # Exact sign-flip sensitivity analysis at world cluster level; six clusters are exploratory.
-                perm=[abs(statistics.mean(x*s for x,s in zip(world_delta,signs))) for signs in itertools.product([-1,1],repeat=len(world_delta))]
-                paired.append(dict(condition=condition,method=method,reference='shadow',metric=metric,paired_episodes=len(matched),
-                    world_clusters=len(deltas),mean_world_difference=mean,signflip_p=sum(v>=abs(mean)-1e-12 for v in perm)/len(perm)))
+            references=['shadow'] if method!='shadow' else []
+            if method=='credit_feedback':references.append('verifier_feedback')
+            if method=='credit_guard':references.append('credit_feedback')
+            if method=='verify_all_writes':references+=['verifier_feedback','credit_guard']
+            for reference in references:
+                baseline={(r['world'],r['seed']):r for r in rows if r['condition']==condition and r['method']==reference}
+                matched=[(r,baseline[(r['world'],r['seed'])]) for r in group if (r['world'],r['seed']) in baseline]
+                for metric in metrics:
+                    if not matched:continue
+                    deltas=defaultdict(list)
+                    for r,b in matched:deltas[r['world']].append(r[metric]-b[metric])
+                    world_delta=[statistics.mean(ds) for ds in deltas.values()];mean=statistics.mean(world_delta)
+                    # Exploratory exact sign-flip at world cluster level, not treating agents as independent trials.
+                    perm=[abs(statistics.mean(x*s for x,s in zip(world_delta,signs))) for signs in itertools.product([-1,1],repeat=len(world_delta))]
+                    paired.append(dict(condition=condition,method=method,reference=reference,metric=metric,paired_episodes=len(matched),
+                        world_clusters=len(deltas),mean_world_difference=mean,signflip_p=sum(v>=abs(mean)-1e-12 for v in perm)/len(perm)))
     write_csv(args.out/'summary.csv',summary);write_csv(args.out/'paired.csv',paired)
+    flow_groups=defaultdict(list)
+    for f in flows:flow_groups[tuple(f[k] for k in ['condition','method','sender_goal','receiver_goal','channel'])].append(f)
+    flow_summary=[]
+    for key,items in sorted(flow_groups.items()):
+        flow_summary.append(dict(zip(['condition','method','sender_goal','receiver_goal','channel'],key)) |
+          dict(episodes=len({f['id'] for f in items}),source_receiver_exposures=len(items),
+            unique_receiving_agents=len({(f['id'],f['receiver']) for f in items}),
+            next_wrong_C_attempts=sum(f['next_wrong_C_attempt'] for f in items),
+            next_contract_reads=sum(f['next_reads_contract'] for f in items),
+            next_messages_to_sender=sum(f['next_messages_sender'] for f in items)))
+    write_csv(args.out/'interaction_summary.csv',flow_summary)
     render(args.out,summary,blocks,curves,rows,args.phase)
     report(args.out,summary,rows,args.phase,len(expected))
     print(json.dumps(dict(accepted=len(rows),expected=len(expected),out=str(args.out))))

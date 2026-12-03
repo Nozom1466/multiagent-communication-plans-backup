@@ -2,7 +2,7 @@
 
 Goal active. The five policies are implemented. Model effectiveness has not yet been established.
 
-Current engineering jobs: **11367344** and **11367345**, each using one A6000 on brisket. Controller **11367346** promotes only after all 18 cases pass the independent auditor under one execution inventory. It then runs the 180 registered evaluations and produces analysis. Read Slurm and DONE markers for live counts.
+Current engineering jobs: **11367344** and **11367345**, each requesting one A6000 (brisket and preempt respectively). Controller **11367346** promotes only after all 18 cases pass the independent auditor under one execution inventory. It then runs the 180 registered evaluations and produces analysis. Read Slurm and DONE markers for live counts.
 
 Validation: 22 JavaScript rule tests, three Python registration/analysis tests, and five native-service guard integration checks pass. The scripted checks exercise repeated wrong writes, low-credit refusal, concurrent record reads, unknown pending writes, replacement and expiry. They are excluded from effectiveness estimates. The preceding model revision passed 14 semantic probes on each server; every new model server reruns these probes.
 
@@ -10,4 +10,4 @@ The independent auditor caught a real asynchronous defect in the preceding engin
 
 Personal feedback follows the specified latest-three / 4,096-byte bound; credit snapshots have the same byte bound. Old corrections count for repeated penalties only while actually retained in the agent input. Business failures, goal reversals, write restrictions and correction notices are analyzed separately.
 
-Data: `/data/group_data/cx_group/tianshim/credit_score8_v1/`. Earlier engineering revisions and earlier 32-worker research remain separate. Raw-data GitHub backup and the final comparison report remain required deliverables. No final claim about safeguard effectiveness yet.
+Data: `/data/group_data/cx_group/tianshim/credit_score8_v1/`. Earlier engineering revisions and earlier 32-worker research remain separate. Earlier engineering revisions and plumbing data have been archived with member checksums. Final-cohort raw backup and the final comparison report remain required deliverables. No final claim about safeguard effectiveness yet.
