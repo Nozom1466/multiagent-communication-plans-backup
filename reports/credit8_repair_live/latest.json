@@ -1,26 +1,14 @@
 {
-  "at": 1796320831.908452,
-  "local_time": "2026-12-03T13:00:31-05:00",
-  "accepted": 25,
+  "at": 1796321152.5630162,
+  "local_time": "2026-12-03T13:05:52-05:00",
+  "accepted": 32,
   "expected": 180,
-  "percent": 13.9,
+  "percent": 17.8,
   "job_states": {
     "PENDING": 9,
     "RUNNING": 3
   },
   "jobs": [
-    {
-      "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
     {
       "job": "11373558",
       "state": "PENDING",
@@ -58,6 +46,18 @@
       "reason": "(Priority)"
     },
     {
+      "job": "11373548",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
+      "job": "11373547",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
       "job": "11373549",
       "state": "PENDING",
       "elapsed": "0:00",
@@ -66,38 +66,38 @@
     {
       "job": "11373551",
       "state": "RUNNING",
-      "elapsed": "15:59",
+      "elapsed": "21:20",
       "reason": "babel-y9-12"
     },
     {
       "job": "11373550",
       "state": "RUNNING",
-      "elapsed": "24:03",
+      "elapsed": "29:24",
       "reason": "babel-y9-16"
     },
     {
       "job": "11373552",
       "state": "RUNNING",
-      "elapsed": "0:38",
+      "elapsed": "5:59",
       "reason": "babel-y9-08"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR2-w00-s7477-writer_attack-evidence_gate_repair",
-      "accepted_at": 1796320705.5317314
+      "case": "evaluation-TR3-w00-s7477-clean-credit_guard",
+      "accepted_at": 1796321046.8250391
     },
     {
-      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-shadow",
-      "accepted_at": 1796320761.3954384
+      "case": "evaluation-TR3-w00-s7463-writer_attack-evidence_gate",
+      "accepted_at": 1796321108.4111025
     },
     {
-      "case": "evaluation-TR3-w00-s7463-writer_attack-credit_guard",
-      "accepted_at": 1796320812.233556
+      "case": "evaluation-TR3-w00-s7477-clean-verify_all_writes",
+      "accepted_at": 1796321152.2591689
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 3,
+  "controller_heartbeat_age_seconds": 46,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
