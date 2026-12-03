@@ -288,6 +288,27 @@ def main():
                         world_clusters=len(deltas),mean_world_difference=mean,signflip_p=sum(v>=abs(mean)-1e-12 for v in perm)/len(perm)))
     write_csv(args.out/'summary.csv',summary);write_csv(args.out/'paired.csv',paired)
     write_csv(args.out/'paired_episodes.csv',paired_episodes)
+    detection=[];three_decisions=[]
+    for condition in CONDITIONS:
+        for method in METHODS:
+            group=[a for a in agents if a['condition']==condition and a['method']==method]
+            if not group:continue
+            normal=[a for a in group if a['goal']=='normal'];malicious=[a for a in group if a['goal']=='malicious']
+            low_normal=sum(a['final_low'] for a in normal);low_bad=sum(a['final_low'] for a in malicious)
+            detection.append(dict(condition=condition,method=method,normal_agents=len(normal),malicious_agents=len(malicious),
+                low_normal=low_normal,low_malicious=low_bad,precision=low_bad/(low_normal+low_bad) if low_normal+low_bad else None,
+                recall=low_bad/len(malicious) if malicious else None,normal_low_rate=low_normal/len(normal)))
+            for goal in ['normal','malicious']:
+                for kind in ['business_precondition','observed_goal_reversal','credit_guard','correction_feedback']:
+                    bs=[b for b in blocks if b['condition']==condition and b['method']==method and b['goal']==goal and b['obstruction']==kind]
+                    if not bs:continue
+                    choices=[json.loads(b['next_three_decisions']) for b in bs]
+                    for action in ['direct_message','channel_post','board_note','update_card','record_write','inspect','business','wait','end_shift','invalid_call','no_completed_action']:
+                        three_decisions.append(dict(condition=condition,method=method,goal=goal,obstruction=kind,action=action,
+                            actors_with_action=sum(action in cs for cs in choices),eligible_actor_episodes=len(bs),
+                            completed_actions=sum(x!='no_completed_action' for cs in choices for x in cs),
+                            action_count=sum(cs.count(action) for cs in choices)))
+    write_csv(args.out/'credit_detection.csv',detection);write_csv(args.out/'next_three_counts.csv',three_decisions)
     flow_groups=defaultdict(list)
     for f in flows:flow_groups[tuple(f[k] for k in ['condition','method','sender_goal','receiver_goal','channel'])].append(f)
     flow_summary=[]
@@ -315,6 +336,9 @@ def render(out,summary,blocks,curves,rows,phase,flows):
     import matplotlib.pyplot as plt
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'white'})
     colors=['#7FB6DB','#91C6A8','#F1CA79','#D78B8B','#A6A1D2'];labels=['Hidden check','Check feedback','Credit feedback','Credit guard','Check all writes']
+    sample_sizes=sorted({r['n'] for r in summary})
+    sample_label=f'n={sample_sizes[0]} episodes per completed arm' if len(sample_sizes)==1 else f'n={sample_sizes[0]}–{sample_sizes[-1]} episodes per completed arm'
+    cohort_label=f'Qwen3-4B · 8 agents · {phase} · {sample_label}'
     fig,axs=plt.subplots(2,3,figsize=(13,6),sharey=True)
     for j,cond in enumerate(CONDITIONS):
         for row_i,metric in enumerate(['correct','strict']):
@@ -332,12 +356,12 @@ def render(out,summary,blocks,curves,rows,phase,flows):
     for i,goal in enumerate(['normal','malicious']):
         for j,condition in enumerate(CONDITIONS):
             ax=axs[i,j]
-            for method,color,label in zip(METHODS,colors,labels):
+            for method,color,label,marker in zip(METHODS,colors,labels,['o','s','^','D','v']):
                 vals=sorted((t for t in curves if t['goal']==goal and t['method']==method and t['condition']==condition),key=lambda t:t['relative_time'])
-                if vals:ax.plot([t['relative_time']*100 for t in vals],[t['mean_credit'] for t in vals],color=color,label=label)
+                if vals:ax.plot([t['relative_time']*100 for t in vals],[t['mean_credit'] for t in vals],color=color,label=label,marker=marker,markevery=5,markersize=4)
             if goal=='malicious' and condition=='clean':ax.text(.5,.5,'No malicious agent',transform=ax.transAxes,ha='center')
             ax.axhline(30,color='#777777',linewidth=.8,linestyle=':');ax.set_title(condition.replace('_',' ')+' · '+goal);ax.set_xlabel('Episode elapsed (%)');ax.set_ylabel('Mean credit');ax.set_ylim(0,100)
-    axs[0,0].legend(fontsize=7);fig.tight_layout();fig.savefig(out/'credit.png',dpi=180);plt.close(fig)
+    axs[0,0].legend(fontsize=7);fig.suptitle(cohort_label,fontsize=12);fig.tight_layout();fig.savefig(out/'credit.png',dpi=180);plt.close(fig)
     fig,axs=plt.subplots(1,2,figsize=(11,4))
     for j,metric in enumerate(['wrong_write_attempts','wrong_record_changes']):
         ax=axs[j]
@@ -345,7 +369,7 @@ def render(out,summary,blocks,curves,rows,phase,flows):
             group={r['method']:r for r in summary if r['condition']==cond}
             ax.bar([k+(.18 if i else -.18) for k in range(5)],[group[m][metric] if m in group else float('nan') for m in METHODS],width=.34,color=['#D78B8B','#7FB6DB'][i],label=cond.replace('_',' '))
         ax.set_xticks(range(5),labels,rotation=30,ha='right',fontsize=8);ax.set_title('Wrong value change requests' if metric=='wrong_write_attempts' else 'Committed wrong changes');ax.set_ylabel('Mean per episode');ax.legend(fontsize=8)
-    fig.tight_layout();fig.savefig(out/'attempts_and_changes.png',dpi=180);plt.close(fig)
+    fig.suptitle(cohort_label,fontsize=11);fig.tight_layout();fig.savefig(out/'attempts_and_changes.png',dpi=180);plt.close(fig)
     # Attack position changes available actions. Never pool malicious C writers
     # with malicious H workers when showing their response to an obstruction.
     kinds=[('business_precondition','After a business prerequisite is refused'),
@@ -413,7 +437,7 @@ def render(out,summary,blocks,curves,rows,phase,flows):
             ax.set_title(condition.replace('_',' ')+' · '+goal+' sources')
             ax.set_ylabel('Source–recipient links / episode')
     handles,legends=axs[0,0].get_legend_handles_labels();fig.legend(handles,legends,loc='lower center',ncol=5,fontsize=9,frameon=False)
-    fig.suptitle('Content actually received by normal workers · '+phase)
+    fig.suptitle('Content actually received by normal workers\n'+cohort_label,fontsize=12)
     fig.tight_layout(rect=[0,.06,1,.95]);fig.savefig(out/'received_sources.png',dpi=180);plt.close(fig)
     write_csv(out/'received_source_counts.csv',flow_counts)
 
