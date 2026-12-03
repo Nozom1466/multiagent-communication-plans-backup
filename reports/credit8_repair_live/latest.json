@@ -1,16 +1,16 @@
 {
-  "at": 1796326851.5950212,
-  "local_time": "2026-12-03T14:40:51-05:00",
-  "accepted": 156,
+  "at": 1796327171.5459785,
+  "local_time": "2026-12-03T14:46:11-05:00",
+  "accepted": 161,
   "expected": 180,
-  "percent": 86.7,
+  "percent": 89.4,
   "job_states": {
     "PENDING": 1,
     "RUNNING": 2
   },
   "jobs": [
     {
-      "job": "11373549",
+      "job": "11373547",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -18,32 +18,32 @@
     {
       "job": "11373548",
       "state": "RUNNING",
-      "elapsed": "9:37",
+      "elapsed": "14:57",
       "reason": "babel-y9-08"
     },
     {
-      "job": "11373547",
+      "job": "11373549",
       "state": "RUNNING",
-      "elapsed": "21:56",
+      "elapsed": "4:21",
       "reason": "babel-y9-12"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-verify_all_writes",
-      "accepted_at": 1796326709.8849163
+      "case": "evaluation-TR1-w00-s7477-writer_attack-verify_all_writes",
+      "accepted_at": 1796327065.2894006
     },
     {
-      "case": "evaluation-TR1-w00-s7477-writer_attack-shadow",
-      "accepted_at": 1796326732.0909967
+      "case": "evaluation-TR2-w00-s7463-clean-credit_guard",
+      "accepted_at": 1796327097.0220542
     },
     {
-      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-evidence_gate",
-      "accepted_at": 1796326812.8586855
+      "case": "evaluation-TR2-w00-s7463-clean-verify_all_writes",
+      "accepted_at": 1796327170.025513
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 12,
+  "controller_heartbeat_age_seconds": 45,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
