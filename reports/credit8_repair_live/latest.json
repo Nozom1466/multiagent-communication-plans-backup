@@ -1,22 +1,16 @@
 {
-  "at": 1796325320.1172173,
-  "local_time": "2026-12-03T14:15:20-05:00",
-  "accepted": 130,
+  "at": 1796325639.4881682,
+  "local_time": "2026-12-03T14:20:39-05:00",
+  "accepted": 136,
   "expected": 180,
-  "percent": 72.2,
+  "percent": 75.6,
   "job_states": {
-    "PENDING": 3,
-    "RUNNING": 3
+    "PENDING": 2,
+    "RUNNING": 2
   },
   "jobs": [
     {
       "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -28,40 +22,34 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373557",
+      "job": "11373547",
       "state": "RUNNING",
-      "elapsed": "30:13",
+      "elapsed": "1:44",
       "reason": "babel-y9-12"
-    },
-    {
-      "job": "11373556",
-      "state": "RUNNING",
-      "elapsed": "36:07",
-      "reason": "babel-y9-16"
     },
     {
       "job": "11373558",
       "state": "RUNNING",
-      "elapsed": "13:44",
+      "elapsed": "19:03",
       "reason": "babel-y9-08"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-WS2-w00-s7477-writer_attack-shadow",
-      "accepted_at": 1796325152.283088
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-evidence_gate_repair",
+      "accepted_at": 1796325483.355813
     },
     {
-      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-verify_all_writes",
-      "accepted_at": 1796325200.1860402
+      "case": "evaluation-WS2-w00-s7477-writer_attack-verify_all_writes",
+      "accepted_at": 1796325497.6082754
     },
     {
-      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-evidence_gate",
-      "accepted_at": 1796325261.178071
+      "case": "evaluation-WS2-w00-s7477-writer_attack-evidence_gate",
+      "accepted_at": 1796325589.8019218
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 47,
+  "controller_heartbeat_age_seconds": 34,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
