@@ -1,22 +1,16 @@
 {
-  "at": 1796323392.0952508,
-  "local_time": "2026-12-03T13:43:12-05:00",
-  "accepted": 89,
+  "at": 1796323712.7960868,
+  "local_time": "2026-12-03T13:48:32-05:00",
+  "accepted": 96,
   "expected": 180,
-  "percent": 49.4,
+  "percent": 53.3,
   "job_states": {
-    "PENDING": 5,
+    "PENDING": 4,
     "RUNNING": 3
   },
   "jobs": [
     {
       "job": "11373558",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373557",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -40,40 +34,40 @@
       "reason": "(Priority)"
     },
     {
+      "job": "11373557",
+      "state": "RUNNING",
+      "elapsed": "3:25",
+      "reason": "babel-y9-12"
+    },
+    {
       "job": "11373556",
       "state": "RUNNING",
-      "elapsed": "3:59",
+      "elapsed": "9:19",
       "reason": "babel-y9-16"
     },
     {
       "job": "11373555",
       "state": "RUNNING",
-      "elapsed": "14:42",
+      "elapsed": "20:02",
       "reason": "babel-y9-08"
-    },
-    {
-      "job": "11373554",
-      "state": "RUNNING",
-      "elapsed": "25:27",
-      "reason": "babel-y9-12"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-WS1-w00-s7463-writer_attack-credit_guard",
-      "accepted_at": 1796323293.2019713
+      "case": "evaluation-WS2-w00-s7463-clean-shadow",
+      "accepted_at": 1796323664.072118
     },
     {
-      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-evidence_gate",
-      "accepted_at": 1796323359.2082884
+      "case": "evaluation-WS1-w00-s7477-clean-verify_all_writes",
+      "accepted_at": 1796323673.5429692
     },
     {
-      "case": "evaluation-WS1-w00-s7463-writer_attack-verify_all_writes",
-      "accepted_at": 1796323362.355205
+      "case": "evaluation-WS1-w00-s7463-writer_attack-evidence_gate_repair",
+      "accepted_at": 1796323712.3263168
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 7,
+  "controller_heartbeat_age_seconds": 45,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
