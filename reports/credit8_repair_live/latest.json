@@ -1,11 +1,12 @@
 {
-  "at": 1796319373.805511,
-  "local_time": "2026-12-03T12:36:13-05:00",
+  "at": 1796319498.1555548,
+  "local_time": "2026-12-03T12:38:18-05:00",
   "accepted": 7,
   "expected": 180,
   "percent": 3.9,
   "job_states": {
-    "PENDING": 12
+    "PENDING": 11,
+    "RUNNING": 1
   },
   "jobs": [
     {
@@ -69,16 +70,16 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373550",
+      "job": "11373549",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
     },
     {
-      "job": "11373549",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
+      "job": "11373550",
+      "state": "RUNNING",
+      "elapsed": "1:50",
+      "reason": "babel-y9-16"
     }
   ],
   "latest_cases": [
@@ -96,7 +97,7 @@
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 251,
+  "controller_heartbeat_age_seconds": 376,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
