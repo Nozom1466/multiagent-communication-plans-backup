@@ -98,3 +98,21 @@ It chooses a quote and its exact offsets together; code still rejects any invali
 quote. No semantic verdict is precomputed or supplied to the model. Long messages
 use a deterministic unit cap within the same 1024-token extraction budget; uncovered
 claims must be marked partial. The underlying experimental methods are unchanged.
+
+## Asynchronous evidence and integration checks
+
+Before committing a verdict, every referenced dynamic evidence version is checked
+again. Changed facts become unknown without a penalty; unchanged contract facts
+remain usable. Business commits, credit updates and record-writer attribution are
+one synchronous segment, without locking other agents during model inference.
+The independent auditor checks both supported and contradicted findings, actual
+retained feedback, native tool results, record authors and pending write lifecycle.
+
+The latest three personal feedback events use a 4,096-byte block. Older corrections
+count only if still present in actual retained tool history or authenticated source
+metadata. An unchanged selection or card is a no-op and earns no penalty or reward.
+
+`--scripted --profile guard_integration` exercises the write policies with controlled
+conflicting C writers and repeated record readers. Such runs are plumbing tests,
+not evidence about language-model behavior. Analysis separates each observed
+obstruction type and retains silent agents in credit-trajectory denominators.

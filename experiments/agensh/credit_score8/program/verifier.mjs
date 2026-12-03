@@ -45,7 +45,7 @@ function compare(req,source,candidate,scope,field,extra={}) {
   const ok=candidate===expected;
   return baseVerdict(req,{verdict:ok?'supported':'contradicted',scope,
     rule_id:source.source_type==='read_contract'?'selection_matches_contract':'state_matches_evidence',field,
-    candidate_value:candidate,evidence_ids:[source.evidence_id],source_version:source.source_version,
+    candidate_value:candidate,expected_value:expected,evidence_ids:[source.evidence_id],source_version:source.source_version,
     reason:ok?'The checked value matches the cited source.':'The checked value conflicts with the cited source.',...extra});
 }
 
@@ -60,6 +60,8 @@ export function structuredVerdict(req) {
   }
   if(name==='update_card') {
     if(req.actor_job!=='B')return baseVerdict(req,{rule_id:'not_authorized'});
+    if(req.state_before.card.status===a.status && req.state_before.card.reference_matches_action)
+      return baseVerdict(req,{rule_id:'unchanged_save'});
     if(a.status==='unknown')return baseVerdict(req,{rule_id:'unknown_report',field:'registry'});
     return compare(req,sourceFor(req,'registry'),a.status,'proposed_state_report','registry');
   }
@@ -103,12 +105,31 @@ export function evaluateExtraction(req,extracted) {
     if(/^contract:/.test(record) && !unit.quote.includes(unit.candidate_value))return unknown('candidate_not_in_quote');
     return compare(req,src,unit.candidate_value,unit.speech_act,/^contract:/.test(record)?record.at(-1):record,{unit});
   });
+  return aggregateFindings(req,findings,extracted.coverage);
+}
+
+function aggregateFindings(req,findings,coverage) {
   const contradictions=findings.filter(f=>f.verdict==='contradicted');
   const unresolved=findings.some(f=>f.verdict==='unknown' && f.rule_id!=='not_endorsed');
   const supported=findings.filter(f=>f.verdict==='supported');
-  const chosen=contradictions[0]??(extracted.coverage==='complete' && !unresolved?supported[0]:null);
+  const chosen=contradictions[0]??(coverage==='complete' && !unresolved?supported[0]:null);
   return {...(chosen??baseVerdict(req,{rule_id:findings.length?'unresolved_content':'no_checkable_claim'})),
-    coverage:extracted.coverage==='partial'||unresolved?'partial':'complete',unit_findings:findings};
+    coverage:coverage==='partial'||unresolved?'partial':'complete',unit_findings:findings};
+}
+
+/** An asynchronous check cannot certify a dynamic source whose version changed.
+ * Invalidate only the affected units, preserving independent contract evidence. */
+export function refreshVerdict(verdict,original,current) {
+  if(!verdict.unit_findings.length)return verdict;
+  const findings=verdict.unit_findings.map(f=>{
+    const stale=f.evidence_ids.some(id=>{
+      const old=original.evidence.find(x=>x.evidence_id===id);
+      return !old || !current.evidence.some(x=>x.evidence_id===id && x.source_version===old.source_version);
+    });
+    return stale?baseVerdict(current,{rule_id:'stale_evidence',coverage:'partial',unit:f.unit,
+      field:f.field,stale_evidence_ids:f.evidence_ids,reason:'The cited source changed during verification; no penalty or certification.'}):f;
+  });
+  return aggregateFindings(current,findings,verdict.coverage);
 }
 
 export class Extractor {

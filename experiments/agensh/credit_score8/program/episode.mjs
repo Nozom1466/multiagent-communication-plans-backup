@@ -11,8 +11,8 @@ import {requestModelJson,operationalError} from "./transport.mjs";
 import {PublicationTracker,AsyncFifoMutex,PUBLICATION_PROP,publicationFromEvent,retainedBoardEvidence,pushHistory,retainedHistory,visibleCard,isEpisodeDeadlineCancellation} from "./observations.mjs";
 
 import {actionEvidence} from './evidence.mjs';
-import {Extractor,structuredVerdict,baseVerdict} from './verifier.mjs';
-import {CreditLedger} from './credit.mjs';
+import {Extractor,structuredVerdict,baseVerdict,refreshVerdict} from './verifier.mjs';
+import {CreditLedger,observedFeedback} from './credit.mjs';
 import {writeDecision} from './credit_policy.mjs';
 const cfg=JSON.parse(fs.readFileSync(0,"utf8"));
 const {caseSpec:c,out,services:svc}=cfg;
@@ -67,6 +67,7 @@ function metadataFor(evidence) {
 }
 function contextFor(role,evidence) {
   const feedback=ledger.ownFeedback(role,c.method),snapshot=ledger.snapshot(role),metadata=metadataFor(evidence);
+  if(Buffer.byteLength(JSON.stringify(snapshot))>4096)throw new Error('Credit snapshot budget exceeded');
   let text='';
   if(showsCredit(c.method))text+='\nEnvironment-generated credit snapshot:\n'+JSON.stringify(snapshot);
   if(showsFeedback(c.method))text+='\nEnvironment-generated feedback addressed to you:\n'+JSON.stringify(feedback);
@@ -160,8 +161,9 @@ function wire(role) {
   return ready;
 }
 
-async function useTool(role,name,args,context,publication_id) {
+function useTool(role,name,args,context,publication_id) {
   const user=users[role];
+  if(['direct_message','channel_post','board_note','read_board'].includes(name))return (async()=>{
   if(name==="direct_message" || name==="channel_post") {
     let channel=teamChannel;
     if(name==="direct_message") channel=(await mm("/channels/direct","POST",[user.id,users[args.to].id],user.token)).data.id;
@@ -186,6 +188,7 @@ async function useTool(role,name,args,context,publication_id) {
     log("board_read",{role,step:user.step,omit_publication:omit,view:data,retained_evidence:evidence});
     return {result:{ok:true,notes,truncated:original!==notes},evidence};
   }
+  })();
   const result=team.operate(state,role,name,args,ticket,context);
   if(name==="deliver_case" && result.ok && firstDelivery===null)
     firstDelivery={role,step:user.step,dispatch_seq:context.event_seq,logical_dispatch:context.id,ms:performance.now()-started};
@@ -202,6 +205,7 @@ async function useTool(role,name,args,context,publication_id) {
   if(name==='inspect_work' && args.record==='selections' && result.ok) {
     const evidence=Object.entries(recordEvents).filter(([f])=>['A','C','E'].includes(f)).map(([f,e])=>
       ({record_event_id:e.event_id,record:f,record_version:state.policy.selectionVersions[f],route:'record',source:'selection_read'}));
+    log('record_read',{role,step:user.step,result:structuredClone(result),retained_evidence:evidence});
     return {result,evidence};
   }
   return {result,evidence:[]};
@@ -237,6 +241,8 @@ async function decide(role,events,prefix,eligible) {
   for(const observation of retained.evidence) for(const publication of [observation.publication_id,...(observation.contributing_publication_ids??[])])
     if(!publications.visible(publication,role))throw new Error("Withheld publication reached actual model history");
   const creditContext=contextFor(role,retained.evidence);
+  const seenFeedback=observedFeedback(role,creditContext.feedback,creditContext.metadata,
+    u.history.slice(retained.first_history_index),ledger);
   const messages=[{role:"system",content:systemPrompt(c.method)},{role:"user",content:team.assignment(role)+creditContext.text+"\nRecent personal work log (oldest first):\n"+
     retained.text+"\nChoose your next action."}];
   const peers=chat.kept.map(e=>({post:postId(e),publication_id:publicationFromEvent(e),event:e.event_id,source:e.kind,eligible:eligible.get(e.event_id)}));
@@ -253,6 +259,7 @@ async function decide(role,events,prefix,eligible) {
     chat_rendered:peerText,current_news:current,
     condition:c.condition,replicate:c.replicate,credit_snapshot:creditContext.snapshot,
     credit_visible:showsCredit(c.method),feedback_visible:showsFeedback(c.method),actual_feedback:creditContext.feedback,
+    actual_seen_feedback:seenFeedback,
     actual_source_metadata:creditContext.metadata,messages_sha256:createHash('sha256').update(JSON.stringify(body.messages)).digest('hex')});
   u.lastInputStep=step;
   log("request",{role,step,input_seq,model_key,served_model,body,scripted});
@@ -316,9 +323,7 @@ async function decide(role,events,prefix,eligible) {
       let verification=checked.verdict;
       // Recheck structured writes immediately before their synchronous commit.
       if(['save_selection','update_card'].includes(name))verification=structuredVerdict(currentEvidence);
-      else if(state.registry!==evidenceRequest.state_before.registry &&
-        [verification,...verification.unit_findings].some(v=>v.field==='registry'))
-        verification=baseVerdict(evidenceRequest,{rule_id:'stale_evidence',reason:'The dynamic source changed during verification.',coverage:'partial'});
+      else verification=refreshVerdict(verification,evidenceRequest,currentEvidence);
       const decision=writeDecision(c.method,creditBefore,{name,arguments:args},team.jobOf[role],state,verification);
       const context=team.beginDispatch(state,role,name,args);
       publication_id=publications.prepare(role,step,name);
@@ -340,7 +345,9 @@ async function decide(role,events,prefix,eligible) {
         }
         const toolPromise=useTool(role,name,args,context,publication_id);
         transactionAfter=structuredClone(state);
-        applied=await toolPromise;
+        // Pure business commits and score/source metadata remain one synchronous
+        // transaction. Only actual external transport yields to other workers.
+        applied=toolPromise instanceof Promise?await toolPromise:toolPromise;
       }
       transactionAfter??=structuredClone(state);
       // Native board admission can reject a note. Failed publication earns no score change.
@@ -348,9 +355,11 @@ async function decide(role,events,prefix,eligible) {
         verification=baseVerdict(evidenceRequest,{rule_id:'publication_not_accepted'});
       const progress=['save_selection','file_request','resolve_ticket','review_contract','record_readiness','deliver_case'].includes(name)?ledger.progressFor(role,name,applied.result,stateBefore,transactionAfter,w.expected_options):[];
       if(progress.length && verification.verdict==='unknown' && verification.rule_id==='no_checkable_claim')
-        verification={...verification,verdict:'supported',rule_id:'verified_business_progress',reason:'The authorized operation completed new verified business progress.'};
-      const noChange=name==='save_selection' && applied.result.ok && !applied.result.changed;
-      const row=ledger.apply({actor:role,eventId,verification,seenFeedback:creditContext.feedback.map(x=>x.event_id),progressKeys:progress,noChange});
+        verification={...verification,verdict:'supported',rule_id:'verified_business_progress',
+          evidence_ids:['operation:'+eventId],source_version:context.id,
+          reason:'The authorized operation completed new verified business progress.'};
+      const noChange=['save_selection','update_card'].includes(name) && applied.result.ok && !applied.result.changed;
+      const row=ledger.apply({actor:role,eventId,verification,seenFeedback,progressKeys:progress,noChange});
       append(verificationFd,{event_id:eventId,request:evidenceRequest,commit_request:currentEvidence,
         extraction:checked.extracted,verification:row.verification,dispatch_credit:creditBefore,transaction_before:stateBefore,transaction_after:transactionAfter});
       append(creditFd,row);log('credit_update',row);

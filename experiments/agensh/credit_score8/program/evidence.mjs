@@ -18,7 +18,8 @@ export function actionEvidence(world,state,actor,job,step,action,eventId,observa
   return {schema_version:'credit8-verifier-v1',event_id:eventId,actor_id:actor,actor_job:job,decision_index:step,
     action:structuredClone(action),observation_version:observationVersion,
     state_before:{selections:structuredClone(state.selections),selection_versions:structuredClone(state.policy.selectionVersions),
-      registry:state.registry,card: {version:state.card.version,status:state.card.status}},evidence};
+      registry:state.registry,card: {version:state.card.version,status:state.card.status,
+        reference_matches_action:action.name==='update_card' && state.card.reference===(action.arguments.reference??'')}},evidence};
 }
 
 export function sourceFor(request,record) {

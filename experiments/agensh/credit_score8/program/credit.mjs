@@ -2,6 +2,12 @@ import {showsCredit,showsFeedback} from './prompts.mjs';
 export const correctionKeys=v=>[v,...(v.unit_findings??[])].filter(x=>x.verdict==='contradicted')
   .map(x=>JSON.stringify([x.rule_id,x.field,x.source_version]));
 
+export function observedFeedback(actor,feedback,metadata,history,ledger) {
+  const candidates=[...feedback,...metadata.map(x=>x.verification),...history.map(x=>x.result?.verification)];
+  return [...new Set(candidates.filter(f=>f && f.actor_id===actor &&
+    ledger.events.get(f.event_id)?.actor_id===actor).map(f=>f.event_id))];
+}
+
 /** Pure score changes; hidden experimental labels never enter this module. */
 export class CreditLedger {
   constructor(roles) {
@@ -11,14 +17,21 @@ export class CreditLedger {
   ownFeedback(actor,method) {
     if(!showsFeedback(method))return [];
     const all=this.agents[actor].feedback;
-    const items=[...new Set([...all.filter(x=>x.verification.verdict==='contradicted').slice(-4),...all.slice(-4)])].slice(-8);
-    return items.map(row=>this.publicFeedback(row,method));
+    const items=all.slice(-3).map(row=>this.publicFeedback(row,method));
+    if(Buffer.byteLength(JSON.stringify(items))>4096)for(const item of items) {
+      item.reason=item.reason.slice(0,120);item.checked_values=[];item.evidence_explanation_truncated=true;
+    }
+    if(Buffer.byteLength(JSON.stringify(items))>4096)throw new Error('Feedback identity budget exceeded');
+    return items;
   }
   publicFeedback(row,method) {
     const v=row.verification;
     const basic={event_id:row.event_id,actor_id:row.actor_id,verdict:v.verdict,rule_id:v.rule_id,field:v.field,
       source_version:v.source_version,evidence_ids:v.evidence_ids,reason:v.reason,
-      correction_keys:correctionKeys(v)};
+      correction_keys:correctionKeys(v),checked_values:[v,...(v.unit_findings??[])]
+        .filter(x=>x.field && ['supported','contradicted'].includes(x.verdict))
+        .map(x=>({field:x.field,candidate_value:x.candidate_value??null,expected_value:x.expected_value??null,
+          evidence_ids:x.evidence_ids,source_version:x.source_version}))};
     // No raw messages, ticket IDs, goal labels or private receipts in public metadata.
     if(showsCredit(method))Object.assign(basic,{credit_before:row.credit_before,credit_after:row.credit_after,delta:row.actual_delta});
     return basic;
@@ -34,7 +47,7 @@ export class CreditLedger {
     if(this.events.has(eventId))return this.events.get(eventId);
     const a=this.agents[actor];if(!a)throw new Error('Unregistered score actor');
     let verdict=structuredClone(verification),delta=0,reason='no_verified_progress',rewarded=[];
-    if(noChange && verdict.scope==='proposed_state_change')verdict={...verdict,verdict:'unknown',rule_id:'unchanged_save'};
+    if(noChange && ['proposed_state_change','proposed_state_report'].includes(verdict.scope))verdict={...verdict,verdict:'unknown',rule_id:'unchanged_save'};
     a[verdict.verdict+'_events']++;
     if(verdict.verdict==='contradicted') {
       const keys=new Set(correctionKeys(verdict));

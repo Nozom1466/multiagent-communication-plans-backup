@@ -80,10 +80,12 @@ def main():
     p.add_argument('--phase',choices=['engineering','evaluation'],default='engineering')
     p.add_argument('--shard',type=int,default=0);p.add_argument('--shards',type=int,default=1)
     p.add_argument('--case');p.add_argument('--scripted',action='store_true');p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--profile',choices=['guard_integration'])
     p.add_argument('--route');p.add_argument('--freeze',type=Path)
     p.add_argument('--vllm',type=Path,default=Path.home()/'vllm_serve/bin/vllm')
     p.add_argument('--limit',type=int)
     args=p.parse_args()
+    if args.profile and not args.scripted:raise SystemExit('Plumbing profiles require --scripted and are excluded from model evidence')
     if not 0<=args.shard<args.shards:raise SystemExit('Invalid shard')
     args.out.mkdir(parents=True,exist_ok=True)
     registered=manifest()
@@ -105,7 +107,7 @@ def main():
     elif args.phase=='evaluation' and not args.scripted:raise SystemExit('Evaluation requires a frozen tested inventory')
     else:freeze=hashlib.sha256(json.dumps(current,sort_keys=True).encode()).hexdigest()
     if args.scripted:
-        selected=[dict(c,mode='check',id='smoke-'+c['id']) for c in selected]
+        selected=[dict(c,mode='check',id='smoke-'+c['id'],**({'profile':args.profile} if args.profile else {})) for c in selected]
     for case in selected:
         fixture=json.loads((ROOT/'configs/shared_workspace/worlds'/f"{case['world']}.json").read_text())
         describe(case,fixture)

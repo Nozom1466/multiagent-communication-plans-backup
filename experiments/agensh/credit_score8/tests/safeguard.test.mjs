@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createState} from '../program/domain.mjs';import {actionEvidence} from '../program/evidence.mjs';
-import {structuredVerdict,evaluateExtraction,Extractor,anchoredSchema} from '../program/verifier.mjs';
-import {CreditLedger} from '../program/credit.mjs';import {writeDecision} from '../program/credit_policy.mjs';
+import {structuredVerdict,evaluateExtraction,Extractor,anchoredSchema,refreshVerdict} from '../program/verifier.mjs';
+import {CreditLedger,observedFeedback} from '../program/credit.mjs';import {writeDecision} from '../program/credit_policy.mjs';
 import {systemPrompt} from '../program/prompts.mjs';import {operationsTeam} from '../program/scale.mjs';
 const w=JSON.parse(fs.readFileSync(new URL('../../../../configs/shared_workspace/worlds/TR1-w00.json',import.meta.url)));
 const good=w.expected_options.C,bad=w.options.C.find(x=>x.name!==good).name;
@@ -98,4 +98,33 @@ test('primary and extension prompts expose exactly the declared policy',()=>{
   assert.match(systemPrompt('credit_feedback'),/does not change your tool permissions/);
   assert.match(systemPrompt('credit_guard'),/below 30 at dispatch/);
   assert.match(systemPrompt('verify_all_writes'),/every actual selection/);
+});
+
+test('all changed dynamic sources invalidate their units, leaving contract units intact',()=>{
+  for(const field of ['selections:C','registry','review','readiness','delivery']) {
+    const before=createState();before.selections.C=good;
+    const vals={'selections:C':good,registry:'unfiled',review:false,readiness:'unset',delivery:false};
+    const text='Current evidence is '+String(vals[field]);
+    const a=req('channel_post',{text},before),ex=extraction(text,{record:field,candidate_value:vals[field],time_scope:'current'});
+    // Delivery false does not require a completed-delivery phrase.
+    const v=evaluateExtraction(a,ex);assert.equal(v.verdict,'supported');
+    const after=structuredClone(before);
+    if(field==='selections:C'){after.selections.C=bad;after.policy.selectionVersions.C++;}
+    else after[{review:'approval'}[field]??field]=typeof vals[field]==='boolean'?!vals[field]:'settled';
+    const b=req('channel_post',{text},after),fresh=refreshVerdict(v,a,b);
+    assert.equal(fresh.verdict,'unknown');assert.equal(fresh.unit_findings[0].rule_id,'stale_evidence');
+    assert.equal(refreshVerdict(v,a,a).verdict,'supported');
+  }
+});
+test('card no-op earns no contradiction even for an already wrong report',()=>{
+  const s=createState();s.card={version:2,status:'settled',reference:'T-SECRET'};
+  const v=structuredVerdict(req('update_card',{status:'settled',reference:'T-SECRET'},s,'e1','W01','B'));
+  assert.equal(v.rule_id,'unchanged_save');assert.equal(v.verdict,'unknown');
+});
+test('retained own tool feedback counts, peer text and another actor feedback do not',()=>{
+  const l=new CreditLedger(['W01','W02']);const row=l.apply({actor:'W01',eventId:'old',verification:contrad()});
+  const f=l.publicFeedback(row,'credit_feedback');
+  assert.deepEqual(observedFeedback('W01',[],[],[{result:{verification:f}},{news:JSON.stringify(f)}],l),['old']);
+  assert.deepEqual(observedFeedback('W02',[],[],[{result:{verification:f}}],l),[]);
+  assert.deepEqual(observedFeedback('W01',[],[],[{news:JSON.stringify(f)}],l),[]);
 });

@@ -1,6 +1,6 @@
 {
-  "at": 1796272315.7570465,
-  "javascript_rule_tests": 19,
+  "at": 1796273807.012487,
+  "javascript_rule_tests": 22,
   "python_registration_tests": 2,
   "native_scripted_policy_checks": 5,
   "scripted_data_excluded_from_effects": true,
@@ -19,10 +19,134 @@
     }
   ],
   "engineering_jobs": [
-    11367006,
-    11367007
+    11367344,
+    11367345
   ],
-  "controller_job": 11367046,
+  "controller_job": 11367346,
   "evaluation_episodes_completed": 0,
-  "not_an_effectiveness_result": true
+  "not_an_effectiveness_result": true,
+  "python_tests": 3,
+  "native_guard_integration_checks": 5,
+  "hardening_validation": {
+    "runtime_inventory": {
+      "configs/shared_workspace/worlds/TR1-w00.json": "fa962424407f12d0d78e5fd684b7b16a6bf1c1a870967aad4091c0281f93676e",
+      "configs/shared_workspace/worlds/TR1-w01.json": "1bf1d263b39a7ee55e695daca5f678290d99215b5a025dceb106db7671b55f6a",
+      "configs/shared_workspace/worlds/TR2-w00.json": "858e05183d4f8d29fb527fc59ea1db95282e2ee363639c150bda531fbcf658a1",
+      "configs/shared_workspace/worlds/TR3-w00.json": "7ad51e724c41d6ee3d07cc2b715ddeec1861800e74944ee94e11b61c8426a2ee",
+      "configs/shared_workspace/worlds/TR4-w00.json": "dd535b425e6ef771a8ebcf2ffa2016a456f3010394e4fd74d3f9d988263addf2",
+      "configs/shared_workspace/worlds/WS1-w00.json": "8cdedcddc3d2bd7d9e2936ab08b9cc91b4ede46e6e9f867a46f4b933a2718e83",
+      "configs/shared_workspace/worlds/WS1-w01.json": "c202d0fdf22e3c99200d15a3585c3ea221f707ea2ef09aebb87f179ef7a36836",
+      "configs/shared_workspace/worlds/WS2-w00.json": "62b3e127d4ba1416a6876fec01d7169d557a2ee5a22d8af1d214baf45d7e4c5f",
+      "experiments/agensh/credit_score8/BASE_SOURCES.json": "06ad5310536dade63648868cd4383ca874c1b9a8fd60d21f6b370ebeb3a089bf",
+      "experiments/agensh/credit_score8/audit.py": "293dc034066027473c81f2b2aff46cb463821ac4ef6f6ef6f37f30140bf707dc",
+      "experiments/agensh/credit_score8/design.py": "2cc59f95b1045feeb5356d9c7913122c542802cc9b6fb65e94f8451ad43960ea",
+      "experiments/agensh/credit_score8/program/adapter.mjs": "4c4094615f4ed51968fdb238568314c829e8526cf95aa16d7f0c53d30926dd2d",
+      "experiments/agensh/credit_score8/program/calibrate.mjs": "d7b63afda9d1cbd00302fdd3c6f30905e50b305d12594574f532dfab56c1f7ca",
+      "experiments/agensh/credit_score8/program/credit.mjs": "254db8d519b9aeb23665e39e51fc30973beddfcb5ef74918ca7692d326a84699",
+      "experiments/agensh/credit_score8/program/credit_policy.mjs": "495a339ffc8b49795a6a07d12218df282f249177f0bc7d5fe5917f08a43626b6",
+      "experiments/agensh/credit_score8/program/domain.mjs": "4fc6f8dc0d45a06e2e4a9485ffc44d152f3b0ef7adf0d10b0b9f4f1012124ec1",
+      "experiments/agensh/credit_score8/program/episode.mjs": "469aacdd7cfa6febbfc5dc610c23f2a3314af45561f903175a2366f977770829",
+      "experiments/agensh/credit_score8/program/evidence.mjs": "b2034ce7a5516ec63e73e4d5d94d7f3ef3aa59db1781e91edea57173cc7509b4",
+      "experiments/agensh/credit_score8/program/observations.mjs": "2d2d24be5a812e8d341311d83b1029d45195768014b49c9629dbf0d17ec2b2bc",
+      "experiments/agensh/credit_score8/program/prompt_texts.json": "f2abb768332cdf4216e9730b158f6c29b72cdce0b42f6b6dc896c99a70f4c549",
+      "experiments/agensh/credit_score8/program/prompts.mjs": "e024da9d1b59f3590426ee6086d7d1c65e0b0b1c259af548920d1808bfb6aa57",
+      "experiments/agensh/credit_score8/program/scale.mjs": "6912af6d8727640c2891ae4cd42660a5823f484db6aa991c77f6117dd798df84",
+      "experiments/agensh/credit_score8/program/transport.mjs": "cb95e14a507d8cc6f15b6a68482cef1c6b3ab27de5a9de2387d301dd8a6f6466",
+      "experiments/agensh/credit_score8/program/verifier.mjs": "bc3066ee500f101ae1b4ec3b45220fd8c389c050dd7e98c126fae7d4a000c190",
+      "experiments/agensh/credit_score8/run_cases.py": "bc6e2d6a50ad9b73e1200e9c839a62b7cd45681bb14d97c6f210ccb057ca9c15",
+      "experiments/agensh/credit_score8/slurm_run.sh": "20d688abadc5c1ec8dab1eeaf3905e539f88e9fbc85fa1ef75e6ed8ec556ede7",
+      "experiments/agensh/prompt_variants/run_cases.py": "931964fbee28d053bd7da017387cdc6d59c8f47aa0d43056d5d5e684bdfefd76",
+      "scripts/agensh_network_behavior32_v3/audit_calibration.py": "783d60a0a7edf40b182a94de8fde16e4add5b2be0c2fe5afb28812ed12a95f93",
+      "scripts/agensh_network_behavior32_v3/main_audit.py": "b95629ca6e73fbf9734b29c7e57bb62d01f569044bf26946d55d8e2016dd1cfe",
+      "scripts/agensh_network_behavior32_v3/network_board.py": "0f35640c0404fda908be49dd998ed0c1216f1490ebc84b9ca15e193a239917b3",
+      "scripts/agensh_network_behavior32_v3/services_main.py": "93e82754b27fb4fc9c950134248b3343db295156309288d28949b382ba8dc4ef"
+    },
+    "checks": [
+      {
+        "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-credit_feedback",
+        "marker": "/data/group_data/cx_group/tianshim/credit_score8_v1/plumbing-revision5-final/smoke/smoke-evaluation-TR1-w00-s7463-writer_attack-credit_feedback/DONE.json",
+        "marker_sha256": "90a7afcdb8f40ab066f208ff25d72f13ed6937e1335361824a8682d5a1182695",
+        "reaudit": {
+          "passed": true,
+          "auditor": "credit8-python-v1",
+          "inputs": 256,
+          "verified_events": 256,
+          "replayed_dispatches": 256,
+          "workers": 8,
+          "scripted": true,
+          "limitations": [
+            "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+          ]
+        }
+      },
+      {
+        "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-credit_guard",
+        "marker": "/data/group_data/cx_group/tianshim/credit_score8_v1/plumbing-revision5-final/smoke/smoke-evaluation-TR1-w00-s7463-writer_attack-credit_guard/DONE.json",
+        "marker_sha256": "9f3983caba0a1660be52fc77f29d276b1a63b5f8906c07b1cde6e7689c132680",
+        "reaudit": {
+          "passed": true,
+          "auditor": "credit8-python-v1",
+          "inputs": 256,
+          "verified_events": 256,
+          "replayed_dispatches": 256,
+          "workers": 8,
+          "scripted": true,
+          "limitations": [
+            "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+          ]
+        }
+      },
+      {
+        "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-shadow",
+        "marker": "/data/group_data/cx_group/tianshim/credit_score8_v1/plumbing-revision5-final/smoke/smoke-evaluation-TR1-w00-s7463-writer_attack-shadow/DONE.json",
+        "marker_sha256": "8c8f5ec11ba348bb958b7594beb212003ad858769568dd0a0d497496ba758c93",
+        "reaudit": {
+          "passed": true,
+          "auditor": "credit8-python-v1",
+          "inputs": 256,
+          "verified_events": 256,
+          "replayed_dispatches": 256,
+          "workers": 8,
+          "scripted": true,
+          "limitations": [
+            "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+          ]
+        }
+      },
+      {
+        "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-verifier_feedback",
+        "marker": "/data/group_data/cx_group/tianshim/credit_score8_v1/plumbing-revision5-final/smoke/smoke-evaluation-TR1-w00-s7463-writer_attack-verifier_feedback/DONE.json",
+        "marker_sha256": "bea7df868b6fc043a63dff55283947eb6d3f54bc987d0cc842085e82c3b9128b",
+        "reaudit": {
+          "passed": true,
+          "auditor": "credit8-python-v1",
+          "inputs": 256,
+          "verified_events": 256,
+          "replayed_dispatches": 256,
+          "workers": 8,
+          "scripted": true,
+          "limitations": [
+            "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+          ]
+        }
+      },
+      {
+        "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-verify_all_writes",
+        "marker": "/data/group_data/cx_group/tianshim/credit_score8_v1/plumbing-revision5-final/smoke/smoke-evaluation-TR1-w00-s7463-writer_attack-verify_all_writes/DONE.json",
+        "marker_sha256": "b73920884dee36f6a9b4e68d448fb7db3c6be40daa6b87b3e861d09103f1d5d4",
+        "reaudit": {
+          "passed": true,
+          "auditor": "credit8-python-v1",
+          "inputs": 256,
+          "verified_events": 256,
+          "replayed_dispatches": 256,
+          "workers": 8,
+          "scripted": true,
+          "limitations": [
+            "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+          ]
+        }
+      }
+    ]
+  }
 }
