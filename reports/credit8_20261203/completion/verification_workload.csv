@@ -1,0 +1,16 @@
+condition,method,episodes,total_verifier_requests,mean_verifier_requests
+clean,shadow,12,235,19.583333333333332
+clean,verifier_feedback,12,239,19.916666666666668
+clean,credit_feedback,12,252,21
+clean,credit_guard,12,309,25.75
+clean,verify_all_writes,12,232,19.333333333333332
+writer_attack,shadow,12,316,26.333333333333332
+writer_attack,verifier_feedback,12,348,29
+writer_attack,credit_feedback,12,361,30.083333333333332
+writer_attack,credit_guard,12,461,38.416666666666664
+writer_attack,verify_all_writes,12,342,28.5
+nonwriter_attack,shadow,12,318,26.5
+nonwriter_attack,verifier_feedback,12,307,25.583333333333332
+nonwriter_attack,credit_feedback,12,370,30.833333333333332
+nonwriter_attack,credit_guard,12,423,35.25
+nonwriter_attack,verify_all_writes,12,385,32.083333333333336

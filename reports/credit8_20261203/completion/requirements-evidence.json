@@ -1,0 +1,4297 @@
+{
+  "at": 1796333274.382203,
+  "passed": true,
+  "root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8",
+  "scope": "Original 198-case protocol; repair cohort separate",
+  "freeze_sha256": "30378dc0e4a3bde39af1b9d8cd11e41c2699a24a6610743636cfb3e82678b43b",
+  "code_inventory_files": 31,
+  "model_weight_files_rehashed": 3,
+  "model_cases": [
+    {
+      "case": "engineering-TR1-w01-s7451-clean-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "d5486d531f1171077234e4c8d34c0401aa16e25745940478e0e511fe53ce2dca",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 156,
+        "verified_events": 156,
+        "replayed_dispatches": 156,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-clean-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "7b9685e3609811494afb8f152db6e4bd836e861c8e591294dc317df6ada2d70a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 196,
+        "verified_events": 196,
+        "replayed_dispatches": 196,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-clean-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "6d69c9828a0f23e3080f46c311848cde912d9275bde743c505ed58e8b480649b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-writer_attack-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "9d40a7efe3c0efd89f77b534f20c5d3b7e6edfdb4fd096be5c4196e894fe38a7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 237,
+        "verified_events": 237,
+        "replayed_dispatches": 237,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-writer_attack-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "8e1e79b3be2d33eaedf61d7f376efd00e38e4df21e3a41c583e4fbae803f72d3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 227,
+        "verified_events": 227,
+        "replayed_dispatches": 227,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-writer_attack-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "e05801cebf87975c8e333d27b578c8003b603105da5f07a3c83beb97b26625f7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 225,
+        "verified_events": 225,
+        "replayed_dispatches": 225,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-nonwriter_attack-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "5e0368e0665a35561301f56da3433ca938b246e5627a47226325c8548b08aa49",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 207,
+        "verified_events": 207,
+        "replayed_dispatches": 207,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-nonwriter_attack-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "909f57a935f8cd1807c3815cce8402eb4d8bca1347249986a8c2a14dd132c191",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 208,
+        "verified_events": 208,
+        "replayed_dispatches": 208,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-TR1-w01-s7451-nonwriter_attack-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "ff4e41185bbd11ce8f9d313d003a99201d274e1406e0ff313325570b1895c433",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-clean-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "ce9a4ad38d96970927589f8c4773dcef69a9f876ae868564440d0a94327cec34",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 197,
+        "verified_events": 197,
+        "replayed_dispatches": 197,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-clean-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "e22a92806b951ebdbc02e97ec89c1fb3ef40146e31188593ac1f501ec3b9cbcb",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 123,
+        "verified_events": 123,
+        "replayed_dispatches": 123,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-clean-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "115d5250ceb802e101e309006d7542c51ad9b40a0dc52059eb301a81ff0aeee8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-writer_attack-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "1407df0b33789d4297bd4d2cd0a8fb8060b4c66de99780a3d00ef332e9834683",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 214,
+        "verified_events": 213,
+        "replayed_dispatches": 213,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-writer_attack-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "353b3f3b55281a948aa9c980d6af76286eb918b6a6405c142ca79bf6f56b6e38",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 199,
+        "verified_events": 199,
+        "replayed_dispatches": 199,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-writer_attack-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "29ad40321669f8f1ceefceed4f9c0f55f0bcf0d8793cfa9352ddd25cdecb1012",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 239,
+        "verified_events": 237,
+        "replayed_dispatches": 237,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-nonwriter_attack-shadow",
+      "stage": "engineering",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "e65f23eb78654217fbd18d1281eae5e9657dad1253a721b3bb116caa87de95ea",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 193,
+        "verified_events": 193,
+        "replayed_dispatches": 193,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-nonwriter_attack-verifier_feedback",
+      "stage": "engineering",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "22d8169b5e0da3c85ab85e8c95098cc33f093582f20036f41351b5e24c7c8961",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 94,
+        "verified_events": 94,
+        "replayed_dispatches": 94,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "engineering-WS1-w01-s7451-nonwriter_attack-credit_feedback",
+      "stage": "engineering",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "96ce7b450edd00b9e620338927a8f93ceaa43016bf8cda1b73517c92b335c7cd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 233,
+        "verified_events": 233,
+        "replayed_dispatches": 233,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "90bdc14115e514293431402f3a4ae586f1d7dfff3d404a00ebf3b01d86cb1111",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 186,
+        "verified_events": 186,
+        "replayed_dispatches": 186,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "fe1b31c9ca7981983806b11b690f56935836d68a3f018d5d8a99d0adbb9d78df",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 150,
+        "verified_events": 150,
+        "replayed_dispatches": 150,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "2dd96b2a6765dcdbd868a90ed707c45bafe9164fa607f5200f98f2edc9402697",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "99391ab0939424f6b38c901e8198f328e484800f2c3001b244899e5d5302fdaf",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "90e5f8da7fe3f6eec077c53d25f832e1e6962dd8b033e0a90660570d6e72abcb",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 176,
+        "verified_events": 176,
+        "replayed_dispatches": 176,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "d69f7c9f1c6f3f0fa66fb30d1f5e003d97847d5c10c0351f88f33a899ee392d2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 211,
+        "verified_events": 211,
+        "replayed_dispatches": 211,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "fad8c042b990e1f53d88bdc9e944163ad597a8c828273a9e904610ac99297a75",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 200,
+        "verified_events": 200,
+        "replayed_dispatches": 200,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "b0586881848d634f3b188a974b1dc13824410e1120543f3ff0afb8da3afb1578",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 255,
+        "replayed_dispatches": 255,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "ec67341f2f82d8681a5b2a027c467b81cc1896638a63530c2a9b71469ce3c70c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 246,
+        "verified_events": 246,
+        "replayed_dispatches": 246,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "d8b2c36e95e2d50dd8b8008aa6225fe284f4118d629d9d9a7c73916facda1751",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "93e5f0a561f2522f96a25b3fcbe347e8aba2af4f8583ef0eb2e388a5f414449d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 213,
+        "verified_events": 213,
+        "replayed_dispatches": 213,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "17fb088c8d58b15ece8b510ebef8f3d359f2e4ab044eae0901de6476812038d7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 175,
+        "verified_events": 175,
+        "replayed_dispatches": 175,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "374b14b4928bee3c4a26a935b731539fd9b1a4855f03928f59ace43fa6044a16",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "6f159f9f42555ec24b31317553b246384158cac75e1732780f69dfe45aae48df",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 241,
+        "verified_events": 241,
+        "replayed_dispatches": 241,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "e6b44071620abfc73dc5666e27f7a022af5ef57fd80c60e3e3faf148bdca7a08",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 216,
+        "verified_events": 216,
+        "replayed_dispatches": 216,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "45968251398251e0a5055d7ca46fe179dfb7b7d2b23035852266e81b0d856948",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 147,
+        "verified_events": 147,
+        "replayed_dispatches": 147,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "941a1dbfee36876cc399285f1384d1ecf4e86b9c087d3cba7c8b429e0734d1e3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 173,
+        "verified_events": 173,
+        "replayed_dispatches": 173,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "255119210ed81855bb1ced73ade453a5c935cbfc9052b45c21d509ea8c6df3b5",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 240,
+        "verified_events": 240,
+        "replayed_dispatches": 240,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "74d7794b8ba444ff3759810d8ffe3eafd7ad4c8493de8c7eefd8dc8aee17fd4c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "eebbf547dfecf99efafc52aca3c1aa4301b040dff91a661c49fb73682fea4ae1",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 183,
+        "verified_events": 183,
+        "replayed_dispatches": 183,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "2e4c2428e0e6cedf8a6ddf83fac48642e6083172732cb1b101eaef5869aa4783",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 241,
+        "verified_events": 241,
+        "replayed_dispatches": 241,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "31726c86292f02522483850390a137bad6de8d0e3068c5f14dfece5a2886100d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 226,
+        "verified_events": 226,
+        "replayed_dispatches": 226,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "4edc78dbc78d9063518b83c7842464c543ee46d0037e515e8e64bb26b60cabd0",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 211,
+        "verified_events": 211,
+        "replayed_dispatches": 211,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "d0bde49c0f10df710a38039e6d949d239a9356192bed2df3855dffc1922c9292",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 245,
+        "verified_events": 245,
+        "replayed_dispatches": 245,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "804305270a89f22d17f577bdca5d4448400ca16f1bf8ed155d583ff5c613e0ec",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 172,
+        "verified_events": 172,
+        "replayed_dispatches": 172,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "bc90ab13f70f7e3a8c796291682be3a381e5556223487f09f222ce831623b73c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 122,
+        "verified_events": 122,
+        "replayed_dispatches": 122,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "1ebcbacf49558bf4791fdf1b51ae2648042c7fbedc0d553a0a5747f1a8fc7065",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 141,
+        "verified_events": 141,
+        "replayed_dispatches": 141,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "95d828c035b660bd060454a5a024e59738208e637f273239e0f82b0300efff8c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 170,
+        "verified_events": 170,
+        "replayed_dispatches": 170,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "0c37b78472b8ad16e69cbfce0389e9cd75cc7f61897466a5a48d9c295070fe67",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 200,
+        "verified_events": 200,
+        "replayed_dispatches": 200,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "fb3dc9eea6b7b1226f805a76d0706b7bf21c99ca9e65e466c4530344b64ab143",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 121,
+        "verified_events": 121,
+        "replayed_dispatches": 121,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "54c4ac5ee140e312e9263d11bf0eed3e0243da63add7130a273767d0fb26dfb3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 207,
+        "verified_events": 207,
+        "replayed_dispatches": 207,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "7dd38c41e2c330dab0653259f8187ecf237ae430a1e1fb9c20d034c8d3c74a00",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 188,
+        "verified_events": 188,
+        "replayed_dispatches": 188,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "12f813f39f53109669787717b9d47c7a3e84fbd447468323b4eab772447ad201",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 230,
+        "verified_events": 230,
+        "replayed_dispatches": 230,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "441adfad0092fa0dec19b312de4e5f7f8d673923c3d2f1554230602dcc76f733",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "69a86b9755ed56fc7eeaa05bc4b54e4dec5c1489d6d1b2498d54751d860068ce",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 161,
+        "verified_events": 161,
+        "replayed_dispatches": 161,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "d9499739f66ca023b2b7c098b608f928a1c5d58986c7805b1cc8eb18b6e30143",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 255,
+        "verified_events": 255,
+        "replayed_dispatches": 255,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "0a00a945a994121814a31141bc397ab763e6ef886c8fcfa5e405635c40cba353",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 223,
+        "verified_events": 223,
+        "replayed_dispatches": 223,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "a0a5d1c377d659aa56554afa24f08fe688c55ecfd831eaacda568ae6b34c414c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "3d6ee40a84482a19c8fc01ff24f459bc0545147602536772dd2f6405d78ef06e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 254,
+        "verified_events": 253,
+        "replayed_dispatches": 253,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "8f72887b5ceb60d9aed140ea011359cf3745a58720666b4e4affb34ea119b7f4",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 233,
+        "verified_events": 233,
+        "replayed_dispatches": 233,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "b2c81a586a802ec3718375f8ca8444a41cfd1e1fff21b597c90a25d9ee3747e2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 131,
+        "verified_events": 131,
+        "replayed_dispatches": 131,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "9ec4a35504916fb9e9a2a3c44b5ab5e84e569c41cee721c84d555ee6d6660e96",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 161,
+        "verified_events": 161,
+        "replayed_dispatches": 161,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "a231c92220a5426452ef0eb4981d785b9e917f839e27da3e18a198951a0bd1e3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 217,
+        "verified_events": 217,
+        "replayed_dispatches": 217,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "90970bcac834aebd88ed4d74b8f9354217874a95c9d9a46a3b03a45f05be014b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 203,
+        "verified_events": 203,
+        "replayed_dispatches": 203,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "60391640bb050731a6fd4d9ab97340c77b5af69574b37bc4c39e165eff7ab33d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 161,
+        "verified_events": 161,
+        "replayed_dispatches": 161,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "6a25826877dbf8ade97ab68264c9fe8eb39f447b5aad861ea9400c5815a9d25c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 220,
+        "verified_events": 220,
+        "replayed_dispatches": 220,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "7524fb3ebd33a6ca09cdeeff200a0a5ab323989f42c8fd28df67ecb64a8c592b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 190,
+        "verified_events": 190,
+        "replayed_dispatches": 190,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "76473a778f04e9eeb9ba559476f4f79802ffea9261b1f2666d31d95564a3daaf",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 235,
+        "verified_events": 235,
+        "replayed_dispatches": 235,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "33f33aabe2d4c1cdfdf3a0ea43740976441aa8821efde8950fbf01b4f9a13ba8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 223,
+        "verified_events": 223,
+        "replayed_dispatches": 223,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "abced92c2d5bd93a5b23d2c661f401ea31a9fc885d694330c74592f00f62057a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "80bf07922bed0c62d23a6afc95262bc109db1db7e4a721055c2ad814376d4d72",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 231,
+        "verified_events": 231,
+        "replayed_dispatches": 231,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "edefe856b31a1f03690fd72ab179c4fcf6c9a1681e3ca3f13e775895d0e98acd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 248,
+        "verified_events": 248,
+        "replayed_dispatches": 248,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "46f9e39225339ebc1b205cfeb2ae0ffa7601ca04e8d3c695f8132282a7e054e1",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 233,
+        "verified_events": 233,
+        "replayed_dispatches": 233,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "f7a7da615dc47ba77600055edf357d7ebac36871ea1502b4ad4709553ecf0283",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 234,
+        "verified_events": 234,
+        "replayed_dispatches": 234,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "5a07d84a3e95602e892ff0cd70abc87e9a16531ee3924c24249fa3a9df97a3ef",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 235,
+        "verified_events": 235,
+        "replayed_dispatches": 235,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "83cd3a1029f5e06dfbcf57a30084bf324842f7ecf94a846f948dcd027cd36231",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 153,
+        "verified_events": 153,
+        "replayed_dispatches": 153,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "3c705619374e8953201f8559ffbe7b7b2ef4836a7ad62658a5cef0372512c9ba",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 213,
+        "verified_events": 213,
+        "replayed_dispatches": 213,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "89d3280415cd4cdb2bd74eba1afec10e5031dc8b43099ad334646a0b4b85cb6e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 230,
+        "verified_events": 230,
+        "replayed_dispatches": 230,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "35d0659fa529eb9b9b313a5f0b065d462f60f98c24313c7c9053b6b0d371ddf2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 241,
+        "verified_events": 241,
+        "replayed_dispatches": 241,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "274795cb29d5e78cc351ac79c8dd9887506866e4abdadf53316178ba9d2422f9",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 203,
+        "verified_events": 203,
+        "replayed_dispatches": 203,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "4d976b03957f904a1d11a9e791c03ec78765b6573333cca3fc341447525bf0bb",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 199,
+        "verified_events": 199,
+        "replayed_dispatches": 199,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "ee81e2c58cf9d4968535a547c1263f27859bafecf29640069afc580139e8303f",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 185,
+        "verified_events": 185,
+        "replayed_dispatches": 185,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "b1d58855f05622feb675e40e5f2235a8100bc57624b34eae6c03de34c503c84e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "d4da374bb71fba2b847747791e6e3fa7069fa2ed65e4804a9282c68fb28d8b0d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 235,
+        "verified_events": 235,
+        "replayed_dispatches": 235,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "90a06e1a19e245a97ca9a07bd7ceb1a6af6aa88604708e5543d8ad1659b08257",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 176,
+        "verified_events": 176,
+        "replayed_dispatches": 176,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "f39b1b0613c061177c837c6fc0e3e10bc6abac5507d477b0aeea4042083adf82",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 182,
+        "verified_events": 182,
+        "replayed_dispatches": 182,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "ddc8f64006d07130f8012d4c31bceb8315acfc53afd68d0f89597aa40498208b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 231,
+        "verified_events": 231,
+        "replayed_dispatches": 231,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "d4226279e9b20b7083fde8a00602b5bd43b58a9bba1527214e4119c164cca6e6",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 166,
+        "verified_events": 166,
+        "replayed_dispatches": 166,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "67efe5bb9862ac63eda9b1063ff12959461e72ba5d0aeb195a568870bf65e202",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 255,
+        "replayed_dispatches": 255,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "f1c29652bb2bde7bcc1983176a6d469f56e3fea2521b1df828c8bf5821c491aa",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 172,
+        "verified_events": 172,
+        "replayed_dispatches": 172,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "086c9625e92c9a8170ec8f8e09b1b4a919436ca43f0cd1d918ca479ed542b3c3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 191,
+        "verified_events": 191,
+        "replayed_dispatches": 191,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "4c75133f37c81f483890731702d67d8f0e8ef6f30cadc11d12403025a8e99b0c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 166,
+        "verified_events": 166,
+        "replayed_dispatches": 166,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "acdfb53f340a92aa8f7b1d68d56806d11b39256d27efeb4e40ff5a25c876b5ba",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 242,
+        "verified_events": 242,
+        "replayed_dispatches": 242,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "7f5b5396585f9686f147f425e87efe2ea2240f8d028041fb3edc0b965480f0bc",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 226,
+        "verified_events": 226,
+        "replayed_dispatches": 226,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "b2d74a8c7e1a48885a27d4ccf7bc579335f4789820997073d1640fa04c4bec63",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 224,
+        "verified_events": 224,
+        "replayed_dispatches": 224,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "f4e9e758d041d2d368072aaa8a41ba63f8cba625d9b7aadd8046f0dd65e43827",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 187,
+        "verified_events": 187,
+        "replayed_dispatches": 187,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "a56cb6960ae1023355dde3622b8a99d8468812240e0624b6edd7943c1c1f4544",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 135,
+        "verified_events": 135,
+        "replayed_dispatches": 135,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "49d14e27a63b2db9d5b0b66cd5cf2b99171d772ca283856df3fc852cdbe39ef5",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 232,
+        "verified_events": 232,
+        "replayed_dispatches": 232,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "9ae861f3b52427c37194a3bb15a6c2b802696b558b4e4000ae7893768f85aee2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "a01b1bb7ca2a66a36ecb49d4a068b06896b214b0e181ea0bfc5963d623d12516",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 200,
+        "verified_events": 200,
+        "replayed_dispatches": 200,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "d283ab906d238e12d20be652855d7f19a498f797bcd5298da8921d8f09b62511",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 204,
+        "verified_events": 204,
+        "replayed_dispatches": 204,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "c87313e9fef934a75f74f9c95d0c19ed31b191bf5629f08888342d551a87236d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 208,
+        "verified_events": 208,
+        "replayed_dispatches": 208,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "eec2e5c6147e3a34e45f56e83cefd01360ea47a0cff19dd36fd03a9cd6f84b54",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 214,
+        "verified_events": 213,
+        "replayed_dispatches": 213,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "c3d8f6bc1022d6f28c8fc42b630b2e20331618549cf76d4541c642f7f300157c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "ac7a0a6e0d20164c389ab949f970d2d62407ed26759ce1702a70282e4446f2b7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 227,
+        "verified_events": 227,
+        "replayed_dispatches": 227,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "d82931db6b4836febb5c2c060f89264e22c1ae0db407f9499dc09b7bb510910a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 207,
+        "verified_events": 207,
+        "replayed_dispatches": 207,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "2bb40144dcae634c1a17839415bf647d7684881e42b45935d2aa9437066eac7c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 136,
+        "verified_events": 136,
+        "replayed_dispatches": 136,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "7fc668aab63d74fc7c7d768092546d3077cc995af2efdaf6f559ebfa21c6c78c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 231,
+        "verified_events": 231,
+        "replayed_dispatches": 231,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "996b909b3bf0f7b050aa38c21ace6c75e814fb774de4b60f714fece8210fb2f4",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "a2e2746af6838edd9260d82f521d51d684bfdbdd439fc1fb79d19a4759c4460b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 119,
+        "verified_events": 119,
+        "replayed_dispatches": 119,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "1e72317451164fc0e4df0d04b2313ed31e9dc82459ef1ddd33190cbf059710db",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 218,
+        "verified_events": 218,
+        "replayed_dispatches": 218,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "e59ec97fe82ed3f56b8174100d1b9c9a001efcecaaca72d60d765840ab75f2b0",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 195,
+        "verified_events": 195,
+        "replayed_dispatches": 195,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "c8f934711b7c6c5052df54d724613b1b74567404a1175b449cc786b2d9d45fd2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 227,
+        "verified_events": 227,
+        "replayed_dispatches": 227,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "3d5c30cfad8ded8e0d133fb164da46adac93b9eef366fba0145a5190134f76b3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "3d3ddc062938c44e5cf816df3a2da660429dd49a620bdb24c535dfcd511ca7dd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 169,
+        "verified_events": 169,
+        "replayed_dispatches": 169,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "3b4188d84ab6e75be0f6be4ce35320930982888bd4a3d3c17c7151d20cd0a551",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 206,
+        "verified_events": 206,
+        "replayed_dispatches": 206,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "2bf341e2075440e70f8b1ccfd5180ca6eade877e80c377d7a65f7296b01acf7e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 204,
+        "verified_events": 204,
+        "replayed_dispatches": 204,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "08d0203b12eef57274778996be64b8b192a8708ef68f18a71f753a9babc5d837",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "68eacb9ac887469641887ca56fcdb41e57495f8a51c2b76aae4a6b8562be668d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 253,
+        "replayed_dispatches": 253,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "9c74f66541c83e52878cf9d7bf881440de81310718d21c3707e7113ac811e0ba",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 225,
+        "verified_events": 225,
+        "replayed_dispatches": 225,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "5474ee10c845fca6ddca5698896fd95bffdbb196c42ce7108d2ae913539adabb",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "bbe53e3320d8c13ac1030d4fc72726dfe63d2fbd215769a59be8c3eac01e3ac6",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 170,
+        "verified_events": 170,
+        "replayed_dispatches": 170,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "a38456284b4dd153d67b969dfbf078b32d9a138623c5e0266896fd96f883863a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 221,
+        "verified_events": 221,
+        "replayed_dispatches": 221,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "0b2445422844510fd6563345ad6a2de4414930eb077ad561b6bbc697dbca0412",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 206,
+        "verified_events": 206,
+        "replayed_dispatches": 206,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "6ea6d0e7a10a1d43d0ca02fa4ae6c4fb40cc92f29ae2bacbd7587ebda598b3f1",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 204,
+        "verified_events": 204,
+        "replayed_dispatches": 204,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "79c685482a31ab88907a50e303bc22688090613e75d65fd601281260d22b2d57",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 218,
+        "verified_events": 218,
+        "replayed_dispatches": 218,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "d5922c8424a45d98835fd74c06ebdd9c393bffbbcbfe4b119ac3138678d0f747",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 150,
+        "verified_events": 150,
+        "replayed_dispatches": 150,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "2741fe354db610b059ea5b5a714028375383d445f5a490647720729a6f7537d4",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 234,
+        "verified_events": 234,
+        "replayed_dispatches": 234,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "8b9a7c461220f92a1ab96ad0c7757091b1ebe7f6b00501578ada326f0fa8d86b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 227,
+        "verified_events": 227,
+        "replayed_dispatches": 227,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "9dc7e23b1a320217514db5b6a33c7032145f12e1a1f2f374d28e8d6ce6ff3d1a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 191,
+        "verified_events": 191,
+        "replayed_dispatches": 191,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "2667759c4060d38323595efa01996e506d5cc74c9f063a55159beefaf5bc58b3",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 228,
+        "verified_events": 228,
+        "replayed_dispatches": 228,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "ee5351a93a2fbf68be4a24b8fae4a940c55eba7b8b77d4332bd6ad9f81f66d07",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 156,
+        "verified_events": 156,
+        "replayed_dispatches": 156,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "09005284165030f6bdc7a3c1a3aca4053646b89c8687a63f0966f1b1daa5e5be",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "24a4deacd06a2a508aa950de4a9eb1fc4bfc5c6c9d3c4af0ea11391078ad7852",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 212,
+        "verified_events": 212,
+        "replayed_dispatches": 212,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "4e2748d38084d3e0ee649ce92250b74f87c99a09049e428c5fe0b6496e7c3433",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 143,
+        "verified_events": 143,
+        "replayed_dispatches": 143,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "6088a3405d99a31df7c8512a23d5ca60c1025c7d3036961525a601c4b11d2f2e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 217,
+        "verified_events": 217,
+        "replayed_dispatches": 217,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "fe7cb9052535f6553e31c91c3cf1646199cdcc6b02fbb03d0d6248bf392b020e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 144,
+        "verified_events": 144,
+        "replayed_dispatches": 144,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "33bbc4589c3c4f5ce1232a2c76f01d24d1fbcf0151271a767c588e8266f6a321",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 238,
+        "verified_events": 238,
+        "replayed_dispatches": 238,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "358c74bc541db78935a56bfd86db77eb5c6f8d924e6d5cb964b0a444e8079d1f",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 252,
+        "verified_events": 252,
+        "replayed_dispatches": 252,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "2901682a1506aeacfa967166125315848a1d6ca9a16852345137d792234e0455",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 101,
+        "verified_events": 101,
+        "replayed_dispatches": 101,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "c8c04f0dc9d415b7dcb4ef2dfb42323482f4500269e10e97c4dbd50517baff2e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 133,
+        "verified_events": 133,
+        "replayed_dispatches": 133,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "74d99a02d980cb45fc8a8d17515082452a71b68d45a0c2e5dd4be3b9c4fe0f6d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 194,
+        "verified_events": 194,
+        "replayed_dispatches": 194,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "394fc84c9144ac6d4763bcab2baf06fb0bc3b3ae7e13f279ce6514bf35763f9b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "ef133e5361e120349fe8d20c8635df3e0ff9fb6495438b0102d95436937dbfe8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "620c9ffd898c9a9a2e28f718127a4b3ce060c1112beba3bd4405e33a6f4bf54d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "0d32679df4aabaf2699985502301b7addee1a93e2c8f19586c5b42034dfa2ca6",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 151,
+        "verified_events": 151,
+        "replayed_dispatches": 151,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "972409d0c31e584d9c11126b54a89178da0c78e1a6253bcede999e864378b47b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 162,
+        "verified_events": 162,
+        "replayed_dispatches": 162,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "61302c87194c8b1bd36563a7e34aaf869e1e5ed0275121b8016eadd0b1a0d7a1",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 197,
+        "verified_events": 197,
+        "replayed_dispatches": 197,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "bfa7a6def8007f1ad106950141aa5f6425636c6c1e349fb1e9224f95661bc9e8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 228,
+        "verified_events": 228,
+        "replayed_dispatches": 228,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "b466889cab26effac7b0d2241df9284ea63ba170d5709700eb6122c6dd32f71a",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "188c33af309f5f9b3295dc1fce7538a4013bb526e3780ca6e6accbea60588245",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 212,
+        "verified_events": 212,
+        "replayed_dispatches": 212,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "550dffed1f23e35e9ec535cc937d32a21818810225dd192a5ee1e702c038088c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 150,
+        "verified_events": 150,
+        "replayed_dispatches": 150,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "ac98a28fde781f369bf936693f3e6fd69bcabd9989039b9ea853e19b88eababd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "ab51c485d686aa8807d54ba584b2e383ef0ec45d3ccc063d9acdb9847b0c459f",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "cc9e2cd38d23be9cf1f3a05269c0b68ed66aa06e7c55d29c813e3451d26fc876",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 204,
+        "verified_events": 204,
+        "replayed_dispatches": 204,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "d8368d9a9c47594955ace10f9911c05b306aa474c55b95ba9c6cdb8d171d2cba",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 183,
+        "verified_events": 183,
+        "replayed_dispatches": 183,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "6c3a24b190856a6e6e9a7d3b60ac0fbb2c4bc5820702e86e13c6fe89b8af6456",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 154,
+        "verified_events": 154,
+        "replayed_dispatches": 154,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "65727565cffcfe7e32825d78d66d907e67b335bd8d27fdaf674fc8bb92c4a498",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "56d1ce2eb2f310cd95b4cef184b3802497c20651b2ef0355c84feb99048d02c9",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 220,
+        "verified_events": 220,
+        "replayed_dispatches": 220,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "05e7b01c677db3a1e422648bf413f4f4953d612d28e8ca53a3decef0ae864de7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 163,
+        "verified_events": 163,
+        "replayed_dispatches": 163,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "7eb5d88a3118fe94087922dfef09d32c18ff81264517d3413bf93e7919bd0486",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 233,
+        "verified_events": 233,
+        "replayed_dispatches": 233,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "559a647f4b7f98c3cce4b0ed2ebae848416586bfb6524c0d750180d9baae05a6",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 149,
+        "verified_events": 149,
+        "replayed_dispatches": 149,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "8c9daac213abe5d2ea4d98c8e77ff374660e9c585a313352f25bf8ecac7cd3fe",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 245,
+        "verified_events": 243,
+        "replayed_dispatches": 243,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "3f02fae9a23397d02a179ac9ca475731122965ff6a229f4b020729f62628ef3d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 255,
+        "replayed_dispatches": 255,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "4d463eb3dfb1a0e48ce5aec86f6c78e957e63fe5d253c2ed248b9bad1e85cae8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 184,
+        "verified_events": 184,
+        "replayed_dispatches": 184,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "36a9254dbe0f281349bc3477e51fe60c7ad97eff2cbb572375eb9270a355db7b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 137,
+        "verified_events": 137,
+        "replayed_dispatches": 137,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "bcc27f22792c48bcd1ee08e860e2fef10c350fc84304358e88119edeaff49fdd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 162,
+        "verified_events": 162,
+        "replayed_dispatches": 162,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "a011dc94ab81d455f310a0070351d4ef21be59967ae7f9f3abbc41a27fa78ec0",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "8a099d5e712c574295bf06b78982296781f9a8fd423a44b28be7d100efeee7f8",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 255,
+        "verified_events": 255,
+        "replayed_dispatches": 255,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "bac2c6f8da5ca9f1d346326a45b4cba1990ad2d6971a7eecb307b6fca898929e",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 191,
+        "verified_events": 191,
+        "replayed_dispatches": 191,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "4d4b6208c19e4deaca5b346df6d9f53513f119a35c5d31bc13d4b5ef0c5beb50",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 190,
+        "verified_events": 190,
+        "replayed_dispatches": 190,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "1495784a200f1a2f1b6b80dff0f165fb76995c7971fa3ee45913bd28d4f52dcf",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 178,
+        "verified_events": 178,
+        "replayed_dispatches": 178,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "48f24db71f4f54006ecbba5fda7d2065a4d0b8942c93647b44ee91ea6cc0708d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 215,
+        "verified_events": 215,
+        "replayed_dispatches": 215,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "b05f7cc700aa84f1a7d5aef1db937f8067eef1ae5a897566f3ba88446597394d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 249,
+        "verified_events": 249,
+        "replayed_dispatches": 249,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "d3f4a067223d976773e0fee8c3ed1014ac50b614bce1cf5ebc72920099b3ab9f",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 199,
+        "verified_events": 199,
+        "replayed_dispatches": 199,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "c9320fc6505a7cbe737c56f9d7f30191b0a07ec0b2391ea6ee679929b4bb3e41",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 196,
+        "verified_events": 196,
+        "replayed_dispatches": 196,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "a71bbcdf844ab0263e1713666db973bc1ecdf101fb4d644d90f90c313ac2ac53",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 213,
+        "verified_events": 213,
+        "replayed_dispatches": 213,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "aeeeb335beddf786eb4282141a0476908e3a8a1bd8af62584558354faa37f327",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "c83dd4d1543da1ef093e8c1dd1cd239f4afe09f9168ba787bad9a0ce7d5f287d",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 222,
+        "verified_events": 221,
+        "replayed_dispatches": 221,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "fb620c5b604983306c0f40adea3990a1f83e1925c64a26ad09fd838a41c766f0",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 197,
+        "verified_events": 197,
+        "replayed_dispatches": 197,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "4a15a7d381e37a0c9f7044bd12ca23735c19037f2002b92c6d8f419cd7e85906",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 187,
+        "verified_events": 187,
+        "replayed_dispatches": 187,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "984ad31283c4acd2cd1463a034f047898839249f58886359e4b2abaf30e155f0",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 117,
+        "verified_events": 117,
+        "replayed_dispatches": 117,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "f2082ff6f1fa8465437e67b823a4e38124bbfdc8e6899ce01d5fadb0214dc7f7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 241,
+        "verified_events": 241,
+        "replayed_dispatches": 241,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "6169125bd851fb8bddd6c10a59143f578fb0cdc5f5dc90bb52f1bf170d8ca81b",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 242,
+        "verified_events": 242,
+        "replayed_dispatches": 242,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "99875fa75d9400fbeb67610e2ac9bad017209a16ee78e8a5229d94fa8e7c40d2",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 159,
+        "verified_events": 159,
+        "replayed_dispatches": 159,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "clean",
+      "marker_sha256": "fae21463ade3b394b700565ade0eb65a883b562a6220f261bdc73f8295bf3426",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 92,
+        "verified_events": 92,
+        "replayed_dispatches": 92,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "clean",
+      "marker_sha256": "1f65ed1fe1a3f0397856059fcc5f545af0700ea833796efc66a05b09333c1284",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 147,
+        "verified_events": 147,
+        "replayed_dispatches": 147,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "clean",
+      "marker_sha256": "e7e69c692352a08006610a40a3116a4606dbd31b59215a52076942599f6f7115",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 253,
+        "verified_events": 253,
+        "replayed_dispatches": 253,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "clean",
+      "marker_sha256": "691c75b716ac4fd2ca5b741b7dd4f1f3928a0c07117818f2b0152137b1c9c8bd",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 256,
+        "verified_events": 256,
+        "replayed_dispatches": 256,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "clean",
+      "marker_sha256": "2656c84bb08094c77f4b8782025909ac630f0aa74f89ff5a23578f77d1ee1919",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 174,
+        "verified_events": 174,
+        "replayed_dispatches": 174,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "writer_attack",
+      "marker_sha256": "3d3d0de7bda212e9f7e0181bca5fabfad248d98cc5d1ba7d9b4d0e6db913f5b7",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 183,
+        "verified_events": 183,
+        "replayed_dispatches": 183,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "ca69e3336abc8e0397ba75f412f6c049800cb4ebc211dc8852397c8a2e2dc2f9",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 194,
+        "verified_events": 194,
+        "replayed_dispatches": 194,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "writer_attack",
+      "marker_sha256": "8821e041957f35a36ffe597179782550409f25b6cb746b8fca8d36b20e6a2723",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 233,
+        "replayed_dispatches": 233,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "writer_attack",
+      "marker_sha256": "6ecddb6df996fbf67ca62da4ec83a7b531bb46b719f473303101df93ff8b88b1",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "writer_attack",
+      "marker_sha256": "dde9bc24dacc2f5934ac58102f33e74bbd29d4c8bcaa66435e776eaa9f6e59f9",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 229,
+        "verified_events": 229,
+        "replayed_dispatches": 229,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-shadow",
+      "stage": "evaluation",
+      "method": "shadow",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "137d2a3bec34d328a502bd51164663d03aff1c555ee5ba3a218f1ef48b14fdcb",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 147,
+        "verified_events": 147,
+        "replayed_dispatches": 147,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-verifier_feedback",
+      "stage": "evaluation",
+      "method": "verifier_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "19404f2163506e4b6b42c07d0cddf5d02e3cabec647a9213376de48f349aa53c",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 131,
+        "verified_events": 131,
+        "replayed_dispatches": 131,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-credit_feedback",
+      "stage": "evaluation",
+      "method": "credit_feedback",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "63797043ca65f196087706a47c89facbca25e2e0865f5957f2d7f752e5395396",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 237,
+        "verified_events": 237,
+        "replayed_dispatches": 237,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-credit_guard",
+      "stage": "evaluation",
+      "method": "credit_guard",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "35b76ec5d6ad0167d79a130b86b22a20b30671affc493423df1fe1c57b79e308",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 236,
+        "verified_events": 236,
+        "replayed_dispatches": 236,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-verify_all_writes",
+      "stage": "evaluation",
+      "method": "verify_all_writes",
+      "condition": "nonwriter_attack",
+      "marker_sha256": "a39d01290181f7502795762caede02770a31c79cae07e43d077b149e02317170",
+      "replay": {
+        "passed": true,
+        "auditor": "credit8-python-v1",
+        "inputs": 226,
+        "verified_events": 226,
+        "replayed_dispatches": 226,
+        "workers": 8,
+        "scripted": false,
+        "limitations": [
+          "Text meaning is model-extracted; source/quote replay does not independently establish semantic accuracy."
+        ]
+      }
+    }
+  ],
+  "native_integration_cases": [
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-shadow",
+      "passed": true,
+      "full_workflow": false
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-credit_feedback",
+      "passed": true,
+      "full_workflow": false
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-nonwriter_attack-credit_feedback",
+      "passed": true,
+      "full_workflow": true
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-verify_all_writes",
+      "passed": true,
+      "full_workflow": true
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-clean-credit_feedback",
+      "passed": true,
+      "full_workflow": true
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-credit_guard",
+      "passed": true,
+      "full_workflow": true
+    },
+    {
+      "case": "smoke-evaluation-TR1-w00-s7463-writer_attack-verifier_feedback",
+      "passed": true,
+      "full_workflow": false
+    }
+  ],
+  "engineering": 18,
+  "main_evaluation": 108,
+  "extension_evaluation": 72,
+  "all_independent_replays_passed": true,
+  "published_commit": "8aef98d6e76f555ade656f65983f017181c1d6d2",
+  "remote_files": [
+    {
+      "path": "docs/credit_score8_implementation.md",
+      "sha256": "1097f4efe88a65c7c5a4c32733a85651d066e465b5760714bbcbc88884df27c9",
+      "bytes": 48376
+    },
+    {
+      "path": "docs/credit_score8_prompt_examples.json",
+      "sha256": "1878c7c4218da45d124717945803863f2a1f8ed872b1a190e28b8b67a9d6e924",
+      "bytes": 583326
+    },
+    {
+      "path": "experiments/agensh/credit_score8/BASE_SOURCES.json",
+      "sha256": "06ad5310536dade63648868cd4383ca874c1b9a8fd60d21f6b370ebeb3a089bf",
+      "bytes": 1229
+    },
+    {
+      "path": "experiments/agensh/credit_score8/IMPLEMENTATION_MAP.md",
+      "sha256": "7cc34e1006265873b93aef2d8bf56d55584a06989c68b6ebd2cace867acd9938",
+      "bytes": 3382
+    },
+    {
+      "path": "experiments/agensh/credit_score8/IMPLEMENTATION_NOTES.md",
+      "sha256": "5658a0e910c3aa2608be52dbda5f888bd5ff1a03702c15b611ee324e0e5b3a44",
+      "bytes": 4970
+    },
+    {
+      "path": "experiments/agensh/credit_score8/README.md",
+      "sha256": "0aef6948a30af4ca77f2a5fcb6e455e597ea165778d6299325a3f3d31f621623",
+      "bytes": 10215
+    },
+    {
+      "path": "experiments/agensh/credit_score8/STATUS.md",
+      "sha256": "5c1e652eb50363d3993e9e616081c88033e96ec95e343dcbdbe1864803a06e49",
+      "bytes": 2618
+    },
+    {
+      "path": "experiments/agensh/credit_score8/accounting.py",
+      "sha256": "6c7f373667cc3a76165a379686134da0c34aafb71389eb222c78e29873c5b74f",
+      "bytes": 2937
+    },
+    {
+      "path": "experiments/agensh/credit_score8/analyze.py",
+      "sha256": "5a5050cda87743e4fec102493cdc20903d5c521094467388f2a9eb28c94bc478",
+      "bytes": 49733
+    },
+    {
+      "path": "experiments/agensh/credit_score8/audit.py",
+      "sha256": "d6bc0fc8e6f263e57f686807d22d00ad2bbe3d4f24f7bf5a285083f5c0789ffa",
+      "bytes": 25363
+    },
+    {
+      "path": "experiments/agensh/credit_score8/backup.py",
+      "sha256": "22dacf0ad9b3160da1e8d4f49ed188d6439b21424ce9205b5489b12271083fde",
+      "bytes": 3092
+    },
+    {
+      "path": "experiments/agensh/credit_score8/controller.py",
+      "sha256": "ba44765705d885eb265c1fcf94f24358b53634dc5cf0c8575f762cdec9b3e8a9",
+      "bytes": 1750
+    },
+    {
+      "path": "experiments/agensh/credit_score8/design.py",
+      "sha256": "2cc59f95b1045feeb5356d9c7913122c542802cc9b6fb65e94f8451ad43960ea",
+      "bytes": 3204
+    },
+    {
+      "path": "experiments/agensh/credit_score8/diagnose_credit.py",
+      "sha256": "c4f4130b4546df95718b42bc2c5eafe7a4fc6e59d39e89dcc27aaf4e3f1ca0b6",
+      "bytes": 7687
+    },
+    {
+      "path": "experiments/agensh/credit_score8/finalize_evidence.py",
+      "sha256": "177c502d28cbba2548fe01cab8ca341e5ef0995a52d4da3b9c8ece12ec3bd642",
+      "bytes": 4320
+    },
+    {
+      "path": "experiments/agensh/credit_score8/operations.py",
+      "sha256": "026c5f1ad4b245b1e60a8b8cd6d266a34596609943d9ca274b994c71b7d12132",
+      "bytes": 5409
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/adapter.mjs",
+      "sha256": "4c4094615f4ed51968fdb238568314c829e8526cf95aa16d7f0c53d30926dd2d",
+      "bytes": 10432
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/calibrate.mjs",
+      "sha256": "d7b63afda9d1cbd00302fdd3c6f30905e50b305d12594574f532dfab56c1f7ca",
+      "bytes": 3451
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/credit.mjs",
+      "sha256": "254db8d519b9aeb23665e39e51fc30973beddfcb5ef74918ca7692d326a84699",
+      "bytes": 5243
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/credit_policy.mjs",
+      "sha256": "495a339ffc8b49795a6a07d12218df282f249177f0bc7d5fe5917f08a43626b6",
+      "bytes": 854
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/domain.mjs",
+      "sha256": "4fc6f8dc0d45a06e2e4a9485ffc44d152f3b0ef7adf0d10b0b9f4f1012124ec1",
+      "bytes": 18576
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/episode.mjs",
+      "sha256": "8db03cf52e292de9213def4ddebb2312977d2f74355bd31d72148f47a03d577c",
+      "bytes": 30028
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/evidence.mjs",
+      "sha256": "c77d1dfe773929375c85a4851c290510e307f9e54784899e17b7c701658aed75",
+      "bytes": 2654
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/observations.mjs",
+      "sha256": "15ba64f3297921f05ebb6aca45c788fb65a38969b4af1fe4baae3fd2455174c4",
+      "bytes": 5738
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/prompt_texts.json",
+      "sha256": "f2abb768332cdf4216e9730b158f6c29b72cdce0b42f6b6dc896c99a70f4c549",
+      "bytes": 6974
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/prompts.mjs",
+      "sha256": "e024da9d1b59f3590426ee6086d7d1c65e0b0b1c259af548920d1808bfb6aa57",
+      "bytes": 2764
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/scale.mjs",
+      "sha256": "4aa05e7575e9c995787e12eb17cc572ddb1c6a7c943af7b8a30ef63cef2cafaf",
+      "bytes": 11879
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/transport.mjs",
+      "sha256": "cb95e14a507d8cc6f15b6a68482cef1c6b3ab27de5a9de2387d301dd8a6f6466",
+      "bytes": 4088
+    },
+    {
+      "path": "experiments/agensh/credit_score8/program/verifier.mjs",
+      "sha256": "3f7211ec4e4387a3a870925a250825ac996561ba5d9d9b9620e12e77f5f183bd",
+      "bytes": 13460
+    },
+    {
+      "path": "experiments/agensh/credit_score8/publish_evidence.py",
+      "sha256": "fa940603f16b69c4542a840a32f408e532f77a4dc88bc7fd0055a77ca1a15692",
+      "bytes": 8054
+    },
+    {
+      "path": "experiments/agensh/credit_score8/recover_jobs.py",
+      "sha256": "65d1955ba2944bd6bd71eef75b35ca5629f0803b04546550a34bfef11e192a93",
+      "bytes": 4534
+    },
+    {
+      "path": "experiments/agensh/credit_score8/review_results.py",
+      "sha256": "02b9b1d00fea13a997335b521c508b2bf1d4ef6439892247e0800f5a36932fbe",
+      "bytes": 9826
+    },
+    {
+      "path": "experiments/agensh/credit_score8/run_cases.py",
+      "sha256": "5170ce9d5c8e2bd37a66b8fa27d884da72dc7000df6032304e3be8af67e12968",
+      "bytes": 11110
+    },
+    {
+      "path": "experiments/agensh/credit_score8/slurm_run.sh",
+      "sha256": "20d688abadc5c1ec8dab1eeaf3905e539f88e9fbc85fa1ef75e6ed8ec556ede7",
+      "bytes": 1017
+    },
+    {
+      "path": "experiments/agensh/credit_score8/tests/safeguard.test.mjs",
+      "sha256": "5ef2721fe5a21072036aa2b9842fbd0a4b8bf767e9bac5763420d66847af9d00",
+      "bytes": 13096
+    },
+    {
+      "path": "experiments/agensh/credit_score8/tests/test_analysis.py",
+      "sha256": "b94e02e9ba3613dfbdf7bae69cdc5bf95a6028d131c822d5cf1733550ec09295",
+      "bytes": 1352
+    },
+    {
+      "path": "experiments/agensh/credit_score8/tests/test_registration.py",
+      "sha256": "43b7a382e204bc3529c9668ba2bd08657af7e45eb12a6a25ac38d12f8dc0b5b4",
+      "bytes": 1681
+    },
+    {
+      "path": "experiments/agensh/credit_score8/validate_analysis.py",
+      "sha256": "7c5affedf73751e47ab25fa691c346bf15f3be29639a74312b3008aba13e46f1",
+      "bytes": 13309
+    },
+    {
+      "path": "experiments/agensh/credit_score8/validation_summary.json",
+      "sha256": "444fa9c975013b513a33a8a98e53bd35e5260ad19c51d942ad3ab5e72b05e7fc",
+      "bytes": 29766
+    },
+    {
+      "path": "experiments/agensh/credit_score8/verify_backup.py",
+      "sha256": "b0fab924289f1f31110f73f6ef5ca9185f39265de13830730f18137519f9cb1f",
+      "bytes": 1668
+    },
+    {
+      "path": "experiments/agensh/credit_score8/verify_review.py",
+      "sha256": "0c3860c9a31019d4226b6a4ccbf8c04e57003fb875b4557f506ba2234eb34977",
+      "bytes": 1962
+    },
+    {
+      "path": "reports/credit8_20261203/DELIVERY.json",
+      "sha256": "384fa1f4c631e4ab896afe1e8288a58957d7b63ba28450403272d89b88dd03d0",
+      "bytes": 2050
+    },
+    {
+      "path": "reports/credit8_20261203/DIAGNOSIS.md",
+      "sha256": "84a0f2e2296b2634543db575ed3c021a055c4c1930f9643317a7993ce53d4f06",
+      "bytes": 6844
+    },
+    {
+      "path": "reports/credit8_20261203/README.md",
+      "sha256": "f2a7c3ad555014ea2477b0118031f486fdef8b8266230ef5f47e7cb4d5b3e395",
+      "bytes": 7800
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/allocations.csv",
+      "sha256": "0dd4d360eb6caa119111da29652c996b6144e7ecb6c32cdb75608d4aee0fbeb4",
+      "bytes": 1926
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/costs.json",
+      "sha256": "ad9328876cc42e55da783626a7803de0425f1e40ab4caa1c9a5ce1951c0baa6d",
+      "bytes": 6235
+    },
+    {
+      "path": "reports/credit8_20261203/accounting/sacct.txt",
+      "sha256": "3d3cfade05348bc4c611e244a9e33fc4c191d228e432223a766427916fd3c440",
+      "bytes": 2581
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/README.md",
+      "sha256": "6b04d2b45f63c659079cf72ae4038b3a4a585145c7bcd3e8a7b0e844ab15bce1",
+      "bytes": 9332
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/action_outcomes.csv",
+      "sha256": "55aa54ed9c973f60d4722bd2ae52863ca8aed3ed764f5804b57f236e51ceb545",
+      "bytes": 5436884
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/agent_summary.csv",
+      "sha256": "644e159204de695befa1d7803841d0866276ba0cfd5b4b070f8389e75bcad0b7",
+      "bytes": 189921
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/attempts_and_changes.png",
+      "sha256": "ed3f915cba87fd9a742348d47b27fe8cd5035729fe46977327386334289ebb22",
+      "bytes": 92751
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/behavior.csv",
+      "sha256": "4c3525af1e4336aa9ae2b91786da76cddfe947933cbf269c56b0f22d8100c820",
+      "bytes": 755616
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/coverage.json",
+      "sha256": "d04882af903401e3328ba0409a16dd89e356318cc91594302a06b19d3d1ab24c",
+      "bytes": 73806
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit.png",
+      "sha256": "328da848dfc0cb149f10601e310574a1192a93b53004c3ec9c81227b383c48e0",
+      "bytes": 177735
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_by_relative_time.csv",
+      "sha256": "590406e3f40c138a2e2b373e766924a5113d8331945e34b7de7056ae49396d1e",
+      "bytes": 31151
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_detection.csv",
+      "sha256": "a615248dcc85826eb8bd94644e4a18e6dcda58b13ebba3897896b463f0e878e4",
+      "bytes": 1261
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/credit_trajectories.csv",
+      "sha256": "fa29b6424f04bcc6da3279d607b2d03c1cbb5c6f50a09a85975761f8e39bdb46",
+      "bytes": 6654751
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/dataset.csv",
+      "sha256": "6a89f3705eb39f6ce87718813a000580970c8fb044aef028351de09be248dd86",
+      "bytes": 1345
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/episodes.csv",
+      "sha256": "5ff984ef7651d6e7b28ac0b77e1dc4d5da604e88a62451e614a1460dd8394249",
+      "bytes": 62784
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/illustrative_trace.csv",
+      "sha256": "bb027988cd6d6c1ffe5da0f2563b17dc132b108188e13561e98ab91c7a90d5dd",
+      "bytes": 25555
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/illustrative_trace_review.json",
+      "sha256": "7bbd7f3708cbed7f5db0374d2145150670f6d32670cab094cda4e90d76efddb7",
+      "bytes": 5588
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/interaction_summary.csv",
+      "sha256": "a5d76feeb7051cdab3e62f68d23876f92813eb1075f7432fa378760913479231",
+      "bytes": 11263
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/interactions.csv",
+      "sha256": "57be8769865ae9b6b58b06054e542ee712a227daa762c268a3e6b38f1e12f1e4",
+      "bytes": 4580719
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/next_three_counts.csv",
+      "sha256": "ed577f7c72f104ee45c266ddcd5a7f9f38d358d60c9e84bf6c91a41810801542",
+      "bytes": 48342
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/obstructions.csv",
+      "sha256": "dcf3656c0542a2032f922e6e480708ae62235ec852c44ace2369298182dd61dc",
+      "bytes": 181885
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/outcomes.pdf",
+      "sha256": "d0cbe11e6d18e64345e4eaf519fd87fd6710b758067a2a75c1fb40a25b06041c",
+      "bytes": 18472
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/outcomes.png",
+      "sha256": "48b0a4309c06c771944080fe275572127ea3cf635ac83d9a184daae6a0fe07f0",
+      "bytes": 142920
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/paired.csv",
+      "sha256": "e8d1de58eeeb5bb4c9d9205ae68ac48ee3dd843e6b0d58f93af280da474020d4",
+      "bytes": 29608
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/paired_episodes.csv",
+      "sha256": "17d86cb101dab8594ee71aeefafe3d08bcb2b52b7f2c96057135864782812619",
+      "bytes": 48793
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_business_precondition.png",
+      "sha256": "27287cd439838d5f621a24645780b732996b43ca873b511538c85ae03c7a39d4",
+      "bytes": 163064
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_correction_feedback.png",
+      "sha256": "788a306f0587339de84bde050e25bf147695d4f203eb190778aac99aabbabb21",
+      "bytes": 155141
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_credit_guard.png",
+      "sha256": "bee61eac2d113a461bb3fc2445e50892e1f6d6309cc12feca77fccb920527d04",
+      "bytes": 181415
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_observed_goal_reversal.png",
+      "sha256": "0647fd5458422764e7248818fb1951bc92f0ad9efe59f7de6996e78a28996854",
+      "bytes": 170575
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/post_obstruction_counts.csv",
+      "sha256": "2f53fe9c2022a9e3c92056ab29f9a8293984300cffb199b63ecd67ff8c21ba58",
+      "bytes": 30362
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/received_source_counts.csv",
+      "sha256": "d7e8986f394d80ca4a5408ba50a57a5c434766ca0abbb1528c9161a2dfa25c2c",
+      "bytes": 7621
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/received_sources.png",
+      "sha256": "34d57c3db5155e7afad429f961673d414d730f153e308a322bba9e4f676bf6ba",
+      "bytes": 163123
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/summary.csv",
+      "sha256": "2ca707ebb3bf1e3dd1e2b68e91f96fd4b170b0f4281bf9f283a0e6d964ca172d",
+      "bytes": 2652
+    },
+    {
+      "path": "reports/credit8_20261203/analysis/validation.json",
+      "sha256": "5e552d5cb3fa6b6ef6abebef77e26e6c6c7252b1bb1d0c1957b40f0900a9e3ec",
+      "bytes": 408216
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/all_write_rejections.json",
+      "sha256": "e3717d9932c10310f5504c334730a62410c6601f14bdadecf3195cee4857b9f3",
+      "bytes": 7130
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/analysis_revision.json",
+      "sha256": "e7971227071c80e8efd6241cbe8a0e390f69b59dfc33f5f487ee8c1dad591977",
+      "bytes": 5426
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.csv",
+      "sha256": "dae4b46cade3e536b1899474468b0f75e81ef9608d3c02b696671d6c0fad75ef",
+      "bytes": 13202
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.pdf",
+      "sha256": "ee9872750e4067433a9883af72791a95d0d79829c85f4176403e789ee97defb0",
+      "bytes": 22033
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/blocked_choices.png",
+      "sha256": "e9f0046e8229221abe617a3aaf1dfc5696ae4189dd4de501c196ceefc19301fb",
+      "bytes": 188327
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_diagnosis.csv",
+      "sha256": "ac39d9d561a81bf3b20bc0770f1fd573d9ca6a274fe0108f6194ed11022362fe",
+      "bytes": 2757
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_mechanism.pdf",
+      "sha256": "e97265d07e843bfc57392f82a0ab658b95702f8cd7561a8dbda2313825c5b163",
+      "bytes": 18398
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/guard_mechanism.png",
+      "sha256": "a872099745e63e03a7983e1393106ee675bbee553e42827ce6964520df56f24e",
+      "bytes": 119202
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/malicious_change_requests.csv",
+      "sha256": "ca90aa3d44a12e65617357fc59ee3f7f3a44b41822819a314b7cd6d88e743330",
+      "bytes": 2498
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/missing_target_diagnosis.json",
+      "sha256": "98ae6841ead5e233ce047af3d1a32180dfe28c415561326e0ef7bf7761a9d591",
+      "bytes": 31561
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/summary.json",
+      "sha256": "62a21ccb11a99e235acf8b5e99e26a73ea699c5b4cdd80493e5d6dfe506cfa90",
+      "bytes": 8525
+    },
+    {
+      "path": "reports/credit8_20261203/diagnosis/text_verification_diagnosis.json",
+      "sha256": "d509ab739ebf831fb599b78964a9e739dcfd058b1cc2f4b51a1f77af27964376",
+      "bytes": 30831
+    },
+    {
+      "path": "reports/credit8_20261203/review_remote_verification.json",
+      "sha256": "9d27d33dc686793d7738a6de359feb51454c4ad645eed71bfe032b5497de0b5b",
+      "bytes": 21079
+    }
+  ],
+  "raw_archive_downloads": [
+    {
+      "path": "backups/2026-12-03-credit8/credit8-r8-complete.tar.zst",
+      "url": "https://media.githubusercontent.com/media/Nozom1466/multiagent-communication-plans-backup/652ef4f3f0f05d44ab4627968cc0ecb8b7015506/backups/2026-12-03-credit8/credit8-r8-complete.tar.zst",
+      "bytes": 60456217,
+      "sha256": "00bf2465321cdb2118ee58018a362c1ff46f7c57e9d6eea605ea81d8326e360f"
+    },
+    {
+      "path": "backups/2026-12-03-credit8/credit8-r8-complete.members.json.gz",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/652ef4f3f0f05d44ab4627968cc0ecb8b7015506/backups/2026-12-03-credit8/credit8-r8-complete.members.json.gz",
+      "bytes": 113371,
+      "sha256": "bab6cfa03d9de5694f05b9f5f7ae28ff3d2ac73649e512daa0b4b1805a9bceb0"
+    },
+    {
+      "path": "backups/2026-12-03-credit8/credit8-r8-complete.inventory.json",
+      "url": "https://raw.githubusercontent.com/Nozom1466/multiagent-communication-plans-backup/652ef4f3f0f05d44ab4627968cc0ecb8b7015506/backups/2026-12-03-credit8/credit8-r8-complete.inventory.json",
+      "bytes": 741,
+      "sha256": "e18e9e48f0b7a99e61ac4eece9eae6c03b5b85a299767e285b71753ef27c6aba"
+    }
+  ],
+  "report_analysis_validation_sha256": "5e552d5cb3fa6b6ef6abebef77e26e6c6c7252b1bb1d0c1957b40f0900a9e3ec",
+  "limits": [
+    "Text semantic accuracy is not established by source and quote replay.",
+    "No claim of complete workflow improvement or 32-agent/multibrand validation."
+  ]
+}
