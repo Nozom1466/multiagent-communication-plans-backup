@@ -1,5 +1,5 @@
 {
-  "at": 1796282148.0769334,
+  "at": 1796311963.5297055,
   "current_revision": 8,
   "current_root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8",
   "runtime_inventory_digest": "0149ce5450a9e42abd63005838cdb8d759f08024fdec3319821a2521706e4da0",
@@ -559,7 +559,7 @@
   ],
   "controller_job": 11368488,
   "engineering_episodes_completed": 18,
-  "evaluation_episodes_completed": 0,
+  "evaluation_episodes_completed": 180,
   "not_an_effectiveness_result": true,
   "revision6_excluded": {
     "engineering": 18,
@@ -896,5 +896,16 @@
       "passed": true,
       "checks": 14
     }
-  ]
+  ],
+  "formal_independent_validation": {
+    "passed": true,
+    "validated": 180,
+    "missing": 0,
+    "errors": 0
+  },
+  "recovery_jobs": [
+    11369112,
+    11369113
+  ],
+  "remaining": "Final figure/narrative review and evidence publication"
 }
