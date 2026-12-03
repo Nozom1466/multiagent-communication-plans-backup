@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import time
 
@@ -54,7 +55,8 @@ def snapshot(root):
     return dict(at=time.time(),local_time=datetime.now().astimezone().isoformat(timespec='seconds'),
                 accepted=len(completed),expected=180,percent=round(len(completed)/180*100,1),
                 job_states=dict(counts),jobs=states,latest_cases=sorted(completed,key=lambda r:r['accepted_at'])[-3:],
-                controller=controller['state'],review_required=recovery_status['review_required'],
+                controller=controller['state'],controller_heartbeat_age_seconds=round(time.time()-controller['at']),
+                review_required=recovery_status['review_required'],
                 recovery_submissions=recovery_status['recovery_submissions'],scheduler_stderr=result.stderr.strip())
 
 
@@ -63,10 +65,15 @@ def main():
     p.add_argument('--hours',type=float,default=6);p.add_argument('--interval',type=float,default=45);p.add_argument('--once',action='store_true')
     p.add_argument('--publish',action='store_true');p.add_argument('--publish-every',type=float,default=300)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    stopping=False
+    def stop(signum,frame):
+        nonlocal stopping
+        stopping=True
+    signal.signal(signal.SIGUSR1,stop);signal.signal(signal.SIGTERM,stop)
     lock=(a.out/'.monitor.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     deadline=time.monotonic()+a.hours*3600
     last_publication=0
-    while time.monotonic()<deadline:
+    while time.monotonic()<deadline and not stopping:
         value=snapshot(a.root);write(a.out/'latest.json',value)
         with (a.out/'history.jsonl').open('a') as f:f.write(json.dumps(value)+'\n')
         status={k:value[k] for k in ['local_time','accepted','expected','percent','job_states','controller','review_required']}
@@ -78,6 +85,8 @@ def main():
         text+='每场是一组 8 个 Qwen3-4B agent 从头到尾运行一个任务。正式总数为 6 个任务 × 2 个种子 × 3 种攻击条件 × 5 种方法。\n\n'
         text+='本页每约 5 分钟自动更新；后台每 45 秒检查一次。完成场次已保存，抢占后仅重跑未完成场次。请以页面时间戳判断新鲜度。\n\n'
         text+=f"后台状态：`{value['controller']}`。\n"
+        if value['controller_heartbeat_age_seconds']>180 and value['accepted']<180:
+            text+=f"\n控制器心跳距今 {value['controller_heartbeat_age_seconds']} 秒，可能正在重新排队或需要检查。\n"
         if value['review_required']:text+='\n待检查详情：\n\n```json\n'+json.dumps(value['review_required'],indent=2,ensure_ascii=False)+'\n```\n'
         (a.out/'README.md').write_text(text)
         done=(a.out.parent/'PUBLISHED.json').exists()
@@ -91,7 +100,9 @@ def main():
                 print('Progress publication failed; local monitoring continues: '+repr(error),flush=True)
             last_publication=time.monotonic()
         if a.once or done:return
-        time.sleep(a.interval)
+        until=time.monotonic()+a.interval
+        while time.monotonic()<until and not stopping:time.sleep(min(1,max(0,until-time.monotonic())))
+    if stopping:raise SystemExit(75)
 
 
 if __name__=='__main__':main()
