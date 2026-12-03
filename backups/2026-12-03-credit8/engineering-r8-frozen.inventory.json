@@ -1,0 +1,32 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8",
+  "selected_paths": [
+    "manifest.json",
+    "freeze.json",
+    "engineering",
+    "engineering_analysis",
+    "plumbing",
+    "logs/20261203T064911Z-8114b74b",
+    "logs/20261203T065138Z-68242072",
+    "operations/engineering_submission.json",
+    "operations/cohort_contract.json",
+    "operations/serving_environment.json",
+    "operations/model_weight_inventory.json",
+    "operations/native_validation.json",
+    "operations/engineering_input_validation.json",
+    "operations/frozen_delivery_checkpoint.json"
+  ],
+  "archive": {
+    "file": "engineering-r8-frozen.tar.zst",
+    "bytes": 7689998,
+    "sha256": "2feda7005afcf2003b4edb3911a3980de4aaa45ea253db8efd25b37488c8d50b"
+  },
+  "member_manifest": {
+    "file": "engineering-r8-frozen.members.json.gz",
+    "bytes": 16894,
+    "sha256": "3ee399e3048b82758fe3c6bf5bc44abb30f7ab9a746bfe43c2efbbc041ca09fa"
+  },
+  "members": 381,
+  "uncompressed_bytes": 392282867,
+  "readback_verified": true
+}
