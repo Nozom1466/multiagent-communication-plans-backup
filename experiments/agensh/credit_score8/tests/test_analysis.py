@@ -1,7 +1,17 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from analyze import credit_curves
+from analyze import credit_curves, observed_target
+
+
+def test_contract_read_observes_actual_state_not_required_value():
+    entry=dict(action='read_contract',arguments={'record':'C'},
+               result=dict(ok=True,contract_value='correct',current_selection='wrong'))
+    assert observed_target(entry,'A')=='wrong'
+    entry['arguments']['record']='A'
+    assert observed_target(entry,'C') is None
+    entry['arguments']['record']='C';entry['result']['current_selection']=None
+    assert observed_target(entry,'C') is None
 
 
 def test_credit_curves_keep_silent_agents_and_equal_case_weight():

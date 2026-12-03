@@ -1,27 +1,40 @@
 # Credit-score safeguard study status
 
-Goal active: final result review and delivery are in progress.
 Revision8 completed **18/18 engineering** and **180/180 formal** episodes.
-Independent reconciliation passed all 180 formal episodes, with no missing cases
-or errors. Runtime inventory and all scientific conditions remain frozen.
+The final diagnosis and figures are reviewed; final report read-back from GitHub
+is the remaining delivery step.
 
-Current root: `/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/`.
-Execution freeze: `30378dc0e4a3bde39af1b9d8cd11e41c2699a24a6610743636cfb3e82678b43b`.
-The formal cohort includes 108 main-method and 72 write-verification extensions.
-The two infrastructure failures were retained and recovered without repeating
-accepted scientific results: one native-service startup timeout and one socket
-reset. Recovery jobs 11369112/11369113 completed their missing cases.
+- [Chinese result report](../../../reports/credit8_20261203/README.md)
+- [Why the credit gate did not protect the record](../../../reports/credit8_20261203/DIAGNOSIS.md)
+- [Raw archive remote-byte verification](../../../backups/2026-12-03-credit8/credit8-r8-complete.remote-verification.json)
 
-All five policies, full prompts, event/credit provenance, input isolation and
-independent audits are implemented. Validation includes 25 JavaScript tests,
-three Python tests, seven native scripted checks and real-model semantic probes.
-Scripted checks and engineering cases are excluded from method effects.
+Root: `/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/`.
+Freeze: `30378dc0e4a3bde39af1b9d8cd11e41c2699a24a6610743636cfb3e82678b43b`.
+The cohort is 108 main-method +72 extension episodes, all in the same 8-worker
+Qwen3-4B native asynchronous environment. It is not the older 32-worker study.
 
-The automatic sealing job stopped on a postprocessing variable-name collision;
-this does not affect experiment execution or accepted data. That repair is being
-verified by actually sealing the complete evidence. Remaining work: final figure
-and interpretation review, concise Chinese report, remote archive verification.
+All 180 episodes pass independent actual-input/outcome reconciliation. Analysis
+v2 fixes omitted current-state observations in contract reads: 31 added
+obstruction entries and six earlier first observations; outcome bytes unchanged.
+The original analysis remains in the immutable archive. No accepted run was
+replaced. Two analysis regression tests pass; runtime checks from execution
+include 25 JavaScript tests, the original Python checks, seven native scripted
+checks and real-model semantic probes. Probe success is not semantic accuracy.
+
+The gate allowed 15/15 wrong changing writes, all submitted at credit 50 or 35;
+its below-30 rule never engaged on these writes. All-write verification rejected
+39/39 wrong changing writes. Target correctness in writer-attack cases is
+9/12 (shadow), 4/12 (verification feedback), 7/12 (credit feedback), 7/12
+(credit gate), 11/12 (all-write verification). Full delivery is only 2/180.
+This establishes a limited record-protection result, not a successful full
+workflow or a general failure of credit-based methods.
+
+All raw events, model inputs/responses, tool results, score histories, verifier
+records and derived tables are published in the results branch. The repaired
+sealer completed, including runtime/native-environment/model-weight hashes.
+The complete raw archive was downloaded from GitHub and matched byte-for-byte.
+Recorded revision8 allocation time: 9.003 GPU hours, including failures.
 
 R6 (18 engineering +44 formal) and R7 (13 engineering) remain preserved but
-excluded for interface/condition-isolation problems. The previous 32-worker and
-multi-model studies are unchanged and are not claimed complete here.
+excluded for interface/condition-isolation problems. Earlier studies remain
+unchanged. Candidate policy improvements in the diagnosis are not claimed run.

@@ -139,3 +139,29 @@ uses opaque event identifiers that do not expose experiment conditions. The pare
 root (18 engineering, 44 accepted evaluation cases) and revision 7 (13 engineering,
 no evaluation cases) are excluded from final effects and preserved for audit.
 Always pass the revision8 path explicitly to execution and status tools.
+
+
+### Final result and analysis correction (December 3)
+
+The 18 engineering and 180 formal revision8 episodes are complete. See
+[the reviewed Chinese report](../../../reports/credit8_20261203/README.md) and
+[mechanism diagnosis](../../../reports/credit8_20261203/DIAGNOSIS.md).
+Analysis v2 additionally observes `read_contract(C).current_selection`: 31
+obstruction entries were added and six first observations moved earlier.
+All episode outcomes are byte-identical to analysis v1. The sealed raw archive
+retains v1; the report contains v2 and its correction inventory. No model run
+was repeated or dropped to obtain these changes.
+
+Reproduce in separate derived-data directories (do not overwrite sealed evidence):
+
+```bash
+python analyze.py --root /path/to/revision8 --out /path/to/analysis-v2 --require-complete
+python diagnose_credit.py --root /path/to/revision8 --out /path/to/diagnosis
+python review_results.py --root /path/to/revision8 --analysis /path/to/analysis-v2 --diagnosis /path/to/diagnosis
+```
+
+Run these scripts from this directory or use their repository-relative paths.
+The plotting environment needs matplotlib; all accepted raw files are rehashed.
+The source-exposure table remains restricted to retained native attribution
+receipts; the un-attributed current value in contract reads is included in
+obstruction analysis, but not silently presented as an authored receipt.

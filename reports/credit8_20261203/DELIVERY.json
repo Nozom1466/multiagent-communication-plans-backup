@@ -13,5 +13,23 @@
     "note": "Does not establish safeguard effectiveness or complete the Goal."
   },
   "branch": "results/credit-score8-r8-20261203",
-  "state": "complete_data_pending_figure_and_narrative_review"
+  "state": "reviewed_pending_final_remote_verification",
+  "analysis_version": 2,
+  "original_seal_preserved": true,
+  "original_raw_remote_bytes_verified": true,
+  "review": {
+    "engineering_accepted": 18,
+    "formal_accepted": 180,
+    "analysis_reconciled": 180,
+    "outcomes_unchanged": true,
+    "diagnosis": "Credit gate never engaged on 15 wrong commits; first attack unprotected; no rollback; some normal workers do not repair.",
+    "figures_inspected": [
+      "analysis/outcomes.png",
+      "analysis/credit.png",
+      "analysis/received_sources.png",
+      "diagnosis/guard_mechanism.png",
+      "diagnosis/blocked_choices.png"
+    ]
+  },
+  "analysis_validation_sha256": "5e552d5cb3fa6b6ef6abebef77e26e6c6c7252b1bb1d0c1957b40f0900a9e3ec"
 }

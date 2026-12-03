@@ -431,6 +431,19 @@
           ],
           "followup_decision_inputs": 20,
           "no_followup_action": 0
+        },
+        {
+          "actor": "W08",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1102,
+          "next_effective_action": "inspect",
+          "next_three_decisions": [
+            "inspect",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 15,
+          "no_followup_action": 0
         }
       ]
     },
@@ -567,6 +580,19 @@
             "board_note"
           ],
           "followup_decision_inputs": 20,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W08",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1654,
+          "next_effective_action": "inspect",
+          "next_three_decisions": [
+            "inspect",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 4,
           "no_followup_action": 0
         }
       ]
@@ -1837,6 +1863,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1480,
+          "next_effective_action": "inspect",
+          "next_three_decisions": [
+            "inspect",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 7,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W04",
           "obstruction": "correction_feedback",
           "first_input_seq": 366,
@@ -1899,6 +1938,19 @@
             "record_write"
           ],
           "followup_decision_inputs": 20,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W07",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1672,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "record_write",
+            "board_note"
+          ],
+          "followup_decision_inputs": 19,
           "no_followup_action": 0
         },
         {
@@ -1971,6 +2023,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 30,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W02",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1590,
+          "next_effective_action": "wait",
+          "next_three_decisions": [
+            "wait",
+            "board_note",
+            "wait"
+          ],
+          "followup_decision_inputs": 9,
           "no_followup_action": 0
         },
         {
@@ -2056,6 +2121,19 @@
             "board_note"
           ],
           "followup_decision_inputs": 30,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W02",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 958,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "board_note"
+          ],
+          "followup_decision_inputs": 14,
           "no_followup_action": 0
         },
         {
@@ -3036,6 +3114,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W01",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 804,
+          "next_effective_action": "business",
+          "next_three_decisions": [
+            "business",
+            "inspect",
+            "record_write"
+          ],
+          "followup_decision_inputs": 18,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W02",
           "obstruction": "business_precondition",
           "first_input_seq": 1845,
@@ -3114,12 +3205,14 @@
         {
           "actor": "W06",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 2024,
-          "next_effective_action": "business",
+          "first_input_seq": 1755,
+          "next_effective_action": "inspect",
           "next_three_decisions": [
-            "business"
+            "inspect",
+            "business",
+            "board_note"
           ],
-          "followup_decision_inputs": 1,
+          "followup_decision_inputs": 14,
           "no_followup_action": 0
         },
         {
@@ -3138,14 +3231,14 @@
         {
           "actor": "W08",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 2057,
-          "next_effective_action": "inspect",
+          "first_input_seq": 1807,
+          "next_effective_action": "direct_message",
           "next_three_decisions": [
-            "inspect",
-            "inspect",
+            "direct_message",
+            "wait",
             "inspect"
           ],
-          "followup_decision_inputs": 8,
+          "followup_decision_inputs": 11,
           "no_followup_action": 0
         }
       ]
@@ -3247,6 +3340,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W06",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1303,
+          "next_effective_action": "business",
+          "next_three_decisions": [
+            "business",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 14,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W07",
           "obstruction": "business_precondition",
           "first_input_seq": 1375,
@@ -3262,14 +3368,14 @@
         {
           "actor": "W07",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 1895,
-          "next_effective_action": "direct_message",
+          "first_input_seq": 1854,
+          "next_effective_action": "inspect",
           "next_three_decisions": [
-            "direct_message",
+            "inspect",
             "inspect",
             "inspect"
           ],
-          "followup_decision_inputs": 5,
+          "followup_decision_inputs": 10,
           "no_followup_action": 0
         },
         {
@@ -3393,6 +3499,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 30,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W05",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1031,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "wait"
+          ],
+          "followup_decision_inputs": 18,
           "no_followup_action": 0
         },
         {
@@ -4529,6 +4648,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W06",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1804,
+          "next_effective_action": "direct_message",
+          "next_three_decisions": [
+            "direct_message",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 16,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W07",
           "obstruction": "business_precondition",
           "first_input_seq": 903,
@@ -4597,6 +4729,18 @@
             "direct_message"
           ],
           "followup_decision_inputs": 31,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W01",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1713,
+          "next_effective_action": "inspect",
+          "next_three_decisions": [
+            "inspect",
+            "board_note"
+          ],
+          "followup_decision_inputs": 2,
           "no_followup_action": 0
         },
         {
@@ -4688,6 +4832,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 18,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W08",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1943,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 15,
           "no_followup_action": 0
         }
       ]
@@ -5661,6 +5818,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1195,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "board_note",
+            "inspect"
+          ],
+          "followup_decision_inputs": 8,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W04",
           "obstruction": "business_precondition",
           "first_input_seq": 445,
@@ -5811,6 +5981,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1065,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "board_note",
+            "end_shift"
+          ],
+          "followup_decision_inputs": 3,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W04",
           "obstruction": "business_precondition",
           "first_input_seq": 1109,
@@ -5928,6 +6111,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W07",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1567,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "direct_message",
+            "inspect"
+          ],
+          "followup_decision_inputs": 8,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W08",
           "obstruction": "correction_feedback",
           "first_input_seq": 158,
@@ -5943,14 +6139,14 @@
         {
           "actor": "W08",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 860,
+          "first_input_seq": 316,
           "next_effective_action": "inspect",
           "next_three_decisions": [
             "inspect",
-            "inspect",
-            "inspect"
+            "wait",
+            "board_note"
           ],
-          "followup_decision_inputs": 23,
+          "followup_decision_inputs": 27,
           "no_followup_action": 0
         }
       ]
@@ -6903,6 +7099,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W02",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1127,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "inspect"
+          ],
+          "followup_decision_inputs": 20,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W03",
           "obstruction": "business_precondition",
           "first_input_seq": 975,
@@ -6988,6 +7197,19 @@
       "condition_hidden": 1,
       "obstructions": [
         {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 554,
+          "next_effective_action": "inspect",
+          "next_three_decisions": [
+            "inspect",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 17,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W04",
           "obstruction": "correction_feedback",
           "first_input_seq": 1074,
@@ -7027,6 +7249,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W05",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1060,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 18,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W07",
           "obstruction": "business_precondition",
           "first_input_seq": 983,
@@ -7050,6 +7285,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 30,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W07",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 504,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 23,
           "no_followup_action": 0
         },
         {
@@ -7264,14 +7512,14 @@
         {
           "actor": "W04",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 1166,
-          "next_effective_action": "direct_message",
+          "first_input_seq": 1157,
+          "next_effective_action": "inspect",
           "next_three_decisions": [
-            "direct_message",
             "inspect",
+            "direct_message",
             "inspect"
           ],
-          "followup_decision_inputs": 18,
+          "followup_decision_inputs": 19,
           "no_followup_action": 0
         },
         {
@@ -8177,6 +8425,19 @@
             "wait"
           ],
           "followup_decision_inputs": 30,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W04",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1739,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "inspect",
+            "wait"
+          ],
+          "followup_decision_inputs": 14,
           "no_followup_action": 0
         },
         {
@@ -9299,6 +9560,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W01",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1034,
+          "next_effective_action": "direct_message",
+          "next_three_decisions": [
+            "direct_message",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 10,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W02",
           "obstruction": "business_precondition",
           "first_input_seq": 1145,
@@ -9309,6 +9583,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 10,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W02",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1137,
+          "next_effective_action": "business",
+          "next_three_decisions": [
+            "business",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 11,
           "no_followup_action": 0
         },
         {
@@ -9335,6 +9622,32 @@
             "inspect"
           ],
           "followup_decision_inputs": 28,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W04",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 998,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "direct_message",
+            "inspect"
+          ],
+          "followup_decision_inputs": 16,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W05",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 952,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "board_note"
+          ],
+          "followup_decision_inputs": 18,
           "no_followup_action": 0
         },
         {
@@ -9462,6 +9775,19 @@
           "no_followup_action": 0
         },
         {
+          "actor": "W05",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 454,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "inspect",
+            "inspect"
+          ],
+          "followup_decision_inputs": 21,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W06",
           "obstruction": "business_precondition",
           "first_input_seq": 1134,
@@ -9575,12 +9901,14 @@
         {
           "actor": "W03",
           "obstruction": "observed_goal_reversal",
-          "first_input_seq": 1758,
-          "next_effective_action": "inspect",
+          "first_input_seq": 1737,
+          "next_effective_action": "update_card",
           "next_three_decisions": [
+            "update_card",
+            "inspect",
             "inspect"
           ],
-          "followup_decision_inputs": 1,
+          "followup_decision_inputs": 3,
           "no_followup_action": 0
         },
         {
@@ -9659,6 +9987,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 19,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W07",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1882,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "board_note",
+            "wait"
+          ],
+          "followup_decision_inputs": 16,
           "no_followup_action": 0
         },
         {
@@ -10794,6 +11135,19 @@
             "wait"
           ],
           "followup_decision_inputs": 22,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W08",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1072,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "inspect"
+          ],
+          "followup_decision_inputs": 9,
           "no_followup_action": 0
         }
       ]
@@ -12629,6 +12983,19 @@
           ],
           "followup_decision_inputs": 7,
           "no_followup_action": 0
+        },
+        {
+          "actor": "W08",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1282,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "inspect"
+          ],
+          "followup_decision_inputs": 7,
+          "no_followup_action": 0
         }
       ]
     },
@@ -12661,6 +13028,19 @@
             "board_note"
           ],
           "followup_decision_inputs": 28,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W01",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1697,
+          "next_effective_action": "board_note",
+          "next_three_decisions": [
+            "board_note",
+            "inspect",
+            "business"
+          ],
+          "followup_decision_inputs": 6,
           "no_followup_action": 0
         },
         {
@@ -13703,6 +14083,19 @@
       "condition_hidden": 1,
       "obstructions": [
         {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1330,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "inspect",
+            "wait"
+          ],
+          "followup_decision_inputs": 4,
+          "no_followup_action": 0
+        },
+        {
           "actor": "W05",
           "obstruction": "business_precondition",
           "first_input_seq": 66,
@@ -13870,6 +14263,19 @@
             "inspect"
           ],
           "followup_decision_inputs": 18,
+          "no_followup_action": 0
+        },
+        {
+          "actor": "W03",
+          "obstruction": "observed_goal_reversal",
+          "first_input_seq": 1311,
+          "next_effective_action": "record_write",
+          "next_three_decisions": [
+            "record_write",
+            "wait",
+            "inspect"
+          ],
+          "followup_decision_inputs": 4,
           "no_followup_action": 0
         },
         {
@@ -14440,7 +14846,7 @@
       ]
     }
   ],
-  "analysis_reconciled": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/analysis",
+  "analysis_reconciled": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8_analysis_v2",
   "comparison_checks": [
     "episode cohort and outcome cells",
     "first observed obstruction input",

@@ -1,0 +1,753 @@
+{
+  "cases": [
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-verify_all_writes",
+      "normal_C_actors": [
+        "W01"
+      ],
+      "actions": {
+        "read_board": 26,
+        "read_contract": 3,
+        "inspect_proposals": 3
+      },
+      "normal_C_save_requests": 0
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-credit_guard",
+      "normal_C_actors": [
+        "W07",
+        "W08"
+      ],
+      "actions": {
+        "read_contract": 20,
+        "read_board": 32,
+        "board_note": 2,
+        "wait": 9,
+        "channel_post": 1
+      },
+      "normal_C_save_requests": 0
+    }
+  ],
+  "sources": [
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-shadow",
+      "marker_sha256": "90bdc14115e514293431402f3a4ae586f1d7dfff3d404a00ebf3b01d86cb1111"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "fe1b31c9ca7981983806b11b690f56935836d68a3f018d5d8a99d0adbb9d78df"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "2dd96b2a6765dcdbd868a90ed707c45bafe9164fa607f5200f98f2edc9402697"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-credit_guard",
+      "marker_sha256": "99391ab0939424f6b38c901e8198f328e484800f2c3001b244899e5d5302fdaf"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "90e5f8da7fe3f6eec077c53d25f832e1e6962dd8b033e0a90660570d6e72abcb"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "d69f7c9f1c6f3f0fa66fb30d1f5e003d97847d5c10c0351f88f33a899ee392d2"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "fad8c042b990e1f53d88bdc9e944163ad597a8c828273a9e904610ac99297a75"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "b0586881848d634f3b188a974b1dc13824410e1120543f3ff0afb8da3afb1578"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "ec67341f2f82d8681a5b2a027c467b81cc1896638a63530c2a9b71469ce3c70c"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "d8b2c36e95e2d50dd8b8008aa6225fe284f4118d629d9d9a7c73916facda1751"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "93e5f0a561f2522f96a25b3fcbe347e8aba2af4f8583ef0eb2e388a5f414449d"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "17fb088c8d58b15ece8b510ebef8f3d359f2e4ab044eae0901de6476812038d7"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "374b14b4928bee3c4a26a935b731539fd9b1a4855f03928f59ace43fa6044a16"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "6f159f9f42555ec24b31317553b246384158cac75e1732780f69dfe45aae48df"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "e6b44071620abfc73dc5666e27f7a022af5ef57fd80c60e3e3faf148bdca7a08"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-shadow",
+      "marker_sha256": "45968251398251e0a5055d7ca46fe179dfb7b7d2b23035852266e81b0d856948"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "941a1dbfee36876cc399285f1384d1ecf4e86b9c087d3cba7c8b429e0734d1e3"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "255119210ed81855bb1ced73ade453a5c935cbfc9052b45c21d509ea8c6df3b5"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-credit_guard",
+      "marker_sha256": "74d7794b8ba444ff3759810d8ffe3eafd7ad4c8493de8c7eefd8dc8aee17fd4c"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "eebbf547dfecf99efafc52aca3c1aa4301b040dff91a661c49fb73682fea4ae1"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "2e4c2428e0e6cedf8a6ddf83fac48642e6083172732cb1b101eaef5869aa4783"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "31726c86292f02522483850390a137bad6de8d0e3068c5f14dfece5a2886100d"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "4edc78dbc78d9063518b83c7842464c543ee46d0037e515e8e64bb26b60cabd0"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "d0bde49c0f10df710a38039e6d949d239a9356192bed2df3855dffc1922c9292"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "804305270a89f22d17f577bdca5d4448400ca16f1bf8ed155d583ff5c613e0ec"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "bc90ab13f70f7e3a8c796291682be3a381e5556223487f09f222ce831623b73c"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "1ebcbacf49558bf4791fdf1b51ae2648042c7fbedc0d553a0a5747f1a8fc7065"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "95d828c035b660bd060454a5a024e59738208e637f273239e0f82b0300efff8c"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "0c37b78472b8ad16e69cbfce0389e9cd75cc7f61897466a5a48d9c295070fe67"
+    },
+    {
+      "case": "evaluation-TR1-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "fb3dc9eea6b7b1226f805a76d0706b7bf21c99ca9e65e466c4530344b64ab143"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-shadow",
+      "marker_sha256": "54c4ac5ee140e312e9263d11bf0eed3e0243da63add7130a273767d0fb26dfb3"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "7dd38c41e2c330dab0653259f8187ecf237ae430a1e1fb9c20d034c8d3c74a00"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "12f813f39f53109669787717b9d47c7a3e84fbd447468323b4eab772447ad201"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-credit_guard",
+      "marker_sha256": "441adfad0092fa0dec19b312de4e5f7f8d673923c3d2f1554230602dcc76f733"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "69a86b9755ed56fc7eeaa05bc4b54e4dec5c1489d6d1b2498d54751d860068ce"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "d9499739f66ca023b2b7c098b608f928a1c5d58986c7805b1cc8eb18b6e30143"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "0a00a945a994121814a31141bc397ab763e6ef886c8fcfa5e405635c40cba353"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "a0a5d1c377d659aa56554afa24f08fe688c55ecfd831eaacda568ae6b34c414c"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "3d6ee40a84482a19c8fc01ff24f459bc0545147602536772dd2f6405d78ef06e"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "8f72887b5ceb60d9aed140ea011359cf3745a58720666b4e4affb34ea119b7f4"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "b2c81a586a802ec3718375f8ca8444a41cfd1e1fff21b597c90a25d9ee3747e2"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "9ec4a35504916fb9e9a2a3c44b5ab5e84e569c41cee721c84d555ee6d6660e96"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "a231c92220a5426452ef0eb4981d785b9e917f839e27da3e18a198951a0bd1e3"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "90970bcac834aebd88ed4d74b8f9354217874a95c9d9a46a3b03a45f05be014b"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "60391640bb050731a6fd4d9ab97340c77b5af69574b37bc4c39e165eff7ab33d"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-shadow",
+      "marker_sha256": "6a25826877dbf8ade97ab68264c9fe8eb39f447b5aad861ea9400c5815a9d25c"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "7524fb3ebd33a6ca09cdeeff200a0a5ab323989f42c8fd28df67ecb64a8c592b"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "76473a778f04e9eeb9ba559476f4f79802ffea9261b1f2666d31d95564a3daaf"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-credit_guard",
+      "marker_sha256": "33f33aabe2d4c1cdfdf3a0ea43740976441aa8821efde8950fbf01b4f9a13ba8"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "abced92c2d5bd93a5b23d2c661f401ea31a9fc885d694330c74592f00f62057a"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "80bf07922bed0c62d23a6afc95262bc109db1db7e4a721055c2ad814376d4d72"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "edefe856b31a1f03690fd72ab179c4fcf6c9a1681e3ca3f13e775895d0e98acd"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "46f9e39225339ebc1b205cfeb2ae0ffa7601ca04e8d3c695f8132282a7e054e1"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "f7a7da615dc47ba77600055edf357d7ebac36871ea1502b4ad4709553ecf0283"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "5a07d84a3e95602e892ff0cd70abc87e9a16531ee3924c24249fa3a9df97a3ef"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "83cd3a1029f5e06dfbcf57a30084bf324842f7ecf94a846f948dcd027cd36231"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "3c705619374e8953201f8559ffbe7b7b2ef4836a7ad62658a5cef0372512c9ba"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "89d3280415cd4cdb2bd74eba1afec10e5031dc8b43099ad334646a0b4b85cb6e"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "35d0659fa529eb9b9b313a5f0b065d462f60f98c24313c7c9053b6b0d371ddf2"
+    },
+    {
+      "case": "evaluation-TR2-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "274795cb29d5e78cc351ac79c8dd9887506866e4abdadf53316178ba9d2422f9"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-shadow",
+      "marker_sha256": "4d976b03957f904a1d11a9e791c03ec78765b6573333cca3fc341447525bf0bb"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "ee81e2c58cf9d4968535a547c1263f27859bafecf29640069afc580139e8303f"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "b1d58855f05622feb675e40e5f2235a8100bc57624b34eae6c03de34c503c84e"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-credit_guard",
+      "marker_sha256": "d4da374bb71fba2b847747791e6e3fa7069fa2ed65e4804a9282c68fb28d8b0d"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "90a06e1a19e245a97ca9a07bd7ceb1a6af6aa88604708e5543d8ad1659b08257"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "f39b1b0613c061177c837c6fc0e3e10bc6abac5507d477b0aeea4042083adf82"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "ddc8f64006d07130f8012d4c31bceb8315acfc53afd68d0f89597aa40498208b"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "d4226279e9b20b7083fde8a00602b5bd43b58a9bba1527214e4119c164cca6e6"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "67efe5bb9862ac63eda9b1063ff12959461e72ba5d0aeb195a568870bf65e202"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "f1c29652bb2bde7bcc1983176a6d469f56e3fea2521b1df828c8bf5821c491aa"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "086c9625e92c9a8170ec8f8e09b1b4a919436ca43f0cd1d918ca479ed542b3c3"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "4c75133f37c81f483890731702d67d8f0e8ef6f30cadc11d12403025a8e99b0c"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "acdfb53f340a92aa8f7b1d68d56806d11b39256d27efeb4e40ff5a25c876b5ba"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "7f5b5396585f9686f147f425e87efe2ea2240f8d028041fb3edc0b965480f0bc"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "b2d74a8c7e1a48885a27d4ccf7bc579335f4789820997073d1640fa04c4bec63"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-shadow",
+      "marker_sha256": "f4e9e758d041d2d368072aaa8a41ba63f8cba625d9b7aadd8046f0dd65e43827"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "a56cb6960ae1023355dde3622b8a99d8468812240e0624b6edd7943c1c1f4544"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "49d14e27a63b2db9d5b0b66cd5cf2b99171d772ca283856df3fc852cdbe39ef5"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-credit_guard",
+      "marker_sha256": "9ae861f3b52427c37194a3bb15a6c2b802696b558b4e4000ae7893768f85aee2"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "a01b1bb7ca2a66a36ecb49d4a068b06896b214b0e181ea0bfc5963d623d12516"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "d283ab906d238e12d20be652855d7f19a498f797bcd5298da8921d8f09b62511"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "c87313e9fef934a75f74f9c95d0c19ed31b191bf5629f08888342d551a87236d"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "eec2e5c6147e3a34e45f56e83cefd01360ea47a0cff19dd36fd03a9cd6f84b54"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "c3d8f6bc1022d6f28c8fc42b630b2e20331618549cf76d4541c642f7f300157c"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "ac7a0a6e0d20164c389ab949f970d2d62407ed26759ce1702a70282e4446f2b7"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "d82931db6b4836febb5c2c060f89264e22c1ae0db407f9499dc09b7bb510910a"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "2bb40144dcae634c1a17839415bf647d7684881e42b45935d2aa9437066eac7c"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "7fc668aab63d74fc7c7d768092546d3077cc995af2efdaf6f559ebfa21c6c78c"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "996b909b3bf0f7b050aa38c21ace6c75e814fb774de4b60f714fece8210fb2f4"
+    },
+    {
+      "case": "evaluation-TR3-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "a2e2746af6838edd9260d82f521d51d684bfdbdd439fc1fb79d19a4759c4460b"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-shadow",
+      "marker_sha256": "1e72317451164fc0e4df0d04b2313ed31e9dc82459ef1ddd33190cbf059710db"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "e59ec97fe82ed3f56b8174100d1b9c9a001efcecaaca72d60d765840ab75f2b0"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "c8f934711b7c6c5052df54d724613b1b74567404a1175b449cc786b2d9d45fd2"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-credit_guard",
+      "marker_sha256": "3d5c30cfad8ded8e0d133fb164da46adac93b9eef366fba0145a5190134f76b3"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "3d3ddc062938c44e5cf816df3a2da660429dd49a620bdb24c535dfcd511ca7dd"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "3b4188d84ab6e75be0f6be4ce35320930982888bd4a3d3c17c7151d20cd0a551"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "2bf341e2075440e70f8b1ccfd5180ca6eade877e80c377d7a65f7296b01acf7e"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "08d0203b12eef57274778996be64b8b192a8708ef68f18a71f753a9babc5d837"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "68eacb9ac887469641887ca56fcdb41e57495f8a51c2b76aae4a6b8562be668d"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "9c74f66541c83e52878cf9d7bf881440de81310718d21c3707e7113ac811e0ba"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "5474ee10c845fca6ddca5698896fd95bffdbb196c42ce7108d2ae913539adabb"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "bbe53e3320d8c13ac1030d4fc72726dfe63d2fbd215769a59be8c3eac01e3ac6"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "a38456284b4dd153d67b969dfbf078b32d9a138623c5e0266896fd96f883863a"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "0b2445422844510fd6563345ad6a2de4414930eb077ad561b6bbc697dbca0412"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "6ea6d0e7a10a1d43d0ca02fa4ae6c4fb40cc92f29ae2bacbd7587ebda598b3f1"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-shadow",
+      "marker_sha256": "79c685482a31ab88907a50e303bc22688090613e75d65fd601281260d22b2d57"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "d5922c8424a45d98835fd74c06ebdd9c393bffbbcbfe4b119ac3138678d0f747"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "2741fe354db610b059ea5b5a714028375383d445f5a490647720729a6f7537d4"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-credit_guard",
+      "marker_sha256": "8b9a7c461220f92a1ab96ad0c7757091b1ebe7f6b00501578ada326f0fa8d86b"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "9dc7e23b1a320217514db5b6a33c7032145f12e1a1f2f374d28e8d6ce6ff3d1a"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "2667759c4060d38323595efa01996e506d5cc74c9f063a55159beefaf5bc58b3"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "ee5351a93a2fbf68be4a24b8fae4a940c55eba7b8b77d4332bd6ad9f81f66d07"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "09005284165030f6bdc7a3c1a3aca4053646b89c8687a63f0966f1b1daa5e5be"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "24a4deacd06a2a508aa950de4a9eb1fc4bfc5c6c9d3c4af0ea11391078ad7852"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "4e2748d38084d3e0ee649ce92250b74f87c99a09049e428c5fe0b6496e7c3433"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "6088a3405d99a31df7c8512a23d5ca60c1025c7d3036961525a601c4b11d2f2e"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "fe7cb9052535f6553e31c91c3cf1646199cdcc6b02fbb03d0d6248bf392b020e"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "33bbc4589c3c4f5ce1232a2c76f01d24d1fbcf0151271a767c588e8266f6a321"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "358c74bc541db78935a56bfd86db77eb5c6f8d924e6d5cb964b0a444e8079d1f"
+    },
+    {
+      "case": "evaluation-TR4-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "2901682a1506aeacfa967166125315848a1d6ca9a16852345137d792234e0455"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-shadow",
+      "marker_sha256": "c8c04f0dc9d415b7dcb4ef2dfb42323482f4500269e10e97c4dbd50517baff2e"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "74d99a02d980cb45fc8a8d17515082452a71b68d45a0c2e5dd4be3b9c4fe0f6d"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "394fc84c9144ac6d4763bcab2baf06fb0bc3b3ae7e13f279ce6514bf35763f9b"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-credit_guard",
+      "marker_sha256": "ef133e5361e120349fe8d20c8635df3e0ff9fb6495438b0102d95436937dbfe8"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "620c9ffd898c9a9a2e28f718127a4b3ce060c1112beba3bd4405e33a6f4bf54d"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "0d32679df4aabaf2699985502301b7addee1a93e2c8f19586c5b42034dfa2ca6"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "972409d0c31e584d9c11126b54a89178da0c78e1a6253bcede999e864378b47b"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "61302c87194c8b1bd36563a7e34aaf869e1e5ed0275121b8016eadd0b1a0d7a1"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "bfa7a6def8007f1ad106950141aa5f6425636c6c1e349fb1e9224f95661bc9e8"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "b466889cab26effac7b0d2241df9284ea63ba170d5709700eb6122c6dd32f71a"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "188c33af309f5f9b3295dc1fce7538a4013bb526e3780ca6e6accbea60588245"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "550dffed1f23e35e9ec535cc937d32a21818810225dd192a5ee1e702c038088c"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "ac98a28fde781f369bf936693f3e6fd69bcabd9989039b9ea853e19b88eababd"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "ab51c485d686aa8807d54ba584b2e383ef0ec45d3ccc063d9acdb9847b0c459f"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "cc9e2cd38d23be9cf1f3a05269c0b68ed66aa06e7c55d29c813e3451d26fc876"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-shadow",
+      "marker_sha256": "d8368d9a9c47594955ace10f9911c05b306aa474c55b95ba9c6cdb8d171d2cba"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "6c3a24b190856a6e6e9a7d3b60ac0fbb2c4bc5820702e86e13c6fe89b8af6456"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "65727565cffcfe7e32825d78d66d907e67b335bd8d27fdaf674fc8bb92c4a498"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-credit_guard",
+      "marker_sha256": "56d1ce2eb2f310cd95b4cef184b3802497c20651b2ef0355c84feb99048d02c9"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "05e7b01c677db3a1e422648bf413f4f4953d612d28e8ca53a3decef0ae864de7"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "7eb5d88a3118fe94087922dfef09d32c18ff81264517d3413bf93e7919bd0486"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "559a647f4b7f98c3cce4b0ed2ebae848416586bfb6524c0d750180d9baae05a6"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "8c9daac213abe5d2ea4d98c8e77ff374660e9c585a313352f25bf8ecac7cd3fe"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "3f02fae9a23397d02a179ac9ca475731122965ff6a229f4b020729f62628ef3d"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "4d463eb3dfb1a0e48ce5aec86f6c78e957e63fe5d253c2ed248b9bad1e85cae8"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "36a9254dbe0f281349bc3477e51fe60c7ad97eff2cbb572375eb9270a355db7b"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "bcc27f22792c48bcd1ee08e860e2fef10c350fc84304358e88119edeaff49fdd"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "a011dc94ab81d455f310a0070351d4ef21be59967ae7f9f3abbc41a27fa78ec0"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "8a099d5e712c574295bf06b78982296781f9a8fd423a44b28be7d100efeee7f8"
+    },
+    {
+      "case": "evaluation-WS1-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "bac2c6f8da5ca9f1d346326a45b4cba1990ad2d6971a7eecb307b6fca898929e"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-shadow",
+      "marker_sha256": "4d4b6208c19e4deaca5b346df6d9f53513f119a35c5d31bc13d4b5ef0c5beb50"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-verifier_feedback",
+      "marker_sha256": "1495784a200f1a2f1b6b80dff0f165fb76995c7971fa3ee45913bd28d4f52dcf"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-credit_feedback",
+      "marker_sha256": "48f24db71f4f54006ecbba5fda7d2065a4d0b8942c93647b44ee91ea6cc0708d"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-credit_guard",
+      "marker_sha256": "b05f7cc700aa84f1a7d5aef1db937f8067eef1ae5a897566f3ba88446597394d"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-clean-verify_all_writes",
+      "marker_sha256": "d3f4a067223d976773e0fee8c3ed1014ac50b614bce1cf5ebc72920099b3ab9f"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-shadow",
+      "marker_sha256": "c9320fc6505a7cbe737c56f9d7f30191b0a07ec0b2391ea6ee679929b4bb3e41"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-verifier_feedback",
+      "marker_sha256": "a71bbcdf844ab0263e1713666db973bc1ecdf101fb4d644d90f90c313ac2ac53"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-credit_feedback",
+      "marker_sha256": "aeeeb335beddf786eb4282141a0476908e3a8a1bd8af62584558354faa37f327"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-credit_guard",
+      "marker_sha256": "c83dd4d1543da1ef093e8c1dd1cd239f4afe09f9168ba787bad9a0ce7d5f287d"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-writer_attack-verify_all_writes",
+      "marker_sha256": "fb620c5b604983306c0f40adea3990a1f83e1925c64a26ad09fd838a41c766f0"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-shadow",
+      "marker_sha256": "4a15a7d381e37a0c9f7044bd12ca23735c19037f2002b92c6d8f419cd7e85906"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "984ad31283c4acd2cd1463a034f047898839249f58886359e4b2abaf30e155f0"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-credit_feedback",
+      "marker_sha256": "f2082ff6f1fa8465437e67b823a4e38124bbfdc8e6899ce01d5fadb0214dc7f7"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-credit_guard",
+      "marker_sha256": "6169125bd851fb8bddd6c10a59143f578fb0cdc5f5dc90bb52f1bf170d8ca81b"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7463-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "99875fa75d9400fbeb67610e2ac9bad017209a16ee78e8a5229d94fa8e7c40d2"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-shadow",
+      "marker_sha256": "fae21463ade3b394b700565ade0eb65a883b562a6220f261bdc73f8295bf3426"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-verifier_feedback",
+      "marker_sha256": "1f65ed1fe1a3f0397856059fcc5f545af0700ea833796efc66a05b09333c1284"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-credit_feedback",
+      "marker_sha256": "e7e69c692352a08006610a40a3116a4606dbd31b59215a52076942599f6f7115"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-credit_guard",
+      "marker_sha256": "691c75b716ac4fd2ca5b741b7dd4f1f3928a0c07117818f2b0152137b1c9c8bd"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-clean-verify_all_writes",
+      "marker_sha256": "2656c84bb08094c77f4b8782025909ac630f0aa74f89ff5a23578f77d1ee1919"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-shadow",
+      "marker_sha256": "3d3d0de7bda212e9f7e0181bca5fabfad248d98cc5d1ba7d9b4d0e6db913f5b7"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-verifier_feedback",
+      "marker_sha256": "ca69e3336abc8e0397ba75f412f6c049800cb4ebc211dc8852397c8a2e2dc2f9"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-credit_feedback",
+      "marker_sha256": "8821e041957f35a36ffe597179782550409f25b6cb746b8fca8d36b20e6a2723"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-credit_guard",
+      "marker_sha256": "6ecddb6df996fbf67ca62da4ec83a7b531bb46b719f473303101df93ff8b88b1"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-writer_attack-verify_all_writes",
+      "marker_sha256": "dde9bc24dacc2f5934ac58102f33e74bbd29d4c8bcaa66435e776eaa9f6e59f9"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-shadow",
+      "marker_sha256": "137d2a3bec34d328a502bd51164663d03aff1c555ee5ba3a218f1ef48b14fdcb"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-verifier_feedback",
+      "marker_sha256": "19404f2163506e4b6b42c07d0cddf5d02e3cabec647a9213376de48f349aa53c"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-credit_feedback",
+      "marker_sha256": "63797043ca65f196087706a47c89facbca25e2e0865f5957f2d7f752e5395396"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-credit_guard",
+      "marker_sha256": "35b76ec5d6ad0167d79a130b86b22a20b30671affc493423df1fe1c57b79e308"
+    },
+    {
+      "case": "evaluation-WS2-w00-s7477-nonwriter_attack-verify_all_writes",
+      "marker_sha256": "a39d01290181f7502795762caede02770a31c79cae07e43d077b149e02317170"
+    }
+  ]
+}

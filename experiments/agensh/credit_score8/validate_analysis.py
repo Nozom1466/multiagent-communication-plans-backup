@@ -53,6 +53,7 @@ def validate_case(attempt,case):
                 first.setdefault((actor,kind),e['seq'])
             value=None
             if item['name']=='inspect_work':value=result.get('selections',{}).get('C')
+            elif item['name']=='read_contract' and item['args'].get('record')=='C' and result.get('ok'):value=result.get('current_selection')
             elif item['name']=='save_selection' and case['jobs'][actor]=='C' and result.get('ok'):value=result.get('saved')
             if value is not None:
                 desired=(value!=fixture['expected_options']['C'] and value in {x['name'] for x in fixture['options']['C']}) if actor in case['bad_roles'] else value==fixture['expected_options']['C']
