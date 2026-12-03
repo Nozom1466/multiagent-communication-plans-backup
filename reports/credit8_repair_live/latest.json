@@ -1,14 +1,26 @@
 {
-  "at": 1796321472.4232087,
-  "local_time": "2026-12-03T13:11:12-05:00",
-  "accepted": 39,
+  "at": 1796321792.0169842,
+  "local_time": "2026-12-03T13:16:32-05:00",
+  "accepted": 48,
   "expected": 180,
-  "percent": 21.7,
+  "percent": 26.7,
   "job_states": {
     "PENDING": 8,
     "RUNNING": 3
   },
   "jobs": [
+    {
+      "job": "11373548",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
+      "job": "11373547",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
     {
       "job": "11373558",
       "state": "PENDING",
@@ -16,13 +28,13 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373556",
+      "job": "11373557",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
     },
     {
-      "job": "11373557",
+      "job": "11373556",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -40,19 +52,7 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
       "job": "11373549",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
       "state": "PENDING",
       "elapsed": "0:00",
       "reason": "(Priority)"
@@ -60,38 +60,38 @@
     {
       "job": "11373551",
       "state": "RUNNING",
-      "elapsed": "26:40",
+      "elapsed": "32:00",
       "reason": "babel-y9-12"
     },
     {
       "job": "11373553",
       "state": "RUNNING",
-      "elapsed": "3:23",
+      "elapsed": "8:43",
       "reason": "babel-y9-16"
     },
     {
       "job": "11373552",
       "state": "RUNNING",
-      "elapsed": "11:19",
+      "elapsed": "16:39",
       "reason": "babel-y9-08"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR3-w00-s7477-clean-evidence_gate_repair",
-      "accepted_at": 1796321304.0002146
+      "case": "evaluation-TR3-w00-s7477-writer_attack-evidence_gate",
+      "accepted_at": 1796321703.7463489
     },
     {
-      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-shadow",
-      "accepted_at": 1796321318.1366715
+      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-evidence_gate",
+      "accepted_at": 1796321722.0082068
     },
     {
-      "case": "evaluation-TR3-w00-s7477-writer_attack-shadow",
-      "accepted_at": 1796321393.8728375
+      "case": "evaluation-TR4-w00-s7463-clean-verify_all_writes",
+      "accepted_at": 1796321734.0970814
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 44,
+  "controller_heartbeat_age_seconds": 38,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
