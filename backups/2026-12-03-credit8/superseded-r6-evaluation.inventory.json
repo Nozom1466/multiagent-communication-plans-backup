@@ -1,0 +1,23 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1",
+  "selected_paths": [
+    "evaluation",
+    "logs",
+    "slurm",
+    "operations",
+    "accounting"
+  ],
+  "archive": {
+    "file": "superseded-r6-evaluation.tar.zst",
+    "bytes": 12390405,
+    "sha256": "8628ac026bc7d4cabf610d64a04b227e7bba335401e1ebb1dd30843c4fff5420"
+  },
+  "member_manifest": {
+    "file": "superseded-r6-evaluation.members.json.gz",
+    "bytes": 30246,
+    "sha256": "31cd47d9f8309d40f29fc9281a715268b9f77cf5e5993cf73f3ae2f1db8e4814"
+  },
+  "members": 701,
+  "uncompressed_bytes": 794830094,
+  "readback_verified": true
+}

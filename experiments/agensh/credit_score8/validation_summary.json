@@ -1,5 +1,5 @@
 {
-  "at": 1796278948.5364103,
+  "at": 1796279388.8706796,
   "current_revision": 7,
   "current_root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision7",
   "runtime_inventory_digest": "e18f268fd9de90acdb65d16327568658cbee9c2a42857369fc6e98d1f709202b",
@@ -38,13 +38,26 @@
     }
   ],
   "scripted_data_excluded_from_effects": true,
-  "semantic_probes": [],
+  "semantic_probes": [
+    {
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision7/logs/20261203T062316Z-7f4d318d/semantic_calibration.json",
+      "sha256": "d561c960640ed60c73419b7f6cb80698019259fe04abd1986c3780a30f7b20a7",
+      "passed": true,
+      "checks": 14
+    },
+    {
+      "path": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision7/logs/20261203T062439Z-87337784/semantic_calibration.json",
+      "sha256": "f777ffe0cae9b762791499397abdd9ae62dc2adecca98e6b8ca17f9f959468bc",
+      "passed": true,
+      "checks": 14
+    }
+  ],
   "engineering_jobs": [
     11368249,
     11368250
   ],
-  "controller_job": 11368257,
-  "engineering_episodes_completed": 0,
+  "controller_job": 11368337,
+  "engineering_episodes_completed": 5,
   "evaluation_episodes_completed": 0,
   "not_an_effectiveness_result": true,
   "revision6_excluded": {

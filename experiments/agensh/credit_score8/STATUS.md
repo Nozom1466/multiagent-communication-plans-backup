@@ -14,7 +14,7 @@ reference description also allowed short notes. No result was selected for rerun
 based on task success. The full revised 18 + 180 design is rerun consistently.
 
 Engineering jobs: **11368249**, **11368250**, one A6000 each. Controller
-**11368257** requires 18 audited engineering cases, independent input validation,
+**11368337** requires 18 audited engineering cases, independent input validation,
 five matching-inventory native guard checks, and unchanged serving metadata before
 freezing. It then submits 12 A6000 jobs, one complete world/seed block per job
 (15 cases), across brisket and preempt queues. Read Slurm and DONE markers for live

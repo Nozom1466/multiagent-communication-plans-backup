@@ -67,7 +67,8 @@ def submit(root,freeze_path,shards):
     jobs=[]
     for shard in range(shards):
         # Each shard owns complete world/seed blocks, across both scheduler pools.
-        partition='brisket' if shard%4==0 else 'preempt'
+        # Verified account limits: brisket allows 8 GPUs per user; preempt 24.
+        partition='brisket' if shard<8 else 'preempt'
         qos='brisket_qos' if partition=='brisket' else 'preempt_qos'
         cmd=['sbatch','--parsable',f'--partition={partition}',f'--qos={qos}','--gres=gpu:A6000:1','--time=04:00:00','--time-min=01:00:00',
              f'--output={root}/slurm/evaluation-{shard}-%j.log',str(HERE/'slurm_run.sh'),
