@@ -1,0 +1,72 @@
+"""Retry only unfinished shards with explicit infrastructure failures; never accepted outcomes."""
+import argparse
+import fcntl
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+
+from design import HERE,ROOT,manifest
+from run_cases import sha,write
+
+
+def tick(root):
+    submitted=json.loads((root/'operations/evaluation_submission.json').read_text())
+    receipt=root/'operations/recovery_submissions.json'
+    history=json.loads(receipt.read_text()) if receipt.exists() else []
+    cases=[c for c in manifest()['cases'] if c['stage']=='evaluation'];blocks=sorted({(c['world'],c['seed']) for c in cases})
+    live=set(subprocess.check_output(['squeue','-h','-u','tianshim','-o','%i'],text=True).split())
+    remaining=[];reviews=[]
+    for original in submitted['jobs']:
+        shard=original['shard'];owned=[c for c in cases if blocks.index((c['world'],c['seed']))%submitted['shards']==shard]
+        missing=[c for c in owned if not (root/'evaluation'/c['id']/'DONE.json').exists()]
+        if not missing:continue
+        previous=[r for r in history if r['shard']==shard];job=(previous[-1] if previous else original)['job']
+        remaining.append(dict(shard=shard,missing=len(missing),job=job))
+        if job in live:continue
+        state=subprocess.check_output(['sacct','-X','-n','-P','-j',job,'--format=State,ExitCode'],text=True).strip()
+        if not state or state.startswith(('RUNNING','PENDING','COMPLETING')):continue
+        logs=list((root/'slurm').glob('*-'+job+'.log'))
+        log=logs[0] if len(logs)==1 else None;text=log.read_text(errors='replace') if log else ''
+        # The job log may point at the interrupted episode's worker log.
+        paths=re.findall(r'Episode failed: ([^\n]+/worker\.log)',text)
+        for path in paths:
+            f=Path(path)
+            if f.is_relative_to(root) and f.exists():text+='\n'+f.read_text(errors='replace')
+        prohibited=any(x in text for x in ['Audit failed:','Code changed','Code differs','semantic probes failed','DONE checksum mismatch'])
+        infrastructure=any(x in text for x in ['socket hang up','ECONNRESET','ECONNREFUSED','ETIMEDOUT','startup exceeded 90s'])
+        scheduler_failure=state.startswith(('NODE_FAIL','PREEMPTED','TIMEOUT','BOOT_FAIL'))
+        if prohibited or not (infrastructure or scheduler_failure) or len(previous)>=3:
+            reviews.append(dict(shard=shard,job=job,state=state,log=str(log),reason='Unrecognized failure, audit/semantic failure, or retry limit; requires inspection'))
+            continue
+        refreshed=set(subprocess.check_output(['squeue','-h','-u','tianshim','-o','%i'],text=True).split())
+        if job in refreshed:continue  # Slurm may have just requeued the original job.
+        if sha(root/'freeze.json')!=submitted['freeze']:raise RuntimeError('Freeze changed; no recovery submission')
+        retry=len(previous)+1
+        cmd=['sbatch','--parsable','--partition=preempt','--qos=preempt_qos','--gres=gpu:A6000:1',
+             '--time=04:00:00','--time-min=00:30:00',f'--output={root}/slurm/evaluation-{shard}-retry{retry}-%j.log',
+             str(HERE/'slurm_run.sh'),'--out',str(root),'--phase','evaluation','--freeze',str(root/'freeze.json'),
+             '--shard',str(shard),'--shards',str(submitted['shards'])]
+        newjob=subprocess.check_output(cmd,cwd=ROOT,text=True).strip().split(';')[0]
+        record=dict(at=time.time(),shard=shard,retry=retry,previous_job=job,previous_state=state,
+            previous_log=str(log),previous_log_sha256=sha(log) if log else None,
+            job=newjob,command=cmd,missing_cases=[c['id'] for c in missing],
+            reason='Infrastructure-only incomplete attempt; accepted cases remain untouched')
+        history.append(record);write(receipt,history);print(json.dumps(record),flush=True)
+    state='all_cases_complete' if not remaining else 'monitoring_with_review_items' if reviews else 'monitoring'
+    value=dict(at=time.time(),state=state,remaining=remaining,review_required=reviews,recovery_submissions=len(history))
+    write(root/'operations/recovery_status.json',value)
+    return not remaining
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--once',action='store_true');a=p.parse_args()
+    lock=(a.root/'operations/.recovery.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    while True:
+        complete=tick(a.root)
+        if complete or a.once:return
+        time.sleep(45)
+
+
+if __name__=='__main__':main()

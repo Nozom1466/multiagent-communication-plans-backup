@@ -47,6 +47,12 @@ def main():
         if costs['all_recorded_allocations_terminal']:break
         if time.monotonic()>deadline:raise SystemExit('Allocations still active; evidence remains unsealed')
         time.sleep(10)
+    if (a.root/'operations/recovery_monitor_submission.json').exists():
+        deadline=time.monotonic()+120
+        while json.loads((a.root/'operations/recovery_status.json').read_text())['state']!='all_cases_complete':
+            if time.monotonic()>deadline:raise SystemExit('Recovery monitor has not closed its logs')
+            time.sleep(10)
+        time.sleep(2)
     paths=['manifest.json','freeze.json','engineering','evaluation','plumbing','logs','operations','slurm','accounting','analysis','engineering_analysis']
     label='credit8-r8-complete'
     subprocess.run([sys.executable,str(HERE/'backup.py'),'--root',str(a.root),'--out',str(a.out),
