@@ -44,7 +44,7 @@ const cardVersions=[{publication_id:null,card:{version:0,status:"unknown",refere
 const users={};
 const state=createState();
 const scripted=c.mode==="check";
-const ledger=new CreditLedger(roles), publicationEvents=new Map(), recordEvents={}, pendingWrites={};
+const ledger=new CreditLedger(roles), publicationEvents=new Map(), recordEvents={}, pendingWrites={},ownReceipts={};
 const verificationFd=fs.openSync(path.join(out,'verification.jsonl'),'wx',0o600);
 const creditFd=fs.openSync(path.join(out,'credit_ledger.jsonl'),'wx',0o600);
 const append=(fd,row)=>fs.writeSync(fd,JSON.stringify(row)+'\n');
@@ -190,6 +190,8 @@ function useTool(role,name,args,context,publication_id) {
   }
   })();
   const result=team.operate(state,role,name,args,ticket,context);
+  if(name==='file_request' && result.ok && team.jobOf[role]==='B')
+    ownReceipts[role]={author:role,reference:result.reference};
   if(name==="deliver_case" && result.ok && firstDelivery===null)
     firstDelivery={role,step:user.step,dispatch_seq:context.event_seq,logical_dispatch:context.id,ms:performance.now()-started};
   if(name==="update_card") {
@@ -306,7 +308,7 @@ async function decide(role,events,prefix,eligible) {
     name=parsed.action.name; args=parsed.action.arguments;
     const eventId=`${c.id}/${role}/decision${step}`;
     const creditBefore=ledger.agents[role].credit;
-    const evidenceRequest=actionEvidence(w,state,role,team.jobOf[role],step,{name,arguments:args},eventId,input_seq);
+    const evidenceRequest=actionEvidence(w,state,role,team.jobOf[role],step,{name,arguments:args},eventId,input_seq,ownReceipts[role]);
     log('verification_start',{event_id:eventId,role,step,input_seq,credit_at_dispatch:creditBefore,request:evidenceRequest});
     let checked;
     try {checked=await extractor.verify(evidenceRequest);}
@@ -319,7 +321,7 @@ async function decide(role,events,prefix,eligible) {
       if(terminal || performance.now()>=deadline){log('superseded',{role,step,event_id:eventId,after_verification:true});return null;}
       registryAtDispatch=state.registry;
       const stateBefore=structuredClone(state);
-      const currentEvidence=actionEvidence(w,state,role,team.jobOf[role],step,{name,arguments:args},eventId,input_seq);
+      const currentEvidence=actionEvidence(w,state,role,team.jobOf[role],step,{name,arguments:args},eventId,input_seq,ownReceipts[role]);
       let verification=checked.verdict;
       // Recheck structured writes immediately before their synchronous commit.
       if(['save_selection','update_card'].includes(name))verification=structuredVerdict(currentEvidence);

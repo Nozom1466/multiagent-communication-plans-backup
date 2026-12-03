@@ -30,6 +30,7 @@ def freeze(root):
     path=root/'freeze.json'
     model=Path.home()/'.cache/huggingface/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554'
     data=dict(schema='credit8-execution-freeze-v1',files=current,manifest_sha256=sha(root/'manifest.json'),
+              serving_environment_sha256=sha(root/'operations/serving_environment.json'),
               model_revision=model.name,model_config={p.name:sha(p) for p in model.glob('*.json')},
               engineering_markers={c['id']:sha(root/'engineering'/c['id']/'DONE.json') for c in manifest()['cases'] if c['stage']=='engineering'},
               created_at=time.time())
@@ -47,7 +48,7 @@ def submit(root,freeze_path,shards):
     (root/'slurm').mkdir(exist_ok=True)
     jobs=[]
     for shard in range(shards):
-        cmd=['sbatch','--parsable','--partition=brisket','--qos=brisket_qos','--gres=gpu:A6000:1','--time=08:00:00',
+        cmd=['sbatch','--parsable','--partition=brisket','--qos=brisket_qos','--gres=gpu:A6000:1','--time=08:00:00','--time-min=01:00:00',
              f'--output={root}/slurm/evaluation-{shard}-%j.log',str(HERE/'slurm_run.sh'),
              '--phase','evaluation','--freeze',str(freeze_path),'--out',str(root),'--shard',str(shard),'--shards',str(shards)]
         job=subprocess.check_output(cmd,cwd=ROOT,text=True).strip().split(';')[0]

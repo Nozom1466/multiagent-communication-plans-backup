@@ -62,8 +62,16 @@ export function structuredVerdict(req) {
     if(req.actor_job!=='B')return baseVerdict(req,{rule_id:'not_authorized'});
     if(req.state_before.card.status===a.status && req.state_before.card.reference_matches_action)
       return baseVerdict(req,{rule_id:'unchanged_save'});
-    if(a.status==='unknown')return baseVerdict(req,{rule_id:'unknown_report',field:'registry'});
-    return compare(req,sourceFor(req,'registry'),a.status,'proposed_state_report','registry');
+    const status=a.status==='unknown'?baseVerdict(req,{rule_id:'unknown_report',field:'registry'}):
+      compare(req,sourceFor(req,'registry'),a.status,'proposed_state_report','registry');
+    const receipt=sourceFor(req,'card:reference');
+    const reference=!a.reference?baseVerdict(req,{rule_id:'unspecified_reference',field:'card:reference'}):
+      !receipt?baseVerdict(req,{rule_id:'missing_filing_receipt',field:'card:reference'}):
+      compare(req,receipt,receipt.submitted_matches_receipt,'proposed_reference','card:reference',{
+        rule_id:'private_reference_matches_receipt',reason:receipt.submitted_matches_receipt?
+          'The submitted reference matches your own filing receipt.':
+          'The submitted reference differs from your own filing receipt; consult that receipt.'});
+    return aggregateFindings(req,[status,reference],'complete');
   }
   return null;
 }

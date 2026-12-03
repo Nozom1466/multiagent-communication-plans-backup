@@ -1,0 +1,22 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1",
+  "selected_paths": [
+    "engineering_revision5_reference_scope",
+    "plumbing-revision6",
+    "operations/reference_validation.json",
+    "operations/serving_environment.json"
+  ],
+  "archive": {
+    "file": "reference-scope-review.tar.zst",
+    "bytes": 4755642,
+    "sha256": "d829f6f6af6dafb28c745ccc805c9044a25a62a4aef6b67fa5070898ca082059"
+  },
+  "member_manifest": {
+    "file": "reference-scope-review.members.json.gz",
+    "bytes": 11334,
+    "sha256": "5bf67e6fb51cb7dee312a303cfdf5b578d8af09741dc05c4a597c39c1cf2573c"
+  },
+  "members": 257,
+  "uncompressed_bytes": 301998428,
+  "readback_verified": true
+}

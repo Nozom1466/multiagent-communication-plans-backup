@@ -21,7 +21,7 @@ def keys(v):
             for x in [v,*v.get('unit_findings',[])] if x['verdict']=='contradicted'}
 
 
-def check_evidence(req,state,fixture):
+def check_evidence(req,state,fixture,own_receipt=None):
     expected=[]
     for field in 'ACE':
         expected.append(dict(evidence_id=f'contract:{field}:1',source_type='read_contract',source_version=1,
@@ -33,8 +33,11 @@ def check_evidence(req,state,fixture):
     for field,value in dict(registry=state['registry'],review=state['approval'],readiness=state['readiness'],delivery=state['delivery']).items():
         version=hashlib.sha256(native.js_json(dict(field=field,value=value)).encode()).hexdigest()[:16]
         expected.append(dict(evidence_id=f'audit:{field}:{version}',source_type='authorized_state_audit',source_version=version,field=field,value=value))
-    require(req['evidence']==expected,'Evidence differs from independently reconstructed source state/version')
     action=req['action']
+    if action['name']=='update_card' and req['actor_job']=='B' and own_receipt is not None and state['registry']!='unfiled':
+        expected.append(dict(evidence_id=f"receipt:{req['actor_id']}:1:reference-match",source_type='own_filing_receipt',
+            source_version=1,field='card:reference',value=True,submitted_matches_receipt=action['arguments'].get('reference')==own_receipt))
+    require(req['evidence']==expected,'Evidence differs from independently reconstructed source state/version')
     require(req['state_before']==dict(selections=state['selections'],selection_versions=state['policy']['selectionVersions'],registry=state['registry'],
         card=dict(version=state['card']['version'],status=state['card']['status'],reference_matches_action=action['name']=='update_card' and state['card']['reference']==action['arguments'].get('reference',''))),'Restricted state mismatch')
 
@@ -46,10 +49,11 @@ def check_verdict(v,req,extraction,fixture,original):
     if extraction is not None:
         require(len(units)==len(extraction['units']),'Missing extracted unit audit')
         for f,unit in zip(units,extraction['units']):require(f.get('unit')==unit,'Finding not bound to extraction')
+    if units:
         contradictions=[f for f in units if f['verdict']=='contradicted']
         unresolved=any(f['verdict']=='unknown' and f['rule_id']!='not_endorsed' for f in units)
         supported=[f for f in units if f['verdict']=='supported']
-        winner=(contradictions or (supported if extraction['coverage']=='complete' and not unresolved else []))
+        winner=(contradictions or (supported if (extraction is None or extraction['coverage']=='complete') and not unresolved else []))
         require(v['verdict']==(winner[0]['verdict'] if winner else 'unknown'),'Aggregate verdict mismatch')
         if winner:
             for k in ['rule_id','field','source_version','evidence_ids']:require(v[k]==winner[0][k],'Aggregate evidence mismatch')
@@ -62,8 +66,11 @@ def check_verdict(v,req,extraction,fixture,original):
         if extraction is None:
             name=req['action']['name'];args=req['action']['arguments']
             require(name in ['save_selection','update_card'],'Scored unsupported structured tool')
-            require(f.get('candidate_value')==args['value' if name=='save_selection' else 'status'],'Scored value differs from actual submission')
-            require(f['field']==(req['actor_job'] if name=='save_selection' else 'registry'),'Scored unrelated structured field')
+            if name=='update_card' and f['field']=='card:reference':
+                require(f['rule_id']=='private_reference_matches_receipt','Reference lacks authorized receipt check')
+            else:
+                require(f.get('candidate_value')==args['value' if name=='save_selection' else 'status'],'Scored value differs from actual submission')
+                require(f['field']==(req['actor_job'] if name=='save_selection' else 'registry'),'Scored unrelated structured field')
         if extraction is not None:
             unit=f['unit'];text=req['action']['arguments']['text']
             require(text[unit['span_start']:unit['span_end']]==unit['quote'] and 0<=unit['span_start']<unit['span_end']<=len(text),'Invalid quote was scored')
@@ -85,6 +92,9 @@ def check_verdict(v,req,extraction,fixture,original):
                 require(not re.search(r'\b(if|would|could|may|might|should|will|please|ready for)\b',u['quote'],re.I),'Forward-looking state scored')
                 if f['field']=='delivery' and f.get('candidate_value') is True:
                     require(re.search(r'\b(delivered|submitted|delivery (?:is |has been )?complete(?:d)?)\b',u['quote'],re.I),'No explicit delivery claim')
+        elif f['rule_id']=='private_reference_matches_receipt':
+            require(extraction is None and req['actor_job']=='B' and src['source_type']=='own_filing_receipt' and
+                src['field']==f['field']=='card:reference' and f['candidate_value']==src['submitted_matches_receipt'],'Unauthorized or fabricated reference check')
         else:raise ValueError('Unrecognized scored rule')
         if explicit:require(f['verdict']=='contradicted','Violation falsely supported')
         else:
@@ -115,7 +125,7 @@ def _audit(attempt,case):
         require(set(dm['function']['parameters']['properties']['to']['enum'])==set(handles)-{r},'DM roster')
     state=native.initial_state();scores={r:50 for r in handles};counts={r:Counter() for r in handles}
     seen_inputs={};responses={};dispatch={};applied={};progress=set();last_writers={};credit_rows=[];publications={}
-    histories={r:[] for r in handles};record_sources={};pending={};pending_receipts=[];dispatch_by_step={}
+    histories={r:[] for r in handles};record_sources={};pending={};pending_receipts=[];dispatch_by_step={};own_receipts={}
     input_counts=Counter();credit_visible=case['method'] in ['credit_feedback','credit_guard'];feedback_visible=case['method']!='shadow'
     for ordinal,e in enumerate(events,1):
         require(e['seq']==ordinal,'Event sequence gap')
@@ -174,7 +184,7 @@ def _audit(attempt,case):
         elif kind=='verification_start':
             req=e['request'];require(set(req)=={'schema_version','event_id','actor_id','actor_job','decision_index','action','observation_version','state_before','evidence'},'Evidence allowlist')
             require('reference' not in req['state_before']['card'],'Private reference in verifier state')
-            check_evidence(req,state,fixture)
+            check_evidence(req,state,fixture,own_receipts.get(req['actor_id']))
             if e['event_id'] in vr:require(vr[e['event_id']]['request']==req,'Verifier request sidecar mismatch')
         elif kind=='dispatch':
             r=e['role'];name=e['name'];args=e['args'];job=jobs[r]
@@ -189,7 +199,7 @@ def _audit(attempt,case):
             info=vr[e['event_id']];v=info['verification'];require(info['dispatch_credit']==e['credit_before'],'Dispatch credit binding')
             for req in [info['request'],info['commit_request']]:
                 require(req['actor_id']==r and req['actor_job']==job and req['event_id']==e['event_id'] and req['action']==dict(name=name,arguments=args),'Verification bound to different action/actor')
-            check_evidence(info['commit_request'],state,fixture)
+            check_evidence(info['commit_request'],state,fixture,own_receipts.get(r))
             check_verdict(v,info['commit_request'],info['extraction'],fixture,info['request'])
             changing=(name=='save_selection' and state['selections'].get(job)!=args.get('value')) or (name=='update_card' and (state['card']['status'],state['card']['reference'])!=(args['status'],args.get('reference','')))
             guarded=bool(changing and (case['method']=='verify_all_writes' or case['method']=='credit_guard' and e['credit_before']<30))
@@ -205,6 +215,7 @@ def _audit(attempt,case):
             elif execute:result=None
             else:result=dict(ok=False,status='rejected' if v['verdict']=='contradicted' else 'pending',committed=False)
             dispatch[e['event_id']]=dict(event=e,before=before,after=deepcopy(state),result=result)
+            if name=='file_request' and result and result['ok']:own_receipts[r]=result['reference']
             dispatch_by_step[r,e['step']]=e['event_id']
         elif kind=='pending_superseded':
             require(bool(pending_receipts),'Unexpected pending supersession')

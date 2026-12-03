@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import time
 import urllib.request
 from run_cases import sha,write
@@ -10,6 +11,7 @@ from run_cases import sha,write
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--commit',required=True);p.add_argument('inventory',type=Path);a=p.parse_args()
+    a.commit=subprocess.check_output(['git','rev-parse','--verify',a.commit+'^{commit}'],text=True).strip()
     inv=json.loads(a.inventory.read_text());proof=[]
     for item in [inv['archive'],inv['member_manifest'],dict(file=a.inventory.name,sha256=sha(a.inventory),bytes=a.inventory.stat().st_size)]:
         path=str(a.inventory.parent/item['file'])

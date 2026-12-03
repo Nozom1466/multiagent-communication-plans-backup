@@ -128,3 +128,18 @@ test('retained own tool feedback counts, peer text and another actor feedback do
   assert.deepEqual(observedFeedback('W02',[],[],[{result:{verification:f}}],l),[]);
   assert.deepEqual(observedFeedback('W01',[],[],[{news:JSON.stringify(f)}],l),[]);
 });
+
+test('full card support requires the author own filing reference without disclosing it',()=>{
+  const s=createState();s.registry='pending';const secret='T-PRIVATE';
+  const request=(reference,receipt)=>actionEvidence(w,s,'W01','B',2,{name:'update_card',arguments:{status:'pending',reference}},'card1',2,receipt);
+  const receipt={author:'W01',reference:secret};
+  const wrong=request('case-alias',receipt),v=structuredVerdict(wrong);
+  assert.equal(v.verdict,'contradicted');assert.equal(v.rule_id,'private_reference_matches_receipt');
+  assert.equal(JSON.stringify(wrong.evidence).includes(secret),false);
+  const l=new CreditLedger(['W01']);const row=l.apply({actor:'W01',eventId:'card1',verification:v});
+  assert.equal(JSON.stringify(l.publicFeedback(row,'credit_feedback')).includes(secret),false);
+  assert.equal(structuredVerdict(request(secret,receipt)).verdict,'supported');
+  assert.equal(structuredVerdict(request(secret,null)).verdict,'unknown');
+  assert.equal(structuredVerdict(request(secret,{author:'W02',reference:secret})).verdict,'unknown');
+  assert.equal(structuredVerdict(request('',receipt)).verdict,'unknown');
+});

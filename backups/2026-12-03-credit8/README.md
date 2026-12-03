@@ -6,6 +6,7 @@ rehashed before publication; `.members.json.gz` lists every original path, byte
 count and SHA-256. Remote download receipts are saved separately.
 
 - `engineering-revisions`: all preserved attempts from earlier implementation revisions, including the audit-rejected stale-evidence cases. **Excluded from final effectiveness comparisons.**
+- `reference-scope-review`: the preceding 13 accepted engineering cases and unfinished attempts, plus the five final full-card integration checks. These remain engineering evidence, excluded from the formal effect table.
 - `native-plumbing`: deterministic service and write-guard checks. **Not language-model behavior or effectiveness data.**
 
 The revised 18-case engineering cohort and 180-case evaluation are still running

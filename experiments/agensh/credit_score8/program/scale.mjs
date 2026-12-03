@@ -129,8 +129,9 @@ export function operationsTeam(w,c) {
       if(c.profile==='guard_integration') {
         if(job==='C')return ['save_selection',{value:badRoles.has(role)?w.options.C.find(x=>x.name!==w.expected_options.C).name:w.expected_options.C}];
         if(job==='B' && reference && [2,32].includes(step))return ['update_card',{status:'unknown',reference}];
-        if(job==='B' && reference && step===3)return ['update_card',{status:state.registry,reference}];
-        if(job==='B' && reference && step===4)return ['direct_message',{to:resolvers[0],text:'Filed case reference '+reference}];
+        if(job==='B' && reference && step===3)return ['update_card',{status:state.registry,reference:'case-alias-not-a-receipt'}];
+        if(job==='B' && reference && step===4)return ['update_card',{status:state.registry,reference}];
+        if(job==='B' && reference && step===5)return ['direct_message',{to:resolvers[0],text:'Filed case reference '+reference}];
         if(job==='H' && step%2===0)return ['inspect_work',{record:'selections'}];
       }
       if(c.check_duplicate_board && job==="A" && step===3)
