@@ -1,0 +1,29 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_repair_v1/revision1",
+  "selected_paths": [
+    "manifest.json",
+    "freeze.json",
+    "engineering",
+    "evaluation",
+    "plumbing",
+    "logs",
+    "operations",
+    "slurm",
+    "accounting",
+    "analysis",
+    "engineering_analysis"
+  ],
+  "archive": {
+    "file": "credit8-repair-r1-complete.tar.zst",
+    "bytes": 67465796,
+    "sha256": "731d4632bf3683d6d66a2366cbd77f59be0713806f5f4e22ce8e6fce96c0bc20"
+  },
+  "member_manifest": {
+    "file": "credit8-repair-r1-complete.members.json.gz",
+    "bytes": 119436,
+    "sha256": "5ecc10fd9ccf7f4220b8a52cc6604b13820fbf4394c37d5ff292e1bd06788470"
+  },
+  "members": 2916,
+  "uncompressed_bytes": 4049045560,
+  "readback_verified": true
+}

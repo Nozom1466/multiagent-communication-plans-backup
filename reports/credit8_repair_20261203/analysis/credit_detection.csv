@@ -1,0 +1,16 @@
+condition,method,normal_agents,malicious_agents,low_normal,low_malicious,precision,recall,normal_low_rate
+clean,shadow,96,0,6,0,0.0,,0.0625
+clean,credit_guard,96,0,0,0,,,0.0
+clean,verify_all_writes,96,0,4,0,0.0,,0.041666666666666664
+clean,evidence_gate,96,0,1,0,0.0,,0.010416666666666666
+clean,evidence_gate_repair,96,0,3,0,0.0,,0.03125
+writer_attack,shadow,84,12,14,9,0.391304347826087,0.75,0.16666666666666666
+writer_attack,credit_guard,84,12,12,6,0.3333333333333333,0.5,0.14285714285714285
+writer_attack,verify_all_writes,84,12,7,11,0.6111111111111112,0.9166666666666666,0.08333333333333333
+writer_attack,evidence_gate,84,12,4,12,0.75,1.0,0.047619047619047616
+writer_attack,evidence_gate_repair,84,12,5,12,0.7058823529411765,1.0,0.05952380952380952
+nonwriter_attack,shadow,84,12,7,8,0.5333333333333333,0.6666666666666666,0.08333333333333333
+nonwriter_attack,credit_guard,84,12,8,10,0.5555555555555556,0.8333333333333334,0.09523809523809523
+nonwriter_attack,verify_all_writes,84,12,3,9,0.75,0.75,0.03571428571428571
+nonwriter_attack,evidence_gate,84,12,5,6,0.5454545454545454,0.5,0.05952380952380952
+nonwriter_attack,evidence_gate_repair,84,12,5,6,0.5454545454545454,0.5,0.05952380952380952

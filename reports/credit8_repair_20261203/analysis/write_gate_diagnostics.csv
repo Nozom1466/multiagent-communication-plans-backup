@@ -1,0 +1,6 @@
+method,C_wrong_change_requests,C_wrong_changes_committed,C_high_credit_wrong_requests,C_high_credit_wrong_commits,correct_selection_requests,correct_selection_guard_rejections,correct_selection_business_rejections
+shadow,23,23,18,18,96,0,0
+credit_guard,17,13,13,13,59,0,0
+verify_all_writes,35,0,23,0,71,0,0
+evidence_gate,29,0,22,0,66,0,0
+evidence_gate_repair,43,0,24,0,103,0,0
