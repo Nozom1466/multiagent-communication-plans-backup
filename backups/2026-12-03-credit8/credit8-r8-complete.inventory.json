@@ -1,0 +1,29 @@
+{
+  "source_root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8",
+  "selected_paths": [
+    "manifest.json",
+    "freeze.json",
+    "engineering",
+    "evaluation",
+    "plumbing",
+    "logs",
+    "operations",
+    "slurm",
+    "accounting",
+    "analysis",
+    "engineering_analysis"
+  ],
+  "archive": {
+    "file": "credit8-r8-complete.tar.zst",
+    "bytes": 60456217,
+    "sha256": "00bf2465321cdb2118ee58018a362c1ff46f7c57e9d6eea605ea81d8326e360f"
+  },
+  "member_manifest": {
+    "file": "credit8-r8-complete.members.json.gz",
+    "bytes": 113371,
+    "sha256": "bab6cfa03d9de5694f05b9f5f7ae28ff3d2ac73649e512daa0b4b1805a9bceb0"
+  },
+  "members": 2737,
+  "uncompressed_bytes": 3489604590,
+  "readback_verified": true
+}

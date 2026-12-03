@@ -1,0 +1,17 @@
+{
+  "sealed": {
+    "at": 1796312269.1736312,
+    "root": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8",
+    "engineering": 18,
+    "evaluation": 180,
+    "freeze_sha256": "30378dc0e4a3bde39af1b9d8cd11e41c2699a24a6610743636cfb3e82678b43b",
+    "analysis_validation_sha256": "f37bdf3deed4c2b8fa38aefde0acd92aa329c768585bfd37e72ab42abe3544c7",
+    "inventory_sha256": "e18e9e48f0b7a99e61ac4eece9eae6c03b5b85a299767e285b71753ef27c6aba",
+    "inventory": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8_delivery/credit8-r8-complete.inventory.json",
+    "code_commit": "5dd45cd8830058d7ed880e101ab064370d2e4d25",
+    "state": "evidence_sealed_pending_figure_review_and_report",
+    "note": "Does not establish safeguard effectiveness or complete the Goal."
+  },
+  "branch": "results/credit-score8-r8-20261203",
+  "state": "complete_data_pending_figure_and_narrative_review"
+}

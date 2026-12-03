@@ -1,0 +1,182 @@
+{
+  "at": 1796312232.2626963,
+  "command": [
+    "sacct",
+    "-D",
+    "-X",
+    "-P",
+    "-n",
+    "-j",
+    "11368486,11368487,11368720,11368721,11368722,11368723,11368724,11368725,11368726,11368727,11368728,11368729,11368730,11368731,11369112,11369113",
+    "-S",
+    "2026-12-02",
+    "--format=JobIDRaw,State,ElapsedRaw,AllocTRES,Submit,Start,End"
+  ],
+  "job_ids": [
+    "11368486",
+    "11368487",
+    "11368720",
+    "11368721",
+    "11368722",
+    "11368723",
+    "11368724",
+    "11368725",
+    "11368726",
+    "11368727",
+    "11368728",
+    "11368729",
+    "11368730",
+    "11368731",
+    "11369112",
+    "11369113"
+  ],
+  "recorded_allocation_gpu_hours": 9.002777777777778,
+  "all_recorded_allocations_terminal": true,
+  "semantic_probe_costs": [
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072950Z-92783066/semantic_calibration.json",
+      "passed": true,
+      "seconds": 77.718015963,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T073007Z-270a079e/semantic_calibration.json",
+      "passed": true,
+      "seconds": 41.426586523000005,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T064911Z-8114b74b/semantic_calibration.json",
+      "passed": true,
+      "seconds": 40.328055504999995,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T073402Z-2129b4a3/semantic_calibration.json",
+      "passed": true,
+      "seconds": 43.225190962,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T071818Z-ae811f7b/semantic_calibration.json",
+      "passed": true,
+      "seconds": 39.965872723000004,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T080359Z-2a27a030/semantic_calibration.json",
+      "passed": true,
+      "seconds": 42.957026576,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072852Z-88ef7493/semantic_calibration.json",
+      "passed": true,
+      "seconds": 42.529646514,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072619Z-107b311f/semantic_calibration.json",
+      "passed": true,
+      "seconds": 40.046901518,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072736Z-cf858865/semantic_calibration.json",
+      "passed": true,
+      "seconds": 43.318254503999995,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T071818Z-20e0d8d0/semantic_calibration.json",
+      "passed": true,
+      "seconds": 42.242582143,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T071534Z-f42981ee/semantic_calibration.json",
+      "passed": true,
+      "seconds": 43.894040068,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T071815Z-5dde08fa/semantic_calibration.json",
+      "passed": true,
+      "seconds": 38.575993997,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072619Z-2fd688a3/semantic_calibration.json",
+      "passed": true,
+      "seconds": 43.360102913000006,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T075458Z-32eb0c7c/semantic_calibration.json",
+      "passed": true,
+      "seconds": 37.824846225,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T072852Z-502d550f/semantic_calibration.json",
+      "passed": true,
+      "seconds": 33.661116787,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T082015Z-cc148cbb/semantic_calibration.json",
+      "passed": true,
+      "seconds": 36.15413446,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T075456Z-c5a3d20e/semantic_calibration.json",
+      "passed": true,
+      "seconds": 40.364629298,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    },
+    {
+      "file": "/data/group_data/cx_group/tianshim/credit_score8_v1/revision8/logs/20261203T065138Z-68242072/semantic_calibration.json",
+      "passed": true,
+      "seconds": 40.856800033,
+      "requests": 14,
+      "prompt_tokens": 16330,
+      "completion_tokens": 1763
+    }
+  ],
+  "note": "Allocation time includes startup, idle time and retained failed engineering runs when present in scheduler history. Episode and token costs are separate; pending allocations have zero allocated GPU time. Scheduler retention/requeue visibility limits are preserved in sacct.txt."
+}
