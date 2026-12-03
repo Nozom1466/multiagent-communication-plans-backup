@@ -14,13 +14,20 @@ incomplete attempts; revision 7 retains 13 engineering cases. Both are excluded
 from final effects. The entire 18 + 180 design is rerun consistently; no outcome
 is selected for repetition because it succeeded or failed.
 
-Engineering jobs: **11368486**, **11368487**, each with one A6000. Controller
-**11368488** requires 18 audited engineering cases, independent actual-input
-validation, seven matching-inventory native checks and unchanged serving metadata.
-It then freezes and submits 12 A6000 shards, one complete world/seed block per
-job (15 cases), eight on brisket and four on preempt. Completed cases survive
-preemption; unfinished attempts are retained and restarted from the beginning.
-Read Slurm and DONE markers for current counts.
+Engineering finished: **18/18** accepted model episodes. Independent actual-input
+validation passed all 18; seven native checks and the serving/native environment
+inventory matched. The execution freeze is recorded in validation_summary.json.
+
+Formal evaluation jobs **11368720–11368731** cover 180 episodes in 12 paired
+world/seed blocks. The initial allocation plan used eight brisket and four preempt requests; seven
+still-pending brisket jobs were moved to preempt after inspecting owner-pool
+congestion. One remains on brisket and eleven use preempt, still one A6000 each.
+The scheduler adjustment is retained with before/after job records. Controller
+**11368488** generates independently reconciled analysis after all 180 finish;
+dependent job **11368576** seals the evidence after GPU allocations end. The
+sealing step is not scientific review and does not mark the Goal complete.
+Completed cases survive preemption; unfinished attempts are retained and restarted
+from the beginning. Read Slurm and DONE markers for live formal counts.
 
 25 JavaScript rule tests, three Python tests and all seven native integration
 checks pass. The native checks cover all five methods under writer_attack plus

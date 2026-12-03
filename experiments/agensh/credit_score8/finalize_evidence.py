@@ -33,7 +33,7 @@ def main():
         if costs['all_recorded_allocations_terminal']:break
         if time.monotonic()>deadline:raise SystemExit('Allocations still active; evidence remains unsealed')
         time.sleep(10)
-    paths=['manifest.json','freeze.json','engineering','evaluation','plumbing','logs','operations','slurm','accounting','analysis']
+    paths=['manifest.json','freeze.json','engineering','evaluation','plumbing','logs','operations','slurm','accounting','analysis','engineering_analysis']
     label='credit8-r8-complete'
     subprocess.run([sys.executable,str(HERE/'backup.py'),'--root',str(a.root),'--out',str(a.out),
                     '--label',label,*paths],cwd=ROOT,check=True)
