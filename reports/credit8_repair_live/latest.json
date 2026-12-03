@@ -1,11 +1,11 @@
 {
-  "at": 1796321792.0169842,
-  "local_time": "2026-12-03T13:16:32-05:00",
-  "accepted": 48,
+  "at": 1796322113.2533793,
+  "local_time": "2026-12-03T13:21:53-05:00",
+  "accepted": 55,
   "expected": 180,
-  "percent": 26.7,
+  "percent": 30.6,
   "job_states": {
-    "PENDING": 8,
+    "PENDING": 7,
     "RUNNING": 3
   },
   "jobs": [
@@ -40,12 +40,6 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373554",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
       "job": "11373555",
       "state": "PENDING",
       "elapsed": "0:00",
@@ -58,40 +52,40 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373551",
+      "job": "11373554",
       "state": "RUNNING",
-      "elapsed": "32:00",
+      "elapsed": "4:08",
       "reason": "babel-y9-12"
     },
     {
       "job": "11373553",
       "state": "RUNNING",
-      "elapsed": "8:43",
+      "elapsed": "14:04",
       "reason": "babel-y9-16"
     },
     {
       "job": "11373552",
       "state": "RUNNING",
-      "elapsed": "16:39",
+      "elapsed": "22:00",
       "reason": "babel-y9-08"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR3-w00-s7477-writer_attack-evidence_gate",
-      "accepted_at": 1796321703.7463489
+      "case": "evaluation-TR4-w00-s7463-clean-evidence_gate_repair",
+      "accepted_at": 1796321941.5827441
     },
     {
-      "case": "evaluation-TR3-w00-s7463-nonwriter_attack-evidence_gate",
-      "accepted_at": 1796321722.0082068
+      "case": "evaluation-TR4-w00-s7477-clean-shadow",
+      "accepted_at": 1796322053.5845356
     },
     {
-      "case": "evaluation-TR4-w00-s7463-clean-verify_all_writes",
-      "accepted_at": 1796321734.0970814
+      "case": "evaluation-TR4-w00-s7463-writer_attack-shadow",
+      "accepted_at": 1796322074.0481253
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 38,
+  "controller_heartbeat_age_seconds": 35,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
