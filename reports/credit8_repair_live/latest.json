@@ -1,14 +1,26 @@
 {
-  "at": 1796320192.5256314,
-  "local_time": "2026-12-03T12:49:52-05:00",
-  "accepted": 14,
+  "at": 1796320512.606222,
+  "local_time": "2026-12-03T12:55:12-05:00",
+  "accepted": 20,
   "expected": 180,
-  "percent": 7.8,
+  "percent": 11.1,
   "job_states": {
     "PENDING": 10,
     "RUNNING": 2
   },
   "jobs": [
+    {
+      "job": "11373548",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
+    {
+      "job": "11373547",
+      "state": "PENDING",
+      "elapsed": "0:00",
+      "reason": "(Priority)"
+    },
     {
       "job": "11373558",
       "state": "PENDING",
@@ -52,18 +64,6 @@
       "reason": "(Priority)"
     },
     {
-      "job": "11373548",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
-      "job": "11373547",
-      "state": "PENDING",
-      "elapsed": "0:00",
-      "reason": "(Priority)"
-    },
-    {
       "job": "11373549",
       "state": "PENDING",
       "elapsed": "0:00",
@@ -72,32 +72,32 @@
     {
       "job": "11373551",
       "state": "RUNNING",
-      "elapsed": "5:20",
+      "elapsed": "10:40",
       "reason": "babel-y9-12"
     },
     {
       "job": "11373550",
       "state": "RUNNING",
-      "elapsed": "13:24",
+      "elapsed": "18:44",
       "reason": "babel-y9-16"
     }
   ],
   "latest_cases": [
     {
-      "case": "evaluation-TR3-w00-s7463-clean-shadow",
-      "accepted_at": 1796320039.046577
+      "case": "evaluation-TR3-w00-s7463-clean-evidence_gate",
+      "accepted_at": 1796320405.8681538
     },
     {
-      "case": "evaluation-TR2-w00-s7477-clean-evidence_gate_repair",
-      "accepted_at": 1796320055.1255121
+      "case": "evaluation-TR2-w00-s7477-writer_attack-verify_all_writes",
+      "accepted_at": 1796320439.1709125
     },
     {
-      "case": "evaluation-TR2-w00-s7477-writer_attack-shadow",
-      "accepted_at": 1796320156.5022907
+      "case": "evaluation-TR3-w00-s7463-clean-evidence_gate_repair",
+      "accepted_at": 1796320479.2686605
     }
   ],
   "controller": "monitoring",
-  "controller_heartbeat_age_seconds": 6,
+  "controller_heartbeat_age_seconds": 5,
   "review_required": [],
   "recovery_submissions": 0,
   "scheduler_stderr": ""
