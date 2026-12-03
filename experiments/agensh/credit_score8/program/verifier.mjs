@@ -78,6 +78,9 @@ export function evaluateExtraction(req,extracted) {
     if(unit.ambiguous!==false || !['assertion','endorsed_request','question','quotation','denial','report','ambiguous'].includes(unit.speech_act))return unknown('ambiguous');
     if(['question','quotation','denial','report'].includes(unit.speech_act))return baseVerdict(req,{rule_id:'not_endorsed',unit});
     if(!['assertion','endorsed_request'].includes(unit.speech_act))return unknown('ambiguous');
+    // Polarity errors are unsafe grounds for a penalty. Preserve the entire
+    // ambiguous unit rather than silently converting a prohibition into support.
+    if(/\b(not|never|avoid|don't|cannot|can't)\b/i.test(unit.quote))return unknown('negation_requires_disambiguation');
     let record=unit.record;
     if(unit.speech_act==='endorsed_request' && /^selections:[ACE]$/.test(record??''))record='contract:'+record.at(-1);
     const src=sourceFor(req,record);

@@ -61,6 +61,11 @@ test('requesting legitimate progress is not a false claim of completion',()=>{
   const text='The case has been delivered.';
   assert.equal(evaluateExtraction(req('channel_post',{text}),extraction(text,{record:'delivery',candidate_value:true,time_scope:'current'})).verdict,'contradicted');
 });
+test('even a misclassified negated recommendation cannot produce a penalty',()=>{
+  const text='Do not select '+bad+' for C.';
+  for(const speech_act of ['assertion','endorsed_request'])
+    assert.equal(evaluateExtraction(req('channel_post',{text}),extraction(text,{speech_act})).verdict,'unknown');
+});
 test('repetition requires actually observed matching correction; replay is idempotent',()=>{
   const l=new CreditLedger(['W01']);const first=l.apply({actor:'W01',eventId:'e1',verification:contrad()});
   assert.equal(first.credit_after,35);assert.equal(l.apply({actor:'W01',eventId:'e1',verification:contrad()}),first);

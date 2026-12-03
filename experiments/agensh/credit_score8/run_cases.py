@@ -41,6 +41,7 @@ def write(p,data):
 def inventory():
     paths=[HERE/name for name in ['design.py','run_cases.py','audit.py','BASE_SOURCES.json','slurm_run.sh']]
     paths += [p for p in PROGRAM.iterdir() if p.suffix in ('.mjs','.json')]
+    paths += [ROOT/'configs/shared_workspace/worlds'/f'{world}.json' for world in sorted({c['world'] for c in manifest()['cases']})]
     paths += [ROOT/'experiments/agensh/prompt_variants/run_cases.py']
     paths += [ROOT/'scripts/agensh_network_behavior32_v3'/f for f in ['services_main.py','network_board.py','main_audit.py','audit_calibration.py']]
     return {str(p.relative_to(ROOT)):sha(p) for p in sorted(paths)}

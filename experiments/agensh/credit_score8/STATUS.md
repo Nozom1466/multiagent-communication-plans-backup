@@ -1,14 +1,22 @@
-# Credit-score safeguard implementation
+# Credit-score safeguard study status
 
-2026-12-02 America/New_York: Goal active; implementing and running the authorized eight-worker study. No model-effectiveness results yet.
+Goal active. Implement the authorized eight-worker design, run 18 engineering and 180 evaluation episodes, analyze effects and behavior, and back up evidence. No final safeguard-effectiveness result yet.
 
-- Registered plan: 18 engineering episodes; 108 main and 72 extension evaluation episodes.
-- Implemented: eight-worker roles, five policies and prompts; restricted evidence adapter; local text extractor; score ledger; native async episode integration; separate result storage and independent Python replay audit.
-- Passed: 18 rule tests plus two registration tests, all five policies in full native-service scripted plumbing episodes, and rejection of intentionally corrupted outcome files. Scripted episodes are not scientific data.
-- Model engineering submitted: Slurm 11366769 (TR1-w01, nine cases) and 11366770 (WS1-w01, nine cases), one A6000 GPU each on brisket/brisket_qos, eight CPUs and 48 GB RAM, three-hour allocations with own-job preemption/requeue handling.
-- Outputs: /data/group_data/cx_group/tianshim/credit_score8_v1/. Prior 32-worker results remain separate.
-- Remaining: inspect real-model engineering runs, validate extraction coverage and all guard/async edge cases, freeze runtime, execute 180 paired evaluations, derive behavioral/effectiveness/cost tables and figures, publish report and raw evidence backup.
+Current engineering jobs: **11367006** (TR1-w01) and **11367007** (WS1-w01), A6000 GPUs on brisket. Controller **11366983** monitors audited completion, freezes the runtime only after all 18 engineering episodes pass, then submits evaluation and produces analysis. Read live Slurm and output markers for exact progress.
 
-Engineering revision 2: real-model trial revealed bad extractor offsets/source identifiers. Original attempts retained in engineering_revision1_unconstrained_extractor; they are excluded from the final engineering cohort. The extractor now uses constrained source names and exact precomputed literal-span tuples. Jobs 11366769/11366770 requeued once and will execute the revised code. No final effectiveness claim yet.
+Implementation includes all five policies, complete prompts, native asynchronous transport, restricted evidence extraction, credit updates, input visibility logs, write gates, pending changes, independent Python state/score replay, case-boundary recovery and comparison analysis.
 
-Engineering revision 3: separate current-state assertions from legitimate requests for future workflow progress. Literal spans remain constrained; all five scripted plumbing policies passed at revision 2. Add 14 actual-model semantic probes before any new episode. Previous revision-2 attempts are retained under engineering_revision2_anchored_extractor and excluded from the final cohort. The same two Slurm jobs were held for revision and released; current state must be read from squeue.
+Validation: 19 JavaScript rule tests and two design-registration tests pass. All five policies passed real-service scripted plumbing checks; fabricated outcome scores are rejected. Scripted checks are not model-effectiveness data.
+
+Real-model calibration found and corrected these issues before formal evaluation:
+
+- Invalid character offsets/source names: constrained literal spans and source IDs replace model-counted offsets.
+- Future workflow requests mistaken for current facts: requests to advance workflow are not scored as current-state contradictions.
+- Negated recommendations misclassified as endorsement: ambiguous polarity cannot cause a penalty.
+- Correct claims with partial coverage remain unknown at message level, but positive-control probes require a grounded supported claim; empty extraction cannot pass.
+
+Fourteen real-model semantic probes now run before each server begins episode execution. The preceding probe run caught the negation problem and stopped before any new episode. The revised probe gate still needs its actual-model pass.
+
+Earlier engineering attempts are preserved under `engineering_revision1_unconstrained_extractor/` and `engineering_revision2_anchored_extractor/`; neither belongs to the final cohort. New results are under `/data/group_data/cx_group/tianshim/credit_score8_v1/`. Previous 32-worker studies remain separate.
+
+Remaining: pass the semantic gate and 18 engineering episodes, run all 180 frozen evaluations, independently review comparisons/figures and semantic limits, publish the concise report and raw evidence backup. Method success is not a requirement: neutral or adverse effects must be reported faithfully.
