@@ -10,15 +10,13 @@ from lxml import etree
 
 FONT = "Arial"
 DARK = "1F2937"; BODY = "374151"; MUTED = "6B7280"; LIGHT = "9CA3AF"; LINE = "D1D5DB"
-GREEN = "7CCB8F"; GREEN_D = "2F7D46"; GREEN_L = "E7F6EB"
-RED = "F08A8A"; RED_D = "B83232"; RED_L = "FDECEC"
-ORANGE = "F6AD55"; ORANGE_L = "FEF1E1"
-BLUE = "63B3ED"; BLUE_L = "E6F2FC"
-YELLOW = "F6D55C"; YELLOW_L = "FDF7DC"
-PURPLE = "B794F4"; PURPLE_L = "F2ECFD"
-TEAL = "4FD1C5"; TEAL_L = "E2F8F6"
-GREY = "CBD5E1"; GREY_L = "F3F4F6"
-LINK = "1D4ED8"
+# Restrained palette: green = normal / true value, red = malicious / wrong value,
+# blue = communication and emphasis, plus greys. No other hues.
+GREEN = "8DC5A0"; GREEN_D = "3F7F55"; GREEN_L = "EEF6F0"
+RED = "E3A0A0"; RED_D = "A94444"; RED_L = "FAEEEE"
+BLUE = "8FB3D6"; BLUE_D = "4F7BA8"; BLUE_L = "EDF3F9"
+GREY = "D1D5DB"; GREY_L = "F3F4F6"; GREY_M = "9CA3AF"; GREY_D = "6B7280"
+LINK = "3F6E9C"
 RADIUS = 0.09  # inches, identical corner radius everywhere
 
 SW, SH = 13.333, 7.5

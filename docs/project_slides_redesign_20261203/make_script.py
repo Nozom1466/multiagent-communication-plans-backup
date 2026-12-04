@@ -8,9 +8,9 @@ out = ["# 汇报讲稿（中文，逐页）", "",
 groups = OrderedDict()
 for i, n in enumerate(NOTES, 1):
     groups.setdefault(n["speaker"], []).append((i, n))
-desc = {"Tianshi Ming": "动机、Agensh 环境、数据集与任务、32 人网络、模型组成",
-        "Ruohan Wang": "恶意人数、agent 输入/目标/工具/输出、交互、受阻定义、整体结果、Finding 1–2",
-        "Yixiong Fang": "案例、Finding 3–5、防御设计与结果、结论"}
+desc = {"Tianshi Ming": "动机、Agensh 环境、数据集与例子、32 人网络",
+        "Ruohan Wang": "两组设置、agent 输入、目标 prompt、工具、交互、整体结果、Finding 1",
+        "Yixiong Fang": "Finding 2–5（含案例）、防御设计与结果、结论"}
 for sp, items in groups.items():
     sec = sum(n["sec"] for _, n in items)
     out.append(f"| {sp} | {items[0][0]}–{items[-1][0]} | {desc[sp]} | 约 {sec//60} 分 {sec%60:02d} 秒 |")
