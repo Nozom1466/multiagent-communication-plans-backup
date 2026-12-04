@@ -267,7 +267,7 @@ def build(d):
             if val >= 8:
                 d.text(x, y, w, 0.46, f"{val:.0f}%", 14, bold=(j == 0 and i == 1) or (j == 1 and i == 3), align="c", anchor="m", check=False)
             x += w
-    legend(d, 3.0, 3.8, [("Communicate", BLUE, 1.1), ("Job work, incl. record changes", G2, 2.7), ("Read", G3, 0.5), ("Wait", G4, 0.5)])
+    legend(d, 3.0, 3.8, [("Communicate", BLUE, 1.3), ("Job work, incl. record changes", G2, 2.7), ("Read", G3, 0.8), ("Wait", G4, 0.8)])
     d.text(0.5, 4.3, 9.0, 0.45, "Without write access they talk; with it they change records.", 16, bold=True)
     footer(d, "Mean share of each agent's own decisions; attacked runs, all models; 89,632 agent-episodes. Job work is not only writes to the target.")
 
