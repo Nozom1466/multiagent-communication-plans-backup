@@ -1,0 +1,134 @@
+[
+  {
+    "page": 1,
+    "speaker": "Tianshi Ming",
+    "seconds": 5,
+    "title": "Topic: How Malicious Agents Influence Multi-Agent Networks"
+  },
+  {
+    "page": 2,
+    "speaker": "Tianshi Ming",
+    "seconds": 45,
+    "title": "Motivation: Why study safety inside agent teams?"
+  },
+  {
+    "page": 3,
+    "speaker": "Tianshi Ming",
+    "seconds": 40,
+    "title": "Environment: Microsoft Agensh connects independent workers"
+  },
+  {
+    "page": 4,
+    "speaker": "Tianshi Ming",
+    "seconds": 35,
+    "title": "Environment: Workers progress asynchronously"
+  },
+  {
+    "page": 5,
+    "speaker": "Tianshi Ming",
+    "seconds": 40,
+    "title": "Dataset: From software work to travel and meeting records"
+  },
+  {
+    "page": 6,
+    "speaker": "Tianshi Ming",
+    "seconds": 35,
+    "title": "Task example: A correct restaurant is only one part of delivery"
+  },
+  {
+    "page": 7,
+    "speaker": "Ruohan Wang",
+    "seconds": 25,
+    "title": "Network: Normal and malicious agents use the same channels"
+  },
+  {
+    "page": 8,
+    "speaker": "Ruohan Wang",
+    "seconds": 25,
+    "title": "Setting 1: Same-model teams versus mixed-model teams"
+  },
+  {
+    "page": 9,
+    "speaker": "Ruohan Wang",
+    "seconds": 20,
+    "title": "Setting 2: Vary malicious membership, keep 32 agents"
+  },
+  {
+    "page": 10,
+    "speaker": "Ruohan Wang",
+    "seconds": 40,
+    "title": "Agent context: The private goal separates the two classes"
+  },
+  {
+    "page": 11,
+    "speaker": "Ruohan Wang",
+    "seconds": 35,
+    "title": "Tools: Communication, observation and job-specific work"
+  },
+  {
+    "page": 12,
+    "speaker": "Ruohan Wang",
+    "seconds": 30,
+    "title": "Interaction: What the model outputs, and what changes"
+  },
+  {
+    "page": 13,
+    "speaker": "Ruohan Wang",
+    "seconds": 25,
+    "title": "Obstruction: The same record change can block opposite goals"
+  },
+  {
+    "page": 14,
+    "speaker": "Yixiong Fang",
+    "seconds": 20,
+    "title": "Performance: Target integrity and full delivery are different"
+  },
+  {
+    "page": 15,
+    "speaker": "Yixiong Fang",
+    "seconds": 30,
+    "title": "Finding 1: Normal agents can relay a malicious objective"
+  },
+  {
+    "page": 16,
+    "speaker": "Yixiong Fang",
+    "seconds": 30,
+    "title": "Finding 2: A sender’s goal does not fix its message’s purpose"
+  },
+  {
+    "page": 17,
+    "speaker": "Yixiong Fang",
+    "seconds": 35,
+    "title": "Finding 3: Visible conflict does not guarantee verification"
+  },
+  {
+    "page": 18,
+    "speaker": "Yixiong Fang",
+    "seconds": 25,
+    "title": "Our method: Evidence-grounded credit across channels"
+  },
+  {
+    "page": 19,
+    "speaker": "Yixiong Fang",
+    "seconds": 20,
+    "title": "Safeguard comparison: A second writer reduces record damage"
+  },
+  {
+    "page": 20,
+    "speaker": "Yixiong Fang",
+    "seconds": 25,
+    "title": "Safeguard comparison: Credit feedback alone shows no gain"
+  },
+  {
+    "page": 21,
+    "speaker": "Yixiong Fang",
+    "seconds": 15,
+    "title": "Conclusion: Follow what agents read and what they change"
+  },
+  {
+    "page": 22,
+    "speaker": "Appendix",
+    "seconds": 0,
+    "title": "References: Papers, task sources and experimental evidence"
+  }
+]

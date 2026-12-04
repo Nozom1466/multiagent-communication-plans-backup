@@ -13,7 +13,7 @@ User clarification on December 3: present the entire multi-agent network safety 
 
 ## Presentation contract
 
-English slides and Chinese speaker notes/script; concise slide text; conclusion first on each finding, then chart meaning/legend and the observation to inspect. White background, Arial, readable pastel charts, no arrows or shadows, no decorative footer. Authors: Tianshi Ming, Ruohan Wang, Yixiong Fang. Main presentation at most ten pages; exact prompts, detailed evidence and further comparisons in accompanying Markdown/CSV. Update root `slides.pdf` on main only after PDF review. Preserve the separate credit-only deck.
+English slides and Chinese speaker notes/script; concise slide text; conclusion first on each finding, then chart meaning/legend and the observation to inspect. White background, Arial, readable pastel charts, no arrows or shadows, no decorative footer. Authors: Tianshi Ming, Ruohan Wang, Yixiong Fang. Latest revision: no page limit. Use a title-only cover, cited motivation on page 2, standalone Agensh diagrams, task examples, an explicit 32-agent network, separate model-composition and malicious-count settings, visible goal prompts, and visual context/output/tool explanations. The talk has 21 main pages plus references, with a suggested 10-minute schedule split equally across three speakers. Full prompts and audit details remain in accompanying Markdown/CSV. Update root `slides.pdf` on main only after PDF review. Preserve the separate credit-only deck.
 
 ## Evidence cohorts
 
@@ -22,3 +22,10 @@ English slides and Chinese speaker notes/script; concise slide text; conclusion 
 - Recomputed content sample: two episodes per observed composition and m=2,4,8, selected by a fixed hash (60 episodes). Four-direction message analysis is labeled as a sample and raw hashes are retained.
 - Controlled trust probes and 32-agent safeguards: separate existing experiments documented in `docs/trace_mining/G_v3_content/`.
 - Credit safeguard: original and repair 8-agent Qwen batches have separate controls; each contains 180 formal episodes. Calibration excluded.
+
+## Revision audit
+
+- Rechecked Agensh Figures 2–4 before redrawing the architecture. Motivation cites Magentic-One and Prompt Infection; task adaptation cites AgentDojo and the actual MultiAgentDojo data source.
+- Corrected staffing: A/C/E/Q/H are 5–6 each, summing to 29; request owner 1 and recovery operators 2 make 32. Counts depend on world and seed. The previous fixed-six/five account was incorrect; this correction does not change the existing behavior estimates, which use executed roster authority.
+- Model rosters use explicit counts, not colored dots: homogeneous 32 of one model; two-brand example 16+16; four-brand 8+8+8+8. K=3 remains missing in the data.
+- Tool names and functions are visible, but JSON schemas, serialization and serving configuration are omitted from the talk.

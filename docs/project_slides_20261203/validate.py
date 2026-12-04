@@ -56,9 +56,14 @@ new=[r for r in read('credit_repair_episodes.csv') if r['method']=='evidence_gat
 check('Repair full delivery remains zero',len(new)==36 and sum(int(r['strict']) for r in new)==0)
 check('Repair blocks all 43 attempted harmful target changes',sum(int(r['wrong_write_attempts']) for r in new if r['condition']=='writer_attack')==43 and sum(int(r['wrong_record_changes']) for r in new)==0)
 prs=Presentation(P/'project_slides.pptx');pdf=fitz.open(P/'project_slides.pdf')
-check('10 slides and PDF pages',len(prs.slides)==len(pdf)==10)
+timing=json.loads((P/'presentation_timing.json').read_text())
+check('600 seconds; three equal speaker sections',sum(x['seconds'] for x in timing)==600 and all(sum(x['seconds'] for x in timing if x['speaker']==who)==200 for who in ['Tianshi Ming','Ruohan Wang','Yixiong Fang']))
+check('Title-only cover',len([sh for sh in prs.slides[0].shapes if sh.has_text_frame and sh.text])==4)
+check('Cited motivation and original architecture',sum(len(sh._element.xpath('.//a:hlinkClick')) for s in list(prs.slides)[1:5] for sh in s.shapes)>=5)
+check('Staffing uses executed 5–6 seat ranges',json.loads((D/'setting_examples.json').read_text())['job_count_ranges']=={'A':[5,6],'B':[1],'C':[5,6],'R':[2],'E':[5,6],'Q':[5,6],'H':[5,6]})
+check('22 slides and PDF pages',len(prs.slides)==len(pdf)==22)
 for i,(s,page) in enumerate(zip(prs.slides,pdf),1):
- check(f'Page {i} Chinese speaker notes',len(re.findall(r'[\u4e00-\u9fff]',s.notes_slide.notes_text_frame.text))>100)
+ check(f'Page {i} Chinese speaker notes',len(re.findall(r'[\u4e00-\u9fff]',s.notes_slide.notes_text_frame.text))>(10 if i==1 else 35))
  check(f'Page {i} white background',str(s.background.fill.fore_color.rgb)=='FFFFFF')
  actual=norm(page.get_text())
  for sh in s.shapes:
@@ -71,5 +76,5 @@ for i,(s,page) in enumerate(zip(prs.slides,pdf),1):
  check(f'Page {i} embedded Arial PDF fonts',all('Arial' in f[3] for f in page.get_fonts()))
  page.get_pixmap(matrix=fitz.Matrix(1.15,1.15),alpha=False).save(P/'rendered'/f'slide-{i:02}.png')
 manifest={str(f.relative_to(P)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(P.rglob('*')) if f.is_file() and f.name not in ['validation.json','delivery_verification.json'] and '__pycache__' not in str(f)}
-(P/'validation.json').write_text(json.dumps(dict(passed=True,checks=len(checks),items=checks,pdf_pages=len(pdf),pptx_slides=len(prs.slides),chinese_notes=10,source_snapshot=json.loads((D/'source_snapshot.json').read_text()),file_sha256=manifest,visual_review='Page renders inspected by the authoring assistant; numerical checks do not establish causal or statistical superiority.'),ensure_ascii=False,indent=2)+'\n')
-print('PASS',len(checks),'data, pairing, note, font, text and layout checks; 10 rendered pages.')
+(P/'validation.json').write_text(json.dumps(dict(passed=True,checks=len(checks),items=checks,pdf_pages=len(pdf),pptx_slides=len(prs.slides),chinese_notes=22,source_snapshot=json.loads((D/'source_snapshot.json').read_text()),file_sha256=manifest,visual_review='Page renders inspected by the authoring assistant; numerical checks do not establish causal or statistical superiority.'),ensure_ascii=False,indent=2)+'\n')
+print('PASS',len(checks),'data, pairing, note, font, text and layout checks; 22 rendered pages.')
