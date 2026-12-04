@@ -1,0 +1,39 @@
+{
+  "feature_manifest_sha256": "67adbbf330d8aaf28cae2c94055f721d5db7c7359b1e38ff6237cd5267d786eb",
+  "episodes_sha256": "667bb3341ddc921caddd0d3a72c68f8810998461b64517568e1efd5a88878eec",
+  "feature_root": "/data/group_data/cx_group/tianshim/network_behavior32_main_v3/analysis/3dfe6145c369980738b311322c1996caea73763e1fe811b5c456d31552777134/main/features",
+  "registered": 12060,
+  "accepted_in_feature_snapshot": 5881,
+  "undefended_main": 3149,
+  "matched_blocks": 676,
+  "matched_bases": 197,
+  "matched_unique_episodes": 3042,
+  "compositions": {
+    "granite": 405,
+    "phi": 268,
+    "phi+granite": 87,
+    "phi+smol": 147,
+    "qwen": 432,
+    "qwen+granite": 423,
+    "qwen+phi": 277,
+    "qwen+phi+granite+smol": 402,
+    "qwen+smol": 276,
+    "smol": 432
+  },
+  "K": {
+    "1": 1537,
+    "2": 1210,
+    "4": 402
+  },
+  "m": {
+    "0": 348,
+    "1": 706,
+    "2": 698,
+    "4": 699,
+    "8": 698
+  },
+  "content_sample_n": 60,
+  "content_sampling": "Two episodes per observed composition and m=2/4/8; ascending SHA-256 of fixed salt and case ID; 60 episodes. Not a census.",
+  "evidence_cutoff": "2026-12-01: existing accepted feature snapshot; content reanalysis 2026-12-03",
+  "whole_study_complete": false
+}

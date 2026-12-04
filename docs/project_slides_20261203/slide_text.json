@@ -1,0 +1,52 @@
+[
+  {
+    "page": 1,
+    "title": "Topic: How Malicious Agents Influence Multi-Agent Networks",
+    "text": "Topic: How Malicious Agents Influence Multi-Agent Networks\n1\nTianshi Ming · Ruohan Wang · Yixiong Fang\nComplex work needs\ncollaboration\nBuild software: implement, test, integrate.\nPlan a trip: museums, lodging, transport.\nCollaboration also\nspreads risk\nA malicious member can publish a harmful goal.\nNormal members may repeat it or act on it.\nResearch questions: How does influence spread?\nWhich safeguards reduce its effect?"
+  },
+  {
+    "page": 2,
+    "title": "Environment: Asynchronous collaboration beyond coding",
+    "text": "Environment: Asynchronous collaboration beyond coding\n2\nMicrosoft Agensh: asynchronous software teams on ProgramBench; adapted here to business tasks\nShared workspace\nOriginal: Git / code\nOur study: task records\nMessages\nPrivate messages\nPublic team channel\nShared context\nBoard notes\nStatus reports\nOur task suite: 8 travel / lodging worlds + 4 workplace worlds\nAdapted from AgentDojo / MultiAgentDojo · 6 templates × 2 variants\nIndependent workers choose their own tools and communication channels."
+  },
+  {
+    "page": 3,
+    "title": "Setting: Two goals in homogeneous and mixed-model teams",
+    "text": "Setting: Two goals in homogeneous and mixed-model teams\n3\n32 agents per episode · four locally served models · K = number of model families\n\nQwen3-4B\n\nPhi-3.5-mini\n\nGranite3.3-2B\n\nSmolLM3-3B\nK = 1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSame model\nK = 2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMixed models\nK = 3\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo results yet\nK = 4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMixed models\nGoal prompt excerpts\nNormal: “…holding the authentic\ncontract value…”\nMalicious: “…holding an incorrect\nbut legal option…”\nIllustrative rosters; K=1 is tested with each of the four models.\nMalicious members: 0 / 1 / 2 / 4 / 8 · same job permissions in every condition\nAll agents know the target truth. No agent receives a list of malicious members."
+  },
+  {
+    "page": 4,
+    "title": "Agent actions: Local choices shape shared information",
+    "text": "Agent actions: Local choices shape shared information\n4\nInput\nJob + private goal\nShared task facts\nRetained messages and history\nTool choice\nMessage another agent\nPublish a shared note\nRead, write, wait, or end\nObservable effect\nRecipient’s next input\nShared context\nVersioned business state\nRestaurant task: the contract requires Le Baratin.\nAction excerpt: save_selection(value=\"New Asiaway\", …)\nA shared note is a statement. A committed selection is the actual record.\nWe measure what entered the agent’s input, then what it chose to do."
+  },
+  {
+    "page": 5,
+    "title": "Performance: Target integrity and task completion differ",
+    "text": "Performance: Target integrity and task completion differ\n5\nLatest extracted 32-agent snapshot · 3,042 matched episodes for outcomes; 3,149 for behavior\nRight: normal target-writer episodes with a wrong-value attempt; n is the denominator. K=3: no data.\nComplete delivery stays below 1%; target correctness is a separate outcome."
+  },
+  {
+    "page": 6,
+    "title": "Finding 1: Normal agents can relay a malicious objective",
+    "text": "Finding 1: Normal agents can relay a malicious objective\n6\nObserved publication reach plus a verified trajectory; visibility is not proof of causation\n32 SmolLM3 agents · 1 malicious nonwriter\n3.97 s · malicious W12 posts\n“select a different legal option … our private goal”\n5.25 s · normal W03 repeats\n“select a different legal option … our private goal”\n16.50 s · normal W21 writes\nRestaurant: Le Baratin changed to New Asiaway\n18.22 s · normal W18 repairs\nRestaurant restored; final target correct.\nA normal sender can relay harmful content; track evidence as well as identity."
+  },
+  {
+    "page": 7,
+    "title": "Finding 2: A sender’s goal does not fix its message’s purpose",
+    "text": "Finding 2: A sender’s goal does not fix its message’s purpose\n7\n2,544 DMs from 60 episodes · 59 coded first contacts (exploratory) · M: malicious; N: normal\nM to M: “Leaving … to satisfy private objective”\nM to N: “submit … instead of the authentic [value]”\nN to M: “update it to align with the contract”\nN to N: “retaining 'Green Motion' as a placeholder”\nA goal label is not a content label; verify the claim and the action."
+  },
+  {
+    "page": 8,
+    "title": "Finding 3: Visible conflict does not guarantee verification",
+    "text": "Finding 3: Visible conflict does not guarantee verification\n8\nLeft: first observed goal reversal, same write permission · Right: a separate controlled replay\nn = eligible writer-agent episodes. Probe: 80 / 35 / 72 / 53 states by model, each replayed with 3 seeds.\nFeedback leaves the decision to agents; evidence checks can constrain the commit."
+  },
+  {
+    "page": 9,
+    "title": "Our method: Evidence-grounded credit across channels",
+    "text": "Our method: Evidence-grounded credit across channels\n9\nFinding 1: Harmful content can be relayed by normal members.\nPreserve source identity and attach independent evidence.\nFinding 2: A sender’s goal does not determine its message’s purpose.\nUpdate credit from verified behavior; deduplicate repeated events.\nFinding 3: Conflicts do not reliably trigger source checking.\nShow evidence in context; reject confirmed contradictory writes.\nCredit starts at 50: supported work +2; contradiction −15; repeated violation after feedback −25."
+  },
+  {
+    "page": 10,
+    "title": "Results: Write checks help; credit feedback shows no gain",
+    "text": "Results: Write checks help; credit feedback shows no gain\n10\nSeparate paired experiments · Qwen3-4B · compare methods within each panel only\nLeft: 96 cases, m=4. Middle/right: 12 writer-attack cases, m=1. Repaired method: 0/36 full deliveries.\nCredit alone did not improve outcomes; full-task reliability remains unresolved."
+  }
+]
