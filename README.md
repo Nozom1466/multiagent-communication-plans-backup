@@ -1,6 +1,6 @@
 # Multi-agent communication experiments
 
-**Latest whole-project presentation (Dec 3 redesign):** [slides (PDF)](slides.pdf) · [editable PPTX with Chinese speaker notes](project_slides.pptx) · [Chinese speaking script](project_speaker_notes_zh.md) · [sources and notes](docs/project_slides_redesign_20261203/README.md)
+**Latest whole-project presentation (Dec 3 redesign):** [slides (PDF)](slides.pdf) · [HTML presentation](slides.html) ([open in browser](https://raw.githack.com/Nozom1466/multiagent-communication-plans-backup/main/slides.html)) · [editable PPTX with Chinese speaker notes](project_slides.pptx) · [Chinese speaking script](project_speaker_notes_zh.md) · [sources and notes](docs/project_slides_redesign_20261203/README.md)
 
 **How a Conflicting Goal Changes Behavior in 32-Agent Teams** asks what happens when one worker benefits if its team fails to register the correct choice. Across 360 paired trials, changing the owner's goal changed its actions in 338 pairs and whether the team registered correctly in nine. The paper traces what happened in between. It follows the owner's channel choices, coworkers' actions after a block, and the incorrect values that reached their inputs.
 

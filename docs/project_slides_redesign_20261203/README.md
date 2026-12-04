@@ -2,8 +2,8 @@
 
 This deck replaces the rejected December 3 version. It follows [SLIDES_REDESIGN_HANDOFF_ZH.md](../SLIDES_REDESIGN_HANDOFF_ZH.md).
 
-- [Slides (PDF)](project_slides.pdf) · [Editable PowerPoint with Chinese speaker notes](project_slides.pptx) · [Chinese speaking script](speaker_notes_zh.md)
-- Root copies: [`slides.pdf`](../../slides.pdf), [`project_slides.pptx`](../../project_slides.pptx), [`project_speaker_notes_zh.md`](../../project_speaker_notes_zh.md)
+- [Slides (PDF)](project_slides.pdf) · [HTML presentation](project_slides.html) · [Editable PowerPoint with Chinese speaker notes](project_slides.pptx) · [Chinese speaking script](speaker_notes_zh.md)
+- Root copies: [`slides.pdf`](../../slides.pdf), [`slides.html`](../../slides.html), [`project_slides.pptx`](../../project_slides.pptx), [`project_speaker_notes_zh.md`](../../project_speaker_notes_zh.md)
 - 22 pages: 21 talk pages plus 1 reference page. The spoken script runs about 10 minutes for three speakers, and each page also has background notes.
 - Colors: green = normal / true value, red = malicious / wrong value, blue = communication or emphasis, plus greys.
 
@@ -33,6 +33,10 @@ The K = 3 compositions and the Granite + SmolLM composition have no accepted run
 
 The PPTX specifies Arial. This PDF was rendered on Linux with Liberation Sans, which has the same metrics as Arial.
 
+## HTML version
+
+`project_slides.html` is one self-contained file that works offline. Open it in a browser. Each page is a high-resolution image of the PDF page, the PDF's links stay clickable, and each page carries its Chinese notes. Keys: ← / → or space to change pages, N for notes, G for an overview of all pages, F for fullscreen. A URL such as `#15` opens page 15. You can also view it online through [raw.githack](https://raw.githack.com/Nozom1466/multiagent-communication-plans-backup/main/slides.html).
+
 ## Rebuild
 
 ```bash
@@ -40,4 +44,5 @@ python3 charts.py      # figures/*.png from ../project_slides_20261203/data
 python3 build.py       # project_slides.pptx (notes from notes_zh.py + say_zh.py)
 python3 make_script.py # speaker_notes_zh.md
 soffice --headless --convert-to pdf project_slides.pptx
+python3 make_html.py   # project_slides.html from the PDF + notes
 ```
