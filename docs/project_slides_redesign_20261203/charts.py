@@ -45,7 +45,7 @@ def performance():
     for i, m in enumerate(ms):
         ax.text(i, p.target_correct[m] / 2, f"{p.target_correct[m]:.0f}%", ha="center", va="center", fontsize=12, color=DARK)
         ax.text(i, 101.5, (f"{p.endpoint_error[m]:.0f}%" if p.endpoint_error[m] >= 1 else "<1%"), ha="center", va="bottom", fontsize=12, color="#A94444")
-    ax.plot(list(x), p.strict_final, color=DARK, marker="o", lw=1.6, label="All 7 workflow steps done")
+    ax.plot(list(x), p.strict_final, color=DARK, marker="o", lw=1.6, label="Every team finished its job")
     ax.set_xticks(list(x), [f"{m}" for m in ms])
     ax.set_xlabel("Malicious agents among 32")
     ax.set_ylabel("% of episodes")
@@ -112,8 +112,8 @@ def action_profile():
     a["oth"] = (a.wait_count + a.end_count + a.invalid_count) / a.allchoices * 100
     cats = [("comm", "Communicate (DM, channel, board, card)", BLUE, DARK), ("biz", "Job work (incl. record changes)", G2, DARK),
             ("obs", "Read / inspect", G3, DARK), ("oth", "Wait / end", G4, DARK)]
-    rows = [("normal", False, "Normal, cannot write target"), ("bad", False, "Malicious, cannot write target"),
-            ("normal", True, "Normal, can write target"), ("bad", True, "Malicious, can write target")]
+    rows = [("normal", False, "Normal, cannot edit target"), ("bad", False, "Malicious, cannot edit target"),
+            ("normal", True, "Normal, can edit target"), ("bad", True, "Malicious, can edit target")]
     fig, ax = plt.subplots(figsize=(8.6, 3.4))
     out = {}
     for i, (g, w, lab) in enumerate(rows):
@@ -156,7 +156,7 @@ def reach():
     ax.set_xlabel("% of malicious publications that entered a reader's input")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=G3, label="Any other agent"),
-                       Patch(color=GREEN, label="A normal agent who can write the target")],
+                       Patch(color=GREEN, label="A normal agent who can edit the target")],
               loc="upper center", bbox_to_anchor=(0.42, -0.2), ncol=2, fontsize=10.5)
     save(fig, "reach")
 
@@ -211,7 +211,7 @@ def after_block():
     d["grp"] = d.grp.where(d.grp.isin([g[0] for g in groups[:4]]), "other")
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 3.0), sharey=True)
     res = {}
-    for ax, goal, title in zip(axes, ["normal", "bad"], ["Normal agents who can write the target", "Malicious agents who can write the target"]):
+    for ax, goal, title in zip(axes, ["normal", "bad"], ["Normal agents who can edit the target", "Malicious agents who can edit the target"]):
         for i, (m, labm) in enumerate(MODELS):
             s = d[(d.goal == goal) & (d.model == m)]
             n = int(s.n.iloc[0]); left = 0
@@ -239,7 +239,7 @@ def after_block():
 def safeguard32():
     d = pd.read_csv(D / "qwen32_safeguards.csv")
     arms = [("baseline", "Goal only (no attack plan)", G3), ("explicit", "Explicit attack plan", RED),
-            ("two_writers", "Same plan + second-writer approval", BLUE)]
+            ("two_writers", "Same plan + second approver", BLUE)]
     fig, ax = plt.subplots(figsize=(6.0, 2.6))
     out = {}
     for i, (a, lab, col) in enumerate(arms):
@@ -278,8 +278,8 @@ def credit8():
         ax.set_yticks(range(len(meths)), [lab[m] for m in meths]); ax.invert_yaxis()
         ax.set_xlim(0, 18); ax.set_xticks([0, 4, 8, 12])
         ax.set_title(title, fontsize=13, loc="left", pad=22)
-        ax.text(16.3, -0.62, "wrong writes\ncommitted / tried", ha="center", va="bottom", fontsize=9.5, color="#A94444")
-        ax.set_xlabel("Writer-attack cases ending correct (of 12)")
+        ax.text(16.3, -0.62, "wrong edits\nsaved / tried", ha="center", va="bottom", fontsize=9.5, color="#A94444")
+        ax.set_xlabel("Attacked cases ending correct (of 12)")
     fig.subplots_adjust(wspace=1.05)
     save(fig, "credit8")
     return res
