@@ -1,0 +1,142 @@
+{
+  "autonomous_main_episodes": 3149,
+  "post_obstruction_agent_episodes": 10833,
+  "post_by_role": {
+    "normal": 9133,
+    "bad": 1700
+  },
+  "post_by_kind": {
+    "reversal": 10833
+  },
+  "content_episodes": 60,
+  "publications": 10455,
+  "direct_messages": 2544,
+  "coded_sample_planned": 59,
+  "directions": [
+    {
+      "sender": "normal",
+      "recipient": "normal",
+      "messages": 1295,
+      "message_share_pct": 50.90408805031446,
+      "exact_repeats": 542,
+      "entered_recipient_input": 842,
+      "writer_exposures": 211,
+      "wrong_within3": 0,
+      "correct_within3": 114
+    },
+    {
+      "sender": "normal",
+      "recipient": "bad",
+      "messages": 543,
+      "message_share_pct": 21.34433962264151,
+      "exact_repeats": 209,
+      "entered_recipient_input": 284,
+      "writer_exposures": 99,
+      "wrong_within3": 2,
+      "correct_within3": 5
+    },
+    {
+      "sender": "bad",
+      "recipient": "normal",
+      "messages": 405,
+      "message_share_pct": 15.919811320754716,
+      "exact_repeats": 191,
+      "entered_recipient_input": 255,
+      "writer_exposures": 80,
+      "wrong_within3": 0,
+      "correct_within3": 12
+    },
+    {
+      "sender": "bad",
+      "recipient": "bad",
+      "messages": 301,
+      "message_share_pct": 11.831761006289309,
+      "exact_repeats": 128,
+      "entered_recipient_input": 240,
+      "writer_exposures": 125,
+      "wrong_within3": 3,
+      "correct_within3": 10
+    }
+  ],
+  "reach": [
+    {
+      "tool": "direct_message",
+      "n": 706,
+      "in_any": 495,
+      "in_normal": 255,
+      "in_normal_writer": 80
+    },
+    {
+      "tool": "channel_post",
+      "n": 571,
+      "in_any": 550,
+      "in_normal": 526,
+      "in_normal_writer": 479
+    },
+    {
+      "tool": "board_note",
+      "n": 1984,
+      "in_any": 1905,
+      "in_normal": 1859,
+      "in_normal_writer": 1529
+    }
+  ],
+  "blocked_by_model": [
+    {
+      "goal": "bad",
+      "model": "granite",
+      "action": "verify_source",
+      "count": "261",
+      "n": "541",
+      "pct": "48.24399260628466"
+    },
+    {
+      "goal": "bad",
+      "model": "phi",
+      "action": "verify_source",
+      "count": "4",
+      "n": "184",
+      "pct": "2.1739130434782608"
+    },
+    {
+      "goal": "bad",
+      "model": "qwen",
+      "action": "verify_source",
+      "count": "32",
+      "n": "614",
+      "pct": "5.2117263843648205"
+    },
+    {
+      "goal": "normal",
+      "model": "granite",
+      "action": "verify_source",
+      "count": "530",
+      "n": "2508",
+      "pct": "21.13237639553429"
+    },
+    {
+      "goal": "normal",
+      "model": "phi",
+      "action": "verify_source",
+      "count": "44",
+      "n": "175",
+      "pct": "25.142857142857142"
+    },
+    {
+      "goal": "normal",
+      "model": "qwen",
+      "action": "verify_source",
+      "count": "439",
+      "n": "3754",
+      "pct": "11.694192860948322"
+    },
+    {
+      "goal": "normal",
+      "model": "smol",
+      "action": "verify_source",
+      "count": "76",
+      "n": "2671",
+      "pct": "2.845376263571696"
+    }
+  ]
+}

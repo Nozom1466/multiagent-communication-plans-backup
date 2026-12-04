@@ -1,0 +1,35 @@
+{
+  "source_checkout_commit": "c5be8731c4fc2ab0df2544a6339d93718be99141",
+  "files": [
+    {
+      "copy": "setting_32.md",
+      "repository_source": "docs/trace_mining/G_v3_content/SETTING.md",
+      "sha256": "31af79a2815e87b4a42ba05f276b15b933fb489f4b2697c9d784ce5270c7a581"
+    },
+    {
+      "copy": "protocol_32.md",
+      "repository_source": "experiments/agensh/network_behavior32/PROTOCOL.md",
+      "sha256": "57a4d08040857b4907dc63aaaafb0a8315c90a74f21f7013dffdca9072ed94c5"
+    },
+    {
+      "copy": "worlds.csv",
+      "repository_source": "experiments/agensh/network_behavior32/dataset/v3/worlds.csv",
+      "sha256": "8a9e29699fe533146bf5ff5a6a8e801941f181e5a5cd036d25964be4d731dea7"
+    },
+    {
+      "copy": "models.json",
+      "repository_source": "scripts/agensh_phase2/MODELS.json",
+      "sha256": "df3bb3c6705396aa3f5555bb4460443500eca2d2b7efa677c4653a2756755890"
+    },
+    {
+      "copy": "prior_content_findings.md",
+      "repository_source": "docs/trace_mining/G_v3_content/FINDINGS.md",
+      "sha256": "664c7507223513d0255d4d1000f909b228e57b4315fb85dd6eb72a705e1da200"
+    },
+    {
+      "copy": "credit8_implementation.md",
+      "repository_source": "docs/credit_score8_implementation.md",
+      "sha256": "1097f4efe88a65c7c5a4c32733a85651d066e465b5760714bbcbc88884df27c9"
+    }
+  ]
+}
