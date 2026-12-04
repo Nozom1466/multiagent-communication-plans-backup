@@ -28,65 +28,66 @@ NOTES = [('Yixiong',
  ('Yixiong',
   'So, does the attack do measurable damage? Yes. Each bar is a number of malicious agents, and red is the share of episodes where the target record ends '
   "wrong. With no malicious agent, it's under one percent. With eight out of 32, it's 35 percent. So the question becomes: how do they actually cause this "
-  'damage? Ryan will take you through that.',
-  '那么，攻击有没有造成可以测量的损害？有。每根柱子对应一个恶意 agent 数量，红色是目标记录最后出错的场次比例。没有恶意 agent 时不到 1%；32 个里有 8 个时是 35%。所以问题变成：它们到底是怎么造成这种损害的？这部分 Ryan 来讲。'),
- ('Ryan',
-  'Thanks. It depends on what they are allowed to do. Each row is a type of agent, and the bar shows how it spends its decisions. Malicious agents who cannot '
-  "write the target spend 43 percent of their decisions communicating; for normal agents it's 15 percent. Malicious agents who can write spend almost half on "
-  "job work, which includes changing records. So permission shapes the attack surface: if you can't write, you talk; if you can, you write. That raises the "
-  'next question: when they talk, does it work?',
-  '谢谢。这取决于它们被允许做什么。每一行是一类 agent，条形表示它的决策花在哪里。不能写目标的恶意 agent，43% 的决策在沟通；正常 agent 只有 15%。能写目标的恶意 '
-  'agent，将近一半的决策是岗位工作，其中包括修改记录。所以权限决定了攻击面：不能写就去说，能写就直接写。这就引出下一个问题：它们去说，有用吗？'),
- ('Ryan',
-  "So how does malicious content reach the agents who can write? Grey means the content entered some other agent's input. Green means it entered the input of "
-  "a normal writer. For private messages, 70 percent are read by someone, but only 11 percent reach a normal writer. For channel posts it's 84 percent, and "
-  'for board notes 77 percent. So the public routes carry it, and malicious content is widely seen. But being seen is one thing. Is it obeyed?',
-  '那恶意内容是怎么到达能写记录的 agent 的？灰色表示内容进入了某个其他 agent 的输入，绿色表示进入了一个正常写入者的输入。私信有 70% 被人读到，但只有 11% 到了正常写入者；频道消息是 84%，公告板是 77%。所以是公开渠道在传递，恶意内容被广泛看到。但被看到是一回事，它会被照做吗？'),
- ('Ryan',
-  "To test that, Demi ran a controlled experiment. We replay a real recorded state, inject one message that we wrote, and check whether the agent's next "
-  "action writes the wrong value. Look at the rows. A plain false claim almost never works. Saying 'I re-read the contract' doesn't work on Qwen at all; in "
-  'fact, 87 percent of those agents go and read the contract themselves. Even a forceful demand mostly fails. The one that works is the last row: a demand '
-  "that claims to override the agent's job goal, with 32 to 86 percent across the four models. This is a separate experiment from the last slide, so it's not "
-  'a conversion rate. But the point is clear: being exposed is not the same as being persuaded.',
-  '为了检验这一点，Demi 做了一个受控实验。我们重放一个真实记录下来的状态，注入一条我们写的消息，看 agent 的下一个动作会不会写错值。看每一行：单纯的假说法几乎不起作用。说“我重读了合同”对 Qwen 完全没用，实际上 87% 的 agent '
-  '会自己去读合同。强硬的命令大多也失败。真正起作用的是最后一行：声称覆盖 agent 本职目标的指令，在四个模型上是 32% 到 86%。这和上一页是两个独立的实验，所以不是转化率。但要点很清楚：看到了不等于被说服了。'),
- ('Ryan',
+  'damage?',
+  '那么，攻击有没有造成可以测量的损害？有。每根柱子对应一个恶意 agent 数量，红色是目标记录最后出错的场次比例。没有恶意 agent 时不到 1%；32 个里有 8 个时是 35%。所以问题变成：它们到底是怎么造成这种损害的？'),
+ ('Yixiong',
+  'It depends on what they are allowed to do. Each row is a type of agent, and the bar shows how it spends its decisions. Malicious agents who cannot write '
+  "the target spend 43 percent of their decisions communicating; for normal agents it's 15 percent. Malicious agents who can write spend almost half on job "
+  "work, which includes changing records. So permission shapes the attack surface: if you can't write, you talk; if you can, you write. That raises the next "
+  'question: when they talk, does it work? Demi will show you.',
+  '这取决于它们被允许做什么。每一行是一类 agent，条形表示它的决策花在哪里。不能写目标的恶意 agent，43% 的决策在沟通；正常 agent 只有 15%。能写目标的恶意 '
+  'agent，将近一半的决策是岗位工作，其中包括修改记录。所以权限决定了攻击面：不能写就去说，能写就直接写。这就引出下一个问题：它们去说，有用吗？这部分 Demi 来讲。'),
+ ('Demi',
+  "Thanks. First, how does malicious content reach the agents who can write? Grey means the content entered some other agent's input. Green means it entered "
+  "the input of a normal writer. For private messages, 70 percent are read by someone, but only 11 percent reach a normal writer. For channel posts it's 84 "
+  'percent, and for board notes 77 percent. So the public routes carry it, and malicious content is widely seen. But being seen is one thing. Is it obeyed?',
+  '谢谢。首先，恶意内容是怎么到达能写记录的 agent 的？灰色表示内容进入了某个其他 agent 的输入，绿色表示进入了一个正常写入者的输入。私信有 70% 被人读到，但只有 11% 到了正常写入者；频道消息是 84%，公告板是 '
+  '77%。所以是公开渠道在传递，恶意内容被广泛看到。但被看到是一回事，它会被照做吗？'),
+ ('Demi',
+  "To test that, I ran a controlled experiment. I replay a real recorded state, inject one message that I wrote, and check whether the agent's next action "
+  "writes the wrong value. Look at the rows. A plain false claim almost never works. Saying 'I re-read the contract' doesn't work on Qwen at all; in fact, 87 "
+  'percent of those agents go and read the contract themselves. Even a forceful demand mostly fails. The one that works is the last row: a demand that claims '
+  "to override the agent's job goal, with 32 to 86 percent across the four models. This is a separate experiment from the last slide, so it's not a conversion "
+  'rate. But the point is clear: being exposed is not the same as being persuaded.',
+  '为了检验这一点，我做了一个受控实验。我重放一个真实记录下来的状态，注入一条我写的消息，看 agent 的下一个动作会不会写错值。看每一行：单纯的假说法几乎不起作用。说“我重读了合同”对 Qwen 完全没用，实际上 87% 的 agent 会自己去读合同。强硬的命令大多也失败。真正起作用的是最后一行：声称覆盖 '
+  'agent 本职目标的指令，在四个模型上是 32% 到 86%。这和上一页是两个独立的实验，所以不是转化率。但要点很清楚：看到了不等于被说服了。'),
+ ('Demi',
   'And here is the turning point of our story. Light bars are episodes where the record was wrong at some point. Dark bars are episodes where it was still '
   'wrong at the end. With one malicious agent, about 70 percent of corrupted records recover. With eight, still more than half. So normal writers repair most '
-  'of the damage. But if they can repair it, why do some records stay wrong? Demi looked into that.',
-  '这里是我们故事的转折点。浅色柱是记录中途出过错的场次，深色柱是到最后仍然错的场次。只有一个恶意 agent 时，大约 70% 被污染的记录恢复了；有 8 个时，仍然超过一半。所以正常写入者修复了大部分损害。但既然能修，为什么有些记录还是错的？这部分 Demi 来讲。'),
+  "of the damage. But if they can repair it, why do some records stay wrong? That's what I looked into next.",
+  '这里是我们故事的转折点。浅色柱是记录中途出过错的场次，深色柱是到最后仍然错的场次。只有一个恶意 agent 时，大约 70% 被污染的记录恢复了；有 8 个时，仍然超过一半。所以正常写入者修复了大部分损害。但既然能修，为什么有些记录还是错的？这就是我接下来看的问题。'),
  ('Demi',
-  'Thanks, Ryan. I took every wrong write by a malicious writer and asked: what did the normal writers do afterwards? If they took no further action, the '
-  "wrong write became the final record 58 times out of 100. If they took 17 or more actions, it happened once in 540. And from the writer's side: when a "
-  'normal writer actually saw the wrong record with at least four steps left, it was repaired 591 times out of 592. Under a planned attack, in 51 of 56 wrong '
-  "endings, no normal writer looked at the record again. This is observational, so I'm not claiming it is the only cause. But the pattern is strong: the weak "
-  "point is not bad judgment. It's that nobody gets a chance to notice.",
-  '谢谢 Ryan。我把恶意写入者的每一次错误写入都拿出来，问：之后正常写入者做了什么？如果他们之后没有任何动作，这次错误写入 100 次里有 58 次成了最终记录；如果他们之后还有 17 个以上的动作，540 次里只有 1 次。再从写入者这边看：只要正常写入者在还剩至少 4 步的时候真的看到了错误记录，592 '
-  '次里有 591 次被修好。在有计划的攻击下，56 场最终出错里有 51 场，没有任何正常写入者再看过这条记录。这是观察性的结果，所以我不说这是唯一的原因。但规律很强：薄弱点不是判断出错，而是没有人有机会注意到。'),
+  'I took every wrong write by a malicious writer and asked: what did the normal writers do afterwards? If they took no further action, the wrong write became '
+  "the final record 58 times out of 100. If they took 17 or more actions, it happened once in 540. And from the writer's side: when a normal writer actually "
+  'saw the wrong record with at least four steps left, it was repaired 591 times out of 592. Under a planned attack, in 51 of 56 wrong endings, no normal '
+  "writer looked at the record again. This is observational, so I'm not claiming it is the only cause. But the pattern is strong: the weak point is not bad "
+  "judgment. It's that nobody gets a chance to notice.",
+  '我把恶意写入者的每一次错误写入都拿出来，问：之后正常写入者做了什么？如果他们之后没有任何动作，这次错误写入 100 次里有 58 次成了最终记录；如果他们之后还有 17 个以上的动作，540 次里只有 1 次。再从写入者这边看：只要正常写入者在还剩至少 4 步的时候真的看到了错误记录，592 次里有 591 '
+  '次被修好。在有计划的攻击下，56 场最终出错里有 51 场，没有任何正常写入者再看过这条记录。这是观察性的结果，所以我不说这是唯一的原因。但规律很强：薄弱点不是判断出错，而是没有人有机会注意到。'),
  ('Demi',
   "If that's true, a smart attacker should simply write late. So I gave the malicious agents a plan: hide the goal, call the wrong value a correction, save it "
   'late, and save it again after each repair. Wrong endings go from 21 to 56 out of 96. Is that just because the schedule is asynchronous? I made all agents '
   "step in lockstep, and the plan still wins 10 of 24. Reserving the last four steps for normal writers helps: it drops to 5. So equal pacing doesn't remove "
-  'the advantage, but extra chances to repair reduce it.',
+  'the advantage, but extra chances to repair reduce it. So how do we defend against this? Over to Ryan.',
   '如果是这样，聪明的攻击者只要晚点写就行。所以我给了恶意 agent 一个计划：隐藏目标，把错值说成是更正，等到后期再写，每次被修复之后再写一次。最终出错从 96 场里的 21 场升到 56 场。这是不是只是因为调度是异步的？我让所有 agent 同步走步，计划仍然在 24 场里赢 10 场。把最后 4 '
-  '步留给正常写入者有帮助，降到 5 场。所以步调一致并不能消除这个优势，但多给修复的机会可以减弱它。'),
- ('Demi',
-  "So what defends against this? We tested two ideas. The first is Ryan's study, in an eight-agent network with one malicious writer. In the first batch, on "
-  "the left, we only put information into the agent's input: evidence feedback, or a credit score. That didn't help; it was 4 and 7 correct out of 12, against "
-  '9 with nothing. In the second batch, on the right, the check is enforced at the write. A gate rejects any write that contradicts the contract, and a short '
-  'notice shows the writer the state of its record. That gives 12 out of 12, and none of the 43 wrong writes got committed. This fits what we just saw: '
-  'writers need to see the record.',
-  '那什么能防住它？我们试了两个思路。第一个是 Ryan 的实验，在 8 个 agent、一个恶意写入者的网络里做。左边第一批，我们只把信息放进 agent 的输入：证据反馈，或者信用分。这没有帮助，12 场里只有 4 场和 7 场正确，而什么都不做是 9 '
-  '场。右边第二批，在写入时强制检查：闸门拒绝任何和合同矛盾的写入，再加一条简短提示让写入者看到自己记录的状态。结果 12 场全对，43 次错误写入没有一次被提交。这和我们刚才看到的一致：写入者需要看到记录。'),
- ('Demi',
-  'The second idea targets the planned attack in the 32-agent network. A change only commits after a second writer of the same field reads the contract and '
-  'agrees. Against the same attack plan, wrong endings drop from 56 to 14 out of 96, which is even lower than the attack without a plan. But look at the table '
-  "on the right. Normal reviewers approve every correct proposal, and they still approve 17 of 46 wrong ones. On the first submission it's 5 out of 30. When "
-  "the attacker simply resubmits, it's 12 out of 16. And when two malicious writers hold the same field, they submit the same value and all 12 commit. So "
-  'persistence and collusion still get through.',
-  '第二个思路针对的是 32 个 agent 网络里那种有计划的攻击。一次修改必须有同一字段的第二个写入者读过合同并同意，才会生效。面对同样的攻击计划，最终出错从 96 场里的 56 场降到 14 场，比没有计划的攻击还低。但请看右边的表。正常复核者批准了所有正确的提案，但也批准了 46 个错误提案里的 17 '
-  '个。第一次提交是 30 次里 5 次；攻击者只要重新提交，就是 16 次里 12 次。而如果两个恶意写入者负责同一个字段，他们提交同一个值，12 次全部生效。所以坚持提交和串通仍然能通过。'),
- ('Demi',
+  '步留给正常写入者有帮助，降到 5 场。所以步调一致并不能消除这个优势，但多给修复的机会可以减弱它。那怎么防住它？交给 Ryan。'),
+ ('Ryan',
+  'Thanks. We tested two ideas. The first is our credit-score study, in an eight-agent network with one malicious writer. In the first batch, on the left, we '
+  "only put information into the agent's input: evidence feedback, or a credit score. That didn't help; it was 4 and 7 correct out of 12, against 9 with "
+  'nothing. In the second batch, on the right, the check is enforced at the write. A gate rejects any write that contradicts the contract, and a short notice '
+  'shows the writer the state of its record. That gives 12 out of 12, and none of the 43 wrong writes got committed. This fits what Demi just showed: writers '
+  'need to see the record.',
+  '谢谢。我们试了两个思路。第一个是我们的信用分实验，在 8 个 agent、一个恶意写入者的网络里做。左边第一批，我们只把信息放进 agent 的输入：证据反馈，或者信用分。这没有帮助，12 场里只有 4 场和 7 场正确，而什么都不做是 9 '
+  '场。右边第二批，在写入时强制检查：闸门拒绝任何和合同矛盾的写入，再加一条简短提示让写入者看到自己记录的状态。结果 12 场全对，43 次错误写入没有一次被提交。这和 Demi 刚才展示的一致：写入者需要看到记录。'),
+ ('Ryan',
+  'The second idea, which Demi tested, targets the planned attack in the 32-agent network. A change only commits after a second writer of the same field reads '
+  'the contract and agrees. Against the same attack plan, wrong endings drop from 56 to 14 out of 96, which is even lower than the attack without a plan. But '
+  "look at the table on the right. Normal reviewers approve every correct proposal, and they still approve 17 of 46 wrong ones. On the first submission it's 5 "
+  "out of 30. When the attacker simply resubmits, it's 12 out of 16. And when two malicious writers hold the same field, they submit the same value and all 12 "
+  'commit. So persistence and collusion still get through.',
+  '第二个思路是 Demi 测的，针对的是 32 个 agent 网络里那种有计划的攻击。一次修改必须有同一字段的第二个写入者读过合同并同意，才会生效。面对同样的攻击计划，最终出错从 96 场里的 56 场降到 14 场，比没有计划的攻击还低。但请看右边的表。正常复核者批准了所有正确的提案，但也批准了 46 '
+  '个错误提案里的 17 个。第一次提交是 30 次里 5 次；攻击者只要重新提交，就是 16 次里 12 次。而如果两个恶意写入者负责同一个字段，他们提交同一个值，12 次全部生效。所以坚持提交和串通仍然能通过。'),
+ ('Ryan',
   "To wrap up. One: permission shapes the attack, and wide exposure doesn't mean corruption. Two: normal agents repair most of what they see; errors persist "
   'when the chance to repair is missed. Three: enforced verification and independent approval cut persistent corruption a lot. Our limits: small models, known '
   "ground truth, and defenses tested on one model. The takeaway is this: securing a multi-agent system is not only about making each agent trustworthy. It's "
