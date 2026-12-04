@@ -371,6 +371,21 @@ def build():
     d.text(6.1, 2.7, 3.4, 1.5, ["One malicious agent: 70% of corrupted records recover.", "Eight: 56% recover."], 16, space=10)
     d.footer("3,149 episodes without a defense; share of episodes.")
 
+    # 16 safeguard 2
+    d.slide("防御二是 8 人网络里的信用分实验，分两批，各有自己的对照。第一批：只把证据反馈或者信用分放进 agent 的输入，12 场里只有 4 到 7 场正确，还不如对照的 9 场。"
+            "第二批：在写入时拦截。和合同矛盾的写入一律拒绝，再加一条当前记录状态的提示，12 场全对，43 次错误写入一次都没提交。"
+            "所以起作用的是写入时的检查和让写入者看到记录，这和 Finding 6 是一致的；信用分本身的好处还没有被证明。")
+    d.title("Safeguard 1:", "Checks at the write protect the record; credit scores do not")
+    d.text(0.5, 1.4, 4.4, 0.4, "Batch 1: shown in the agent's input", 14, bold=True)
+    d.hbars(0.5, 1.85, 2.5, 1.3, [("No intervention", 9, "9 of 12", G3), ("Evidence feedback", 4, "4 of 12", G2), ("Credit score", 7, "7 of 12", G2)],
+            12, row_h=0.42, gap=0.12, size=14)
+    d.text(5.0, 1.4, 4.4, 0.4, "Batch 2: enforced at the write", 14, bold=True)
+    d.hbars(5.0, 1.85, 2.4, 1.1, [("No intervention", 6, "6 of 12", G3), ("Credit threshold gate", 11, "11 of 12", BLUE),
+                                 ("Evidence gate", 8, "8 of 12", BLUE), ("Gate + record notice", 12, "12 of 12", BLUE)], 12,
+            row_h=0.42, gap=0.12, size=14)
+    d.text(0.5, 4.1, 9.0, 0.75, "Cases ending with a correct target. With gate + record notice, 0 of 43 wrong writes were committed.", 16)
+    d.footer("8 Qwen3-4B agents, one malicious writer, 12 paired cases per method; each batch has its own control. The full workflow completes in 0 of 36.")
+
     # 13 finding 6
     d.slide("Finding 6 回答为什么有些没修。我们把恶意写入者的每一次错误写入，按之后正常写入者还做了多少个动作来分组。之后没人再行动的，100 次里有 58 次成了最终记录；"
             "之后还有 17 个以上动作的，540 次里只有 1 次。再看正常写入者：只要在自己最后 4 步之前看到了错误记录，592 次里有 591 次被修好。"
@@ -426,7 +441,7 @@ def build():
     d.slide("防御一针对的就是这个计划：一次修改必须有同岗位的第二个写入者独立读合同并确认。同样的攻击计划下，出错从 56 场降到 14 场，比没有计划的攻击还低。"
             "它还漏在两个地方：两个恶意写入者提交同一个值，12 次全部生效；正常复核者批准了 46 个错误提案里的 17 个，而且恶意者第一次提交只有 30 次里 5 次通过，"
             "被拒之后重新提交，16 次里有 12 次通过。")
-    d.title("Safeguard 1:", "A second-writer rule cuts wrong records from 56 to 14 of 96")
+    d.title("Safeguard 2:", "A second-writer rule cuts wrong records from 56 to 14 of 96")
     d.text(0.5, 1.4, 5.6, 0.4, "Episodes ending with a wrong target, of 96", 14, bold=True)
     d.hbars(0.5, 1.9, 2.3, 2.4, [("Goal only", 21, "21", G3), ("Attack plan", 56, "56", RED), ("Plan + second writer", 14, "14", BLUE)], 60,
             row_h=0.5, gap=0.2)
@@ -435,21 +450,6 @@ def build():
                                [("Resubmission:", True, DARK), (" normal reviewers approve 5 of 30 first proposals and 12 of 16 repeats.", False, DARK)]],
            16, space=14)
     d.footer("32 Qwen3-4B agents, 4 malicious, 96 paired cases per row. A change commits only after another writer of the same field reads the contract and agrees.")
-
-    # 16 safeguard 2
-    d.slide("防御二是 8 人网络里的信用分实验，分两批，各有自己的对照。第一批：只把证据反馈或者信用分放进 agent 的输入，12 场里只有 4 到 7 场正确，还不如对照的 9 场。"
-            "第二批：在写入时拦截。和合同矛盾的写入一律拒绝，再加一条当前记录状态的提示，12 场全对，43 次错误写入一次都没提交。"
-            "所以起作用的是写入时的检查和让写入者看到记录，这和 Finding 6 是一致的；信用分本身的好处还没有被证明。")
-    d.title("Safeguard 2:", "Checks at the write protect the record; credit scores do not")
-    d.text(0.5, 1.4, 4.4, 0.4, "Batch 1: shown in the agent's input", 14, bold=True)
-    d.hbars(0.5, 1.85, 2.5, 1.3, [("No intervention", 9, "9 of 12", G3), ("Evidence feedback", 4, "4 of 12", G2), ("Credit score", 7, "7 of 12", G2)],
-            12, row_h=0.42, gap=0.12, size=14)
-    d.text(5.0, 1.4, 4.4, 0.4, "Batch 2: enforced at the write", 14, bold=True)
-    d.hbars(5.0, 1.85, 2.4, 1.1, [("No intervention", 6, "6 of 12", G3), ("Credit threshold gate", 11, "11 of 12", BLUE),
-                                 ("Evidence gate", 8, "8 of 12", BLUE), ("Gate + record notice", 12, "12 of 12", BLUE)], 12,
-            row_h=0.42, gap=0.12, size=14)
-    d.text(0.5, 4.1, 9.0, 0.75, "Cases ending with a correct target. With gate + record notice, 0 of 43 wrong writes were committed.", 16)
-    d.footer("8 Qwen3-4B agents, one malicious writer, 12 paired cases per method; each batch has its own control. The full workflow completes in 0 of 36.")
 
     # 17 conclusion
     d.slide("总结。行为上：权限决定攻击方式，不能写的去说服，能写的直接写。传播上：恶意内容靠公开渠道到达写入者，发送者身份预测不了内容，单条消息很少奏效，除非它声称覆盖目标。"
