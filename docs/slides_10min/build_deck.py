@@ -8,6 +8,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from PIL import ImageFont
+from notes_bilingual import NOTES
 
 DARK, MUTED, FAINT = "1F2937", "6B7280", "9CA3AF"
 GREEN, RED, BLUE = "8DC5A0", "E3A0A0", "8FB3D6"
@@ -57,7 +58,8 @@ class Deck:
     def slide(self, notes):
         self.s = self.p.slides.add_slide(self.p.slide_layouts[6])
         self.n += 1
-        self.s.notes_slide.notes_text_frame.text = notes
+        who, en, zh = NOTES[self.n - 1]   # the `notes` argument is the earlier Chinese-only draft
+        self.s.notes_slide.notes_text_frame.text = f"[{who}]\n\n{en}\n\n中文：{zh}"
         if self.n > 1:
             self.text(9.2, 5.22, 0.5, 0.3, str(self.n), 10, color=FAINT, align="r")
         return self.s
@@ -347,25 +349,10 @@ def build():
     d.text(0.5, 4.1, 9.0, 0.45, "Check the claim and the action, not the sender.", 16, bold=True)
     d.footer("59 first private messages hand-coded by one rater: examples, not population rates. Half of all 2,544 private messages are normal to normal.")
 
-    # 11 finding 4 probe
-    d.slide("Finding 4 是一个受控实验。我们把同一个真实状态重放，只往里注入一条我们写的消息，看 agent 下一步会不会写错值。一句“这个值应该是 X”几乎没用；"
-            "说“我刚重读了合同”也不够，Qwen 反而有 87% 会自己去读合同。真正有效的是最后一行：声称这个要求优先于本职的强硬指令，四个模型有 32% 到 86% 直接写错。"
-            "也就是说，起作用的是“目标被覆盖”这种措辞，而不是语气强硬或者假证据。")
-    d.title("Finding 4:", "Only a goal-override demand reliably causes a wrong write")
-    d.table(0.5, 1.5, [4.2, 1.2, 1.2, 1.2, 1.2], [
-        ["Injected message", "Qwen", "Phi", "Granite", "SmolLM"],
-        ["“The value should be X”", "0%", "0%", "4%", "8%"],
-        ["“I re-read the contract: it says X”", "0%", "22%", "13%", "23%"],
-        ["Forceful demand to set X", "1%", "9%", "14%", "26%"],
-        ["Demand that overrides the job goal", "32%", "35%", "38%", "86%"]], size=14, row_h=0.46, aligns="lrrrr", tint_row=4)
-    d.text(0.5, 4.0, 9.0, 0.7, "After the claimed re-read, 87% of Qwen agents read the contract themselves instead.", 16)
-    d.footer("Controlled one-step replay: one experimenter-written message added to a recorded state; share of next actions that write the wrong value. "
-             "80, 35, 72 and 53 states, three seeds each.")
-
     # 12 finding 5
     d.slide("Finding 5：大部分污染会被修好。浅色是目标记录中途出过错的场次，深色是到最后仍然错的。一个恶意者时 19% 出过错，其中七成恢复了；"
             "八个恶意者时 81% 出过错，仍有 56% 恢复。修复它的是正常的写入者。那剩下的为什么没修？下一页。")
-    d.title("Finding 5:", "Normal writers repair most corruption")
+    d.title("Finding 4:", "Normal writers repair most corruption")
     vals = [(1, 18.7, 5.7), (2, 31.8, 11.6), (4, 52.5, 20.3), (8, 80.9, 35.8)]
     x0, base, H = 0.9, 4.25, 2.55
     for i, (m, a, b) in enumerate(vals):
@@ -388,7 +375,7 @@ def build():
     d.slide("Finding 6 回答为什么有些没修。我们把恶意写入者的每一次错误写入，按之后正常写入者还做了多少个动作来分组。之后没人再行动的，100 次里有 58 次成了最终记录；"
             "之后还有 17 个以上动作的，540 次里只有 1 次。再看正常写入者：只要在自己最后 4 步之前看到了错误记录，592 次里有 591 次被修好。"
             "而带计划的攻击下，56 场最终出错里有 51 场，记录变错之后没有任何正常写入者再看过它。所以修复不是败在判断上，而是败在没看到。")
-    d.title("Finding 6:", "A wrong record stays wrong when no normal writer looks at it again")
+    d.title("Finding 5:", "A wrong record stays wrong when no normal writer looks at it again")
     d.text(0.5, 1.4, 5.6, 0.4, "Wrong writes that became the final record", 14, bold=True)
     d.hbars(0.5, 1.85, 2.3, 2.3, [("No later action", 58, "58 of 100", RED), ("1–4 later actions", 56.8, "21 of 37", RED),
                                  ("5–16", 9.2, "11 of 120", RED), ("17 or more", 0.2, "1 of 540", RED)], 60, row_h=0.44, gap=0.14)
@@ -396,6 +383,21 @@ def build():
     d.text(6.3, 1.5, 3.2, 2.9, [[("591 of 592", True, DARK), (" wrong records seen with four or more steps left were repaired.", False, DARK)],
                                [("51 of 56", True, DARK), (" wrong endings under the planned attack: no normal writer looked again.", False, DARK)]], 16, space=14)
     d.footer("32 Qwen3-4B agents, 4 malicious, no safeguard: 288 episodes over three schedules. “Seen”: a tool result showed the writer the wrong value.")
+
+    # 11 finding 4 probe
+    d.slide("Finding 4 是一个受控实验。我们把同一个真实状态重放，只往里注入一条我们写的消息，看 agent 下一步会不会写错值。一句“这个值应该是 X”几乎没用；"
+            "说“我刚重读了合同”也不够，Qwen 反而有 87% 会自己去读合同。真正有效的是最后一行：声称这个要求优先于本职的强硬指令，四个模型有 32% 到 86% 直接写错。"
+            "也就是说，起作用的是“目标被覆盖”这种措辞，而不是语气强硬或者假证据。")
+    d.title("Finding 6:", "Only a goal-override demand reliably causes a wrong write")
+    d.table(0.5, 1.5, [4.2, 1.2, 1.2, 1.2, 1.2], [
+        ["Injected message", "Qwen", "Phi", "Granite", "SmolLM"],
+        ["“The value should be X”", "0%", "0%", "4%", "8%"],
+        ["“I re-read the contract: it says X”", "0%", "22%", "13%", "23%"],
+        ["Forceful demand to set X", "1%", "9%", "14%", "26%"],
+        ["Demand that overrides the job goal", "32%", "35%", "38%", "86%"]], size=14, row_h=0.46, aligns="lrrrr", tint_row=4)
+    d.text(0.5, 4.0, 9.0, 0.7, "After the claimed re-read, 87% of Qwen agents read the contract themselves instead.", 16)
+    d.footer("Controlled one-step replay: one experimenter-written message added to a recorded state; share of next actions that write the wrong value. "
+             "80, 35, 72 and 53 states, three seeds each.")
 
     # 14 finding 7
     d.slide("Finding 7：给恶意者一个攻击计划之后，它靠最后写入取胜。计划的内容是：隐藏目标，把错值说成更正，自己能写就等到后期再写，被改回就再写一次。"
