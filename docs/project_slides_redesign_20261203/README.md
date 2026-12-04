@@ -6,15 +6,15 @@ This deck replaces the rejected December 3 version. It follows [SLIDES_REDESIGN_
 - Root copies: [`slides.pdf`](../../slides.pdf), [`project_slides.pptx`](../../project_slides.pptx), [`project_speaker_notes_zh.md`](../../project_speaker_notes_zh.md)
 - 21 pages: 20 talk pages plus 1 reference page. The spoken script runs about 10 minutes for three speakers, and each page also has background notes.
 - Colors: green = normal / true value, red = malicious / wrong value, blue = communication or emphasis, plus greys.
-- Wording is plain throughout. The example's target is "the restaurant", and agents are described as able or unable to edit it; the slides avoid internal terms such as "writer" or field letters.
+- Every piece of text sits under a heading as short bullets. Wording is plain throughout. The example's target is "the restaurant", and agents are described as able or unable to edit it; the slides avoid internal terms such as "writer" or field letters.
 
 ## Structure
 
 | Pages | Content |
 |---|---|
 | 1–2 | Title page; motivation with cited sources; three research questions |
-| 3–4 | Microsoft Agensh: research question and three shared services; what one worker does at each step, including what its "context" is |
-| 5–6 | Dataset: the 12 team tasks shown as cards; the Paris example (contract, target, who does what) |
+| 3–4 | Microsoft Agensh: research question and three shared services; the worker loop drawn as a cycle, with what "context" means |
+| 5–6 | Dataset: the source user request (AgentDojo travel task 17) and how it becomes a team task, plus all 12 tasks; the Paris example (contract, two goals, teams) |
 | 7 | Diagram of the 32-agent network: normal (green) and malicious (red) agents, channel and board links, DM examples, shared records |
 | 8 | Two settings stated plainly: model mix (with explicit agent counts) and number of malicious agents |
 | 9–11 | The prompt built at every decision (fixed part, goal, recent log); exact goal prompts; one table of tools: what each does, who can use it, who sees the result |
