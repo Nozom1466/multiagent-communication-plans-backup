@@ -1,0 +1,39 @@
+[
+  {
+    "id": "agensh",
+    "title": "Agensh: Scaling Organizational Intelligence to 1,024 Agents",
+    "authors": "Zhan et al.",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.26781",
+    "figures_reviewed": [
+      2,
+      3,
+      4
+    ],
+    "usage": "Redrawn architecture and asynchronous coordination; original ProgramBench context."
+  },
+  {
+    "id": "magentic",
+    "title": "Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks",
+    "authors": "Fourney et al.",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.04468",
+    "usage": "Motivation: specialized agents cooperate on complex web and file tasks."
+  },
+  {
+    "id": "infection",
+    "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
+    "authors": "Lee and Tiwari",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.07283",
+    "usage": "Motivation: malicious instructions can propagate across connected agents; not our attack protocol."
+  },
+  {
+    "id": "agentdojo",
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "authors": "Debenedetti et al.",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.13352",
+    "usage": "Upstream task material; our authored business suite is an adaptation."
+  }
+]
