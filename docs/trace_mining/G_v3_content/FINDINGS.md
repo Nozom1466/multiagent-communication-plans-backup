@@ -146,6 +146,13 @@ Same 24 cases, Qwen3-4B, one run per arm.
 - **Writers that still acted had all saved the contract value earlier (97 of 97)** and their late notes treat that save as standing. Nothing tells a writer that the record it saved has changed. (The interpretation is mine; the count and the notes are in the tables.)
 - **Under a second-writer rule, normal reviewers approve every correct proposal (76/76) and 17 of 46 wrong ones**, each time after their own contract read, and in 13 of the 17 while that read showed the record already correct. A malicious author's first proposal was approved 5 times in 30, a resubmission 12 times in 16. Malicious writers confirm each other mainly by submitting the same value (12 of 12) and less by review (6 of 11).
 
+### Update 2026-12-04: why private messages rarely reach normal writers (`run_reach.py`, main cohort, 1,095 attacked episodes)
+
+- **No route has priority.** Direct messages and channel posts share one chat window (newest 5,400 bytes) and the board tail is attached to every decision. For one given normal writer, a malicious publication enters its input 59% (direct message addressed to it), 59% (channel post) and 58% (board note) of the time.
+- **The gap is addressing and audience.** 27% of 7,920 malicious direct messages are addressed to a normal writer of the target field (32% to another malicious agent), so 16% enter a normal writer's input; a channel post or board note reaches at least one of the 4.8 normal writers 76% and 80% of the time.
+- **Late messages are not read.** Of direct messages addressed to a normal writer, 99% sent at the sender's step 1–4 are read and 18% of those sent at step 25–32; the unread ones went to writers that had used their 32 decisions (710) or ended their shift (159). Channel posts and board notes decay the same way per writer (16% and 23% at step 25–32).
+- Most malicious agents send no direct message at all: 30% of those without write access send one, 12% send one to a normal writer.
+
 ## What this says about safeguards (implications, not tested here) — see the update above for the parts now tested
 
 - Protect the write path, not the conversation: who may change a consequential record, and whether a change can be re-made after the reviewers have left, decided the outcome in these runs.
